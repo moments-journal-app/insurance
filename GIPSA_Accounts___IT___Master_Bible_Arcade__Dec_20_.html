@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GIPSA Accounts &amp; IT — Master Bible Arcade (Dec 20)</title>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --border: #273549;
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --light: #94A3B8;
+      --indigo: #6366F1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.18);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.18);
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body.light {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --light: #64748B;
+      --indigo: #4F46E5;
+      --indigo-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; font-family: var(--font);
+      background: var(--bg); color: var(--text);
+      line-height: 1.45; overflow-x: hidden; min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+    button, input { font-family: inherit; }
+
+    @keyframes popIn { 0% { transform: scale(0.96); opacity: 0.7; } 60% { transform: scale(1.02); } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .anim-pop { animation: popIn 0.24s ease; }
+    .anim-shake { animation: shake 0.34s ease; }
+
+    #confettiLayer { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+    .confetti-bit { position: absolute; width: 9px; height: 9px; border-radius: 2px; will-change: transform, opacity; }
+
+    /* Sticky Top HUD */
+    .hud-bar {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(135deg, #1E1B4B 0%, #0F4C5C 100%);
+      color: #FFFFFF; padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+    .hud-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .hud-brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hud-title { font-size: 0.94rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .hud-pill.cd { background: rgba(245, 158, 11, 0.28); color: #FDE68A; border-color: rgba(253, 230, 138, 0.45); }
+    .hud-pill.xp { background: rgba(99, 102, 241, 0.35); color: #E0E7FF; }
+    .hud-pill.streak { background: rgba(244, 63, 94, 0.35); color: #FFE4E6; }
+    .hud-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--r-sm); padding: 6px 10px;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; min-height: 36px;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .icon-btn.armed { background: #E11D48; border-color: #E11D48; }
+
+    /* Data Health Strip */
+    .health-strip {
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+      padding: 6px 12px; text-align: center;
+    }
+    .health-pill {
+      display: inline-block; max-width: 1080px;
+      font-size: 0.7rem; font-weight: 700; color: var(--green);
+      background: var(--green-soft); border: 1px solid var(--green);
+      padding: 3px 11px; border-radius: 999px;
+    }
+
+    /* Navigation */
+    .desktop-nav {
+      display: none; background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 56px; z-index: 40;
+    }
+    .desktop-nav-inner { max-width: 1080px; margin: 0 auto; display: flex; gap: 5px; padding: 7px 14px; }
+    .nav-btn {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+      border: none; background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 0.8rem; padding: 9px 6px;
+      border-radius: var(--r-sm); cursor: pointer; min-height: 44px;
+      transition: all 0.15s; position: relative;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active { background: var(--indigo-soft); color: var(--indigo); box-shadow: inset 0 0 0 1px var(--indigo); }
+
+    .mobile-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.18);
+    }
+    .mobile-nav .nav-btn { flex-direction: column; gap: 2px; padding: 5px 1px; font-size: 0.6rem; min-height: 54px; }
+    .mobile-nav .nav-icon { font-size: 1.1rem; line-height: 1; }
+    .rescue-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--rose); color: #FFFFFF; font-size: 0.62rem; font-weight: 800;
+      min-width: 17px; height: 17px; border-radius: 999px; padding: 0 4px; margin-left: 3px;
+    }
+    .mobile-nav .rescue-dot { position: absolute; top: 3px; right: 5px; margin: 0; }
+
+    @media (min-width: 769px) { .desktop-nav { display: block; } .mobile-nav { display: none; } body { padding-bottom: 36px; } }
+    @media (max-width: 768px) { body { padding-bottom: 82px; } }
+
+    /* Shared UI */
+    .main-wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 28px; }
+    .panel { display: none; animation: fadeUp 0.18s ease; }
+    .panel.active { display: block; }
+
+    .pill-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .pill {
+      white-space: nowrap; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 8px 13px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer; min-height: 40px;
+    }
+    .pill.active { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px; }
+    .search-box {
+      width: 100%; padding: 10px 13px; border: 1.5px solid var(--border); border-radius: var(--r-sm);
+      font-size: 0.9rem; background: var(--bg); color: var(--text); outline: none; min-height: 44px;
+    }
+    .search-box:focus { border-color: var(--indigo); background: var(--surface); }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+    .b-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .b-teal { background: var(--teal-soft); color: var(--teal); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-green { background: var(--green-soft); color: var(--green); }
+    .b-rose { background: var(--rose-soft); color: var(--rose); }
+
+    .btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: var(--r-sm); padding: 9px 13px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; min-height: 40px; transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+    .btn-danger { background: var(--rose); color: #FFFFFF; border-color: var(--rose); }
+    .btn-amber-on { background: var(--amber); color: #0F172A; border-color: var(--amber); }
+
+    .stat-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .fb-box { display: none; padding: 12px 14px; border-radius: var(--r-md); font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
+    .fb-box.show { display: block; animation: fadeUp 0.18s ease; }
+    .fb-ok { background: var(--green-soft); border: 1px solid var(--green); color: var(--green); }
+    .fb-no { background: var(--rose-soft); border: 1px solid var(--rose); color: var(--rose); }
+
+    /* Tab 1 Table & Hooks */
+    .tbl-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow); }
+    .tbl-wrap { overflow-x: auto; }
+    table.twin-tbl { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.twin-tbl th { background: var(--surface-2); color: var(--muted); text-align: left; padding: 10px 12px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border); }
+    table.twin-tbl td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.twin-tbl tr:last-child td { border-bottom: none; }
+    tr.trap-row { background: rgba(244, 63, 94, 0.07); }
+    .blur-on .blur-cell { filter: blur(6px); user-select: none; cursor: pointer; background: var(--surface-2); border-radius: 6px; transition: filter 0.18s; }
+    .blur-on .blur-cell.rev { filter: none; background: var(--green-soft); }
+
+    .hooks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+    .hook-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 15px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 10px; border-top: 3px solid var(--teal);
+    }
+    .hook-card.stuck { border-top-color: var(--green); opacity: 0.82; }
+    .indas-num-badge { font-size: 0.96rem; font-weight: 900; padding: 5px 12px; border-radius: 10px; background: linear-gradient(135deg, var(--indigo), var(--teal)); color: #FFFFFF; display: inline-block; }
+    .hook-subj { font-size: 0.94rem; font-weight: 800; color: var(--text); margin: 6px 0 0; }
+    .hook-glue { background: var(--amber-soft); border-left: 3px solid var(--amber); padding: 8px 10px; border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: 0.82rem; color: var(--amber); font-weight: 600; }
+    .stuck-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); border-radius: var(--r-sm); padding: 8px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; min-height: 40px; align-self: flex-end; }
+    .stuck-btn.done { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+
+    /* Game Cards, Chips, Sort, Match, Reflex */
+    .game-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px 18px; box-shadow: var(--shadow); margin-bottom: 12px; }
+    .game-prompt { font-size: 1.06rem; font-weight: 800; line-height: 1.45; margin-top: 10px; }
+    .chips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 520px) { .chips-grid.single-col-mob { grid-template-columns: 1fr; } }
+    .chip-opt {
+      background: var(--surface); border: 1.5px solid var(--border); color: var(--text);
+      border-radius: var(--r-md); padding: 13px 10px; font-size: 0.85rem; font-weight: 800;
+      cursor: pointer; min-height: 54px; transition: all 0.14s; text-align: center;
+    }
+    .chip-opt:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-soft); }
+    .chip-opt.ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .chip-opt.no { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+
+    .flip-card {
+      background: var(--surface); border: 2px solid var(--indigo); border-radius: var(--r-lg);
+      padding: 24px 18px; text-align: center; box-shadow: var(--shadow);
+      margin-bottom: 12px; cursor: pointer; min-height: 190px;
+      display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    }
+    .flip-answer { display: none; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .flip-card.flipped .flip-answer { display: block; animation: fadeUp 0.18s ease; }
+
+    .sort-stage {
+      background: var(--surface); border: 2px solid var(--indigo); border-radius: var(--r-lg);
+      padding: 24px 18px; text-align: center; box-shadow: var(--shadow);
+      margin-bottom: 14px; min-height: 125px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .sort-item-text { font-size: 1.1rem; font-weight: 800; color: var(--text); margin-top: 6px; }
+    .bucket-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .bucket-btn { border: 2px solid transparent; border-radius: var(--r-md); padding: 14px 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer; min-height: 58px; transition: transform 0.1s; }
+    .bucket-btn:active { transform: scale(0.97); }
+    .bk-0 { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+    .bk-1 { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .bk-2 { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
+    .bk-3 { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-tile {
+      width: 100%; text-align: left; background: var(--surface); border: 1.5px solid var(--border);
+      color: var(--text); border-radius: var(--r-md); padding: 9px 9px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; min-height: 48px; display: flex; align-items: center; transition: all 0.14s;
+    }
+    .match-tile.sel { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); transform: scale(1.02); }
+    .match-tile.done { background: var(--green-soft); border-color: var(--green); color: var(--green); opacity: 0.4; pointer-events: none; }
+    .match-tile.err { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+
+    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .sub-tabs.three-col { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .sub-btn { padding: 10px 6px; border-radius: var(--r-sm); border: 1.5px solid var(--border); background: var(--surface); font-weight: 800; font-size: 0.78rem; color: var(--muted); cursor: pointer; min-height: 44px; }
+    .sub-btn.active { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+
+    .tt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .reflex-btn {
+      border: none; border-radius: var(--r-md); padding: 16px 10px;
+      font-size: 1rem; font-weight: 800; color: #FFFFFF; cursor: pointer; min-height: 58px;
+    }
+    .reflex-btn:disabled { opacity: 0.55; }
+    .btn-real { background: linear-gradient(135deg, #059669, #10B981); }
+    .btn-trap { background: linear-gradient(135deg, #E11D48, #F43F5E); }
+
+    /* Co. Act Storyline Steppers & Shortcut Cards */
+    .story-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .story-title { font-size: 0.84rem; font-weight: 800; color: var(--teal); margin: 0 0 8px; }
+    .stepper-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .step-node { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; font-size: 0.74rem; font-weight: 700; color: var(--text); }
+    .step-node strong { color: var(--indigo); }
+    .step-arrow { color: var(--amber); font-weight: 900; font-size: 0.8rem; }
+    .shortcut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0; }
+    .shortcut-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--indigo); border-radius: var(--r-md); padding: 14px; box-shadow: var(--shadow); }
+    .shortcut-card h4 { margin: 0 0 6px; font-size: 0.9rem; color: var(--amber); }
+    .shortcut-card p { margin: 4px 0; font-size: 0.8rem; color: var(--muted); }
+    .cheat-box { background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(20, 184, 166, 0.12)); border: 1px solid var(--indigo); border-radius: var(--r-lg); padding: 14px; margin-top: 14px; }
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 8px; }
+    .cheat-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px; }
+    .cheat-code { font-size: 0.95rem; font-weight: 900; color: var(--teal); }
+    .cheat-desc { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .blur-on .blur-hook { filter: blur(6px); user-select: none; cursor: pointer; transition: filter 0.18s; }
+    .blur-on .blur-hook.rev { filter: none; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 84px; left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A; color: #FFFFFF; padding: 8px 16px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: all 0.2s; z-index: 100; white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="confettiLayer"></div>
+
+  <!-- STICKY TOP HUD -->
+  <header class="hud-bar">
+    <div class="hud-inner">
+      <div class="hud-brand">
+        <h1 class="hud-title">📘 GIPSA Accounts &amp; IT — Master Bible Arcade</h1>
+        <span class="hud-pill cd" id="cdPill">⏳ ...</span>
+      </div>
+      <div class="hud-right">
+        <span class="hud-pill xp" id="xpPill">⭐ 0 XP</span>
+        <span class="hud-pill streak" id="streakPill">🔥 0 (1×)</span>
+        <button class="icon-btn" id="themeBtn" data-action="toggle-theme" title="Light/Dark Mode">☀️</button>
+        <button class="icon-btn" id="resetBtn" data-action="reset-all" title="Double-tap to reset">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE DATA HEALTH PILL -->
+  <div class="health-strip">
+    <span class="health-pill" id="dataHealthPill">Loading inline data...</span>
+  </div>
+
+  <!-- DESKTOP TOP NAV -->
+  <nav class="desktop-nav" aria-label="Primary Tabs">
+    <div class="desktop-nav-inner">
+      <button class="nav-btn active" data-tab="asindas">🔀 Hooks &amp; AS</button>
+      <button class="nav-btn" data-tab="sniper">🎯 Sniper Blitz</button>
+      <button class="nav-btn" data-tab="bridge">🔄 Old → New</button>
+      <button class="nav-btn" data-tab="sort">🪣 Bucket Sort</button>
+      <button class="nav-btn" data-tab="match">🔗 Match-Up</button>
+      <button class="nav-btn" data-tab="trap">⚔️ Trap &amp; Rescue <span class="rescue-dot" id="resDotDesk" style="display:none;">0</span></button>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-wrap">
+
+    <!-- TAB 1: HOOKS & AS (3-WAY SWITCHER) -->
+    <section id="panel-asindas" class="panel active">
+      <div class="sub-tabs three-col">
+        <button class="sub-btn active" id="asTabTableBtn" data-action="as-sub" data-sub="table">🔀 AS ↔ Ind AS (27)</button>
+        <button class="sub-btn" id="asTabHooksBtn" data-action="as-sub" data-sub="hooks">🧠 Ind AS Hooks (28)</button>
+        <button class="sub-btn" id="asTabCoActBtn" data-action="as-sub" data-sub="coact">🏛️ Co. Act Hooks (19)</button>
+      </div>
+      <div class="card" style="padding:12px;">
+        <input type="text" id="asSearch" class="search-box" placeholder="🔍 Search AS, Ind AS, or Co. Act section/hook (e.g., 117, 139, CSR, CAG, Leases)..." />
+        <div class="stat-strip" style="margin-top:10px;margin-bottom:0;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn" id="blurIndAsBtn" data-action="toggle-blur-indas" style="min-height:36px;padding:5px 11px;font-size:0.76rem;">🙈 Blur Ind AS</button>
+            <button class="btn" id="trapOnlyAsBtn" data-action="toggle-as-traps" style="min-height:36px;padding:5px 11px;font-size:0.76rem;">⚠️ Collision Traps Only</button>
+            <button class="btn" id="stillHooksBtn" data-action="toggle-still-hooks" style="display:none;min-height:36px;padding:5px 11px;font-size:0.76rem;">🎯 Still Learning Only</button>
+            <button class="btn" id="blurCoActBtn" data-action="toggle-blur-coact" style="display:none;min-height:36px;padding:5px 11px;font-size:0.76rem;">🙈 Blur Hooks/Subjects</button>
+            <button class="btn" id="stillCoActBtn" data-action="toggle-still-coact" style="display:none;min-height:36px;padding:5px 11px;font-size:0.76rem;">🎯 Still Learning Only</button>
+          </div>
+          <span class="badge b-green" id="asStuckBadge">Ind AS Stuck: 0 / 28</span>
+        </div>
+      </div>
+      <div id="asContentArea"></div>
+    </section>
+
+    <!-- TAB 2: SNIPER BLITZ -->
+    <section id="panel-sniper" class="panel">
+      <div class="pill-strip" id="sniperCatPills"></div>
+      <div class="stat-strip">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <span class="badge b-indigo" id="sniperCounter">1 / 128</span>
+          <span class="badge b-green" id="sniperMasteredBadge">Mastered: 0</span>
+          <span class="badge b-rose" id="blitzTimerBadge" style="display:none;">⏱️ 60s</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" id="unmasteredBtn" data-action="toggle-unmastered" style="min-height:36px;padding:5px 9px;font-size:0.74rem;">🎯 Unmastered</button>
+          <button class="btn" id="dirToggleBtn" data-action="toggle-dir" style="min-height:36px;padding:5px 9px;font-size:0.74rem;">🔄 Prompt→Ans</button>
+          <button class="btn btn-danger" id="blitzBtn" data-action="toggle-blitz" style="min-height:36px;padding:5px 9px;font-size:0.74rem;">⏱️ 60s Blitz</button>
+        </div>
+      </div>
+      <div id="sniperArena"></div>
+    </section>
+
+    <!-- TAB 3: OLD -> NEW BRIDGE -->
+    <section id="panel-bridge" class="panel">
+      <div class="pill-strip" id="bridgeCatPills"></div>
+      <div class="stat-strip">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="badge b-teal" id="bridgeCounter">1 / 26</span>
+          <span class="badge b-green" id="bridgeClearedBadge">Cleared: 0 / 26</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="bridgeModeBtn" data-action="toggle-bridge-mode" style="min-height:36px;padding:5px 10px;font-size:0.75rem;">🃏 Flip Study</button>
+          <button class="btn" data-action="shuffle-bridge" style="min-height:36px;padding:5px 10px;font-size:0.75rem;">🔀</button>
+        </div>
+      </div>
+      <div id="bridgeArena"></div>
+    </section>
+
+    <!-- TAB 4: BUCKET SORT -->
+    <section id="panel-sort" class="panel">
+      <div class="pill-strip" id="sortDeckPills"></div>
+      <div class="stat-strip">
+        <span class="badge b-teal" id="sortProgress">Card 1 / 12</span>
+        <span class="badge b-green" id="sortScore">Score: 0 / 12</span>
+      </div>
+      <div id="sortStageArea"></div>
+      <div class="fb-box" id="sortFb"></div>
+    </section>
+
+    <!-- TAB 5: MATCH-UP FRENZY -->
+    <section id="panel-match" class="panel">
+      <div class="pill-strip" id="matchBoardPills"></div>
+      <div class="stat-strip">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="badge b-indigo" id="matchTimer">⏱️ 0.0s</span>
+          <span class="badge b-amber" id="matchBest">🏆 Best: --</span>
+        </div>
+        <button class="btn btn-primary" data-action="new-match" style="min-height:36px;padding:5px 12px;font-size:0.78rem;">🔀 New Round</button>
+      </div>
+      <div class="card" style="padding:12px;">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">Tap a left tile, then its matching right tile (8 pairs per board)!</div>
+        <div class="match-grid" id="matchGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TRAP BUSTER + RESCUE QUEUE -->
+    <section id="panel-trap" class="panel">
+      <div class="sub-tabs">
+        <button class="sub-btn active" id="subTTBtn" data-action="set-sub-trap" data-sub="tt">⚔️ Trap Buster (48)</button>
+        <button class="sub-btn" id="subResBtn" data-action="set-sub-trap" data-sub="rescue">🛟 Rescue Queue (<span id="resSubCnt">0</span>)</button>
+      </div>
+      <div id="sub-tt">
+        <div class="pill-strip" id="ttCatPills"></div>
+        <div class="stat-strip">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge b-teal" id="ttAccBadge">Accuracy: 0%</span>
+            <span class="badge b-amber" id="ttMultBadge">1× XP</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" id="ttAutoBtn" data-action="toggle-tt-auto" style="min-height:36px;padding:5px 10px;font-size:0.75rem;">⚡ Auto-Next: OFF</button>
+            <button class="btn" data-action="shuffle-tt" style="min-height:36px;padding:5px 10px;font-size:0.75rem;">🔀</button>
+          </div>
+        </div>
+        <div class="game-card" id="ttCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge b-indigo" id="ttTag">Domain</span>
+            <span style="font-size:0.75rem;font-weight:700;color:var(--light);" id="ttCounter">1 / 48</span>
+          </div>
+          <div class="game-prompt" id="ttStatement">Loading...</div>
+        </div>
+        <div class="tt-grid">
+          <button class="reflex-btn btn-real" id="btnReal" data-action="ans-tt" data-val="true">✅ TRUE</button>
+          <button class="reflex-btn btn-trap" id="btnTrap" data-action="ans-tt" data-val="false">🚨 TRAP</button>
+        </div>
+        <div class="fb-box" id="ttFb"></div>
+        <button class="btn btn-primary" id="ttNextBtn" data-action="next-tt" style="display:none;width:100%;">Next Statement →</button>
+      </div>
+      <div id="sub-rescue" style="display:none;">
+        <div id="rescueArena"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav" aria-label="Mobile Tabs">
+    <button class="nav-btn active" data-tab="asindas"><span class="nav-icon">🔀</span><span>Hooks/AS</span></button>
+    <button class="nav-btn" data-tab="sniper"><span class="nav-icon">🎯</span><span>Sniper</span></button>
+    <button class="nav-btn" data-tab="bridge"><span class="nav-icon">🔄</span><span>Bridge</span></button>
+    <button class="nav-btn" data-tab="sort"><span class="nav-icon">🪣</span><span>Sort</span></button>
+    <button class="nav-btn" data-tab="match"><span class="nav-icon">🔗</span><span>Match</span></button>
+    <button class="nav-btn" data-tab="trap"><span class="nav-icon">⚔️</span><span>Trap</span><span class="rescue-dot" id="resDotMob" style="display:none;">0</span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================
+       SAFE STORAGE HELPER (iOS Files / Sandboxed WebKit Safe)
+       ========================================================= */
+    const SafeStore = (function() {
+      const mem = {};
+      return {
+        get: function(k) {
+          try {
+            if (typeof window !== "undefined" && window.localStorage) {
+              return window.localStorage.getItem(k);
+            }
+          } catch (e) {}
+          return mem[k] || null;
+        },
+        set: function(k, v) {
+          mem[k] = v;
+          try {
+            if (typeof window !== "undefined" && window.localStorage) {
+              window.localStorage.setItem(k, v);
+            }
+          } catch (e) {}
+        }
+      };
+    })();
+
+    const LS_KEY = "gipsa_bible_arcade_v5";
+    const DEFAULT_STATE = {
+      xp: 0, streak: 0, light: false,
+      stuckHooks: {}, stuckCoAct: {}, masteredSniper: {}, bridgeCleared: {}, matchBest: {},
+      ttRight: 0, ttTotal: 0, blitzBest: 0, rescue: []
+    };
+    let state = Object.assign({}, DEFAULT_STATE);
+
+    function loadState() {
+      try {
+        const raw = SafeStore.get(LS_KEY);
+        if (raw) {
+          state = Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+          if (!Array.isArray(state.rescue)) state.rescue = [];
+          if (!state.masteredSniper) state.masteredSniper = {};
+          if (!state.stuckHooks) state.stuckHooks = {};
+          if (!state.stuckCoAct) state.stuckCoAct = {};
+          if (!state.bridgeCleared) state.bridgeCleared = {};
+          if (!state.matchBest) state.matchBest = {};
+        }
+      } catch (e) {
+        state = Object.assign({}, DEFAULT_STATE);
+      }
+      applyTheme();
+      updateHud();
+    }
+    function saveState() {
+      try { SafeStore.set(LS_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHud();
+    }
+    function applyTheme() {
+      document.body.classList.toggle("light", !!state.light);
+      const tb = document.getElementById("themeBtn");
+      if (tb) tb.textContent = state.light ? "🌙" : "☀️";
+    }
+    function getMult() { return state.streak >= 10 ? 3 : (state.streak >= 5 ? 2 : 1); }
+    function updateHud() {
+      document.getElementById("xpPill").textContent = "⭐ " + state.xp + " XP";
+      document.getElementById("streakPill").textContent = "🔥 " + state.streak + " (" + getMult() + "×)";
+      const len = state.rescue.length;
+      document.getElementById("resSubCnt").textContent = len;
+      ["resDotDesk", "resDotMob"].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = len; el.style.display = len > 0 ? "inline-flex" : "none"; }
+      });
+    }
+    function updateCountdown() {
+      const days = Math.ceil((new Date("2026-12-20T09:00:00+05:30") - new Date()) / 86400000);
+      document.getElementById("cdPill").textContent = days > 0 ? "⏳ " + days + "d to Dec 20" : (days === 0 ? "🔥 Exam Day!" : "✅ Done");
+    }
+    function awardXp(base) {
+      state.streak++;
+      const g = base * getMult();
+      state.xp += g;
+      saveState();
+      if (state.streak > 0 && state.streak % 5 === 0) {
+        burstConfetti();
+        showToast("🔥 " + state.streak + " Streak! " + getMult() + "× XP Combo!");
+      }
+      return g;
+    }
+    function breakStreak() { state.streak = 0; saveState(); }
+    function addRescue(obj) {
+      if (!state.rescue.some(function(x) { return x.uid === obj.uid; })) {
+        state.rescue.push(obj); saveState();
+      }
+    }
+    function removeRescue(uid) {
+      const b = state.rescue.length;
+      state.rescue = state.rescue.filter(function(x) { return x.uid !== uid; });
+      if (state.rescue.length < b) saveState();
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(window._tT);
+      window._tT = setTimeout(function() { t.classList.remove("show"); }, 1800);
+    }
+    function burstConfetti() {
+      try {
+        const layer = document.getElementById("confettiLayer");
+        const colors = ["#6366F1", "#14B8A6", "#F59E0B", "#10B981", "#F43F5E", "#38BDF8"];
+        for (let i = 0; i < 20; i++) {
+          const bit = document.createElement("div");
+          bit.className = "confetti-bit";
+          bit.style.background = colors[i % colors.length];
+          bit.style.left = (20 + Math.random() * 60) + "vw";
+          bit.style.top = "28vh";
+          const dx = (Math.random() - 0.5) * 240;
+          const dy = -80 - Math.random() * 130;
+          if (bit.animate) {
+            bit.animate([
+              { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+              { transform: "translate(" + dx + "px," + (dy + 320) + "px) rotate(" + (Math.random() * 540) + "deg)", opacity: 0 }
+            ], { duration: 850 + Math.random() * 350, easing: "cubic-bezier(.2,.8,.3,1)" });
+          }
+          layer.appendChild(bit);
+          setTimeout(function() { if (bit.parentNode) bit.parentNode.removeChild(bit); }, 1250);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       TAB 1 DATA: AS <-> IND AS (27), IND AS HOOKS (28), CO. ACT HOOKS (19)
+       ========================================================= */
+    const AS_TABLE = [
+      ["AS 1","Ind AS 1","Presentation of Financial Statements / Policies","Same number (1=1): Core FS presentation.",0],
+      ["AS 2","Ind AS 2","Inventories","Same number (2=2): Lower of Cost or NRV.",0],
+      ["AS 3","Ind AS 7","Statement of Cash Flows","007 James Bond follows the cash! Insurers MUST use Direct Method.",0],
+      ["AS 4","Ind AS 10","Events After Reporting Period","10/10 hindsight after 31 March Balance Sheet date.",0],
+      ["AS 5","Ind AS 8","Accounting Policies, Estimates & Errors","8 = infinity loop: fix prior errors & policy changes.",0],
+      ["AS 7","Ind AS 115","Construction Contracts (merged into Revenue)","Merged with AS 9 into 5-step Ind AS 115.",0],
+      ["AS 9","Ind AS 115","Revenue from Contracts with Customers","115 = 5-step revenue model (non-insurance revenue).",0],
+      ["AS 10","Ind AS 16","Property, Plant & Equipment (PPE)","COLLISION TRAP! Sweet 16 = PPE (Ind AS 10 is Events After BS!).",1],
+      ["AS 11","Ind AS 21","Effects of Changes in Foreign Exchange Rates","COLLISION TRAP! 21 = travel abroad for Forex (AS 21 was Consolidation!).",1],
+      ["AS 12","Ind AS 20","Government Grants","12 -> 20: Govt Grants (Ind AS 12 is Income Taxes!).",0],
+      ["AS 13","Ind AS 109","Financial Instruments (N/A to GI under AS 13)","AS 13 N/A to insurers! Ind AS 109 brings 3-stage ECL & kills FVCA.",0],
+      ["AS 14","Ind AS 103","Business Combinations (Amalgamations)","14 -> 103: Mergers & Acquisitions.",0],
+      ["AS 15","Ind AS 19","Employee Benefits","19yo first job = Gratuity, Pension & Leave Encashment.",0],
+      ["AS 16","Ind AS 23","Borrowing Costs","16 -> 23: Capitalise interest on qualifying assets.",0],
+      ["AS 17","Ind AS 108","Operating Segments (Mandatory for ALL insurers)","108 Ambulance splits patients into wards (Fire/Marine/Misc).",0],
+      ["AS 18","Ind AS 24","Related Party Disclosures","24/7 family & relatives watching (Govt-entity relief).",0],
+      ["AS 19","Ind AS 116","Leases (Right-of-Use Asset)","COLLISION TRAP! 16 is PPE -> 116 is Leased PPE (Ind AS 19 is Emp Benefits!).",1],
+      ["AS 20","Ind AS 33","Earnings Per Share (EPS)","33% pass mark = EPS profit scorecard.",0],
+      ["AS 21","Ind AS 110","Consolidated Financial Statements","COLLISION TRAP! 1-1-0 merges Parent + Sub (Ind AS 21 is Forex!).",1],
+      ["AS 22","Ind AS 12","Income Taxes (Deferred Tax)","COLLISION TRAP! 12 months in a Tax Year (AS 12 was Govt Grants!).",1],
+      ["AS 23","Ind AS 28","Investments in Associates & Joint Ventures","COLLISION TRAP! AS 23 -> Ind AS 28 (AS 28 was Impairment!).",1],
+      ["AS 24","Ind AS 105","Non-Current Assets Held for Sale / Discontinued Ops","24 -> 105: Discontinued operations.",0],
+      ["AS 25","Ind AS 34","Interim Financial Reporting","34 = 3 months x 4 quarters (quarterly results).",0],
+      ["AS 26","Ind AS 38","Intangible Assets","26 -> 38: Software, patents & licences (OICL: 3 FYs).",0],
+      ["AS 28","Ind AS 36","Impairment of Assets","COLLISION TRAP! 360° health check (Ind AS 28 is Associates!).",1],
+      ["AS 29","Ind AS 37","Provisions, Contingent Liabilities & Assets","37°C body temp: above 37°C (probable outflow), create Provision!",0],
+      ["Ind AS 104","Ind AS 117","Insurance Contracts (Replaces Ind AS 104)","King of 2026! PAA (GI), GMM, VFA, CSM, LRC + LIC.",0]
+    ];
+
+    const INDAS_HOOKS = [
+      ["h1","Ind AS 1","Presentation of Financial Statements","Number 1 = First impression! BS, P&L, OCI & Equity Changes."],
+      ["h2","Ind AS 2","Inventories","2 choices: lower of Cost or NRV."],
+      ["h3","Ind AS 7","Statement of Cash Flows","007 James Bond follows the cash! (Insurers: Direct Method)."],
+      ["h4","Ind AS 8","Accounting Policies, Estimates & Errors","8 = infinity loop: fix prior errors & policy changes."],
+      ["h5","Ind AS 10","Events After Reporting Period","10/10 hindsight after 31 March Balance Sheet date."],
+      ["h6","Ind AS 12","Income Taxes (Deferred Tax)","12 months in a Tax Year! Deferred tax on temporary differences."],
+      ["h7","Ind AS 16","Property, Plant & Equipment (PPE)","Sweet 16 = first car/building! Component depreciation."],
+      ["h8","Ind AS 19","Employee Benefits","19-year-old's first job! Gratuity, pension & leave encashment."],
+      ["h9","Ind AS 20","Government Grants","20 = Govt grant support (replaces AS 12)."],
+      ["h10","Ind AS 21","Foreign Exchange Rates","21 = legal age to travel abroad! Forex & FCTR."],
+      ["h11","Ind AS 23","Borrowing Costs","23 = capitalise interest on qualifying assets."],
+      ["h12","Ind AS 24","Related Party Disclosures","24/7 family & relatives watching!"],
+      ["h13","Ind AS 28","Investments in Associates & JVs","Equity method for 20%-50% associates."],
+      ["h14","Ind AS 32","Financial Instruments: Presentation","32 = 3-to-2 split between Equity vs Liability."],
+      ["h15","Ind AS 33","Earnings Per Share (EPS)","33% pass mark = EPS profit scorecard."],
+      ["h16","Ind AS 34","Interim Financial Reporting","34 = 3 months x 4 quarters!"],
+      ["h17","Ind AS 36","Impairment of Assets","360° health check! Impair if Recoverable < Carrying."],
+      ["h18","Ind AS 37","Provisions & Contingent Liabilities","37°C body temp: above 37°C (probable outflow), provide!"],
+      ["h19","Ind AS 38","Intangible Assets","38 = Invisible weight! Software & licences (OICL 3y)."],
+      ["h20","Ind AS 101","First-Time Adoption of Ind AS","Course 101 = Beginner's guide to Ind AS transition!"],
+      ["h21","Ind AS 103","Business Combinations","103 = Mergers & Acquisitions (Amalgamations)."],
+      ["h22","Ind AS 105","Non-Current Assets Held for Sale","105 = Discontinued operations (replaces AS 24)."],
+      ["h23","Ind AS 108","Operating Segments","108 Ambulance splits patients into wards (Fire/Mar/Misc)."],
+      ["h24","Ind AS 109","Financial Instruments (ECL)","109 = Amortised Cost, FVOCI, FVTPL + 3-stage ECL (no FVCA)."],
+      ["h25","Ind AS 110","Consolidated Financial Statements","1-1-0 = Parent (1) + Subsidiary (1) merged into 1 whole (0)!"],
+      ["h26","Ind AS 113","Fair Value Measurement","113 = Levels 1, 2, 3 Fair Value Hierarchy!"],
+      ["h27","Ind AS 115","Revenue from Contracts with Customers","115 = 5-step revenue model (excludes insurance)."],
+      ["h28","Ind AS 116 / 117","Leases (116) & Insurance Contracts (117)","116 = Leased PPE (ROU Asset); 117 = Insurance Contracts (PAA/GMM/VFA)!"]
+    ];
+
+    const COACT_HOOKS = [
+      ["ca1","Sec 2(45)","Government Company","4+5=9 (just short of 10, like 51% is just over 50%); traps subsidiaries of Govt companies too."],
+      ["ca2","Sec 128","Books of Account","Ends in 8 → keep books for 8 years (accrual + double entry; AOC-5 in 7d if moved)."],
+      ["ca3","Sec 129","Financial Statements","1-2-9, Financial Lines (Schedule III format, except insurers follow IRDAI format)."],
+      ["ca4","Sec 132 / 133","NFRA / Accounting Standards","1-3-3 = twin 3s (AS & Ind AS); 132 = NFRA watchdog right before 133."],
+      ["ca5","Sec 134","Board's Report & Signing","1-3-4, Sign on the Floor (Chairperson/2 Directors + CEO/CFO/CS sign FS + Board's Report)."],
+      ["ca6","Sec 135","Corporate Social Responsibility (CSR)","Ends in 5 → ₹5 Cr NP trigger (full combo: 500–1000–5–2% of 3-yr avg NP)."],
+      ["ca7","Sec 136","Copies to Members","1-3-6, Send in the Mix (send audited FS to members at least 21 days before AGM)."],
+      ["ca8","Sec 137","Filing with RoC","1-3-7, File to Heaven (Form AOC-4 within 30 days of AGM; OPC: 180 days)."],
+      ["ca9","Sec 138","Internal Audit","Check Inside (138) before the Outsider (139) arrives."],
+      ["ca10","Sec 139","Appointment of Auditors","1-3-9, Sign on the Dotted Line (5-yr term, 1st–6th AGM; rotation 1-2-5)."],
+      ["ca11","Sec 140","Removal & Resignation","Ends in 0 → job drops to Zero (SR + CG approval to remove; ADT-3 in 30d on resignation)."],
+      ["ca12","Sec 141","Eligibility & Disqualifications","Mirror 1-4-1 → check yourself in mirror (CA in practice; max 20 audits; 1-5-1-20 limits)."],
+      ["ca13","Sec 142","Remuneration of Auditors","1-4-2, What's Due to You? (Fixed in General Meeting; Board fixes only for 1st auditor)."],
+      ["ca14","Sec 143","Powers, Duties & CAG","1-4-3 = I Love You (duties to shareholders + CAG's special love for PSUs: 143(5)/(6)/(7))."],
+      ["ca15","Sec 144","Prohibited Services","1-4-4 = One For All? NO! (No bookkeeping, internal audit, actuarial, or inv. advisory)."],
+      ["ca16","Sec 145","Signing Audit Report","1-4-5, Sign it Live (CA/partner signs; qualifications read aloud at GM)."],
+      ["ca17","Sec 146","Attend General Meetings","1-4-6, Sit in the Mix (right & duty of auditor to attend GMs)."],
+      ["ca18","Sec 147","Punishment for Contravention","1-4-7, Sent to Prison (fines, jail, refund fees & damages)."],
+      ["ca19","Sec 148","Cost Audit","1-4-8, Calculate the Rate (Cost Accountant only; Statutory Auditor u/s 139 banned)."]
+    ];
+
+    /* =========================================================
+       TAB 2 DATA: 128 HIGH-YIELD SNIPER ITEMS ACROSS 8 CATEGORIES
+       ========================================================= */
+    const SNIPER_CATS = [
+      "All",
+      "AS ↔ Ind AS",
+      "Co. Act & Ins. Act",
+      "TDS",
+      "GST",
+      "IT / Office / DPDP",
+      "IRDAI Timelines",
+      "Core Acct & BRS",
+      "Schedules, Ratios & Audit"
+    ];
+
+    const SNIPER_DATA = [
+      // AS <-> Ind AS (16)
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 3 (Cash Flow Statements)?","Ind AS 7","007 James Bond follows the cash!"],
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 10 (PPE)?","Ind AS 16","Sweet 16 = PPE (Ind AS 10 is Events After BS!)."],
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 11 (Foreign Exchange)?","Ind AS 21","21 = travel abroad for Forex!"],
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 15 (Employee Benefits)?","Ind AS 19","19yo first job = Employee Benefits."],
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 17 (Segment Reporting)?","Ind AS 108","108 Ambulance splits into segments."],
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 19 (Leases)?","Ind AS 116","16 is PPE -> 116 is Leased PPE (ROU Asset)."],
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 21 (Consolidated FS)?","Ind AS 110","1-1-0 merges Parent + Subsidiary."],
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 22 (Income Taxes)?","Ind AS 12","12 months in a Tax Year!"],
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 28 (Impairment of Assets)?","Ind AS 36","360° health check (Ind AS 28 is Associates!)."],
+      ["AS ↔ Ind AS","Which Ind AS replaces AS 29 (Provisions)?","Ind AS 37","37°C body temp = Provisions."],
+      ["AS ↔ Ind AS","Which Ind AS replaces Ind AS 104 for Insurance Contracts?","Ind AS 117","Notified 12 Aug 2024; replaces interim Ind AS 104."],
+      ["AS ↔ Ind AS","Mandatory Cash Flow method for General Insurers under AS 3","Direct Method Only","Indirect method is prohibited for insurers."],
+      ["AS ↔ Ind AS","Which AS is NOT applicable to General Insurers under IGAAP?","AS 13 (Investments)","IRDAI investment valuation rules apply instead."],
+      ["AS ↔ Ind AS","Main Ind AS 117 model for short-duration General Insurance (<=1 yr)","PAA (Premium Allocation Approach)","Simplified model where LRC approximates UPR."],
+      ["AS ↔ Ind AS","Two liability buckets & unearned profit under Ind AS 117","LRC + LIC & CSM","Onerous contract losses hit P&L immediately."],
+      ["AS ↔ Ind AS","Three financial asset classes & impairment under Ind AS 109","Amortised, FVOCI, FVTPL + 3-Stage ECL","FVCA disappears under Ind AS 109!"],
+
+      // Co. Act & Ins. Act (18)
+      ["Co. Act & Ins. Act","Sec 2(45): Definition of Government Company",">= 51% Govt paid-up cap + subsidiary","Exact threshold >= 51% (not >50%); includes subsidiaries."],
+      ["Co. Act & Ins. Act","Sec 128: Books of Account basis & preservation","Accrual, Double-Entry, 8 FYs","1-2-8 ends in 8 -> keep books for 8 preceding FYs."],
+      ["Co. Act & Ins. Act","Sec 129 Proviso: Financial Statements of Insurers","IRDAI / Insurance Act format prevails","Insurers are exempt from Companies Act Schedule III."],
+      ["Co. Act & Ins. Act","Sec 135: CSR applicability thresholds & spend","NW>=500Cr / TO>=1000Cr / NP>=5Cr -> 2%","2% of 3-yr avg net profit; charged to B-PL."],
+      ["Co. Act & Ins. Act","Sec 136 & Sec 137: AGM FS Copies & RoC Filing","136: 21d before AGM | 137: AOC-4 in 30d","OPC filing window is 180 days."],
+      ["Co. Act & Ins. Act","Sec 139(5): Subsequent Auditor of Government Company","CAG appoints within 180 days of 1 Apr","Replaces obsolete Companies Act 1956 Sec 619."],
+      ["Co. Act & Ins. Act","Sec 139(6): First Auditor of Non-Government Company","Board 30d -> Members EGM 90d","30 -> 90 relay for Non-Govt companies."],
+      ["Co. Act & Ins. Act","Sec 139(7): First Auditor of Government Company","CAG 60d -> Board 30d -> Members 60d","60-30-60 sandwich for Govt companies!"],
+      ["Co. Act & Ins. Act","Sec 140 & Sec 141: Removal/Resignation & Audit Cap","140: SR+CG / ADT-3 30d | 141: Max 20 audits","1-5-1-20 disqualification limits u/s 141."],
+      ["Co. Act & Ins. Act","Sec 143(5), (6), (7): CAG Audit Trio","143(5) Dir | 143(6) 60d Supp | 143(7) Test","D-S-T: Direct -> Supplement (60d) -> Test."],
+      ["Co. Act & Ins. Act","Sec 143(12): Statutory Auditor Fraud Reporting",">= Rs 1 Cr to CG | < Rs 1 Cr to AC/Board","Rs 1 Crore triggers Central Govt reporting."],
+      ["Co. Act & Ins. Act","Sec 144 & Sec 148: Prohibited Services & Cost Audit","144: No Self-Review | 148: Cost Accountant","Statutory CA u/s 139 cannot be Cost Auditor u/s 148."],
+      ["Co. Act & Ins. Act","Insurance Act Sec 12A (July 2026): 3 Actuary categories","Appointed, Certifying (FRB), Specific","FRB Certifying: 7d notice, <=70y, 5y PQE."],
+      ["Co. Act & Ins. Act","July 2026 Sec 27 Renumbering (replaces 27A(2) & 27A(5))","Proviso to Sec 27(1) & Sec 27(2)","27A/27B/27C merged into Sec 27."],
+      ["Co. Act & Ins. Act","Sec 27E: Foreign investment of Policyholders' funds","Strictly Prohibited (No Exit / No IDRs)","Policyholders' funds cannot leave India."],
+      ["Co. Act & Ins. Act","Sec 64VA & Sec 64VB: Solvency & Risk Assumption","64VA: Solvency >=150% | 64VB: Cash Before Cover","No risk assumed without advance premium/BG."],
+      ["Co. Act & Ins. Act","Sec 101A: Obligatory Cession for FY 2026-27","4% to GIC Re (Nil on 3 pools, 50:50)","Nil on Terrorism, Nuclear & Bharat Maritime pools."],
+      ["Co. Act & Ins. Act","FDI cap in Indian Insurance (SBSR Act 2025)","100% (raised from 74%)","Act 40 of 2025; MGA & IR added as intermediaries."],
+
+      // TDS (16)
+      ["TDS","Income-Tax Act 2025: Insurance Profits (old s.44 + 1st Sch)","Sec 55 + Schedule XIV","Complete code for insurer taxable profits (1 Apr 2026)."],
+      ["TDS","Income-Tax Act 2025: MAT (old s.115JB) & Company ITR","Sec 206 (15% Book Profit) | ITR-6","22% concessional regime (25.168%) is outside MAT."],
+      ["TDS","Income-Tax Act 2025: Salary TDS (192) & Other TDS","Sec 392 (Salary) | Sec 393 (Non-Salary)","Easy +200 jump for Salary: 192 -> 392!"],
+      ["TDS","Status of Sec 206AB & 206CCA (non-filer higher TDS)","Omitted w.e.f. 1 April 2025","No longer applicable in FY 2026-27."],
+      ["TDS","No PAN (206AA -> s.397) & Late TDS Interest (s.398)","No PAN: 20% | Late Ded: 1%/mo, Deposit: 1.5%/mo","Deposit due by 7th next month (March: 30 April)."],
+      ["TDS","194D -> s.393(1): Insurance Commission rate & threshold","2% (Non-Co) / 10% (Co) | > Rs 20,000","Updated from 5% & Rs 15,000!"],
+      ["TDS","194H -> s.393(1): Other Commission / Brokerage","2% | > Rs 20,000 p.a.","Same 2% rate & Rs 20k threshold as individual 194D."],
+      ["TDS","194C -> s.393(1): Contractors (incl. manpower supply)","1% Ind/HUF / 2% Others | Rs 30k / Rs 1L","Single > Rs 30k or aggregate > Rs 1 lakh."],
+      ["TDS","194J(b) -> s.393(1): Professional Fees (Advocates/Surveyors)","10% | > Rs 50,000 p.a.","Threshold raised from Rs 30,000 to Rs 50,000."],
+      ["TDS","194J(a) -> s.393(1): Technical Fees & Call Centre","2% | > Rs 50,000 p.a.","Lower 2% rate for technical services."],
+      ["TDS","194J(ba) -> s.393(1): Director Sitting Fees","10% | Nil Threshold (from Rs 1)","No Rs 50,000 threshold for director fees!"],
+      ["TDS","194I -> s.393(1): Rent (Land/Bldg vs Plant & Machinery)","10% L&B / 2% P&M | > Rs 50,000 PER MONTH","Changed from Rs 2.4L/year to Rs 50k/month."],
+      ["TDS","194A -> s.393(1): Interest thresholds (Bank / Senior / Others)","Rs 50k Bank | Rs 1L Senior | Rs 10k Others","10% TDS rate."],
+      ["TDS","194IA & 194LA -> s.393(1): Property & Comp. Acquisition","194IA: 1% >=50L | 194LA: 10% >5L","194LA doubled from Rs 2.5L to Rs 5 lakh."],
+      ["TDS","194Q & 194O -> s.393(1): Goods & E-Commerce","194Q: 0.1% >50L | 194O: 0.1% >5L","194Q applies when buyer turnover > Rs 10 Cr."],
+      ["TDS","MACT Award Interest paid to individuals / legal heirs","Exempt & NO TDS (from TY 2026-27)","Earlier TDS applied > Rs 50,000."],
+
+      // GST (16)
+      ["GST","Core nature of GST & Tax split (Intra vs Inter/SEZ/Import)","Destination-based | CGST+SGST vs IGST","Revenue goes to consuming State; SEZ/Import = IGST."],
+      ["GST","Zero-Rated Supply (Sec 16 IGST) vs Exempt Supply","Zero-Rated: 0% + ITC | Exempt: 0% No ITC","Exports & SEZ are Zero-Rated."],
+      ["GST","Composite Supply vs Mixed Supply tax rate","Composite = Principal | Mixed = Highest","Naturally bundled = Principal; Artificially bundled = Highest."],
+      ["GST","Rule 88A ITC Set-Off Order","Exhaust IGST FIRST; No CGST<->SGST","Cross-utilisation between CGST & SGST is barred!"],
+      ["GST","Sec 17(5) Blocked Credit carve-out for General Insurers","Motor OD Claim Repairs ITC Allowed","Insurers GET ITC on garage Motor OD repairs!"],
+      ["GST","GST 2.0 rate slabs (w.e.f. 22 Sep 2025)","5%, 18% + 40% Demerit","12% & 28% slabs abolished under GST 2.0."],
+      ["GST","Sept 22, 2025 exemption: Individual vs Group Health/Life","Indiv (+RI) = Exempt (0%) | Group = 18%","Notification 16/2025-CT(R)."],
+      ["GST","GST 2.0 rate on Goods Carriage Third-Party (TP) Premium","5% with ITC","Reduced from 12% to 5% on 22 Sep 2025."],
+      ["GST","Schedule III carve-out (1 Nov 2024) for Insurers","Co-insurance & RI Ceding Comm = No Supply","No separate GST if lead/RI pays on gross premium."],
+      ["GST","Reverse Charge (RCM) payment mode & insurer heads","Paid in CASH | Agent, Advocate, GTA, Dir","Claim ITC only after paying RCM in cash."],
+      ["GST","Insurer Tax Invoice time limit & e-Invoicing (IRN)","45 Days (Rule 47) | Exempt from IRN","Notification 13/2020-CT exempts insurers."],
+      ["GST","Sec 51 GST TDS rate & threshold for PSGICs","2% | Contract > Rs 2.5 Lakh (GSTR-7: 10th)","1% CGST + 1% SGST or 2% IGST."],
+      ["GST","Input Service Distributor (ISD — Sec 20) effective date","Mandatory 1 Apr 2025 (GSTR-6: 13th)","Distributes HO input-service ITC (incl. RCM)."],
+      ["GST","GSTR-1, GSTR-2B & GSTR-3B monthly due dates","1: 11th | 2B: 14th | 3B: 20th (Table 3 locked)","Monthly calendar: 10(7), 11(1), 13(6), 14(2B), 20(3B)."],
+      ["GST","GSTR-9 / 9C Annual Return & 3-Year Filing Time-Bar","31 Dec (9C >5Cr) | Barred after 3 Years","Portal blocks filing after 3 years from due date."],
+      ["GST","E-Way Bill (Rule 138) threshold & validity","Val > Rs 50,000 | 1d/200km (ODC: 20km)","Raised from 100 km to 200 km."],
+
+      // IT / Office / DPDP (16)
+      ["IT / Office / DPDP","Binary storage hierarchy & RAM vs ROM","1B=8b, 1KB=1024B | RAM Volatile, ROM Non-Vol","BIOS sits in ROM; Registers sit inside CPU."],
+      ["IT / Office / DPDP","Malware: Virus vs Worm vs Trojan Horse","Virus: Host+Click | Worm: Auto-Net | Trojan: Disguised","Trojans do NOT self-replicate."],
+      ["IT / Office / DPDP","Ransomware, Rootkit, Keylogger & Botnet","Encrypts | Admin hide | Keys | Zombies","Keylogger is a type of Spyware."],
+      ["IT / Office / DPDP","Phishing, Whaling, Vishing, Smishing & Pharming","Mail | CEO | Voice | SMS | DNS Redirect","Pharming redirects even with exact right URL."],
+      ["IT / Office / DPDP","DDoS Attack vs SQL Injection (SQLi)","DDoS: Traffic flood | SQLi: Malicious DB query","DDoS hits Availability in CIA triad."],
+      ["IT / Office / DPDP","Standard Ports: HTTP, HTTPS, SMTP, DNS","HTTP 80 | HTTPS 443 | SMTP 25 | DNS 53","SMTP sends mail; POP3(110)/IMAP(143) receive."],
+      ["IT / Office / DPDP","IPv4 vs IPv6 & MAC Address bit-lengths","IPv4 32-bit | IPv6 128-bit | MAC 48-bit","MAC = Layer 2 physical; IP = Layer 3 logical."],
+      ["IT / Office / DPDP","Digital Payments: RTGS min, IMPS max & NEFT","RTGS min Rs 2L | IMPS max Rs 5L | NEFT no min","RBI runs NEFT/RTGS; NPCI runs IMPS/UPI/NACH."],
+      ["IT / Office / DPDP","Banking Codes: IFSC, MICR, CKYC & SWIFT","IFSC 11 (5th=0) | MICR 9 | CKYC 14 | SWIFT 8/11","SWIFT is an international messaging network."],
+      ["IT / Office / DPDP","MS Word Menus: Mail Merge & Track Changes/Spell Check","Mail Merge: Mailings | Track Changes: Review","Margins/Orientation = Layout; Watermark = Design."],
+      ["IT / Office / DPDP","MS Excel Menus: PivotTable/Header & Conditional Formatting","PivotTable/Header: Insert | Cond. Format: Home","Format Painter also lives on Home tab."],
+      ["IT / Office / DPDP","MS Excel Menus: Freeze Panes/Macros & Filter/Remove Dupes","Freeze Panes/Macros: View | Filter/Dupes: Data","Slide Master in PowerPoint is also on View tab."],
+      ["IT / Office / DPDP","IRDAI & CERT-In Cyber Alert & Log Retention","6 Hours Alert | Rolling 180 Days Logs in India","Tightened from 24 hours to 6 hours (Mar 2025)."],
+      ["IT / Office / DPDP","DPDP Act Roles: Policyholder, Insurer & TPA/Vendor","Principal / Data Fiduciary / Data Processor","Consent Manager manages consent."],
+      ["IT / Office / DPDP","DPDP Act Breach Notification timeline to DPB","72 Hours (Full Report)","Immediate alert + full report in 72 hours."],
+      ["IT / Office / DPDP","DPDP Act Maximum Penalties (Security / Breach / SDF / Gen)","Rs 250Cr Sec | Rs 200Cr Breach/Kids | Rs 150Cr SDF | Rs 50Cr Gen","Data Principal breach of duty: up to Rs 10,000."],
+
+      // IRDAI Timelines & Investment Caps (16)
+      ["IRDAI Timelines","Ind AS mandatory go-live & PSGIC forbearance go-live","1 Apr 2026 | PSGICs: 1 Apr 2027","11 adopters FY26-27; PSGICs/GIC Re/AIC 1-yr forbearance."],
+      ["IRDAI Timelines","Actl-15 FCR & Actl-16 IBNR filing deadline","3 months of FY end OR 30 days of Board adoption","Whichever is EARLIER; FCR in Thousands, GI-I in Lakhs."],
+      ["IRDAI Timelines","Quarterly Investment Returns (Forms 1 to 7) due date","Within 45 Days of Quarter-End","Form 2=Downgrades; Form 6=Chair+2Dir+PO."],
+      ["IRDAI Timelines","Unclaimed Dues monthly return & SCWF transfer","15th Monthly | >10 yrs -> SCWF (1 Mar)","Claimable up to 25 years post-transfer."],
+      ["IRDAI Timelines","General Insurer Pattern of Investment floors","CG >=20% | Govt >=30% | Housing+Infra >=15%","Approved+Other <=70%; Other <=15%."],
+      ["IRDAI Timelines","Promoter Group & Industry Sector (NIC) caps","Promoter 5% | NIC 15% (Sec K Financial 30%)","Infrastructure & Housing exempt from NIC caps."],
+      ["IRDAI Timelines","Debt quality floor/ceiling & Multiple Rating tie-breaker",">=65% AAA/Sov | <=8% A/below | 2=Low, 3=2ndLow","Brickwork Ratings cancelled by SEBI (2022)."],
+      ["IRDAI Timelines","July 30, 2026 Note XIV: Private Ltd + AIF + VF cap","5% GI (3% Life) under Other Inv","Overrides old 27A(4) ban! Min Rs 25 Cr NW, 2/3y profit."],
+      ["IRDAI Timelines","July 30, 2026 Note IV(a): Infrastructure SPV Debt cap","20% of SPV Debt (Approved, >=AA)","Operational, refinances standard debt + 5 disclosures."],
+      ["IRDAI Timelines","July 30, 2026 Note XV & XVI: Repo+GSL & Reverse Repo","Repo+GSL 25%/Rs 10k Cr | Corp RevRepo 10%","G-Sec Reverse Repo is exempt from 10% cap!"],
+      ["IRDAI Timelines","Investment Committee composition & 3-Office split","7 Members | Front->CIO, Mid->CRO, Back->CFO","Audit Chair != IC Chair; Server in India."],
+      ["IRDAI Timelines","Solvency Zero-Valued Ageing: Agents & Co-insurers","Agents/O/S Prem > 30d | Co-ins > 90d","Unreconciled co-ins balances also zero."],
+      ["IRDAI Timelines","Solvency Zero-Valued Ageing: GST, Foreign RI & Ind RI","GST >120d | Foreign RI >180d | Ind RI/Govt >365d","DTA 75% (100% loss); SW >=1/12/qtr SLM."],
+      ["IRDAI Timelines","UPR rates & IRDAI EOM 2024 caps","UPR: Hull 100%, Others 50% | EoM: 30% GI / 35% SAHI","Kharif Crop UPR = Nil; Excess EoM -> SH P&L."],
+      ["IRDAI Timelines","OICL Sch 16: Vehicles/Mobiles/Intang & MTP summons","Veh 5y, Mob 2y, Int 3y | MTP >1y 100%, Cur 1/3rd","EOM split: 100% Fire/Misc, 75% Marine."],
+      ["IRDAI Timelines","Treasury Bills (T-Bills) & Bond Price-Yield relation","Central Govt 91/182/364d | Inverse Price-Yield","State Govts do NOT issue T-Bills."],
+
+      // Core Acct & BRS (15)
+      ["Core Acct & BRS","Fundamental Accounting Equation","Assets = Liabilities + Capital","Foundation of double-entry bookkeeping."],
+      ["Core Acct & BRS","Golden Rules: Personal / Real / Nominal","Rec-Giv | In-Out | Exp-Inc","Personal Dr Rec; Real Dr In; Nominal Dr Exp."],
+      ["Core Acct & BRS","Account type for Outstanding Salary, Prepaid & Accrued","Representative Personal Account","Classic trap! Represents a person, NOT Nominal."],
+      ["Core Acct & BRS","Going Concern & Business Entity concepts","Indefinite life | Owner != Business","Drawings reduce capital under Business Entity."],
+      ["Core Acct & BRS","Prudence (Conservatism) & Matching concepts","Provide all probable losses | Match Exp to Rev yr","Prudence -> lower of Cost or NRV."],
+      ["Core Acct & BRS","Substance Over Form concept","Economic reality > strict legal form","Basis for recording Finance Lease as asset."],
+      ["Core Acct & BRS","CapEx vs RevEx: 2nd-hand machine pre-use repairs","Capital Expenditure (Balance Sheet)","All costs to make asset ready for first use = CapEx."],
+      ["Core Acct & BRS","Provision vs Reserve key distinction","Provision = Charge | Reserve = Appropriation","Provision is mandatory even in loss."],
+      ["Core Acct & BRS","Errors NOT disclosed by Trial Balance","Complete Omission, Principle, Compensating","TB proves arithmetical accuracy ONLY."],
+      ["Core Acct & BRS","Suspense Account purpose","Tallies disagreed TB for one-sided errors","Two-sided errors never use Suspense Account."],
+      ["Core Acct & BRS","BRS: Cash Book (Dr) vs Pass Book (Cr) & Overdraft trick","Mirror images | OD: flip all +/- signs","Put starting OD as minus (-) to use same table."],
+      ["Core Acct & BRS","BRS (Start: Cash Book Dr): Unpresented cheques","Add (+) to Cash Book","Bank hasn't paid yet -> Pass Book is higher."],
+      ["Core Acct & BRS","BRS (Start: Cash Book Dr): Uncollected cheques & Bank charges","Less (-) from Cash Book","Pass Book is lower than Cash Book."],
+      ["Core Acct & BRS","Companies Act Sch II lives: RCC / P&M / Car / Laptop","RCC 60y | P&M 15y | Car 8y | Laptop 3y","Residual value normally <= 5%."],
+      ["Core Acct & BRS","Income-Tax WDV block rates & <180-day rule","Res 5% | Off/Furn 10% | P&M/Car 15% | Comp 40%","Put to use < 180 days = HALF normal rate."],
+
+      // Schedules, Ratios & Audit (15)
+      ["Schedules, Ratios & Audit","Three core General Insurance Financial Statement forms","Form B-RA, Form B-PL & Form B-BS","Plus Receipts & Payments (Direct Method)."],
+      ["Schedules, Ratios & Audit","General Insurance Revenue Account Schedules (1 to 4)","1 Prem • 2 Claims • 3 Comm • 4 OpEx","Form B-RA (Fire, Marine, Miscellaneous)."],
+      ["Schedules, Ratios & Audit","Balance Sheet Sub-Schedules: 5A, 6A, 8 vs 8A","5A Shareholding | 6A FRB HO | 8 SH / 8A PH","Classic trap: 8 = SH Inv, 8A = PH Inv!"],
+      ["Schedules, Ratios & Audit","Balance Sheet Schedules 13, 14 & 15","13 Current Liab | 14 Provisions | 15 Misc","Advance Prem in 13; UPR & PDR in 14."],
+      ["Schedules, Ratios & Audit","Actl-17 Form IRDAI-GI-I (Valuation Surplus): Unit & Certifier","Rs in Lakhs | Certified by Statutory Auditor","Countersigned by AA, CEO/PO & CFO."],
+      ["Schedules, Ratios & Audit","3-part Required Solvency Margin (RSM) formula","Max(Rs 50 Cr, 20% Prem, 30% Claims)","Rs 100 Cr minimum for Reinsurers."],
+      ["Schedules, Ratios & Audit","Current Ratio & Quick (Acid-Test) Ratio","Current CA/CL (2:1) | Quick (CA-Inv-Prep)/CL (1:1)","Quick strips out Inventory & Prepaid Expenses."],
+      ["Schedules, Ratios & Audit","Combined Ratio formula & underwriting profit check","(NIC / NEP) + ((Net Comm + OpEx) / NWP)","Below 100% = Underwriting Profit; >100% = Loss."],
+      ["Schedules, Ratios & Audit","Incurred Claims Ratio (ICR) & Net Retention Ratio","ICR: NIC/NEP | Retention: NWP/(GDPI+RI Acc)","Core underwriting ratios."],
+      ["Schedules, Ratios & Audit","4 Audit Opinions (SA 700 / SA 705)","Unmodified, Qualified, Adverse, Disclaimer","Qualified=Not Pervasive; Adverse/Disclaimer=Pervasive."],
+      ["Schedules, Ratios & Audit","Qualified vs Adverse vs Disclaimer trigger","Qual: Not Perv | Adv: Evid+Perv | Disc: No Evid+Perv","Disclaimer = refuses to express any opinion."],
+      ["Schedules, Ratios & Audit","Key Auditing Standards: SA 230, SA 320, SA 500","230 Docs | 320 Materiality | 500 Evidence","Working papers (SA 230) are auditor's property."],
+      ["Schedules, Ratios & Audit","Hierarchy: Internal Control vs Internal Check vs Internal Audit","Control > Check (preventive) & Audit","Control is the widest umbrella."],
+      ["Schedules, Ratios & Audit","Quarterly real-time audit mandatory on insurer investments","Concurrent Audit","Reported quarterly to the Audit Committee."],
+      ["Schedules, Ratios & Audit","Bonus Shares vs Rights Shares & OFS","Bonus: Free | Rights: Cash | OFS: No fresh cash to Co","Bonus keeps total net worth unchanged."]
+    ];
+
+    /* =========================================================
+       TAB 3 DATA: 26 OLD -> NEW BRIDGE CARDS
+       ========================================================= */
+    const BRIDGE_CATS = ["All", "AS → Ind AS", "Tax 1961 → 2025", "IRDAI & GST"];
+    const BRIDGE_DATA = [
+      ["AS → Ind AS","AS 3 (Cash Flow Statements)","Ind AS 7",["Ind AS 3","Ind AS 10","Ind AS 16"],"007 James Bond follows the cash!"],
+      ["AS → Ind AS","AS 10 (PPE)","Ind AS 16",["Ind AS 10","Ind AS 19","Ind AS 116"],"Sweet 16 = PPE (Ind AS 10 is Events!)."],
+      ["AS → Ind AS","AS 11 (Foreign Exchange)","Ind AS 21",["Ind AS 11","Ind AS 110","Ind AS 12"],"21 = travel abroad for Forex!"],
+      ["AS → Ind AS","AS 13 (Investments — N/A to GI)","Ind AS 109 (ECL)",["Ind AS 13","Ind AS 117","Ind AS 113"],"3-stage ECL; FVCA disappears!"],
+      ["AS → Ind AS","AS 15 (Employee Benefits)","Ind AS 19",["Ind AS 15","Ind AS 116","Ind AS 24"],"19yo first job = Employee Benefits."],
+      ["AS → Ind AS","AS 19 (Leases)","Ind AS 116",["Ind AS 19","Ind AS 16","Ind AS 115"],"16 is PPE -> 116 is Leased PPE!"],
+      ["AS → Ind AS","AS 22 (Income Taxes)","Ind AS 12",["Ind AS 22","Ind AS 20","Ind AS 37"],"12 months in a Tax Year!"],
+      ["AS → Ind AS","Ind AS 104 (Old Insurance)","Ind AS 117",["Ind AS 109","Ind AS 115","Ind AS 108"],"Mandatory 1 Apr 2026 (PSGICs 1 Apr 2027)."],
+
+      ["Tax 1961 → 2025","s.44 + 1st Schedule (Ins. Profits)","s.55 + Schedule XIV",["s.206","s.393","s.63"],"Insurance profits jumped 44 -> 55!"],
+      ["Tax 1961 → 2025","s.115JB (MAT)","s.206 (15% Book Profit)",["s.55","s.202","s.393"],"MAT moved cleanly to Sec 206."],
+      ["Tax 1961 → 2025","s.192 (Salary TDS)","s.392 (Slab Rate)",["s.393","s.394","s.206"],"Easy +200 jump: 192 -> 392!"],
+      ["Tax 1961 → 2025","194D (Old 5% > Rs 15k)","s.393(1): 2% Non-Co / 10% Co > Rs 20k",["5% > Rs 15k","10% > Rs 50k","2% > Rs 50k/mo"],"2-20 rule for individual insurance agents!"],
+      ["Tax 1961 → 2025","194J (Old > Rs 30k)","s.393(1): 10% Prof / 2% Tech > Rs 50k",["10% > Rs 30k","2% > Rs 20k","1% >= Rs 50L"],"Threshold raised from Rs 30k to Rs 50,000."],
+      ["Tax 1961 → 2025","194-I Rent (Old > Rs 2.4L/yr)","s.393(1): 10% L&B / 2% P&M > Rs 50k/mo",["10% > Rs 2.4L/yr","5% > Rs 50k/yr","2% > Rs 20k"],"Changed to Rs 50,000 PER MONTH!"],
+      ["Tax 1961 → 2025","s.206AA (No PAN) & s.201(1A)","s.397 (20%) & s.398 (1% / 1.5%)",["s.393 & s.394","s.206 & s.55","Omitted"],"5% for 194Q/194O under s.397."],
+      ["Tax 1961 → 2025","s.206AB / 206CCA (Non-Filers)","Omitted w.e.f. 1 Apr 2025",["s.397 (20%)","s.398","s.206"],"Higher TDS for non-filers omitted!"],
+      ["Tax 1961 → 2025","MACT Interest (Old TDS > Rs 50k)","Exempt & No TDS (TY 2026-27)",["10% > Rs 10k","10% > Rs 50k","20% u/s 397"],"Fully exempt for individuals & legal heirs!"],
+
+      ["IRDAI & GST","Co. Act 1956 s.619 (PSU Auditor)","Co. Act 2013 s.139(5) & 143(5)-(7)",["s.139(6)","s.138","s.148"],"CAG appoints in 180d u/s 139(5)."],
+      ["IRDAI & GST","Ins. Act s.27A(2) & s.27A(5)","Proviso to s.27(1) & s.27(2)",["s.27E","s.64VA","s.101A"],"July 30, 2026 Amendment merged 27A/27B into s.27."],
+      ["IRDAI & GST","Ins. Act s.27A(4) Pvt Ltd Ban","5% GI (3% Life) Pvt Ltd + AIF + VF",["Strictly Banned","15% IA","20% Approved"],"July 30, 2026 Note XIV allows Pvt Ltd (min Rs 25Cr NW)."],
+      ["IRDAI & GST","Old FDI Cap (74%)","100% FDI (SBSR Act 2025)",["49%","51%","74% unchanged"],"Sabka Bima Sabki Raksha Act, 2025."],
+      ["IRDAI & GST","Actuarial Report & Abstract","Actuary Report (July 2026)",["Solvency Abstract","Valuation Note","Audit Report"],"FCR (Actl-15) + IBNR (Actl-16)."],
+      ["IRDAI & GST","GST 1.0 (5/12/18/28% Slabs)","GST 2.0: 5%, 18% + 40% Demerit",["5%, 12%, 18%","0%, 12%, 28%","10% & 20%"],"12% & 28% slabs abolished on 22 Sep 2025."],
+      ["IRDAI & GST","GST 1.0 Indiv Health & Life (18%)","Exempt (0%) — Notif. 16/2025",["5% with ITC","12% without ITC","18% RCM"],"Solo/family health & life exempt; Group stays 18%."],
+      ["IRDAI & GST","GST 1.0 Goods Carriage TP (12%)","5% with ITC (22 Sep 2025)",["Exempt (0%)","18% with ITC","12% RCM"],"56th GST Council cut Goods Carriage TP to 5%."],
+      ["IRDAI & GST","IRDAI Cyber Alert (Old 24 Hrs)","6 Hours to IRDAI & CERT-In",["72 Hours","48 Hours","12 Hours"],"Tightened to 6 hours in March 2025!"]
+    ];
+
+    /* =========================================================
+       TAB 4 DATA: 10 BUCKET SORT DECKS x 12 CARDS = 120 CARDS
+       ZERO ANSWER LEAKS INSIDE PROMPTS!
+       ========================================================= */
+    const SORT_DECKS = [
+      {
+        name: "1. AS ↔ Ind AS Traps",
+        buckets: ["Same No.","+100 Shift","Collision Trap","New Ind AS"],
+        items: [
+          ["Presentation of Financial Statements (AS 1)",0],["Inventories Valuation (AS 2)",0],["Operating Segments (AS 17 -> 108)",1],
+          ["Revenue from Contracts (AS 9 -> 115)",1],["Business Combinations (AS 14 -> 103)",1],["Discontinued Operations (AS 24 -> 105)",1],
+          ["Property, Plant & Equipment (AS 10 -> 16)",2],["Foreign Exchange Rates (AS 11 -> 21)",2],["Leases (AS 19 -> 116)",2],
+          ["Income Taxes (AS 22 -> 12)",2],["First-Time Adoption of Ind AS (101)",3],["Fair Value Measurement Hierarchy (113)",3]
+        ]
+      },
+      {
+        name: "2. MS Office Menus",
+        buckets: ["Home","Insert","Review / Mailings","View / Data"],
+        items: [
+          ["Conditional Formatting",0],["Format Painter",0],["Wrap Text & Merge Cells",0],
+          ["PivotTable",1],["Header & Footer",1],["Charts & Hyperlink",1],
+          ["Mail Merge",2],["Track Changes",2],["Spell Check & Word Count",2],
+          ["Freeze Panes & Macros",3],["Data Validation & Remove Duplicates",3],["Filter, Sort & Text to Columns",3]
+        ]
+      },
+      {
+        name: "3. Malware & Cyber",
+        buckets: ["Self-Spreading","Disguised / Hidden","Social Engg","Network / DB Attack"],
+        items: [
+          ["Attaches to host file; needs user click",0],["Standalone; auto-replicates over networks",0],["Compromised zombie network",0],
+          ["Looks like genuine software; no self-replication",1],["Hides deep in OS with admin privileges",1],["Records every keystroke silently",1],
+          ["Fraudulent mass email stealing logins",2],["Voice call scam pretending to be bank",2],["Targeted scam aimed at CEO / CFO",2],
+          ["Floods server with massive traffic offline",3],["Injects malicious code into login box",3],["Poisons DNS to redirect legitimate URL",3]
+        ]
+      },
+      {
+        name: "4. TDS Rates (s.393)",
+        buckets: ["0.1% – 1%","2%","10%","Special / Exempt"],
+        items: [
+          ["194Q Purchase of Goods (> Rs 50L)",0],["194O E-Commerce Sales (> Rs 5L)",0],["194-IA Immovable Property (>= Rs 50L)",0],
+          ["194D Individual Insurance Agent (> Rs 20k)",1],["194H Other Commission / Brokerage (> Rs 20k)",1],["194J(a) Technical Fees & 194I(a) P&M Rent",1],
+          ["194J(b) Professional Fees (> Rs 50k)",2],["194I(b) Land & Building Rent (> Rs 50k/mo)",2],["194LA Compulsory Acquisition (> Rs 5L)",2],
+          ["MACT Award Interest to Individuals/Heirs",3],["Sec 206AB / 206CCA Non-Filer Higher TDS",3],["No PAN Penalty Rate (s.397 / 206AA)",3]
+        ]
+      },
+      {
+        name: "5. GST Rates & Dates",
+        buckets: ["Exempt / 0%","5% or 18%","RCM / Blocked","Return / Rule"],
+        items: [
+          ["Individual Health & Life Policy (+RI)",0],["Exports & SEZ Supplies",0],["Co-Insurance & RI Ceding Commission",0],
+          ["Goods Carriage Third-Party Premium",1],["Employer Group Mediclaim (GMC/GPA)",1],["Fire, Marine & Motor Own Damage",1],
+          ["Individual Agent & Advocate Legal Fees",2],["Unregistered Commercial Landlord Rent",2],["Food, Club Membership & Free Samples",2],
+          ["IGST Exhausted First; No CGST<->SGST",3],["Insurer 45-Day Invoice & No e-Invoicing",3],["GSTR-1 (11th), GSTR-6 (13th), GSTR-3B (20th)",3]
+        ]
+      },
+      {
+        name: "6. CAG & Auditors",
+        buckets: ["Books & CSR","Sec 139 Appt","CAG 143","Auditor Limits"],
+        items: [
+          ["Preserve accrual books for 8 preceding FYs",0],["CSR 2% spend (500/1000/5 Cr thresholds)",0],["Insurers follow IRDAI format, not Sch III",0],
+          ["CAG appoints PSU auditor in 180d of 1 Apr",1],["Non-Govt 1st: Board 30d -> Members 90d",1],["Govt 1st: CAG 60d -> Board 30d -> EGM 60d",1],
+          ["CAG Directions on manner of PSU audit",2],["CAG 60-day Supplementary Audit & comments",2],["CAG Independent Test Audit (Sec 19A DPC)",2],
+          ["Maximum 20 company audits per CA partner",3],["Bars bookkeeping, internal audit & actuarial",3],["Removal requires SR + CG prior approval",3]
+        ]
+      },
+      {
+        name: "7. DPDP & Timelines",
+        buckets: ["DPDP Rule","Port Number","RBI System","NPCI System"],
+        items: [
+          ["Max Rs 250 Cr security safeguard penalty",0],["Full breach report to Board in 72 hours",0],["Policyholder=Principal, Insurer=Fiduciary",0],
+          ["HTTP (80) & HTTPS (443)",1],["SMTP (25) & DNS (53)",1],["FTP (20/21), SSH (22) & RDP (3389)",1],
+          ["NEFT (24x7, half-hourly, no minimum)",2],["RTGS (24x7, real-time, min Rs 2 Lakh)",2],["Government Securities (G-Sec) regulator",2],
+          ["IMPS (24x7 instant, max Rs 5 Lakh)",3],["UPI & Bharat Connect (BBPS)",3],["NACH bulk auto-debits & AePS",3]
+        ]
+      },
+      {
+        name: "8. BRS Signs (CB Dr)",
+        buckets: ["Add (+) to Cash Book","Less (−) from Cash Book"],
+        items: [
+          ["Cheques issued to parties, not yet presented",0],["Interest credited directly by bank",0],["Dividend collected directly by bank",0],
+          ["Direct NEFT / UPI deposit by customer",0],["Wrong credit entry made by bank",0],["Cheque recorded in Cash Book payment twice",0],
+          ["Cheques deposited in bank, not yet cleared",1],["Bank charges & locker rent debited by bank",1],["Standing instruction EMI / insurance auto-debit",1],
+          ["Cheque deposited & later dishonoured",1],["Wrong debit entry made by bank",1],["Interest on overdraft charged by bank",1]
+        ]
+      },
+      {
+        name: "9. CapEx, RevEx & TB",
+        buckets: ["CapEx (BS)","RevEx (P&L)","TB Disclosed","TB Not Disclosed"],
+        items: [
+          ["Pre-use repairs on second-hand machine",0],["Freight & installation of new machinery",0],["Legal fees paid to acquire a building",0],
+          ["Annual routine maintenance & whitewash",1],["Staff salaries & monthly office rent",1],["Legal fees defending a routine business suit",1],
+          ["Partial omission of one side of entry",2],["Wrong totalling / casting of a ledger",2],["Posting an amount to the wrong side",2],
+          ["Recording machine purchase as repairs",3],["Complete omission of a full voucher",3],["Two errors cancelling each other out",3]
+        ]
+      },
+      {
+        name: "10. Audit Opinions",
+        buckets: ["Clean / Qualified","Adverse / Disclaimer","Internal / Concurrent","Statutory / CAG"],
+        items: [
+          ["True & fair view, no material misstatement",0],["Material misstatement, NOT pervasive",0],["Except for... wording on specific items",0],
+          ["Sufficient evidence: Material & PERVASIVE",1],["Unable to get evidence: Material & PERVASIVE",1],["Auditor refuses to express any opinion",1],
+          ["Continuous control review for Audit Committee",2],["Quarterly real-time check on insurer investments",2],["Preventive day-to-day division of work",2],
+          ["Mandatory annual audit reporting to members",3],["60-day supplementary review on PSU report",3],["Constitutional authority under Arts 148-151",3]
+        ]
+      }
+    ];
+
+    /* =========================================================
+       TAB 5 DATA: 10 TIMED 8-PAIR MATCH-UP BOARDS = 80 PAIRS
+       ========================================================= */
+    const MATCH_BOARDS = [
+      { name: "1. AS ↔ Ind AS Twins", pairs: [["AS 3 (Cash Flow)","Ind AS 7"],["AS 10 (PPE)","Ind AS 16"],["AS 11 (Forex)","Ind AS 21"],["AS 15 (Emp. Ben.)","Ind AS 19"],["AS 19 (Leases)","Ind AS 116"],["AS 21 (Consol.)","Ind AS 110"],["AS 22 (Taxes)","Ind AS 12"],["Ind AS 104 (Ins)","Ind AS 117"]] },
+      { name: "2. Co. Act & CAG", pairs: [["Sec 2(45)","Govt Co (>=51%+Sub)"],["Sec 128","Books for 8 FYs"],["Sec 135","CSR 500/1000/5->2%"],["Sec 139(5)","CAG Subseq. (180d)"],["Sec 139(7)","Govt 1st (60-30-60)"],["Sec 141","Max 20 Audits Cap"],["Sec 143(6)","60d Supp. Audit"],["Sec 143(12)","Fraud >= Rs 1Cr->CG"]] },
+      { name: "3. Ins. Act & Jul 26", pairs: [["Sec 12A","3 Actuary Types"],["Sec 27(1) Proviso","Other Inv <= 15%"],["Sec 27E","No PH Funds Abroad"],["Sec 64VA","Solvency >= 150%"],["Sec 64VB","Cash Before Cover"],["Sec 101A","4% GIC Re Cession"],["Note XIV (Jul 26)","Pvt Ltd+AIF+VF 5%"],["Note IV(a) (Jul 26)","Infra SPV Debt 20%"]] },
+      { name: "4. TDS 1961→2025", pairs: [["192 -> s.392","Salary (Slab Rate)"],["194D -> s.393(1)","2%/10% > Rs 20k"],["194C -> s.393(1)","1%/2% (30k / 1L)"],["194J -> s.393(1)","10% Prof/2% Tech >50k"],["194I -> s.393(1)","10% L&B > Rs 50k/mo"],["194LA -> s.393(1)","10% Comp Acq > 5L"],["194Q -> s.393(1)","0.1% Goods > 50L"],["206AB / 206CCA","Omitted 1 Apr 2025"]] },
+      { name: "5. GST Slabs & Dates", pairs: [["Indiv Health/Life","Exempt (0%) — GST 2.0"],["Goods Carriage TP","5% with ITC"],["Rule 88A","IGST First, No C<->S"],["Sec 51 GST TDS","2% > Rs 2.5L (10th)"],["GSTR-1 / GSTR-6","11th / 13th next mo"],["GSTR-3B / 9","20th / 31 December"],["E-Way Bill","Val >50k | 200km/d"],["Sec 17(5) Carve-Out","Motor OD Repairs OK"]] },
+      { name: "6. Timelines & Ageing", pairs: [["Cyber Alert","6 Hours (IRDAI/CERT)"],["DPDP Breach","72 Hours to Board"],["ICT Logs","180 Days in India"],["Agents / O/S Prem","Zero after 30 Days"],["Co-insurers","Zero after 90 Days"],["GST Credit","Zero after 120 Days"],["Foreign RI","Zero after 180 Days"],["Indian RI / Govt","Zero after 365 Days"]] },
+      { name: "7. Schedules & Forms", pairs: [["Form B-RA","Revenue (Fire/M/Misc)"],["Schedule 1 & 2","Prem & Claims (Net)"],["Schedule 6A","FRB Head Office A/c"],["Schedule 8 vs 8A","SH Inv vs PH Inv"],["Schedule 13 & 14","Curr Liab & Prov"],["Actl-15 (FCR)","In Thousands (3m/30d)"],["Actl-17 (GI-I)","Surplus in Lakhs"],["Inv Forms 1–7","Quarterly in 45 Days"]] },
+      { name: "8. Acct & Ratios", pairs: [["Going Concern","Depreciate over life"],["Prudence","Lower of Cost / NRV"],["Rep. Personal","Outstanding / Prepaid"],["Suspense A/c","One-sided TB errors"],["Current Ratio","CA / CL (2:1)"],["Quick Ratio","(CA-Inv-Prep)/CL"],["Combined Ratio","Claims + Exp (<100%)"],["IT Comp/SW Dep","40% WDV (<180d half)"]] },
+      { name: "9. Audit & Markets", pairs: [["Unmodified","True & fair (Clean)"],["Qualified","Material, NOT pervasive"],["Adverse","Material & Pervasive"],["Disclaimer","No Evid & Pervasive"],["T-Bills","Central Govt 91/182/364"],["TREPS","CCIL Tri-Party Repo"],["OFS","No fresh cash to Co"],["Bond Price/Yield","Inverse relationship"]] },
+      { name: "10. IT, Office & DPDP", pairs: [["Worm","Auto-spreads network"],["Pharming","DNS redirect legit URL"],["HTTP / HTTPS","Port 80 / Port 443"],["Mail Merge","Mailings Tab (Word)"],["PivotTable","Insert Tab (Excel)"],["Freeze Panes","View Tab (Excel)"],["RTGS / IMPS","Min Rs 2L / Max Rs 5L"],["DPDP Max Fine","Rs 250 Cr (Security)"]] }
+    ];
+
+    /* =========================================================
+       TAB 6 DATA: 48 TRAP BUSTER STATEMENTS (6 CATEGORIES)
+       ========================================================= */
+    const TT_CATS = ["All", "AS/Ind AS", "Co. Act/Audit", "Ins/Inv/Solv", "TDS/GST", "Acct/BRS", "IT/Office/DPDP"];
+    const TT_DATA = [
+      ["AS/Ind AS","Ind AS 19 deals with Leases (replacing AS 19).",false,"TRAP! AS 19 Leases moved to Ind AS 116; Ind AS 19 is Employee Benefits!"],
+      ["AS/Ind AS","Ind AS 10 deals with Property, Plant & Equipment (PPE).",false,"TRAP! AS 10 PPE moved to Ind AS 16; Ind AS 10 is Events After Reporting Period!"],
+      ["AS/Ind AS","Ind AS 21 deals with Foreign Exchange Rates (replacing AS 11).",true,"TRUE! 21 = travel abroad for Forex (AS 21 Consolidation moved to Ind AS 110)."],
+      ["AS/Ind AS","Ind AS 12 deals with Income Taxes (replacing AS 22).",true,"TRUE! 12 months in a Tax Year (AS 12 Govt Grants moved to Ind AS 20)."],
+      ["AS/Ind AS","General insurers may use either Direct or Indirect Method for Cash Flows under AS 3.",false,"TRAP! General insurers MUST use Direct Method ONLY under AS 3!"],
+      ["AS/Ind AS","AS 13 (Accounting for Investments) applies to General Insurers.",false,"TRAP! AS 13 is NOT applicable to insurers; IRDAI valuation rules apply."],
+      ["AS/Ind AS","All PSGICs adopted Ind AS from 1 April 2026.",false,"TRAP! All PSGICs, GIC Re & AIC are on 1-year forbearance -> 1 April 2027!"],
+      ["AS/Ind AS","Under Ind AS 117, onerous contract losses are deferred over the policy term.",false,"TRAP! Onerous contract losses hit P&L IMMEDIATELY!"],
+
+      ["Co. Act/Audit","Sec 143(7) is CAG's 60-day Supplementary Audit of a Govt company.",false,"TRAP! Sec 143(6) is 60-day Supplementary Audit; Sec 143(7) is Test Audit!"],
+      ["Co. Act/Audit","Under Sec 139(7), CAG appoints the first auditor of a Govt company within 60 days.",true,"TRUE! Fallback: Board next 30d -> Members EGM next 60d."],
+      ["Co. Act/Audit","Under Sec 139(5), CAG appoints the subsequent auditor of a PSU within 180 days of 1 April.",true,"TRUE! Replaces obsolete Companies Act 1956 Sec 619."],
+      ["Co. Act/Audit","Under Sec 139(6), the Board appoints the first auditor of a Non-Govt Co within 60 days.",false,"TRAP! Board has 30 days (not 60!), then Members at EGM have 90 days."],
+      ["Co. Act/Audit","Under Sec 2(45), a subsidiary of a Government company is also a Government company.",true,"TRUE! >=51% Govt paid-up capital + includes subsidiaries."],
+      ["Co. Act/Audit","Under Sec 128, books of account must be preserved for 5 preceding financial years.",false,"TRAP! Sec 128 mandates 8 preceding financial years on accrual basis."],
+      ["Co. Act/Audit","Under Sec 143(12), fraud of Rs 1 Crore or more must be reported to Central Govt.",true,"TRUE! Fraud below Rs 1 Crore goes to Audit Committee / Board."],
+      ["Co. Act/Audit","A Qualified Opinion is issued when misstatements are both material AND pervasive.",false,"TRAP! Material & NOT pervasive = Qualified; Material & Pervasive = Adverse!"],
+
+      ["Ins/Inv/Solv","General insurers are strictly banned from investing in Private Limited companies in 2026.",false,"TRAP! July 30, 2026 Note XIV allows up to 5% IA (Pvt Ltd + AIF + VF, min Rs 25Cr NW)."],
+      ["Ins/Inv/Solv","Sec 64VA is Cash Before Cover and Sec 64VB is Solvency Margin.",false,"TRAP! Reversed! 64VA = Solvency Margin (150%); 64VB = Cash Before Cover!"],
+      ["Ins/Inv/Solv","Sec 27E prohibits investing Policyholders' funds outside India.",true,"TRUE! Also bars Indian Depository Receipts (IDRs)."],
+      ["Ins/Inv/Solv","Reverse Repo in Government Securities is capped at 10% of investment assets.",false,"TRAP! July 2026 Note XVI caps ONLY Corporate Debt reverse repo at 10%; G-Sec is exempt!"],
+      ["Ins/Inv/Solv","In Form B-BS, Schedule 8A is Shareholders' Investments and Schedule 8 is Policyholders'.",false,"TRAP! Reversed! Schedule 8 = Shareholders' Inv; Schedule 8A = Policyholders' Inv!"],
+      ["Ins/Inv/Solv","Form IRDAI-GI-I (Actl-17) is reported in Lakhs and certified by the Statutory Auditor.",true,"TRUE! Whereas FCR (Actl-15) is reported in Thousands."],
+      ["Ins/Inv/Solv","Co-insurers' balances outstanding over 90 days are valued at zero for solvency.",true,"TRUE! Staircase: 30d Agents -> 90d Co-ins -> 120d GST -> 180d For. RI -> 365d Ind RI."],
+      ["Ins/Inv/Solv","Obligatory Cession for FY 2026-27 is 4% to GIC Re with Nil on 3 Pools.",true,"TRUE! Nil on Terrorism, Nuclear & Bharat Maritime Pools."],
+
+      ["TDS/GST","Sec 206AB higher TDS for non-filers still applies in FY 2026-27.",false,"TRAP! Sections 206AB and 206CCA were omitted w.e.f. 1 April 2025!"],
+      ["TDS/GST","Under 194D (s.393(1)), TDS on individual insurance agent commission is 2% above Rs 20,000.",true,"TRUE! Updated from 5% & Rs 15,000 (Companies: 10%)."],
+      ["TDS/GST","Under 194-I (s.393(1)), TDS on Rent applies when rent exceeds Rs 50,000 PER MONTH.",true,"TRUE! Changed from Rs 2.4L/year to Rs 50,000/month."],
+      ["TDS/GST","Director Sitting Fees (194J(ba)) have a Rs 50,000 annual TDS threshold.",false,"TRAP! Director Sitting Fees attract 10% TDS with NIL threshold (from Rs 1)!"],
+      ["TDS/GST","MACT award interest paid to individuals/legal heirs is exempt with NO TDS from TY 2026-27.",true,"TRUE! Earlier TDS applied above Rs 50,000."],
+      ["TDS/GST","Under Rule 88A, CGST credit can be used to pay Output SGST if IGST credit is zero.",false,"TRAP! Cross-utilisation between CGST and SGST/UTGST is strictly PROHIBITED!"],
+      ["TDS/GST","Under GST 2.0 (22 Sep 2025), Employer Group Health Insurance (GMC) is exempt.",false,"TRAP! Only Individual Health & Life (+RI) are exempt; Group policies stay 18%!"],
+      ["TDS/GST","General insurers can claim ITC on Motor OD claim repairs at garages.",true,"TRUE! Explicit carve-out under Sec 17(5) of CGST Act."],
+
+      ["Acct/BRS","Outstanding Salary and Prepaid Rent are Nominal Accounts.",false,"TRAP! They are Representative PERSONAL Accounts!"],
+      ["Acct/BRS","An Error of Principle causes the Trial Balance to disagree.",false,"TRAP! Error of Principle, Complete Omission & Compensating Errors never affect TB!"],
+      ["Acct/BRS","Repairs on a 2nd-hand machine before putting it to first use are Capital Expenditure.",true,"TRUE! All costs to make an asset ready for first use are Capital."],
+      ["Acct/BRS","A Provision is created only when the business earns a profit.",false,"TRAP! Provision is a charge against profit (mandatory even in loss); Reserve is out of profit."],
+      ["Acct/BRS","Starting from Cash Book (Dr) favourable balance, unpresented cheques are Deducted (-).",false,"TRAP! Bank hasn't paid yet, so Pass Book is higher -> ADD (+) to Cash Book!"],
+      ["Acct/BRS","Starting from Cash Book (Dr) favourable balance, bank charges are Deducted (-).",true,"TRUE! Bank debited the account, so Pass Book is lower -> LESS (-)."],
+      ["Acct/BRS","A Combined Ratio below 100% indicates an Underwriting Profit.",true,"TRUE! Combined Ratio = Claims Ratio + Expense Ratio (>100% = UW Loss)."],
+      ["Acct/BRS","Quick Ratio includes Inventory but excludes Prepaid Expenses.",false,"TRAP! Quick Ratio excludes BOTH Inventory AND Prepaid Expenses!"],
+
+      ["IT/Office/DPDP","A Trojan Horse self-replicates automatically across networks without user action.",false,"TRAP! A WORM self-replicates across networks; a Trojan does NOT self-replicate!"],
+      ["IT/Office/DPDP","Pharming redirects users to a fake site even if they type the exact right URL.",true,"TRUE! Via DNS or hosts-file poisoning."],
+      ["IT/Office/DPDP","HTTPS operates on Port 80 and HTTP operates on Port 443.",false,"TRAP! Reversed! HTTP = Port 80; HTTPS (TLS) = Port 443!"],
+      ["IT/Office/DPDP","In MS Word, Mail Merge is located under the Insert tab.",false,"TRAP! Mail Merge is under the MAILINGS tab (Track Changes = Review tab)."],
+      ["IT/Office/DPDP","In MS Excel, PivotTable is under Insert and Conditional Formatting is under Home.",true,"TRUE! Freeze Panes = View; Filter & Data Validation = Data."],
+      ["IT/Office/DPDP","RTGS minimum transfer is Rs 5 Lakh and IMPS maximum is Rs 2 Lakh.",false,"TRAP! Reversed! RTGS min = Rs 2 Lakh; IMPS max = Rs 5 Lakh!"],
+      ["IT/Office/DPDP","Under DPDP Act, the Insurer is the Data Processor and the TPA is the Data Fiduciary.",false,"TRAP! Reversed! Insurer = Data Fiduciary; TPA = Data Processor!"],
+      ["IT/Office/DPDP","Under DPDP Act, the maximum penalty for failing security safeguards is Rs 250 Crore.",true,"TRUE! Rs 200 Cr breach/children; Rs 150 Cr SDF; Rs 50 Cr general."]
+    ];
+
+    /* =========================================================
+       TAB 1: AS <-> IND AS, IND AS HOOKS & CO. ACT HOOKS LOGIC
+       ========================================================= */
+    let asSub = "table", asBlur = false, asTrapsOnly = false, asStillOnly = false;
+    let coActBlur = false, coActStillOnly = false;
+
+    function renderAsTab() {
+      const q = (document.getElementById("asSearch").value || "").trim().toLowerCase();
+      const stuckCnt = Object.keys(state.stuckHooks).filter(function(k) { return state.stuckHooks[k]; }).length;
+      const coStuckCnt = Object.keys(state.stuckCoAct).filter(function(k) { return state.stuckCoAct[k]; }).length;
+
+      document.getElementById("asStuckBadge").textContent = asSub === "coact"
+        ? ("Co. Act Stuck: " + coStuckCnt + " / " + COACT_HOOKS.length)
+        : ("Ind AS Stuck: " + stuckCnt + " / " + INDAS_HOOKS.length);
+
+      document.getElementById("asTabTableBtn").classList.toggle("active", asSub === "table");
+      document.getElementById("asTabHooksBtn").classList.toggle("active", asSub === "hooks");
+      document.getElementById("asTabCoActBtn").classList.toggle("active", asSub === "coact");
+      document.getElementById("blurIndAsBtn").style.display = asSub === "table" ? "inline-flex" : "none";
+      document.getElementById("trapOnlyAsBtn").style.display = asSub === "table" ? "inline-flex" : "none";
+      document.getElementById("stillHooksBtn").style.display = asSub === "hooks" ? "inline-flex" : "none";
+      document.getElementById("blurCoActBtn").style.display = asSub === "coact" ? "inline-flex" : "none";
+      document.getElementById("stillCoActBtn").style.display = asSub === "coact" ? "inline-flex" : "none";
+
+      const area = document.getElementById("asContentArea");
+
+      if (asSub === "coact") {
+        let list = COACT_HOOKS.filter(function(h) {
+          return (!q || h[1].toLowerCase().includes(q) || h[2].toLowerCase().includes(q) || h[3].toLowerCase().includes(q)) &&
+                 (!coActStillOnly || !state.stuckCoAct[h[0]]);
+        });
+
+        const storyHtml =
+          "<div class=\"story-box\">" +
+            "<div class=\"story-title\">🎬 Movie 1: Making &amp; Filing Accounts (128 → 138)</div>" +
+            "<div class=\"stepper-strip\">" +
+              "<span class=\"step-node\"><strong>128</strong> Books</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>129</strong> FS</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>133</strong> Standards</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>134</strong> Board Sign</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>135</strong> CSR</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>136</strong> Members</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>137</strong> RoC</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>138</strong> Internal Audit</span>" +
+            "</div>" +
+          "</div>" +
+          "<div class=\"story-box\">" +
+            "<div class=\"story-title\">🎬 Movie 2: Auditor's Lifecycle (139 → 148)</div>" +
+            "<div class=\"stepper-strip\">" +
+              "<span class=\"step-node\"><strong>139</strong> Hire</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>140</strong> Fire/Resign</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>141</strong> Eligibility</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>142</strong> Fees</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>143</strong> Powers/CAG</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>144</strong> No Side Hustles</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>145</strong> Sign</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>146</strong> Attend GM</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>147</strong> Punish</span><span class=\"step-arrow\">→</span>" +
+              "<span class=\"step-node\"><strong>148</strong> Cost Audit</span>" +
+            "</div>" +
+          "</div>";
+
+        const cardsHtml = "<div class=\"hooks-grid " + (coActBlur ? "blur-on" : "") + "\">" + (list.map(function(h) {
+          const isStuck = !!state.stuckCoAct[h[0]];
+          return "<div class=\"hook-card " + (isStuck ? "stuck" : "") + "\">" +
+            "<div><span class=\"indas-num-badge\">" + h[1] + "</span>" +
+            "<div class=\"hook-subj blur-hook\" data-action=\"rev-hook\">" + h[2] + "</div></div>" +
+            "<div class=\"hook-glue blur-hook\" data-action=\"rev-hook\">🧠 " + h[3] + "</div>" +
+            "<button class=\"stuck-btn " + (isStuck ? "done" : "") + "\" data-action=\"tog-coact\" data-id=\"" + h[0] + "\">" +
+            (isStuck ? "✓ Stuck!" : "Mark Stuck ✓ (+5 XP)") + "</button></div>";
+        }).join("") || "<div class=\"card\" style=\"text-align:center;grid-column:1/-1;\">🎉 All matching Co. Act hooks are stuck in your brain!</div>") + "</div>";
+
+        const shortcutsHtml =
+          "<div class=\"shortcut-grid\">" +
+            "<div class=\"shortcut-card\">" +
+              "<h4>🪜 Sec 139 Ladder — \"180 / 30-90 / 60-30-60\"</h4>" +
+              "<p><strong>139(5) Subseq Govt:</strong> CAG within <strong>180 days</strong> of 1 Apr (S-U-B-S-E = 5).</p>" +
+              "<p><strong>139(6) 1st Non-Govt:</strong> Board <strong>30d</strong> → Members EGM <strong>90d</strong> (30+60=90).</p>" +
+              "<p><strong>139(7) 1st Govt:</strong> <strong>60-30-60 sandwich</strong> (CAG 60d → Board 30d → EGM 60d).</p>" +
+            "</div>" +
+            "<div class=\"shortcut-card\">" +
+              "<h4>🏛️ CAG's 143 Trio — \"D – S – T\"</h4>" +
+              "<p><strong>143(5) D</strong>irections: CAG tells statutory auditor how to audit (first).</p>" +
+              "<p><strong>143(6) S</strong>upplementary Audit: within <strong>60 days</strong> (6 → 60 days).</p>" +
+              "<p><strong>143(7) T</strong>est Audit: independent deep-dive (7 looks like T).</p>" +
+            "</div>" +
+            "<div class=\"shortcut-card\">" +
+              "<h4>🚨 Sec 143(12) Fraud — \"12m = 1 Yr = ₹1 Cr\"</h4>" +
+              "<p><strong>≥ ₹1 Crore:</strong> Report to <strong>Central Government</strong> (after Board/AC reply).</p>" +
+              "<p><strong>&lt; ₹1 Crore:</strong> Report to <strong>Audit Committee / Board</strong>.</p>" +
+            "</div>" +
+          "</div>" +
+          "<div class=\"cheat-box\">" +
+            "<div style=\"font-size:0.86rem;font-weight:900;color:var(--text);\">⚡ Rapid-Scan Numbers Cheat-Code</div>" +
+            "<div class=\"cheat-grid\">" +
+              "<div class=\"cheat-tile\"><div class=\"cheat-code\">500 – 1000 – 5 – 2%</div><div class=\"cheat-desc\"><strong>CSR Quartet (s.135):</strong> NW ≥500Cr | TO ≥1000Cr | NP ≥5Cr → 2% of 3-yr avg NP</div></div>" +
+              "<div class=\"cheat-tile\"><div class=\"cheat-code\">1 – 5 – 1 – 20</div><div class=\"cheat-desc\"><strong>Disqualification (s.141):</strong> Rel. Security &gt;₹1L | Debt &gt;₹5L | Guarantee &gt;₹1L | Max 20 audits</div></div>" +
+              "<div class=\"cheat-tile\"><div class=\"cheat-code\">1 – 2 – 5</div><div class=\"cheat-desc\"><strong>Auditor Rotation (s.139):</strong> Indiv 1×5 yrs | Firm 2×5 yrs | 5-yr cooling-off</div></div>" +
+              "<div class=\"cheat-tile\"><div class=\"cheat-code\">7d · 21d · 30d · 60d · 180d</div><div class=\"cheat-desc\"><strong>Key Days:</strong> AOC-5 (7d) • FS to Members (21d) • AOC-4/ADT-3 (30d) • CAG Supp (60d) • CAG Subseq/OPC (180d)</div></div>" +
+            "</div>" +
+          "</div>";
+
+        area.innerHTML = storyHtml + cardsHtml + shortcutsHtml;
+        return;
+      }
+
+      if (asSub === "hooks") {
+        let list = INDAS_HOOKS.filter(function(h) {
+          return (!q || h[1].toLowerCase().includes(q) || h[2].toLowerCase().includes(q) || h[3].toLowerCase().includes(q)) &&
+                 (!asStillOnly || !state.stuckHooks[h[0]]);
+        });
+        area.innerHTML = "<div class=\"hooks-grid\">" + (list.map(function(h) {
+          const isStuck = !!state.stuckHooks[h[0]];
+          return "<div class=\"hook-card " + (isStuck ? "stuck" : "") + "\">" +
+            "<div><span class=\"indas-num-badge\">" + h[1] + "</span>" +
+            "<div class=\"hook-subj\">" + h[2] + "</div></div>" +
+            "<div class=\"hook-glue\">🧠 " + h[3] + "</div>" +
+            "<button class=\"stuck-btn " + (isStuck ? "done" : "") + "\" data-action=\"tog-hook\" data-id=\"" + h[0] + "\">" +
+            (isStuck ? "✓ Stuck!" : "Mark Stuck ✓ (+5 XP)") + "</button></div>";
+        }).join("") || "<div class=\"card\" style=\"text-align:center;grid-column:1/-1;\">🎉 All matching Ind AS hooks are stuck in your brain!</div>") + "</div>";
+        return;
+      }
+
+      let rows = AS_TABLE.filter(function(r) {
+        return (!q || r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q) || r[2].toLowerCase().includes(q) || r[3].toLowerCase().includes(q)) &&
+               (!asTrapsOnly || r[4] === 1);
+      });
+      area.innerHTML = "<div class=\"tbl-card " + (asBlur ? "blur-on" : "") + "\"><div class=\"tbl-wrap\"><table class=\"twin-tbl\">" +
+        "<thead><tr><th style=\"width:18%;\">Old AS</th><th style=\"width:20%;\">Ind AS</th><th>Topic &amp; Memory Bridge</th></tr></thead><tbody>" +
+        (rows.map(function(r) {
+          return "<tr class=\"" + (r[4] ? "trap-row" : "") + "\">" +
+            "<td style=\"font-weight:800;\">" + r[0] + "</td>" +
+            "<td class=\"blur-cell\" data-action=\"rev-cell\" style=\"font-weight:900;color:var(--indigo);\">" + r[1] + "</td>" +
+            "<td><strong>" + r[2] + "</strong>" + (r[4] ? " <span class=\"badge b-rose\">⚠️ TRAP</span>" : "") +
+            "<div style=\"font-size:0.8rem;color:var(--amber);margin-top:3px;\">🧠 " + r[3] + "</div></td></tr>";
+        }).join("") || "<tr><td colspan=\"3\" style=\"text-align:center;color:var(--light);\">No matches found</td></tr>") +
+        "</tbody></table></div></div>";
+    }
+
+    /* =========================================================
+       TAB 2: SNIPER BLITZ
+       ========================================================= */
+    let sniperCat = "All", sniperDir = "P2A", sniperUnmastered = false;
+    let sniperOrder = [], sniperPos = 0, sniperLocked = false;
+    let blitzActive = false, blitzSec = 60, blitzScore = 0, blitzTimer = null;
+
+    function initSniperPills() {
+      document.getElementById("sniperCatPills").innerHTML = SNIPER_CATS.map(function(c) {
+        return "<button class=\"pill " + (c === sniperCat ? "active" : "") + "\" data-action=\"sniper-cat\" data-cat=\"" + c + "\">" + c + "</button>";
+      }).join("");
+    }
+    function buildSniperOrder() {
+      sniperOrder = SNIPER_DATA.map(function(x, i) { return { x: x, i: i }; })
+        .filter(function(o) {
+          const okCat = sniperCat === "All" || o.x[0] === sniperCat;
+          const okUnm = !sniperUnmastered || !state.masteredSniper[o.i];
+          return okCat && okUnm;
+        })
+        .map(function(o) { return o.i; })
+        .sort(function() { return Math.random() - 0.5; });
+      sniperPos = 0;
+    }
+    function stopBlitz() {
+      clearInterval(blitzTimer); blitzTimer = null; blitzActive = false;
+      document.getElementById("blitzTimerBadge").style.display = "none";
+      document.getElementById("blitzBtn").textContent = "⏱️ 60s Blitz";
+    }
+    function renderSniper() {
+      sniperLocked = false;
+      const mCnt = Object.keys(state.masteredSniper).filter(function(k) { return state.masteredSniper[k]; }).length;
+      document.getElementById("sniperMasteredBadge").textContent = "Mastered: " + mCnt + "/" + SNIPER_DATA.length;
+
+      if (!sniperOrder.length) {
+        document.getElementById("sniperCounter").textContent = "0 / 0";
+        document.getElementById("sniperArena").innerHTML =
+          "<div class=\"card\" style=\"text-align:center;padding:30px;\"><div style=\"font-size:2rem;\">🎉</div>" +
+          "<h3>All items in this filter are mastered!</h3>" +
+          "<button class=\"btn btn-primary\" data-action=\"toggle-unmastered\">Show All Items</button></div>";
+        return;
+      }
+
+      const realIdx = sniperOrder[sniperPos];
+      const item = SNIPER_DATA[realIdx];
+      document.getElementById("sniperCounter").textContent = blitzActive ? ("Blitz: " + blitzScore) : ((sniperPos + 1) + " / " + sniperOrder.length);
+
+      const isP2A = sniperDir === "P2A";
+      const promptHtml = isP2A ? item[1] : ("Which topic matches:<br><span style=\"color:var(--amber);\">" + item[2] + "</span>?");
+      const correctVal = isP2A ? item[2] : item[1];
+
+      let pool = SNIPER_DATA.filter(function(x, i) { return i !== realIdx && x[0] === item[0]; });
+      if (pool.length < 3) pool = SNIPER_DATA.filter(function(x, i) { return i !== realIdx; });
+      const dist = [];
+      pool.sort(function() { return Math.random() - 0.5; }).forEach(function(x) {
+        const v = isP2A ? x[2] : x[1];
+        if (v !== correctVal && dist.indexOf(v) === -1 && dist.length < 3) dist.push(v);
+      });
+      const opts = [correctVal].concat(dist).sort(function() { return Math.random() - 0.5; });
+
+      document.getElementById("sniperArena").innerHTML =
+        "<div class=\"game-card\" id=\"sniperCard\"><span class=\"badge b-teal\">" + item[0] + "</span>" +
+        "<div class=\"game-prompt\">" + promptHtml + "</div></div>" +
+        "<div class=\"chips-grid " + (isP2A ? "" : "single-col-mob") + "\">" +
+        opts.map(function(o) { return "<button class=\"chip-opt\" data-action=\"pick-sniper\" data-val=\"" + o.replace(/"/g, "&quot;") + "\">" + o + "</button>"; }).join("") +
+        "</div><div class=\"fb-box\" id=\"sniperFb\"></div>" +
+        "<button class=\"btn btn-primary\" id=\"sniperNextBtn\" data-action=\"next-sniper\" style=\"display:none;width:100%;\">Next Item →</button>";
+    }
+
+    /* =========================================================
+       TAB 3: OLD -> NEW BRIDGE
+       ========================================================= */
+    let bridgeCat = "All", bridgeMode = "quiz", bridgeOrder = [], bridgePos = 0, bridgeLocked = false;
+    function initBridgePills() {
+      document.getElementById("bridgeCatPills").innerHTML = BRIDGE_CATS.map(function(c) {
+        return "<button class=\"pill " + (c === bridgeCat ? "active" : "") + "\" data-action=\"bridge-cat\" data-cat=\"" + c + "\">" + c + "</button>";
+      }).join("");
+    }
+    function buildBridgeOrder() {
+      bridgeOrder = BRIDGE_DATA.map(function(x, i) { return { x: x, i: i }; })
+        .filter(function(o) { return bridgeCat === "All" || o.x[0] === bridgeCat; })
+        .map(function(o) { return o.i; });
+      bridgePos = 0;
+    }
+    function renderBridge() {
+      bridgeLocked = false;
+      const realIdx = bridgeOrder[bridgePos];
+      const item = BRIDGE_DATA[realIdx];
+      const cleared = Object.keys(state.bridgeCleared).filter(function(k) { return state.bridgeCleared[k]; }).length;
+      document.getElementById("bridgeCounter").textContent = (bridgePos + 1) + " / " + bridgeOrder.length;
+      document.getElementById("bridgeClearedBadge").textContent = "Cleared: " + cleared + " / " + BRIDGE_DATA.length;
+
+      if (bridgeMode === "flip") {
+        document.getElementById("bridgeArena").innerHTML =
+          "<div class=\"flip-card\" data-action=\"flip-bridge-card\">" +
+          "<div><span class=\"badge b-amber\">" + item[0] + " • TAP TO FLIP</span></div>" +
+          "<div style=\"font-size:1.1rem;font-weight:800;color:var(--rose);\">OLD: " + item[1] + "</div>" +
+          "<div class=\"flip-answer\"><div style=\"font-size:1.12rem;font-weight:900;color:var(--green);\">NEW: " + item[2] + "</div>" +
+          "<div style=\"font-size:0.84rem;color:var(--amber);margin-top:6px;\">🧠 " + item[4] + "</div></div></div>" +
+          "<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;\">" +
+          "<button class=\"btn\" data-action=\"prev-bridge\">← Prev</button>" +
+          "<button class=\"btn btn-primary\" data-action=\"next-bridge\">Next →</button></div>";
+        return;
+      }
+
+      const opts = [item[2]].concat(item[3]).sort(function() { return Math.random() - 0.5; });
+      document.getElementById("bridgeArena").innerHTML =
+        "<div class=\"game-card\" id=\"bridgeCard\"><span class=\"badge b-amber\">" + item[0] + "</span>" +
+        "<div class=\"game-prompt\">Old / Superseded:<br><span style=\"color:var(--rose);\">" + item[1] + "</span><br><span style=\"font-size:0.85rem;color:var(--muted);\">Replaced by → ?</span></div></div>" +
+        "<div class=\"chips-grid\">" +
+        opts.map(function(o) { return "<button class=\"chip-opt\" data-action=\"pick-bridge\" data-val=\"" + o.replace(/"/g, "&quot;") + "\">" + o + "</button>"; }).join("") +
+        "</div><div class=\"fb-box\" id=\"bridgeFb\"></div>" +
+        "<button class=\"btn btn-primary\" id=\"bridgeNextBtn\" data-action=\"next-bridge\" style=\"display:none;width:100%;\">Next Upgrade →</button>";
+    }
+
+    /* =========================================================
+       TAB 4: BUCKET SORT
+       ========================================================= */
+    let sortDeckIdx = 0, sortOrder = [], sortPos = 0, sortScore = 0, sortLocked = false;
+    function initSortPills() {
+      document.getElementById("sortDeckPills").innerHTML = SORT_DECKS.map(function(d, i) {
+        return "<button class=\"pill " + (i === sortDeckIdx ? "active" : "") + "\" data-action=\"sort-deck\" data-idx=\"" + i + "\">" + d.name + "</button>";
+      }).join("");
+    }
+    function startSortDeck() {
+      sortOrder = SORT_DECKS[sortDeckIdx].items.map(function(_, i) { return i; }).sort(function() { return Math.random() - 0.5; });
+      sortPos = 0; sortScore = 0; sortLocked = false;
+      renderSort();
+    }
+    function renderSort() {
+      const deck = SORT_DECKS[sortDeckIdx];
+      document.getElementById("sortScore").textContent = "Score: " + sortScore + " / " + sortOrder.length;
+      const fb = document.getElementById("sortFb");
+      fb.className = "fb-box"; fb.textContent = "";
+
+      if (sortPos >= sortOrder.length) {
+        document.getElementById("sortProgress").textContent = "Deck Complete!";
+        document.getElementById("sortStageArea").innerHTML =
+          "<div class=\"card\" style=\"text-align:center;padding:28px;\"><div style=\"font-size:2rem;\">🏆</div>" +
+          "<h3 style=\"margin:6px 0;\">Sorted " + sortScore + " / " + sortOrder.length + " Correctly!</h3>" +
+          "<button class=\"btn btn-primary\" data-action=\"replay-sort\" style=\"margin-top:8px;\">🔁 Play Deck Again</button></div>";
+        if (sortScore === sortOrder.length) burstConfetti();
+        return;
+      }
+
+      document.getElementById("sortProgress").textContent = "Card " + (sortPos + 1) + " / " + sortOrder.length;
+      const item = deck.items[sortOrder[sortPos]];
+      document.getElementById("sortStageArea").innerHTML =
+        "<div class=\"sort-stage anim-pop\" id=\"sortCard\"><span class=\"badge b-indigo\">" + deck.name + "</span>" +
+        "<div class=\"sort-item-text\">" + item[0] + "</div></div>" +
+        "<div class=\"bucket-grid\">" +
+        deck.buckets.map(function(b, i) { return "<button class=\"bucket-btn bk-" + i + "\" data-action=\"pick-bucket\" data-bidx=\"" + i + "\">" + b + "</button>"; }).join("") +
+        "</div>";
+    }
+
+    /* =========================================================
+       TAB 5: MATCH-UP FRENZY
+       ========================================================= */
+    let matchBoardIdx = 0, matchRound = [], matchSelL = null, matchDone = 0, matchStart = 0, matchTimer = null;
+    function initMatchPills() {
+      document.getElementById("matchBoardPills").innerHTML = MATCH_BOARDS.map(function(b, i) {
+        return "<button class=\"pill " + (i === matchBoardIdx ? "active" : "") + "\" data-action=\"match-board\" data-idx=\"" + i + "\">" + b.name + "</button>";
+      }).join("");
+    }
+    function startMatchRound() {
+      clearInterval(matchTimer);
+      matchSelL = null; matchDone = 0;
+      const pool = MATCH_BOARDS[matchBoardIdx].pairs.slice();
+      matchRound = pool;
+      const lefts = pool.map(function(p, i) { return { id: i, text: p[0] }; }).sort(function() { return Math.random() - 0.5; });
+      const rights = pool.map(function(p, i) { return { id: i, text: p[1] }; }).sort(function() { return Math.random() - 0.5; });
+
+      const best = state.matchBest[matchBoardIdx];
+      document.getElementById("matchBest").textContent = best ? ("🏆 Best: " + best + "s") : "🏆 Best: --";
+      document.getElementById("matchTimer").textContent = "⏱️ 0.0s";
+
+      document.getElementById("matchGrid").innerHTML =
+        "<div class=\"match-col\">" + lefts.map(function(l) { return "<button class=\"match-tile\" data-side=\"L\" data-pid=\"" + l.id + "\">" + l.text + "</button>"; }).join("") + "</div>" +
+        "<div class=\"match-col\">" + rights.map(function(r) { return "<button class=\"match-tile\" data-side=\"R\" data-pid=\"" + r.id + "\">" + r.text + "</button>"; }).join("") + "</div>";
+
+      matchStart = Date.now();
+      matchTimer = setInterval(function() {
+        document.getElementById("matchTimer").textContent = "⏱️ " + ((Date.now() - matchStart) / 1000).toFixed(1) + "s";
+      }, 100);
+    }
+
+    /* =========================================================
+       TAB 6: TRAP BUSTER + UNIFIED RESCUE QUEUE
+       ========================================================= */
+    let ttCat = "All", ttOrder = [], ttIdx = 0, ttAuto = false, ttLocked = false;
+    function initTTPills() {
+      document.getElementById("ttCatPills").innerHTML = TT_CATS.map(function(c) {
+        return "<button class=\"pill " + (c === ttCat ? "active" : "") + "\" data-action=\"tt-cat\" data-cat=\"" + c + "\">" + c + "</button>";
+      }).join("");
+    }
+    function buildTTOrder() {
+      ttOrder = TT_DATA.map(function(x, i) { return { x: x, i: i }; })
+        .filter(function(o) { return ttCat === "All" || o.x[0] === ttCat; })
+        .map(function(o) { return o.i; });
+      ttIdx = 0;
+    }
+    function renderTT() {
+      ttLocked = false;
+      const item = TT_DATA[ttOrder[ttIdx]];
+      document.getElementById("ttTag").textContent = item[0];
+      document.getElementById("ttCounter").textContent = (ttIdx + 1) + " / " + ttOrder.length;
+      document.getElementById("ttStatement").textContent = item[1];
+      document.getElementById("btnReal").disabled = false;
+      document.getElementById("btnTrap").disabled = false;
+      const fb = document.getElementById("ttFb");
+      fb.className = "fb-box"; fb.textContent = "";
+      document.getElementById("ttNextBtn").style.display = "none";
+      const acc = state.ttTotal ? Math.round((state.ttRight / state.ttTotal) * 100) : 0;
+      document.getElementById("ttAccBadge").textContent = "Accuracy: " + acc + "%";
+      document.getElementById("ttMultBadge").textContent = getMult() + "× XP";
+    }
+
+    let resCur = null, resLocked = false;
+    function renderRescue() {
+      const arena = document.getElementById("rescueArena");
+      resLocked = false;
+      if (!state.rescue.length) {
+        arena.innerHTML = "<div class=\"card\" style=\"text-align:center;padding:34px 18px;\"><div style=\"font-size:2.2rem;\">🛟</div>" +
+          "<h3 style=\"margin:8px 0 4px;\">Rescue Queue is Empty!</h3>" +
+          "<p style=\"font-size:0.84rem;color:var(--muted);margin:0;\">Every missed item from Sniper, Bridge, Sort, or Trap Buster is queued here automatically until cleared.</p></div>";
+        return;
+      }
+      resCur = state.rescue[0];
+      let html = "";
+      if (resCur.type === "sniper" && SNIPER_DATA[resCur.idx]) {
+        const it = SNIPER_DATA[resCur.idx];
+        const dist = [];
+        SNIPER_DATA.filter(function(x, i) { return i !== resCur.idx && x[0] === it[0]; }).sort(function() { return Math.random() - 0.5; }).forEach(function(x) {
+          if (x[2] !== it[2] && dist.indexOf(x[2]) === -1 && dist.length < 3) dist.push(x[2]);
+        });
+        const opts = [it[2]].concat(dist).sort(function() { return Math.random() - 0.5; });
+        html = "<div class=\"game-card\"><span class=\"badge b-rose\">RESCUE • " + it[0] + "</span><div class=\"game-prompt\">" + it[1] + "</div></div>" +
+          "<div class=\"chips-grid\">" + opts.map(function(o) { return "<button class=\"chip-opt\" data-action=\"res-sniper\" data-val=\"" + o.replace(/"/g, "&quot;") + "\">" + o + "</button>"; }).join("") + "</div>";
+      } else if (resCur.type === "bridge" && BRIDGE_DATA[resCur.idx]) {
+        const it = BRIDGE_DATA[resCur.idx];
+        const opts = [it[2]].concat(it[3]).sort(function() { return Math.random() - 0.5; });
+        html = "<div class=\"game-card\"><span class=\"badge b-rose\">RESCUE • OLD → NEW BRIDGE</span><div class=\"game-prompt\">Replaced <span style=\"color:var(--rose);\">" + it[1] + "</span> → ?</div></div>" +
+          "<div class=\"chips-grid\">" + opts.map(function(o) { return "<button class=\"chip-opt\" data-action=\"res-bridge\" data-val=\"" + o.replace(/"/g, "&quot;") + "\">" + o + "</button>"; }).join("") + "</div>";
+      } else if (resCur.type === "sort" && SORT_DECKS[resCur.deckIdx]) {
+        const deck = SORT_DECKS[resCur.deckIdx];
+        const it = deck.items[resCur.idx];
+        html = "<div class=\"sort-stage\"><span class=\"badge b-rose\">RESCUE • " + deck.name + "</span><div class=\"sort-item-text\">" + it[0] + "</div></div>" +
+          "<div class=\"bucket-grid\">" + deck.buckets.map(function(b, i) { return "<button class=\"bucket-btn bk-" + i + "\" data-action=\"res-sort\" data-bidx=\"" + i + "\">" + b + "</button>"; }).join("") + "</div>";
+      } else if (resCur.type === "tt" && TT_DATA[resCur.idx]) {
+        const it = TT_DATA[resCur.idx];
+        html = "<div class=\"game-card\"><span class=\"badge b-rose\">RESCUE • TRAP BUSTER</span><div class=\"game-prompt\">" + it[1] + "</div></div>" +
+          "<div class=\"tt-grid\"><button class=\"reflex-btn btn-real\" data-action=\"res-tt\" data-val=\"true\">✅ TRUE</button><button class=\"reflex-btn btn-trap\" data-action=\"res-tt\" data-val=\"false\">🚨 TRAP</button></div>";
+      } else {
+        state.rescue.shift(); saveState(); renderRescue(); return;
+      }
+      arena.innerHTML = "<div class=\"stat-strip\"><span class=\"badge b-rose\">Remaining in Rescue: " + state.rescue.length + "</span></div>" +
+        html + "<div class=\"fb-box\" id=\"resFb\"></div>" +
+        "<button class=\"btn btn-primary\" id=\"resNextBtn\" data-action=\"next-rescue\" style=\"display:none;width:100%;\">Next Rescue Item →</button>";
+    }
+
+    function finishRescue(ok, hook) {
+      resLocked = true;
+      const fb = document.getElementById("resFb");
+      if (ok) {
+        const g = awardXp(15);
+        removeRescue(resCur.uid);
+        fb.className = "fb-box show fb-ok";
+        fb.innerHTML = "<strong>✅ Rescued! (+" + g + " XP)</strong> 🧠 " + hook;
+        if (!state.rescue.length) burstConfetti();
+      } else {
+        breakStreak();
+        state.rescue.push(state.rescue.shift());
+        saveState();
+        fb.className = "fb-box show fb-no";
+        fb.innerHTML = "<strong>❌ Moved to back of queue.</strong> 🧠 " + hook;
+      }
+      document.getElementById("resNextBtn").style.display = "block";
+    }
+
+    /* =========================================================
+       UNIFIED EVENT DELEGATION
+       ========================================================= */
+    document.addEventListener("click", function(e) {
+      const tabBtn = e.target.closest("[data-tab]");
+      if (tabBtn) {
+        const id = tabBtn.getAttribute("data-tab");
+        if (id !== "sniper" && blitzActive) stopBlitz();
+        document.querySelectorAll(".panel").forEach(function(p) { p.classList.remove("active"); });
+        document.getElementById("panel-" + id).classList.add("active");
+        document.querySelectorAll("[data-tab]").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-tab") === id); });
+        if (id === "match" && !matchRound.length) startMatchRound();
+        if (id === "trap" && document.getElementById("sub-rescue").style.display === "block") renderRescue();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const mTile = e.target.closest(".match-tile");
+      if (mTile) {
+        const side = mTile.getAttribute("data-side");
+        const pid = mTile.getAttribute("data-pid");
+        if (side === "L") {
+          document.querySelectorAll(".match-tile[data-side=\"L\"]").forEach(function(t) { t.classList.remove("sel"); });
+          mTile.classList.add("sel");
+          matchSelL = { el: mTile, pid: pid };
+        } else if (side === "R" && matchSelL) {
+          if (matchSelL.pid === pid) {
+            matchSelL.el.classList.remove("sel"); matchSelL.el.classList.add("done");
+            mTile.classList.add("done"); matchSelL = null; matchDone++;
+            awardXp(15);
+            if (matchDone === matchRound.length) {
+              clearInterval(matchTimer);
+              const sec = parseFloat(((Date.now() - matchStart) / 1000).toFixed(1));
+              const prev = state.matchBest[matchBoardIdx];
+              if (!prev || sec < prev) {
+                state.matchBest[matchBoardIdx] = sec; saveState();
+                document.getElementById("matchBest").textContent = "🏆 Best: " + sec + "s";
+                showToast("🏆 New Record: " + sec + "s!");
+              } else { showToast("✅ Cleared in " + sec + "s!"); }
+              burstConfetti();
+            }
+          } else {
+            breakStreak();
+            mTile.classList.add("err", "anim-shake");
+            matchSelL.el.classList.add("err", "anim-shake");
+            const prevL = matchSelL.el; matchSelL = null;
+            setTimeout(function() {
+              mTile.classList.remove("err", "anim-shake");
+              prevL.classList.remove("sel", "err", "anim-shake");
+            }, 350);
+          }
+        }
+        return;
+      }
+
+      const actEl = e.target.closest("[data-action]");
+      if (!actEl) return;
+      const act = actEl.getAttribute("data-action");
+
+      if (act === "toggle-theme") {
+        state.light = !state.light; applyTheme(); saveState();
+      } else if (act === "reset-all") {
+        if (!actEl.classList.contains("armed")) {
+          actEl.classList.add("armed"); actEl.textContent = "Confirm?";
+          showToast("Tap Confirm within 3s to reset all progress");
+          setTimeout(function() { actEl.classList.remove("armed"); actEl.textContent = "Reset"; }, 3000);
+        } else {
+          state = Object.assign({}, DEFAULT_STATE, { light: state.light, stuckHooks: {}, stuckCoAct: {}, masteredSniper: {}, bridgeCleared: {}, matchBest: {}, rescue: [] });
+          saveState(); actEl.classList.remove("armed"); actEl.textContent = "Reset";
+          renderAsTab(); buildSniperOrder(); renderSniper(); renderBridge(); renderTT(); renderRescue(); showToast("Progress reset!");
+        }
+      } else if (act === "as-sub") {
+        asSub = actEl.getAttribute("data-sub"); renderAsTab();
+      } else if (act === "toggle-blur-indas") {
+        asBlur = !asBlur; actEl.classList.toggle("btn-amber-on", asBlur);
+        actEl.textContent = asBlur ? "👁️ Unblur Ind AS" : "🙈 Blur Ind AS";
+        renderAsTab();
+      } else if (act === "toggle-as-traps") {
+        asTrapsOnly = !asTrapsOnly; actEl.classList.toggle("btn-danger", asTrapsOnly);
+        renderAsTab();
+      } else if (act === "toggle-still-hooks") {
+        asStillOnly = !asStillOnly; actEl.classList.toggle("btn-primary", asStillOnly);
+        renderAsTab();
+      } else if (act === "toggle-blur-coact") {
+        coActBlur = !coActBlur; actEl.classList.toggle("btn-amber-on", coActBlur);
+        actEl.textContent = coActBlur ? "👁️ Unblur Hooks/Subjects" : "🙈 Blur Hooks/Subjects";
+        renderAsTab();
+      } else if (act === "toggle-still-coact") {
+        coActStillOnly = !coActStillOnly; actEl.classList.toggle("btn-primary", coActStillOnly);
+        renderAsTab();
+      } else if (act === "rev-cell" || act === "rev-hook") {
+        if ((act === "rev-cell" && asBlur) || (act === "rev-hook" && coActBlur)) actEl.classList.toggle("rev");
+      } else if (act === "tog-hook") {
+        const id = actEl.getAttribute("data-id");
+        state.stuckHooks[id] = !state.stuckHooks[id];
+        if (state.stuckHooks[id]) awardXp(5); else saveState();
+        renderAsTab();
+      } else if (act === "tog-coact") {
+        const id = actEl.getAttribute("data-id");
+        state.stuckCoAct[id] = !state.stuckCoAct[id];
+        if (state.stuckCoAct[id]) awardXp(5); else saveState();
+        renderAsTab();
+      } else if (act === "sniper-cat") {
+        if (blitzActive) stopBlitz();
+        sniperCat = actEl.getAttribute("data-cat");
+        initSniperPills(); buildSniperOrder(); renderSniper();
+      } else if (act === "toggle-unmastered") {
+        sniperUnmastered = !sniperUnmastered;
+        document.getElementById("unmasteredBtn").classList.toggle("btn-primary", sniperUnmastered);
+        buildSniperOrder(); renderSniper();
+      } else if (act === "toggle-dir") {
+        sniperDir = sniperDir === "P2A" ? "A2P" : "P2A";
+        actEl.textContent = sniperDir === "P2A" ? "🔄 Prompt→Ans" : "🔄 Reverse";
+        renderSniper();
+      } else if (act === "toggle-blitz") {
+        if (blitzActive) { stopBlitz(); renderSniper(); }
+        else {
+          blitzActive = true; blitzSec = 60; blitzScore = 0;
+          sniperCat = "All"; sniperUnmastered = false;
+          document.getElementById("unmasteredBtn").classList.remove("btn-primary");
+          initSniperPills(); buildSniperOrder();
+          const tb = document.getElementById("blitzTimerBadge");
+          tb.style.display = "inline-flex"; tb.textContent = "⏱️ 60s";
+          actEl.textContent = "⏹️ Stop Blitz";
+          renderSniper();
+          blitzTimer = setInterval(function() {
+            blitzSec--; tb.textContent = "⏱️ " + blitzSec + "s";
+            if (blitzSec <= 0) {
+              stopBlitz();
+              if (blitzScore > state.blitzBest) { state.blitzBest = blitzScore; saveState(); }
+              document.getElementById("sniperArena").innerHTML =
+                "<div class=\"card\" style=\"text-align:center;padding:28px;\"><div style=\"font-size:2.2rem;\">⚡</div>" +
+                "<h2 style=\"margin:6px 0;\">60s Blitz Complete!</h2>" +
+                "<p style=\"font-weight:800;color:var(--teal);\">Score: " + blitzScore + " • Best: " + state.blitzBest + "</p>" +
+                "<button class=\"btn btn-primary\" data-action=\"next-sniper\">Keep Sniping</button></div>";
+              if (blitzScore >= 8) burstConfetti();
+            }
+          }, 1000);
+        }
+      } else if (act === "pick-sniper") {
+        if (sniperLocked) return;
+        sniperLocked = true;
+        const val = actEl.getAttribute("data-val");
+        const realIdx = sniperOrder[sniperPos];
+        const item = SNIPER_DATA[realIdx];
+        const correctVal = sniperDir === "P2A" ? item[2] : item[1];
+        const ok = val === correctVal;
+
+        document.querySelectorAll("#sniperArena .chip-opt").forEach(function(btn) {
+          btn.disabled = true;
+          if (btn.getAttribute("data-val") === correctVal) btn.classList.add("ok");
+          else if (btn === actEl && !ok) btn.classList.add("no");
+        });
+        const fb = document.getElementById("sniperFb");
+        if (ok) {
+          if (blitzActive) blitzScore++;
+          state.masteredSniper[realIdx] = true;
+          const g = awardXp(10);
+          removeRescue("sniper-" + realIdx);
+          fb.className = "fb-box show fb-ok";
+          fb.innerHTML = "<strong>✅ Direct Hit! (+" + g + " XP)</strong> 🧠 " + item[3];
+        } else {
+          breakStreak();
+          addRescue({ uid: "sniper-" + realIdx, type: "sniper", idx: realIdx });
+          fb.className = "fb-box show fb-no";
+          fb.innerHTML = "<strong>❌ Answer: " + correctVal + "</strong> 🧠 " + item[3];
+          document.getElementById("sniperCard").classList.add("anim-shake");
+        }
+        if (blitzActive) {
+          setTimeout(function() { if (blitzActive) { sniperPos = (sniperPos + 1) % sniperOrder.length; renderSniper(); } }, ok ? 420 : 850);
+        } else {
+          document.getElementById("sniperNextBtn").style.display = "block";
+        }
+      } else if (act === "next-sniper") {
+        sniperPos = (sniperPos + 1) % sniperOrder.length; renderSniper();
+      } else if (act === "bridge-cat") {
+        bridgeCat = actEl.getAttribute("data-cat");
+        initBridgePills(); buildBridgeOrder(); renderBridge();
+      } else if (act === "toggle-bridge-mode") {
+        bridgeMode = bridgeMode === "quiz" ? "flip" : "quiz";
+        actEl.textContent = bridgeMode === "quiz" ? "🃏 Flip Study" : "🎯 Quiz Mode";
+        renderBridge();
+      } else if (act === "flip-bridge-card") {
+        actEl.classList.toggle("flipped");
+      } else if (act === "pick-bridge") {
+        if (bridgeLocked) return;
+        bridgeLocked = true;
+        const val = actEl.getAttribute("data-val");
+        const realIdx = bridgeOrder[bridgePos];
+        const item = BRIDGE_DATA[realIdx];
+        const ok = val === item[2];
+
+        document.querySelectorAll("#bridgeArena .chip-opt").forEach(function(btn) {
+          btn.disabled = true;
+          if (btn.getAttribute("data-val") === item[2]) btn.classList.add("ok");
+          else if (btn === actEl && !ok) btn.classList.add("no");
+        });
+        const fb = document.getElementById("bridgeFb");
+        if (ok) {
+          state.bridgeCleared[realIdx] = true;
+          const g = awardXp(10);
+          removeRescue("bridge-" + realIdx);
+          fb.className = "fb-box show fb-ok";
+          fb.innerHTML = "<strong>✅ Upgraded! (+" + g + " XP)</strong> 🧠 " + item[4];
+        } else {
+          breakStreak();
+          addRescue({ uid: "bridge-" + realIdx, type: "bridge", idx: realIdx });
+          fb.className = "fb-box show fb-no";
+          fb.innerHTML = "<strong>❌ Replaced by: " + item[2] + "</strong> 🧠 " + item[4];
+          document.getElementById("bridgeCard").classList.add("anim-shake");
+        }
+        document.getElementById("bridgeNextBtn").style.display = "block";
+      } else if (act === "next-bridge") {
+        bridgePos = (bridgePos + 1) % bridgeOrder.length; renderBridge();
+      } else if (act === "prev-bridge") {
+        bridgePos = (bridgePos - 1 + bridgeOrder.length) % bridgeOrder.length; renderBridge();
+      } else if (act === "shuffle-bridge") {
+        bridgeOrder.sort(function() { return Math.random() - 0.5; }); bridgePos = 0; renderBridge(); showToast("🔀 Shuffled!");
+      } else if (act === "sort-deck") {
+        sortDeckIdx = parseInt(actEl.getAttribute("data-idx"), 10);
+        initSortPills(); startSortDeck();
+      } else if (act === "replay-sort") {
+        startSortDeck();
+      } else if (act === "pick-bucket") {
+        if (sortLocked) return;
+        sortLocked = true;
+        const chosen = parseInt(actEl.getAttribute("data-bidx"), 10);
+        const deck = SORT_DECKS[sortDeckIdx];
+        const realIdx = sortOrder[sortPos];
+        const item = deck.items[realIdx];
+        const ok = chosen === item[1];
+        const fb = document.getElementById("sortFb");
+        if (ok) {
+          sortScore++; awardXp(10);
+          removeRescue("sort-" + sortDeckIdx + "-" + realIdx);
+          fb.className = "fb-box show fb-ok";
+          fb.textContent = "✅ Correct! → " + deck.buckets[item[1]];
+        } else {
+          breakStreak();
+          addRescue({ uid: "sort-" + sortDeckIdx + "-" + realIdx, type: "sort", deckIdx: sortDeckIdx, idx: realIdx });
+          fb.className = "fb-box show fb-no";
+          fb.textContent = "❌ Added to Rescue! Belongs in \"" + deck.buckets[item[1]] + "\"";
+          showToast("Belongs in: " + deck.buckets[item[1]]);
+          document.getElementById("sortCard").classList.add("anim-shake");
+        }
+        setTimeout(function() { sortPos++; sortLocked = false; renderSort(); }, ok ? 580 : 1200);
+      } else if (act === "match-board") {
+        matchBoardIdx = parseInt(actEl.getAttribute("data-idx"), 10);
+        initMatchPills(); startMatchRound();
+      } else if (act === "new-match") {
+        startMatchRound();
+      } else if (act === "set-sub-trap") {
+        const sub = actEl.getAttribute("data-sub");
+        document.getElementById("sub-tt").style.display = sub === "tt" ? "block" : "none";
+        document.getElementById("sub-rescue").style.display = sub === "rescue" ? "block" : "none";
+        document.getElementById("subTTBtn").classList.toggle("active", sub === "tt");
+        document.getElementById("subResBtn").classList.toggle("active", sub === "rescue");
+        if (sub === "rescue") renderRescue();
+      } else if (act === "tt-cat") {
+        ttCat = actEl.getAttribute("data-cat");
+        initTTPills(); buildTTOrder(); renderTT();
+      } else if (act === "ans-tt") {
+        if (ttLocked) return;
+        ttLocked = true;
+        const chosen = actEl.getAttribute("data-val") === "true";
+        const realIdx = ttOrder[ttIdx];
+        const item = TT_DATA[realIdx];
+        const ok = chosen === item[2];
+        state.ttTotal++;
+        let g = 0;
+        if (ok) { state.ttRight++; g = awardXp(10); removeRescue("tt-" + realIdx); }
+        else { breakStreak(); addRescue({ uid: "tt-" + realIdx, type: "tt", idx: realIdx }); }
+        saveState();
+        document.getElementById("btnReal").disabled = true;
+        document.getElementById("btnTrap").disabled = true;
+        const card = document.getElementById("ttCard");
+        card.classList.remove("anim-pop", "anim-shake"); void card.offsetWidth;
+        card.classList.add(ok ? "anim-pop" : "anim-shake");
+        const fb = document.getElementById("ttFb");
+        fb.className = "fb-box show " + (ok ? "fb-ok" : "fb-no");
+        fb.innerHTML = "<strong>" + (ok ? ("✅ Spot on! (+" + g + " XP)") : "❌ Added to Rescue Queue!") + "</strong> " + item[3];
+        document.getElementById("ttAccBadge").textContent = "Accuracy: " + Math.round((state.ttRight / state.ttTotal) * 100) + "%";
+        document.getElementById("ttMultBadge").textContent = getMult() + "× XP";
+        if (ttAuto) { setTimeout(function() { ttIdx = (ttIdx + 1) % ttOrder.length; renderTT(); }, 1450); }
+        else { document.getElementById("ttNextBtn").style.display = "block"; }
+      } else if (act === "next-tt") {
+        ttIdx = (ttIdx + 1) % ttOrder.length; renderTT();
+      } else if (act === "toggle-tt-auto") {
+        ttAuto = !ttAuto; actEl.textContent = ttAuto ? "⚡ Auto-Next: ON" : "⚡ Auto-Next: OFF";
+      } else if (act === "shuffle-tt") {
+        ttOrder.sort(function() { return Math.random() - 0.5; }); ttIdx = 0; renderTT(); showToast("🔀 Shuffled!");
+      } else if (act === "res-sniper") {
+        if (resLocked) return;
+        const it = SNIPER_DATA[resCur.idx];
+        finishRescue(actEl.getAttribute("data-val") === it[2], it[2] + " — " + it[3]);
+      } else if (act === "res-bridge") {
+        if (resLocked) return;
+        const it = BRIDGE_DATA[resCur.idx];
+        finishRescue(actEl.getAttribute("data-val") === it[2], it[1] + " → " + it[2] + ". " + it[4]);
+      } else if (act === "res-sort") {
+        if (resLocked) return;
+        const deck = SORT_DECKS[resCur.deckIdx];
+        const it = deck.items[resCur.idx];
+        finishRescue(parseInt(actEl.getAttribute("data-bidx"), 10) === it[1], it[0] + " → " + deck.buckets[it[1]]);
+      } else if (act === "res-tt") {
+        if (resLocked) return;
+        const it = TT_DATA[resCur.idx];
+        finishRescue((actEl.getAttribute("data-val") === "true") === it[2], it[3]);
+      } else if (act === "next-rescue") {
+        renderRescue();
+      }
+    });
+
+    document.getElementById("asSearch").addEventListener("input", renderAsTab);
+
+    window.addEventListener("DOMContentLoaded", function() {
+      try {
+        loadState();
+        updateCountdown();
+        const totalSortCards = SORT_DECKS.reduce(function(a, d) { return a + d.items.length; }, 0);
+        const totalMatchPairs = MATCH_BOARDS.reduce(function(a, b) { return a + b.pairs.length; }, 0);
+        document.getElementById("dataHealthPill").textContent =
+          "✅ Loaded: " + SNIPER_DATA.length + " Sniper • " + AS_TABLE.length + " AS↔Ind AS • " +
+          COACT_HOOKS.length + " Co. Act Hooks • " + BRIDGE_DATA.length + " Bridge • " +
+          SORT_DECKS.length + " Sort (" + totalSortCards + " cards) • " +
+          MATCH_BOARDS.length + " Match (" + totalMatchPairs + " pairs) • " + TT_DATA.length + " Traps";
+
+        renderAsTab();
+        initSniperPills(); buildSniperOrder(); renderSniper();
+        initBridgePills(); buildBridgeOrder(); renderBridge();
+        initSortPills(); startSortDeck();
+        initMatchPills();
+        initTTPills(); buildTTOrder(); renderTT();
+      } catch (err) {
+        document.getElementById("dataHealthPill").textContent = "⚠️ Init error: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

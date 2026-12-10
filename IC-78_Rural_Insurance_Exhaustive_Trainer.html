@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IC-78 Rural Insurance Exhaustive Trainer (Ch. 12 &amp; 13)</title>
+<style>
+  /* Calm earthy study palette & responsive design tokens */
+  :root {
+    --bg: #EFF3EE;
+    --ink: #17231C;
+    --mut: #55635A;
+    --card: #FFFFFF;
+    --acc: #2E6B4E;
+    --acc2: #1F4E38;
+    --rust: #B2532E;
+    --rust-bg: #F8E5DD;
+    --ok-bg: #DCF0E4;
+    --amber: #8F5B12;
+    --amber-bg: #FDF3DF;
+    --line: #D4DDD5;
+    --chip: #E4ECE5;
+    --shadow: 0 2px 8px rgba(23, 35, 28, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15.5px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+
+  main {
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 18px 16px 64px;
+  }
+
+  h1 {
+    font: 700 25px/1.22 Georgia, "Times New Roman", serif;
+    margin: 4px 0 4px;
+    color: var(--ink);
+  }
+
+  h2 {
+    font: 700 20px/1.25 Georgia, "Times New Roman", serif;
+    margin: 10px 0 6px;
+    color: var(--ink);
+  }
+
+  .sub {
+    color: var(--mut);
+    margin: 0 0 14px;
+    font-size: 14px;
+  }
+
+  /* Dashboard stats & progress bar */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .stat strong {
+    font: 700 20px Georgia, serif;
+    display: block;
+    color: var(--acc2);
+  }
+
+  .stat.weak-stat strong {
+    color: var(--rust);
+  }
+
+  .stat span {
+    font-size: 12px;
+    color: var(--mut);
+  }
+
+  .bar {
+    height: 9px;
+    background: var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 8px 0 16px;
+  }
+
+  .bar i {
+    display: block;
+    height: 100%;
+    background: var(--acc);
+    border-radius: 6px;
+    transition: width 0.35s ease;
+  }
+
+  /* Filter pills & session length segmented control */
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mut);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .pillbar {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: 6px 0 14px;
+  }
+
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 8px 13px;
+    font: 600 13px inherit;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .pill:hover {
+    border-color: var(--acc);
+  }
+
+  .pill.on {
+    background: var(--acc);
+    color: #FFFFFF;
+    border-color: var(--acc);
+  }
+
+  .seg-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 4px 0 16px;
+  }
+
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--mut);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font: 600 13px inherit;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .seg button.on {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* Mode tiles grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tile {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .tile b {
+    display: block;
+    font: 700 16px/1.25 Georgia, serif;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .tile small {
+    color: var(--mut);
+    display: block;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .tile .cnt {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--acc2);
+    background: var(--chip);
+    padding: 3px 9px;
+    border-radius: 12px;
+  }
+
+  .tile.weak-tile .cnt {
+    background: var(--rust-bg);
+    color: var(--rust);
+  }
+
+  .tile:hover, .tile:focus-visible {
+    border-color: var(--acc);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(46, 107, 78, 0.16);
+  }
+
+  .tile:active {
+    transform: scale(0.99);
+  }
+
+  /* Question & feedback cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 10px 0;
+    border-left: 5px solid var(--acc);
+    box-shadow: var(--shadow);
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--mut);
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: var(--chip);
+    color: var(--acc2);
+  }
+
+  .badge.rust {
+    background: var(--rust-bg);
+    color: var(--rust);
+  }
+
+  .badge.amber {
+    background: var(--amber-bg);
+    color: var(--amber);
+  }
+
+  .prompt {
+    font: 600 17.5px/1.42 Georgia, serif;
+    margin: 6px 0 0;
+    color: var(--ink);
+  }
+
+  .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 15px;
+    margin: 8px 0;
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+    line-height: 1.45;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .opt:hover:not([disabled]) {
+    border-color: var(--acc);
+    background: #FAFCFA;
+  }
+
+  .opt:disabled {
+    cursor: default;
+  }
+
+  .opt.ok {
+    background: var(--ok-bg);
+    border-color: var(--acc);
+    font-weight: 600;
+  }
+
+  .opt.no {
+    background: var(--rust-bg);
+    border-color: var(--rust);
+  }
+
+  .fb {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+    font-size: 14.5px;
+    box-shadow: var(--shadow);
+  }
+
+  .trick {
+    background: var(--amber-bg);
+    border-left: 4px solid var(--amber);
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 14px;
+    color: #5A3808;
+  }
+
+  .rate-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .rbtn {
+    border: 1.5px solid var(--line);
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 11px 6px;
+    font: 700 13px inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .rbtn.r0 { border-color: var(--rust); color: var(--rust); }
+  .rbtn.r0:hover { background: var(--rust-bg); }
+  .rbtn.r1 { border-color: var(--amber); color: var(--amber); }
+  .rbtn.r1:hover { background: var(--amber-bg); }
+  .rbtn.r2 { border-color: var(--acc); color: var(--acc2); }
+  .rbtn.r2:hover { background: var(--ok-bg); }
+  .rbtn.r3 { border-color: var(--ink); color: var(--ink); }
+  .rbtn.r3:hover { background: var(--chip); }
+
+  /* Primary & secondary buttons */
+  .btn {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font: 600 14.5px inherit;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.15s;
+  }
+
+  .btn:hover {
+    background: var(--acc2);
+  }
+
+  .btn.danger {
+    background: var(--rust);
+  }
+
+  .btn.danger:hover {
+    background: #8E3F21;
+  }
+
+  .ghost {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font: 600 13.5px inherit;
+    margin: 4px 6px 0 0;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .ghost:hover {
+    border-color: var(--acc);
+    background: #FAFCFA;
+  }
+
+  .src {
+    color: var(--mut);
+    font-size: 13px;
+  }
+
+  /* Search & tables */
+  .search {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    margin: 8px 0 10px;
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+
+  .search:focus {
+    outline: none;
+    border-color: var(--acc);
+    box-shadow: 0 0 0 3px rgba(46, 107, 78, 0.15);
+  }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--card);
+  }
+
+  th {
+    background: #E4EDE5;
+    color: var(--acc2);
+    font-weight: 700;
+  }
+
+  td, th {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .blank {
+    background: var(--chip);
+    color: var(--acc2);
+    border: 1px dashed var(--acc);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font: 600 13px inherit;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition: background 0.15s;
+  }
+
+  .blank.shown {
+    background: var(--ok-bg);
+    border-style: solid;
+    color: var(--ink);
+  }
+
+  details {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+
+  details summary {
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  details ul {
+    padding-left: 20px;
+    margin: 8px 0 2px;
+  }
+
+  details li {
+    margin: 6px 0;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  /* Custom modal overlay (replaces native alert() and confirm()) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(23, 35, 28, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 12px 32px rgba(23, 35, 28, 0.22);
+  }
+
+  .modal-box h3 {
+    margin: 0 0 8px;
+    font: 700 18px Georgia, serif;
+    color: var(--ink);
+  }
+
+  .modal-box p {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: var(--mut);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .modal-actions .btn,
+  .modal-actions .ghost {
+    margin: 0;
+  }
+
+  @media (max-width: 540px) {
+    main { padding: 14px 12px 48px; }
+    .grid, .match-grid { grid-template-columns: 1fr; }
+    .rate-row { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<!-- Main application mount point -->
+<main id="app" aria-live="polite"></main>
+
+<!-- Custom accessible modal dialog (no native alert/confirm) -->
+<div id="modal-overlay" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <h3 id="modal-title">Notice</h3>
+    <p id="modal-msg"></p>
+    <div id="modal-actions" class="modal-actions"></div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// VERIFIED TEXTBOOK DATA (IC-78 Miscellaneous Insurance, 2024 Ed., Ch. 12 & 13)
+// Exact 223 facts embedded verbatim: [id, type, group, topic, policy, prompt, answer, num_val, page, trick]
+// =========================================================================
+const FACTS_RAW = [
+["R001","scheme","reg_act","reg","IRDAI Rural Regulations","Regulations specifying current rural insurance obligations","The Obligations of Insurers to Rural and Social Sectors Regulations, 2015",null,"p.268","2015 Regulations govern rural & social sector quotas."],
+["R002","scheme","reg_act","reg","IRDAI Rural Regulations","Insurance Act sections mandating rural & social sector policies","Sections 32 B and 32 C",null,"p.268","32B & 32C = Rural & Social mandate."],
+["R003","num","rural_pop","reg","Rural Sector Definition","Rural area: population must be less than","5,000",5000,"p.268","Census rural trio: <5,000 pop, <=400 density, >25% male agri."],
+["R004","num","rural_den","reg","Rural Sector Definition","Rural area: population density must not exceed (per sq km)","400",400,"p.268",""],
+["R005","num","rural_agri","reg","Rural Sector Definition","Rural area: male working population engaged in agricultural pursuits must exceed","25%",25,"p.268",""],
+["R006","num","rpct","reg","General Insurer Rural Quota","General insurer rural obligation (% of Gross Direct Premium): 1st financial year","2%",2,"p.268","Steps: 2, 3, 5, 6, 7 (the 5% holds for Years 3 to 7)."],
+["R007","num","rpct","reg","General Insurer Rural Quota","General insurer rural obligation (% of Gross Direct Premium): 2nd financial year","3%",3,"p.268",""],
+["R008","num","rpct","reg","General Insurer Rural Quota","General insurer rural obligation (% of Gross Direct Premium): 3rd to 7th financial years","5%",5,"p.268",""],
+["R009","num","rpct","reg","General Insurer Rural Quota","General insurer rural obligation (% of Gross Direct Premium): 8th financial year","6%",6,"p.268",""],
+["R010","num","rpct","reg","General Insurer Rural Quota","General insurer rural obligation (% of Gross Direct Premium): 9th financial year and thereafter","7%",7,"p.268",""],
+["R011","num","rpct","reg","Standalone Health Insurer Quota","Standalone health insurers' rural obligation as a share of General Insurers' obligation","50%",50,"p.268","Standalone Health = half (50%) of General Insurer quota."],
+["R012","scheme","reg_cat","reg","Rural Insurance Categories","Examples of 'Sub-animals' listed under rural insurance policies","Silkworm and honey bee",null,"p.269","Sub-animals = Silkworm + Honey bee."],
+["R013","num","pct_misc","reg","Role of Government","Estimated share of small and marginal farmers in total rural households","About 52%",52,"p.270","Just over half (52%) of rural households are small/marginal farmers."],
+["R014","scheme","govt","reg","IRDP","Integrated Rural Development Program (IRDP): launch, implementation & duration","Launched in 1978, implemented in 1980, continued till 1999",null,"p.270","IRDP: 1978 launch -> 1980 start -> 1999 replaced by SGSY."],
+["R015","scheme","govt","reg","Poverty Programmes","Sequence of renamed rural poverty programmes replacing IRDP (1999 onwards)","SGSY (1999) -> NRLM -> DAY-NRLM (Deendayal Antyodaya Yojana - National Rural Livelihoods Mission)",null,"p.270","Chain: IRDP -> SGSY -> NRLM -> DAY-NRLM (MoRD flagship)."],
+["R016","scheme","govt","reg","DAY-NRLM","Ministry administering DAY-NRLM as its flagship poverty-reduction programme","Ministry of Rural Development (MoRD)",null,"p.270",""],
+["R017","scheme","govt","reg","GIC Market Agreements","Six livestock/aqua classes previously governed by GIC Market Agreements","Cattle, poultry, sheep & goats, work horses etc., camels, and shrimp & prawns",null,"p.271",""],
+["R018","claim","claim_doc","reg","GIC Market Agreements","Core claim documents required under rural Market Agreements","Complete claim form, death certificate from a veterinarian, and post-mortem report if required by company",null,"p.271",""],
+["R019","scheme","hist","cattle","Cattle Insurance","Year GIC introduced the Cattle Market Agreement and its revision date","1-04-1976 (revised from 1-10-1997)",null,"p.272","Both Cattle (1976) and Poultry (1984) MAs were revised on 1-10-1997."],
+["R020","scheme","hist","cattle","Cattle Insurance","Year special IRDP schemes (Milch Cattle 1977, Calves/Heifers/Bullocks 1980) merged into one integrated scheme","1984 (private insurers entered from 2007 onwards)",null,"p.272",""],
+["R021","scheme","def","cattle","Cattle Insurance","What the word 'Scheme' refers to in rural animal insurance rating","Animals, birds etc. financed and subsidised through the erstwhile IRDP Programme",null,"p.272",""],
+["R022","age","age","cattle","Milch cows","Insurable age limit: Milch cows","2 years to 10 years",null,"p.272","Cows 2-10; Buffaloes & Bullocks 3-12; Stud Bulls 3-8."],
+["R023","age","age","cattle","Milch buffaloes","Insurable age limit: Milch buffaloes","3 years to 12 years",null,"p.272",""],
+["R024","age","age","cattle","Stud bulls (cow/buffalo species)","Insurable age limit: Stud bulls (cow/buffalo species)","3 years to 8 years",null,"p.273","Stud bulls have the shortest cattle age window: 3 to 8."],
+["R025","age","age","cattle","Bullocks (castrated bulls & male buffaloes)","Insurable age limit: Bullocks (castrated bulls & castrated male buffaloes)","3 years to 12 years",null,"p.273",""],
+["R026","claim","val","cattle","Cattle Insurance","Basis of indemnity for Non-Scheme cattle vs. Scheme cattle","Non-Scheme: Sum Insured or market value whichever is less; Scheme: Agreed value policy settled at 100% of Sum Insured",null,"p.273","Scheme = Agreed Value 100% SI; Non-Scheme = lower of SI or MV."],
+["R027","num","cprem","cattle","Cattle Insurance","Scheme cattle (indigenous/cross-bred): Death premium rate (Net)","2.25% (Net)",2.25,"p.273","Cattle Death rates: 2.25% Scheme / 4% Non-Scheme / 6% Exotic."],
+["R028","num","cprem","cattle","Cattle Insurance","Scheme cattle (indigenous/cross-bred): PTD extra premium rate (Net)","0.85% (Net)",0.85,"p.273",""],
+["R029","num","cprem","cattle","Cattle Insurance","Non-Scheme cattle (indigenous/cross-bred): Death premium rate (Gross)","4.00% (gross)",4.0,"p.273",""],
+["R030","num","cprem","cattle","Cattle Insurance","Non-Scheme cattle (indigenous/cross-bred): PTD extra premium rate (Gross)","1.00% (gross)",1.0,"p.273",""],
+["R031","num","cprem","cattle","Cattle Insurance","Exotic cattle: Death premium rate and PTD extra rate","4.00% plus 2.00% extra (= 6.00%) for Death; 1.00% for PTD",6.0,"p.273","Exotic cattle = Non-Scheme 4% + 2% extra = 6%."],
+["R032","num","malus","cattle","Cattle Insurance","Cattle Malus loading when claim ratio is 100% to 110%","20%",20,"p.273","Malus ladder: 20%, 33%, 60%, 100%, then >200% -> 90% target."],
+["R033","num","malus","cattle","Cattle Insurance","Cattle Malus loading when claim ratio is 111% to 130%","33%",33,"p.273",""],
+["R034","num","malus","cattle","Cattle Insurance","Cattle Malus loading when claim ratio is 131% to 160%","60%",60,"p.273",""],
+["R035","num","malus","cattle","Cattle Insurance","Cattle Malus loading when claim ratio is 161% to 200%","100%",100,"p.273",""],
+["R036","num","malus","cattle","Cattle Insurance","Cattle Malus rule when claim ratio is Above 200%","Premium rate adjusted so Claim Ratio appears as 90% for the revised rate",90,"p.273","Above 200% claim ratio -> recalibrate rate to show 90% ratio."],
+["R037","cond","disc","cattle","Cattle Insurance","Cattle discounts available for Non-Scheme vs. Scheme animals","Non-Scheme: Group discount (slabs 5-10, 11-15 etc.) & long-term discount (3, 4, 5+ yrs); Scheme: reduced rates for long-term policies (no group discount)",null,"p.273",""],
+["R038","peril","peril","cattle","Cattle Insurance","Four main death causes covered under standard Cattle Insurance","Accident (incl. fire, lightning, flood, inundation, storm, hurricane, earthquake, cyclone, tornado, tempest & famine), diseases contracted/occurring during policy, surgical operations, and riot & strike",null,"p.274",""],
+["R039","peril","ptd_def","cattle","Cattle Insurance","Meaning of Permanent Total Disability (PTD) for Milch Cattle, Stud Bulls, and Bullocks/Calves/Heifers","Milch cattle: incapacity to conceive or yield milk; Stud bulls: incapacity for breeding; Bullocks/calves/heifers/castrated male buffaloes: incapacity for stated use in proposal",null,"p.274",""],
+["R040","num","km","cattle","Cattle Insurance","Non-Scheme cattle: maximum transit distance covered without extra premium (and transfer within currency)","80 km",80,"p.274","80 km free transit rule applies to Cattle, Sheep/Goat, and Pigs."],
+["R041","num","cprem","cattle","Cattle Insurance","Cattle transit beyond 80 km: additional premium & permitted mode","1% extra; transit must be by road or rail ONLY (not by foot)",1.0,"p.274","Beyond 80 km = +1%, road or rail ONLY, never on foot!"],
+["R042","cond","transit","cattle","Cattle Insurance","Transit premium for Scheme cattle from place of purchase to place of stabling","No extra premium is charged",null,"p.274",""],
+["R043","excl","excl","cattle","Cattle Insurance","Exclusion: wilful neglect / improper use of cattle","Malicious or wilful injury/neglect, overloading, unskilful treatment, or unconsented change of use",null,"p.274",""],
+["R044","excl","excl","cattle","Cattle Insurance","Exclusion: pre-existing cattle accidents or diseases","Accidents occurring and/or diseases contracted prior to commencement of risk",null,"p.274",""],
+["R045","excl","excl","cattle","Cattle Insurance","Exclusion: intentional slaughter of cattle (with two exceptions)","Intentional slaughter EXCEPT humane destruction on qualified vet certificate to end incurable suffering OR order of lawfully constituted authority",null,"p.274","Starts p.274, finishes p.275."],
+["R046","excl","excl","cattle","Cattle Insurance","Exclusion: theft and sale of cattle","Theft and clandestine sale of the insured animal",null,"p.275",""],
+["R047","excl","excl","cattle","Cattle Insurance","Unique geographic disease exclusion in Cattle Insurance","Pleuropneumonia in respect of cattle in Lakimpur and Sitasagar district of Assam",null,"p.275","Assam exclusion: Pleuropneumonia in Lakimpur & Sitasagar."],
+["R048","excl","excl","cattle","Cattle Insurance","Excluded modes of transport for cattle","Transport by air and sea",null,"p.275",""],
+["R049","num","days","cattle","Cattle Insurance","Waiting period: company usually not liable if cattle dies from disease occurring within","15 days from commencement of risk",15,"p.275","Disease waiting: Cattle = 15 days; Silkworm = 5 days."],
+["R050","cond","cond","cattle","Cattle Insurance","Ear tag surrender condition for cattle claims","Claim not entertained unless ear tags are surrendered ('No Tag - No Claim'); lost tag must be notified and animal retagged",null,"p.275","Special condition g(ii) on p.275; also detailed on p.277."],
+["R051","cond","cond","cattle","Cattle Insurance","Health condition of every insured cattle at inception or renewal","Every insured animal must be in sound health and free from injury at time of insurance or renewal",null,"p.275",""],
+["R052","cond","cond","cattle","Cattle Insurance","Cancellation & arbitration rules under Cattle Insurance","Insurer cancels on pro-rata refund; Insured cancels on short-period scale (if no claim); Arbitration applies ONLY to quantum of loss (award precedent to suit)",null,"p.276",""],
+["R053","claim","claim_proc","cattle","Cattle Insurance","Exception to 'No Tag - No Claim' in Non-Scheme cattle claims","In genuine hardship cases, higher Competent Authority may consider claim if identity of animal is established",null,"p.277",""],
+["R054","num","days","cattle","Cattle Insurance","Scheme cattle: intimation of death to Company or Financing Bank within","7 days",7,"p.277","Scheme cattle: 7 days to intimate, 30 days to submit docs."],
+["R055","num","days","cattle","Cattle Insurance","Scheme cattle: claim documents must be furnished within","30 days",30,"p.277",""],
+["R056","claim","claim_doc","cattle","Cattle Insurance","Alternative to Veterinary Surgeon death certificate for Scheme cattle","Joint certificate by any TWO of 8 specified officials declaring they saw the carcass and intact ear tag with tag number (Sarpanch, Co-op Credit Officer, Milk Collection Centre official, Non-financing Bank Officer, DRDA nominee, Panchayat Secy & VP, Village Revenue Officer/Accountant, Primary School Headmaster)",null,"p.277","Scheme death cert: Vet Surgeon OR any 2 of 8 local officials."],
+["R057","num","days","cattle","Cattle Insurance","Waiting period before considering admissibility of a Cattle PTD claim","After 2 months of obtaining Vet Doctor / Company Doctor's report (Company Vet must re-examine & confirm PTD)",60,"p.277","Cattle PTD: wait 2 months, Company Vet confirms, pays 75% SI."],
+["R058","num","cl","cattle","Cattle Insurance","Cattle PTD claim indemnity limit","75% of Sum Insured",75,"p.278",""],
+["R059","claim","salvage","cattle","Cattle Insurance","Salvage deduction rule in Cattle (and Sheep & Goat) claims","No salvage is deducted under cattle (or sheep & goat) claims",null,"p.278","No salvage in Cattle & Sheep/Goat; salvage IS deducted in Aquaculture!"],
+["R060","scheme","info","cattle","Sheep & Goat Insurance","Goat's nickname, share of total milk production, and key research institutes","Goat = 'poor man's cow', ~3% of total milk production; CSWRI (Rajasthan), AP Agri Univ Livestock Research Station (Chittoor), NDRI (Karnal)",null,"p.278",""],
+["R061","peril","peril","cattle","Sheep & Goat Insurance","Perils covered under Sheep & Goat Insurance operative clause","Death due to accident (incl. fire, lightning, flood, cyclone, famine, strike, riot & civil commotion) or disease occurring/contracted during policy period",null,"p.278",""],
+["R062","excl","excl","cattle","Sheep & Goat Insurance","Seven diseases excluded in Sheep & Goat UNLESS animal is successfully inoculated with Veterinary Certificate","Enterotoxaemia, Sheep Pox, Reinderpest (Rinderpest), Anthrax, Foot & Mouth disease, Haemorrhagic Septicaemia, and Blackquarter",null,"p.279","ESRAF-HB: Enterotoxaemia, Sheep Pox, Rinderpest, Anthrax, Foot & Mouth, Haemorrhagic Septicaemia, Blackquarter."],
+["R063","age","age","cattle","Sheep & goats (regular)","Insurable age limit: Sheep and goats (regular cover)","6 months to 6 years",null,"p.279","Regular 6m-6y; Scheme wider at both ends: 4m-7y."],
+["R064","age","age","cattle","Sheep & goats (scheme)","Insurable age limit: Sheep and goats (scheme animals)","4 months to 7 years",null,"p.279",""],
+["R065","num","prem","cattle","Sheep & Goat Insurance","Sheep & Goat premium rate p.a.: Indigenous animals","4% p.a.",4,"p.279","Sheep/Goat rates climb 4% -> 5% -> 6% (Indig / Cross / Exotic)."],
+["R066","num","prem","cattle","Sheep & Goat Insurance","Sheep & Goat premium rate p.a.: Cross-bred animals","5% p.a.",5,"p.279",""],
+["R067","num","prem","cattle","Sheep & Goat Insurance","Sheep & Goat premium rate p.a.: Exotic animals","6% p.a.",6,"p.279",""],
+["R068","cond","cond","cattle","Sheep & Goat Insurance","Identification method for insured sheep & goats","Metal ear tagging and/or tattooing (natural marks noted in proposal & vet certificate)",null,"p.279",""],
+["R069","cond","disc","cattle","Sheep & Goat Insurance","Group discount eligibility threshold for Sheep & Goat Insurance","Minimum 101 to 500 animals covered",null,"p.279",""],
+["R070","num","km","cattle","Sheep & Goat Insurance","Sheep & Goat free migration distance (plus special geographical relaxation)","Within 80 km for any reason without extra premium; also relaxed outside area during drought, epidemics, natural calamities & lower-to-higher altitude weather movement",80,"p.279",""],
+["R071","scheme","def","poultry_aqua","Poultry Insurance","Insurance definition of 'Poultry' and 'Exotic birds'","Poultry = (a) layers, (b) broilers, and (c) parent stock (hatchery) which are exotic and cross-bred; Exotic birds = those whose parents are of foreign breed",null,"p.280","Tested directly in Ch.12 Self-Exam Q3 (p.292)!"],
+["R072","scheme","hist","poultry_aqua","Poultry Insurance","Key Poultry development & Market Agreement milestones","IVRI Poultry Research (1938) & Pathology/Bacteriology (1942 - Ranikhet vaccine); Market Agreement introduced in 1984 and revised from 1-10-1997",null,"p.280",""],
+["R073","num","birds","poultry_aqua","Poultry Insurance","Minimum birds to be insured: Bank Finance IRDP (all types)","100 birds",100,"p.281","Min flocks: IRDP & Broilers 100; Non-IRDP & Layers 500; Hatchery 2,000."],
+["R074","num","birds","poultry_aqua","Poultry Insurance","Minimum birds to be insured: Bank Finance Non-IRDP (all types)","500 birds",500,"p.281",""],
+["R075","num","birds","poultry_aqua","Poultry Insurance","Minimum birds per batch: General Broilers","100 per batch",100,"p.281",""],
+["R076","num","birds","poultry_aqua","Poultry Insurance","Minimum birds per batch: General Layers","500 per batch",500,"p.281",""],
+["R077","num","birds","poultry_aqua","Poultry Insurance","Minimum birds per batch: General Hatchery (parent stock)","2,000 per batch",2000,"p.281",""],
+["R078","age","age","poultry_aqua","Broilers","Acceptable age limit: Broilers","1 day to 8 weeks",null,"p.281","Poultry ages: Broilers 8w -> Layers 20w -> Hatchery 72w."],
+["R079","age","age","poultry_aqua","Layers","Acceptable age limit: Layers","1 day to 20 weeks",null,"p.281",""],
+["R080","age","age","poultry_aqua","Hatchery birds (parent stock)","Acceptable age limit: Hatchery birds (parent stock)","1 day to 72 weeks",null,"p.281",""],
+["R081","cond","val","poultry_aqua","Poultry Insurance","Value on which Poultry premium is charged","Charged on the PEAK VALUE of the birds in each category (weekly valuation chart; parent stock finalised with Hatchery)",null,"p.281","Poultry & Pigs both charge premium on PEAK VALUE!"],
+["R082","num","ncd","poultry_aqua","Poultry Insurance","Poultry No Claim Discount after 1 completed claim-free year","15%",15,"p.281","Poultry NCD steps by 5%: 15% (1y), 20% (2y), 25% (3y)."],
+["R083","num","ncd","poultry_aqua","Poultry Insurance","Poultry No Claim Discount after 2 completed claim-free years","20%",20,"p.281",""],
+["R084","num","ncd","poultry_aqua","Poultry Insurance","Poultry No Claim Discount after 3 completed claim-free years","25%",25,"p.281",""],
+["R085","num","gf","poultry_aqua","Poultry Insurance","Poultry Good Features Discount ceiling & qualifying count","Not exceeding 5%, if farm has any 5 of 7 listed features certified by Company's Representative",5,"p.282","5 of 7 features -> up to 5% discount."],
+["R086","cond","disc","poultry_aqua","Poultry Insurance","The 7 Good Features eligible for Poultry's 5% discount","(1) Resident/own Vet or vet-managed; (2) >=10,000 layers / >=5,000 broilers (printed 'batches'); (3) Incinerator dead-bird disposal; (4) Standard layout (shed spacing, fencing, wind-breaker trees); (5) Auto feeders/waterers; (6) <5% mortality in previous batch; (7) Thermo-regulators for temp & humidity",null,"p.282",""],
+["R087","peril","peril","poultry_aqua","Poultry Insurance","Perils covered under Poultry Insurance","Death of birds due to accident (incl. fire, lightning, flood, cyclone/storm/tempest/earthquake, strike, riot, terrorism) or disease contracted/occurring during policy period",null,"p.282",""],
+["R088","excl","excl","poultry_aqua","Poultry Insurance","Poultry transit & management exclusions","Transit by any mode of transport; improper management (incl. overcrowding) violating scientific husbandry standards",null,"p.282",""],
+["R089","excl","excl","poultry_aqua","Poultry Insurance","Poultry production, disability, mortality & predator exclusions","Natural mortality/unknown diseases, undergrowth, cannibalism, predators, theft/clandestine sale, consequential loss, PTD/PPD, loss of production (eggs/weight), starvation/malnutrition, huddling/piling",null,"p.283",""],
+["R090","excl","excl","poultry_aqua","Poultry Insurance","Four poultry diseases requiring inoculation + vet cert, plus one flatly excluded disease","Inoculation + vet cert required: Marek's disease, Ranikhet disease, Fowl Pox, Infectious Bronchitis (Coccidiosis needs preventive/curative measures). Flatly excluded: Avian Leucosis Complex (A.L.C.)",null,"p.283","MR-FI need vaccine; ALC is flatly excluded!"],
+["R091","num","birds","poultry_aqua","Poultry Insurance","Layer farm flock size requiring inspection by Company's own vet officer or panel doctor","More than 5,000 birds",5000,"p.283","Tested directly in Ch.12 Self-Exam Q4 (p.293)!"],
+["R092","cond","cond","poultry_aqua","Poultry Insurance","Poultry identification & restocking underwriting rules","All birds in farm insured on flock basis (no individual identification necessary); farm must NOT replace birds in affected sheds after a disease/other claim; must keep daily stock, mortality, disease & vaccination registers",null,"p.283","Also p.284 (points vi-vii)."],
+["R093","num","cl","poultry_aqua","Poultry Insurance","Broiler flock mortality 'excess' limit for claim admissibility","5% of the population in each batch",5,"p.284",""],
+["R094","claim","claim_proc","poultry_aqua","Poultry Insurance","Weekly mortality reporting rule in Poultry claims","Daily mortality details must be submitted on weekly basis, failing which reports are treated as 'nil' for that week",null,"p.284","Miss weekly report -> treated as 'nil'!"],
+["R095","num","hrs","poultry_aqua","Poultry Insurance","Poultry notice period for alarming death / epidemic outbreak (and mandatory loss-minimisation step)","Within 12 hours; segregate birds for inspection and arrange emergency sale of live birds in presence of Company's representative",12,"p.284",""],
+["R096","age","age","poultry_aqua","Ducks","Insurable age limit: Ducks","6 months to 2 years",null,"p.284",""],
+["R097","num","birds","poultry_aqua","Duck Insurance","Minimum farm size for Duck Insurance (all birds must be covered)","100 or more birds",100,"p.284",""],
+["R098","cond","cond","poultry_aqua","Duck Insurance","Mandatory identification method for Duck Insurance","Leg band identification",null,"p.284","Ducks = Leg bands; Poultry = Flock basis (no ID)."],
+["R099","num","cl","poultry_aqua","Duck Insurance","Duck Insurance indemnity limit","75% of the value of the bird at time of death (per vet-certified age table)",75,"p.284",""],
+["R100","scheme","hist","poultry_aqua","Aquaculture Insurance","Aquaculture Market Agreement effective date & eligible farming systems","1.1.1999; applicable to licensed brackish-water shrimp / fresh-water prawn farms using extensive, modified extensive, or semi-intensive systems ONLY",null,"p.285",""],
+["R101","peril","peril","poultry_aqua","Aquaculture Insurance","Aquaculture Section I (Basic Cover) scope & named perils","TOTAL LOSS ONLY due to: Summer Kill, external pollution, poisoning, R&S, malicious acts of 3rd parties, EQ, explosion/implosion, storm/tempest/cyclone/typhoon/hurricane/tornado/flood/inundation/volcanic eruption, aircraft/road vehicle/horse/cattle impact, terrorism",null,"p.285","Aquaculture covers TOTAL LOSS ONLY (partial loss excluded!)."],
+["R102","peril","peril","poultry_aqua","Aquaculture Insurance","Aquaculture Section II (Comprehensive Cover) additional scope","All Section I perils PLUS death due to disease (excepting diseases caused by bad management and/or nutritional deficiencies)",null,"p.285",""],
+["R103","num","prem","poultry_aqua","Aquaculture Insurance","Aquaculture Section I premium rate: Cyclone-prone areas","3%",3,"p.285","Aqua rates: Sec I = 3% (cyclone) / 2% (other); Sec II = +4% extra."],
+["R104","num","prem","poultry_aqua","Aquaculture Insurance","Aquaculture Section I premium rate: Other areas","2%",2,"p.285",""],
+["R105","num","prem","poultry_aqua","Aquaculture Insurance","Aquaculture Section II (Comprehensive) additional premium rate over Section I","4% in addition to Section I rate (total 7% cyclone / 6% other)",4,"p.285",""],
+["R106","excl","excl","poultry_aqua","Aquaculture Insurance","Key Aquaculture exclusions (water, biology & loss type)","Partial loss of any kind; asphyxia; pH/salinity/chemical alteration; plankton blooms (unless natural climatic); polyculture; flood/inundation from normal tides; natural mortality; undergrowth/cannibalism; predators/competitors/weed fish/insects",null,"p.286",""],
+["R107","excl","excl","poultry_aqua","Aquaculture Insurance","Key Aquaculture exclusions (crime, management & transit)","Infidelity/burglary/poaching/theft; clandestine sale/missing; transit by any means; wrong/excessive chemicals; improper management/rough handling; loss of production/profit/consequential loss; statutory destruction unless agreed",null,"p.286",""],
+["R108","num","mon","poultry_aqua","Aquaculture Insurance","Aquaculture policy period & post-larvae stocking stage","4.5 months (four and half months) from date of stocking post-larvae PL-15 to 20 (NO cover granted at a later date after stocking)",4.5,"p.286","4.5 months = 9 fortnights from PL-15 to 20; no mid-crop cover!"],
+["R109","num","aqua_val","poultry_aqua","Aquaculture Insurance","Aquaculture Valuation Table: 1st to 5th fortnight (% of input SI)","1st: 15%, 2nd: 19%, 3rd: 24%, 4th: 30%, 5th: 40%",15,"p.287","Fortnight steps: 15, 19, 24, 30, 40, 52, 67, 83, 100."],
+["R110","num","aqua_val","poultry_aqua","Aquaculture Insurance","Aquaculture Valuation Table: 6th to 9th fortnight (% of input SI)","6th: 52%, 7th: 67%, 8th: 83%, 9th: 100%",100,"p.287",""],
+["R111","num","dens","poultry_aqua","Aquaculture Insurance","Aquaculture stocking density warranty: P. Mondon (Monodon)","Not more than 8 per sq. m",8,"p.287","Densities: 8 (P. Mondon), 10 (Extensive), 15-20 (Semi-intensive)."],
+["R112","num","dens","poultry_aqua","Aquaculture Insurance","Aquaculture stocking density warranty: Extensive / Modified Extensive","Not more than 10 per sq. m",10,"p.287",""],
+["R113","num","dens","poultry_aqua","Aquaculture Insurance","Aquaculture stocking density warranty: Semi-Intensive","15 to 20 pcs per sq. m",20,"p.287",""],
+["R114","cond","cond","poultry_aqua","Aquaculture Insurance","Aquaculture MPEDA holiday & premature harvest warranties","Must observe MPEDA/Govt-recommended holiday period with verified pond treatment before fresh seeds; must resort to premature harvest on suspicion of disease/catastrophic outbreak in consultation with Company",null,"p.287",""],
+["R115","cond","cond","poultry_aqua","Aquaculture Insurance","Aquaculture underwriting & record-keeping controls","All tanks/ponds covered without selection; state license where legislated; strong bunds, safe water level/sluices & watch/ward; immediate separation of diseased stock; fortnightly declarations; natural mortality deducted in peak value; co-insurance pooling encouraged",null,"p.288","Also p.289 (points ix-x)."],
+["R116","num","hrs","poultry_aqua","Aquaculture Insurance","Aquaculture claim notice deadline (and carcass rule)","Within 24 hours; all dead shrimp/prawns must be produced to Company representative before disposal if available",24,"p.289","Aqua claims: 24h notice, 14d docs, salvage counted, 20% excess."],
+["R117","num","days","poultry_aqua","Aquaculture Insurance","Aquaculture claim document submission deadline & certifying authorities","Within 14 days: claim form, death cert by Fisheries/MPEDA official (or corporate technical officer in satellite farming) / Marine Biologist / Fishery Science graduate, plus Met report (flood/cyclone/summer kill)",14,"p.289",""],
+["R118","num","cl","poultry_aqua","Aquaculture Insurance","Aquaculture compulsory excess & salvage rule","20% excess deducted from claims payable; salvage IS taken into account",20,"p.289",""],
+["R119","age","age","animals","Draught horses, ponies, mares, mules, yaks","Insurable age limit: Draught horses, ponies, mares, mules & yaks (cart/farm work)","2 to 8 years",null,"p.289","Work horses: 2-8 yrs; Camels: 3-12 yrs."],
+["R120","num","cl","animals","Draught Horses/Yaks","Draught horses, ponies, mares, mules & yaks: SI, Death indemnity & PTD indemnity","SI = 100% of market value; Death = 80% of SI; PTD = 75% of SI",80,"p.289",""],
+["R121","num","prem","animals","Draught Horses/Yaks","Draught horses, ponies, mares, mules & yaks: Death rate, PTD extra & Long-Term Master Policy discount","Death 4%; PTD 1% extra; 25% discount for 3, 4 or 5-year Long-Term Master Policy",4,"p.289","Draught Horses 3/4/5-yr Master Policy gets a flat 25% discount!"],
+["R122","num","ncd","animals","Draught Horses/Yaks","Long-term Master Policy (3, 4 or 5 years) discount for Draught horses/yaks","25%",25,"p.289",""],
+["R123","age","age","animals","Camels (male & female)","Insurable age limit: Camels (male & female)","3 to 12 years",null,"p.289",""],
+["R124","num","rs","animals","Camels Insurance","Camels Sum Insured: Bank finance schemes vs. Individual cases","Bank finance schemes: Max Rs. 3,000; Individual cases: Market Value",3000,"p.289",""],
+["R125","num","cl","animals","Camels Insurance","Camels indemnity: Death & PTD","Death: 80% of SI or Market Value whichever is less; PTD: 75% of SI",80,"p.289",""],
+["R126","num","prem","animals","Camels Insurance","Camels premium rate: Death & PTD extra","Death: 4% to 6%; PTD: 1% extra",6,"p.289",""],
+["R127","age","age","animals","Elephants (commercial/religious)","Insurable age limit: Elephants (commercial/religious purposes)","5 to 60 years",null,"p.296",""],
+["R128","cond","val","animals","Elephants Insurance","Special Sum Insured exclusion for Elephants","Sum Insured should EXCLUDE the value of tusk",null,"p.296","Elephants SI excludes tusk!"],
+["R129","num","prem","animals","Elephants Insurance","Elephants premium rate: Temple elephants vs. Other elephants","4.5% for temple elephants; 5% for other elephants",4.5,"p.296","Temple elephants 4.5% (calmer) vs Other elephants 5%."],
+["R130","num","cl","animals","Elephants Insurance","Elephants claim payout","80% of market value",80,"p.296",""],
+["R131","age","age","animals","Pigs (indigenous/cross-bred/exotic)","Insurable age limit: Pigs (indigenous/cross-bred/exotic)","6 months to 3 years",null,"p.296",""],
+["R132","num","prem","animals","Pigs Insurance","Pigs premium rate & basis (plus claim liability limit)","5% on peak value during rearing stage; claim limit = 80% of Sum Insured",5,"p.296",""],
+["R133","num","cl","animals","Pigs Insurance","Pigs claim limit of liability","80% of sum insured",80,"p.296",""],
+["R134","excl","excl","animals","Pigs Insurance","Major exclusions under Pigs Insurance","PTD, breeding & furrowing risks, malicious act, prior accident/disease, transit by air/sea or beyond 80 kms, intentional slaughter, theft/clandestine sale, missing animals, war & nuclear",null,"p.296",""],
+["R135","cond","cond","animals","Pigs Insurance","Condition for admissible disease death under Pigs Insurance","Preventive and curative precautions must be taken in time",null,"p.296",""],
+["R136","age","age","animals","Rabbits (all breeds)","Insurable age limit: Rabbits (all breeds)","3 months to 3 years",null,"p.296","Rabbits: youngest mammal entry at 3 months; lowest payout at 70%."],
+["R137","num","prem","animals","Rabbits Insurance","Rabbits premium rate, SI basis & claim payout","Rate = 7%; SI = 100% of market value (vet valuation); Claim = 70% of SI or MV whichever is less",7,"p.296",""],
+["R138","num","cl","animals","Rabbits Insurance","Rabbits claim payment limit","70% of SI or market value, whichever is less",70,"p.296",""],
+["R139","cond","cond","animals","Rabbits Insurance","Identification methods for Rabbits Insurance","Leg bands / Ear Tagging / Tattooing",null,"p.296",""],
+["R140","num","prem","animals","Zoo & Circus Animals","Premium rate for Zoo animals vs. Circus animals & birds","Zoo: 5.0% of Sum Insured; Circus: 7.5% of Sum Insured",7.5,"p.297","Zoo 5.0% vs Circus 7.5% (higher movement/performance risk)."],
+["R141","cond","cond","animals","Zoo & Circus Animals","Valuation basis & legal restriction for Zoo and Circus animals","SI based on valuation by curator + health certificate by vet doctor; current legislation BANS the use of wild animals in circuses",null,"p.296","Starts p.296, finishes p.297."],
+["R142","scheme","def","crops_bees","Sericulture (Silkworm)","Three silkworm breeds eligible under Sericulture Insurance (fed on mulberry leaves only)","Univoltine, Bivoltine, and Multivoltine",null,"p.298","Uni / Bi / Multi — mulberry leaves ONLY!"],
+["R143","peril","peril","crops_bees","Sericulture (Silkworm)","Coverage & optional transit extension under Sericulture Insurance","Total loss/destruction of cocoons following death of silkworm by accident or disease; extendable at extra premium for accident in transit from farm to cocoon market",null,"p.298",""],
+["R144","num","days","crops_bees","Sericulture (Silkworm)","Silkworm disease waiting-period exclusion","Diseases contracted prior to or within 5 days from date of commencement of risk",5,"p.298",""],
+["R145","excl","excl","crops_bees","Sericulture (Silkworm)","Other key exclusions in Sericulture Insurance","Natural mortalities / normal trade loss; improper management / rough handling; theft or clandestine sale",null,"p.298",""],
+["R146","scheme","period","crops_bees","Sericulture (Silkworm)","Silkworm crop period, policy period & Sum Insured basis","Crop period: 3 weeks to 5 weeks (eggs to cocoon harvest); Policy issued for crop period or 12 months; NOT fixed SI — equivalent to cost of inputs only (stage values certified by State Sericulture Dept)",null,"p.298",""],
+["R147","claim","claim_doc","crops_bees","Sericulture (Silkworm)","Basis of claim settlement & 6 important policy terms in Sericulture","Settled on State Sericulture Dept certificate (cause & value). Terms: disease/pest prevention; healthy eggs; sell ONLY at notified market; cover ceases once cocoons leave rearing premises; Govt Sericulture Dept Technical Report-cum-Certificate; disease-free layings from licensed seed suppliers / Govt Dept only",null,"p.299",""],
+["R148","peril","peril","crops_bees","Honey Bee Insurance","Who can insure & what is covered under Honey Bee Insurance","Hives and/or bee colony belonging to a cooperative society against all accidental loss or damage (theft coverable at extra premium)",null,"p.299","Honey Bee = cooperative society hives; theft is OPTIONAL add-on."],
+["R149","excl","excl","crops_bees","Honey Bee Insurance","Three important exclusions in Honey Bee Insurance","Neglect/improper management/rough handling; natural mortality; destruction by order of Government/municipal authority",null,"p.299",""],
+["R150","claim","val","crops_bees","Honey Bee Insurance","Valuation basis & textbook examples in Honey Bee Insurance","Agreed valuation (cost of hive + bee colony) per State Khadi & Village Board / KVIC: 10-frame ISI Teak = Rs. 140 + Rs. 50 = Rs. 190; 7-frame Janta packing wood = Rs. 20 + Rs. 50 = Rs. 70",null,"p.299","Table spans pp. 299-300."],
+["R151","num","cl","crops_bees","Honey Bee Insurance","Honey Bee Insurance insurer liability share, identification & loss certification","Insurer pays 80% of assessed amount (insured bears 20%); boxes identified with company code & number; loss certified by authorised officer of concerned Govt Dept",80,"p.300",""],
+["R152","scheme","crops","crops_bees","Horticulture / Plantations","Five horticultural crops listed in IC-78 (and one famous fruit NOT listed)","Grape, Citrus (Orange, Lime, Sweet Lime), Chikoo, Banana, Apple — MANGO is NOT listed (tested in Test Yourself 1, p.303!)",null,"p.301","GC-CBA: Grape, Citrus, Chikoo, Banana, Apple — NO Mango!"],
+["R153","scheme","crops","crops_bees","Horticulture / Plantations","Six plantation crops + three other crop groups covered in Section C","Plantations: Rubber, Eucalyptus, Poplar & Kadam, Teak wood, Tea, Oil Palm. Other groups: Sugarcane; Flowering plants (Orchids, Roses); Betelvine",null,"p.301",""],
+["R154","peril","peril","crops_bees","Horticulture / Plantations","Four perils covered under Horticulture / Plantations Insurance","Fire (incl. forest fire & bush fire), Lightning, Storm/Flood/Inundation, and Riot/Strike/Terrorism",null,"p.301",""],
+["R155","excl","excl","crops_bees","Horticulture / Plantations","Seven exclusions under Horticulture / Plantations Insurance","Loss by theft; EARTHQUAKE; insects/pests/diseases (unless specially covered); non-compliance with prescribed agricultural practices; climatic variations/pollution/non-bearing of fruits; birds/animals; damage to plant supports/irrigation system/agri equipment",null,"p.301","Exclusions (a)-(d) on p.301, (e)-(g) on p.302. Note: Flood YES, Earthquake NO!"],
+["R156","cond","period","crops_bees","Horticulture / Plantations","Policy period & Sum Insured basis for Horticulture / Plantations","Period: crop duration (planting to harvest) OR 1 year, whichever is shorter; SI = input costs (cost of cultivation: ploughing, seedlings, labour, manures, pesticides, harvesting, machine/bullock power)",null,"p.302",""],
+["R157","num","prem","crops_bees","Horticulture / Plantations","Premium rate: Horticultural crops (% of SI)","5.00%",5.0,"p.302","Crop rates: Plantations/Sugarcane 1.25%; Horti/Flowers 5%; Betelvine 10%."],
+["R158","num","prem","crops_bees","Horticulture / Plantations","Premium rate: Plantations (% of SI)","1.25%",1.25,"p.302",""],
+["R159","num","prem","crops_bees","Horticulture / Plantations","Premium rate: Sugarcane (% of SI)","1.25%",1.25,"p.302",""],
+["R160","num","prem","crops_bees","Horticulture / Plantations","Premium rate: Flowering plants / Floriculture (% of SI)","5.00%",5.0,"p.302",""],
+["R161","num","prem","crops_bees","Horticulture / Plantations","Premium rate: Betelvine (% of SI)","10.00%",10.0,"p.302","Betelvine is highest at 10.00%!"],
+["R162","claim","franchise","crops_bees","Horticulture / Plantations","Exact FRANCHISE threshold under Horticulture / Plantations Insurance","Claim not payable unless assessed loss exceeds 10% of SI per acre OR Rs. 1,000 per affected acre, whichever is higher (franchise)",null,"p.302","ONLY policy in Ch.12-13 explicitly labelled a FRANCHISE!"],
+["R163","num","cl","crops_bees","Horticulture / Plantations","Horticulture / Plantations insurer liability share above franchise","80% of assessed loss (20% borne by insured)",80,"p.302",""],
+["R164","num","hp","agri_veh","Agricultural Pump Set","Maximum capacity & eligible types under Agricultural Pump Set Policy","Centrifugal (electrical & diesel) and submersible pump sets up to 25 H.P. (approved makes, agricultural use only, incl. starters)",25,"p.304","Pump Set policy = 25 HP; Farmers' Package = 5 HP; Lift Irrigation = 3-200 HP."],
+["R165","peril","peril","agri_veh","Agricultural Pump Set","Four covered perils + optional peril under Agricultural Pump Set Policy","Fire & lightning; RSMD & terrorism; mechanical & electrical breakdown; burglary (violent forcible entry in locked enclosure). FLOOD optional on selective basis at extra premium",null,"p.304","Flood is OPTIONAL (selective extra premium) in Pump Set!"],
+["R166","excl","excl","agri_veh","Agricultural Pump Set","Key exclusions under Agricultural Pump Set Policy","Dismantling, to-and-fro workshop transport & erection costs; known pre-existing faults; manufacturer/supplier liability; consequential loss; normal wear & tear/atmospheric deterioration; wilful act/gross negligence; war & nuclear",null,"p.304",""],
+["R167","num","cl","agri_veh","Agricultural Pump Set","Sum Insured basis, rating factors, excess scope & discounts in Pump Set Policy","SI = 100% of new replacement value; rates vary by electric/diesel & HP; excess applies to MACHINERY BREAKDOWN claims ONLY; discounts for group, long-term & no-claim",100,"p.304",""],
+["R168","scheme","def","agri_veh","Failed Well Insurance","Three well types & financing/sponsorship criteria for Failed Well Insurance","Dug wells, Bore wells, or Dug-cum-Bore wells used for groundwater, financed by co-operative/commercial banks & sponsored by NABARD",null,"p.305","Tested in Ch.13 Test Yourself 2 (p.314): Sponsored by NABARD!"],
+["R169","claim","val","agri_veh","Failed Well Insurance","Basis of indemnity under Failed Well Insurance","Least of: (i) cost of all civil construction LESS cost of pumping equipment and its accessories, OR (ii) Sum Insured",null,"p.305","Failed Well deducts pumping equipment & accessories!"],
+["R170","cond","cond","agri_veh","Failed Well Insurance","Mandatory proposal accompaniments & failure-certifying body for Failed Well","Bank-countersigned proposal + Site plan (site selected by qualified hydrologist/geophysicist) + Local Municipal Authority permission; failure certified by State Govt District/Block Certifying Agency",null,"p.305",""],
+["R171","excl","excl","agri_veh","Failed Well Insurance","Major exclusions under Failed Well Insurance","Cessation of work (total/partial), negligence, war & allied, water quality, structure failure, NABARD exclusions, plus flood, earthquake/convulsions of nature & riot/strike",null,"p.305",""],
+["R172","num","hp","agri_veh","Lift Irrigation Insurance","Motor capacity range & components of Lift Irrigation Insurance","Electric motors 3 H.P. to 200 H.P.; also intake well, delivery chambers, jack well, pump house, water storage tank, pipelines, cables, switchgears & starters",200,"p.306",""],
+["R173","peril","peril","agri_veh","Lift Irrigation Insurance","Eight perils covered under Lift Irrigation Insurance","Fire, RSMD, storm/flood, earthquake, landslide, theft, bursting of pipelines, and mechanical/electrical breakdown",null,"p.306",""],
+["R174","excl","excl","agri_veh","Lift Irrigation Insurance","Five exclusions under Lift Irrigation Insurance","Overload experiments; gradually developing flaws/defects; normal wear & tear; known undisclosed pre-existing faults; belts, ropes, chains, operating media (lubricating oil etc.) & packing material",null,"p.307",""],
+["R175","num","rs","agri_veh","Lift Irrigation Insurance","General excess vs. Machinery Breakdown excess in Lift Irrigation","General: Rs. 1,000 on each & every claim; Machinery Breakdown: 1% of machinery value OR Rs. 1,000, whichever is higher",1000,"p.307",""],
+["R176","num","prem","agri_veh","Lift Irrigation Insurance","Lift Irrigation premium rate (all items) & SI/reinstatement rule","Rate = 0.070% (printed '.070%') if all items insured (higher if any deleted; machinery tariff if machinery only; sprinkler/dippers/sprayers at higher rate). SI = new replacement cost; pro-rata reinstatement from day affected item is put back to work",0.07,"p.307",""],
+["R177","peril","peril","agri_veh","Salt Works Insurance","Property covered, perils covered & excluded item in Salt Works Insurance","Covers earthwork/mud work & salt stored on platforms against storm, cyclone, flood & allied perils, plus unseasonal rainfall (declared by Met Dept). SALT BRINE (salt in process of production) CANNOT be covered",null,"p.308","Salt brine in process CANNOT be covered!"],
+["R178","claim","val","agri_veh","Salt Works Insurance","Sum Insured & indemnity basis under Salt Works Insurance","Earthwork/mud work: actual construction cost (indemnity = repair/reconstruction cost); Platform salt: actual production cost excluding anticipated profits",null,"p.308",""],
+["R179","num","cl","agri_veh","Salt Works Insurance","Salt Works compulsory excess","30% of Sum Insured on earthwork/mud work (printed 'earthquake/mud work') AND salt stored on each affected platform",30,"p.308","Excess = 30% of SI on BOTH earthwork & platform salt!"],
+["R180","num","prem","agri_veh","Salt Works Insurance","Salt Works premium rate: Earthwork / mud work (printed 'earthquake/mud work')","15%",15,"p.308","Salt rates: 15% mud work, 30% platform salt."],
+["R181","num","prem","agri_veh","Salt Works Insurance","Salt Works premium rate: Salt stored on platform","30%",30,"p.308",""],
+["R182","peril","peril","agri_veh","Rural Cycle / Rickshaw","Eligibility, SI & Own Damage perils for Rural Pedal Cycle / Cycle Rickshaw","Manpower-driven vehicles ONLY; SI = Market Value; OD perils: accidental external means, fire/lightning/external explosion, burglary & housebreaking, riot/strike/malicious act",null,"p.308",""],
+["R183","excl","excl","agri_veh","Rural Cycle / Rickshaw","Own Damage exclusions in Rural Pedal Cycle / Cycle Rickshaw","Overloading/strain, mechanical breakdown, depreciation/consequential loss/wear & tear, tyres/lamps/tools/accessories unless damaged in same accident or stolen with vehicle, war/nuclear, earthquake/storm/flood",null,"p.308","Starts p.308, continues p.309."],
+["R184","num","rs","agri_veh","Rural Cycle / Rickshaw","Accidental damage excess for Rural Pedal Cycle AND Cycle Rickshaw","Rs. 25 for Pedal Cycle AND Rs. 25 for Cycle Rickshaw",25,"p.309","Both Pedal Cycle & Cycle Rickshaw carry Rs. 25 excess in 2024 Ed."],
+["R185","num","rs","agri_veh","Rural Cycle / Rickshaw","Third-party liability limit: Rural Pedal Cycle","Up to Rs. 25,000 in any one accident",25000,"p.309",""],
+["R186","num","rs","agri_veh","Rural Cycle / Rickshaw","Third-party liability limits & passenger rule: Cycle Rickshaw","Rs. 25,000 any one accident and Rs. 50,000 all accidents in a year; fare-paying passenger travelling by cycle rickshaw is treated as THIRD PARTY",50000,"p.309","Rickshaw: 25k AOA / 50k AOY; fare-paying passenger = third party!"],
+["R187","cond","cond","agri_veh","Rural Cycle / Rickshaw","Mandatory security condition for Rural Pedal Cycle / Cycle Rickshaw","Vehicle must be secured with proper padlock when left unattended or not in use",null,"p.309",""],
+["R188","peril","peril","agri_veh","Animal Driven Cart","Three sections & eligible pulling animals under Animal Driven Cart Insurance","Sec 1: Cart/tonga (accidental external, fire, lightning, storm, flood, burglary, RSMD, terrorism, rail/road/inland water transit) + death/PTD of pulling animal (male buffaloes/bullocks/bulls, horse/mule, donkey, camel) from cart/tonga accident; Sec 2: TP liability; Sec 3: Gramin PA to driver (owner or otherwise)",null,"p.309","Sec 1 on p.309; Secs 2 & 3 on p.310."],
+["R189","num","rs","agri_veh","Animal Driven Cart","Animal Driven Cart Section 2 Third-Party Liability limits","Rs. 5,000 per accident and Rs. 10,000 for all accidents in a year",5000,"p.310","Cart TP: Rs. 5,000 per accident / Rs. 10,000 per year."],
+["R190","num","rs","agri_veh","Animal Driven Cart","Animal Driven Cart policy excess: Cart","Rs. 100 for each claim",100,"p.310","Cart Rs. 100, Tonga Rs. 200."],
+["R191","num","rs","agri_veh","Animal Driven Cart","Animal Driven Cart policy excess: Tonga","Rs. 200 for each claim",200,"p.310",""],
+["R192","num","cl","agri_veh","Animal Driven Cart","Animal Driven Cart liability limit for RUBBER TYRES: Damage","50% (rubber tyres damage)",50,"p.310","Tested in Ch.13 Self-Exam Q4 (p.320): Rubber tyres 50% damage / 75% total loss!"],
+["R193","num","cl","agri_veh","Animal Driven Cart","Animal Driven Cart liability limit for RUBBER TYRES: Total Loss","75% (rubber tyres total loss)",75,"p.310",""],
+["R194","peril","peril","huts_pmfby","Hut Insurance (Individual)","Eligibility & 7 covered perils under Individual Hut Insurance","Rural dwelling huts built with financial aid from Banks/Co-operatives/Govt institutions against: fire, earthquake, inundation/storm, impact damage, riot, strike, malicious damage",null,"p.311",""],
+["R195","num","rs","huts_pmfby","Hut Insurance (Individual)","Individual Hut Insurance max Sum Insured (agreed value) & breakup","Rs. 6,000 (Rs. 5,000 for structure + Rs. 1,000 for contents)",6000,"p.311","Tested in Ch.13 Self-Exam Q2 (p.319): Rs. 5,000 + Rs. 1,000!"],
+["R196","num","cnt","huts_pmfby","Hut Insurance (Individual)","Maximum huts covered in one contiguous area under Individual Hut Insurance","200 huts (larger size considered & rated separately; huts identified by description & allotted number)",200,"p.311",""],
+["R197","num","rate","huts_pmfby","Hut Insurance (Ind. & Group)","Premium rate for Hut Insurance (Individual & Group)","Rs. 3/- per mille (Group has lower slab rates from 15,000/- huts)",3,"p.311","Both Ind. (p.311) & Group (p.312) base rate = Rs. 3 per mille."],
+["R198","peril","peril","huts_pmfby","Hut Insurance (Group)","Who can buy Group Hut Insurance & 14 covered perils","State Governments ONLY (all rural/semi-rural huts covered): fire, lightning, explosion, riot, strike, MD, rail/road vehicle or animal impact, storm, cyclone, flood & inundation, EQ, subsidence, landslide, rockslide, terrorism",null,"p.311",""],
+["R199","num","rs","huts_pmfby","Hut Insurance (Group)","Maximum Sum Insured per hut under Group Hut Insurance","Rs. 5,000",5000,"p.312","Ind. Hut = Rs. 6,000 (5k+1k); Group Hut = Rs. 5,000 max."],
+["R200","num","crore","huts_pmfby","Hut Insurance (Group)","Group Hut Insurance aggregate claim limit: per event","Rs. 2 crores per event",2,"p.312","Group Hut caps: Rs. 2 Cr/event, Rs. 10 Cr/year, 50% State co-ins."],
+["R201","num","crore","huts_pmfby","Hut Insurance (Group)","Group Hut Insurance aggregate claim limit: per year","Rs. 10 crores in any one year",10,"p.312",""],
+["R202","num","cl","huts_pmfby","Hut Insurance (Group)","State Government co-insurance share in Group Hut Insurance","50% co-insurance basis",50,"p.312",""],
+["R203","claim","claim_proc","huts_pmfby","Hut Insurance (Group)","Who processes ordinary claims vs. major claims (flood/fire) in Group Hut Insurance","Ordinary claims: Claim Enquiry cum Settlement Officers; Major claims: Task Force constituted by the insurer",null,"p.312",""],
+["R204","num","rs","huts_pmfby","Farmers' Package Insurance","Farmers' Package: Dwelling hut/house & contents Sum Insured","Rs. 5,000 (Dwelling) + Rs. 1,000 (Contents)",6000,"p.312","Farmers' Pkg 5 items: Hut 5k+1k, 2 Cattle @2k, Pump <=5 HP, Cart 2k+1k, Gramin PA 6k each."],
+["R205","num","rs","huts_pmfby","Farmers' Package Insurance","Farmers' Package: Indigenous Cattle cover (count, SI & unique extra peril)","2 cattle heads @ Rs. 2,000 each (Death, PTD, PLUS Breeding/Calving risk)",4000,"p.312",""],
+["R206","num","hp","huts_pmfby","Farmers' Package Insurance","Farmers' Package: Agricultural Pumpset capacity, perils & SI","Up to 5 H.P. (fire, theft, machinery breakdown; SI = 100% of market value)",5,"p.312","Tested in Ch.13 Test Yourself 3 (p.317)!"],
+["R207","num","rs","huts_pmfby","Farmers' Package Insurance","Farmers' Package: Bullock Cart Sum Insured & Gramin PA Sum Insured","Bullock Cart: Rs. 2,000 (2 bullocks) + Rs. 1,000 (cart) + TP + driver PA; Gramin PA (Insured & Spouse): Rs. 6,000 each (Death/PTD)",6000,"p.312",""],
+["R208","num","rs","huts_pmfby","Tribal Package Insurance","Tribal Package: Huts/dwelling/cottage industry sheds & contents Sum Insured","Rs. 2,000 (Huts/sheds) + Rs. 1,000 (Contents)",3000,"p.313","Tribal Pkg: Hut 2k, Contents 1k, PA 10k, Hosp 4k (9 major diseases)."],
+["R209","num","rs","huts_pmfby","Tribal Package Insurance","Tribal Package: Personal Accident Sum Insured (Death, limbs, PTD/PPD)","Rs. 10,000",10000,"p.313","Tested in Ch.13 Self-Exam Q3 (p.320)!"],
+["R210","num","rs","huts_pmfby","Tribal Package Insurance","Tribal Package: Hospitalisation / Domiciliary Hospitalisation max limit & 9 major diseases","Max Rs. 4,000 per person/period for accidents & 9 major diseases: renal diseases, cerebral/vascular strokes, CHD/bypass, kidney transplant, cardiac ailment, open heart surgery, malignant tumour, T.B., encephalitis",4000,"p.313",""],
+["R211","peril","peril","huts_pmfby","Rural Accident Package","Three cover tiers under Rural Accident Package Policy","(a) Basic Cover: Death by accident; (b) Standard Cover: As per Standard JPA policy; (c) Comprehensive Cover: Death & Permanent Disablement (Total & Partial) as per PA policy",null,"p.313","Completely missed in the old app!"],
+["R212","num","cl","huts_pmfby","Rural Accident Package","Optional accidental hospitalisation limit under Rural Accident Package Policy","10% of Capital Sum Insured (for accidents only, at extra premium)",10,"p.313",""],
+["R213","num","year","huts_pmfby","PMFBY","Year PMFBY was launched & two schemes it replaced","Launched in 2016; replaced NAIS (National Agricultural Insurance Scheme) and MNAIS (Modified NAIS)",2016,"p.315","Tested in Ch.13 Self-Exam Q1 (p.319): Launched 2016 (NOT 2020)!"],
+["R214","scheme","govt","huts_pmfby","PMFBY","Ministry administering PMFBY & three other crop schemes named on p.315","Ministry of Agriculture and Farmers Welfare; other schemes named: WBCIS, Pilot UPIS, and CPIS (Coconut Palm Insurance Scheme)",null,"p.315",""],
+["R215","cond","cond","huts_pmfby","PMFBY","Eligibility & enrolment rule under PMFBY (and 3 covered crop groups)","Voluntary for both loanee and non-loanee farmers (incl. sharecroppers & tenant farmers) growing notified crops in notified areas: (1) Food crops (cereals, millets, pulses), (2) Oilseeds (e.g. groundnut), (3) Annual Commercial/Horticultural crops",null,"p.315",""],
+["R216","num","pm","huts_pmfby","PMFBY","PMFBY max farmer premium: Kharif food & oilseed crops","2%",2.0,"p.316","PMFBY caps: 2% Kharif, 1.5% Rabi, 5% Commercial/Horti (Service Tax exempt)."],
+["R217","num","pm","huts_pmfby","PMFBY","PMFBY max farmer premium: Rabi food & oilseed crops","1.5%",1.5,"p.316",""],
+["R218","num","pm","huts_pmfby","PMFBY","PMFBY max farmer premium: Yearly commercial or horticultural crops","5%",5.0,"p.316",""],
+["R219","scheme","govt","huts_pmfby","PMFBY","PMFBY subsidy sharing & tax exemption rule (as stated in textbook)","Difference between actuarial rate & farmer premium shared equally (50:50) by Centre and State; exempted from Service Tax",null,"p.316",""],
+["R220","claim","val","huts_pmfby","PMFBY","PMFBY Sum Insured formula & basis of coverage/loss assessment","SI = Average Yield of crop x Area under cultivation x Minimum Support Price (MSP); implemented & assessed on 'Area Approach' basis from pre-sowing to post-harvest",null,"p.316","Formula: Avg Yield x Area x MSP (Area Approach)."],
+["R221","peril","peril","huts_pmfby","PMFBY","Covered perils & add-on covers under PMFBY","Covered: Natural fire & lightning, storm/hailstorm/cyclone/typhoon/tempest/hurricane/tornado, flood/inundation/landslide, drought/dry spells, pests/diseases. Add-ons: localised calamities & attack by wild animals",null,"p.316",""],
+["R222","excl","excl","huts_pmfby","PMFBY","Exclusions under PMFBY","War & nuclear; riots & malicious damage; theft, enmity, grazing/destruction by domestic/wild animals (wild animals available as add-on); preventable post-harvest losses kept at unsafe place; other preventable risks",null,"p.316",""],
+["R223","num","hrs","huts_pmfby","PMFBY","PMFBY event reporting window & tech tools","Within 72 hours via 'Crop Insurance' App & National Crop Insurance Portal (NCIP); loss assessed via satellite imagery, remote-sensing, drones, AI & machine learning",72,"p.316",""]
+];
+
+// Exact 13 Official Textbook MCQs (Test Yourself & Self-Examination Questions)
+const BOOK_MCQS = [
+  {
+    id: "Ch12-TY1", pg: "pp.271, 292",
+    q: "Market agreements had been formulated by the G.I.C. for the insurance of cattle, poultry, etc. Which of the following forms had NOT been standardised under the agreement?",
+    opts: ["Standard policy", "Claim form", "Underwriting certificate to be submitted with claim form", "Proposal form"],
+    ans: 2,
+    exp: "Veterinary certificate (not 'underwriting certificate') to be submitted with the claim form is standardised under the agreement."
+  },
+  {
+    id: "Ch12-TY2", pg: "pp.290, 292",
+    q: "In the case of claim procedure for Scheme Animals, the intimation of loss/death of animal should be given to the Company or Financing Bank within:",
+    opts: ["14 days", "10 days", "7 days", "15 days"],
+    ans: 2,
+    exp: "Intimation of loss/death of Scheme animals should be given to the Company or Financing Bank immediately, within 7 days."
+  },
+  {
+    id: "Ch12-SEQ1", pg: "pp.292, 293",
+    q: "In case of scheme animals, the policy is issued as agreed value policy and claims are settled for:",
+    opts: ["90% of sum insured", "75% of sum insured", "80% of sum insured", "100% of sum insured"],
+    ans: 3,
+    exp: "In case of scheme animals, the policy is issued as an agreed value policy and claims are settled for 100% of sum insured."
+  },
+  {
+    id: "Ch12-SEQ2", pg: "pp.292, 293",
+    q: "In the case of Sheep and Goat insurance, the premium charged for indigenous animals is:",
+    opts: ["3%", "4%", "5%", "6%"],
+    ans: 1,
+    exp: "Premium is charged at 4% p.a. for indigenous animals (5% cross-bred, 6% exotic)."
+  },
+  {
+    id: "Ch12-SEQ3", pg: "pp.292, 293",
+    q: "'Poultry' for the purpose of insurance refers to which of the following?",
+    opts: ["Exotic and Cross bred parent stock", "Exotic birds only", "Cross Bred birds only", "None of the above"],
+    ans: 0,
+    exp: "'Poultry' for the purpose of insurance refers to (a) layers, (b) broilers, and (c) parent stock (hatchery) which are exotic and cross-bred."
+  },
+  {
+    id: "Ch12-SEQ4", pg: "p.293",
+    q: "In case of layer farms having more than 5,000 birds, inspection of the farm is done by:",
+    opts: ["The Insurer", "The Insured", "The Company's own vet officer", "All of the above"],
+    ans: 2,
+    exp: "In case of layer farms having more than 5,000 birds, inspection is done by the Company's own vet officer or panel doctor."
+  },
+  {
+    id: "Ch13-TY1", pg: "pp.303, 319",
+    q: "Which of the following is NOT a type of horticultural crop (listed in Chapter 13)?",
+    opts: ["Banana", "Grapes", "Mangoes", "Oranges"],
+    ans: 2,
+    exp: "Mango is not listed among the 5 horticultural crops (Grape, Citrus [Orange/Lime/Sweet Lime], Chikoo, Banana, Apple)."
+  },
+  {
+    id: "Ch13-TY2", pg: "pp.314, 319",
+    q: "Which of the following is NOT a condition for claiming under a Failed Well insurance policy?",
+    opts: ["The wells should be used for developing ground water", "The wells should be sponsored by Co-operative banks/Commercial banks", "The wells should be financed by Commercial banks/Co-operative", "None of the above"],
+    ans: 1,
+    exp: "The wells must be financed by co-operative/commercial banks and sponsored by NABARD (not sponsored by banks)."
+  },
+  {
+    id: "Ch13-TY3", pg: "pp.317, 319",
+    q: "Loss to agricultural pumpset is covered under which of the following insurance schemes?",
+    opts: ["Rural accident package policy", "Tribal Package Insurance", "Farmers' Package Insurance", "None of the above"],
+    ans: 2,
+    exp: "Agricultural pumpset (up to 5 HP) is covered under Farmers' Package Insurance."
+  },
+  {
+    id: "Ch13-SEQ1", pg: "pp.319, 320",
+    q: "Identify the INCORRECT statement in respect of Pradhan Mantri Fasal Bima Yojana (PMFBY):",
+    opts: ["It was launched in the year 2020", "It is the largest crop insurance scheme in the country", "It covers food crops such as cereal, millets and pulses", "The sum insured is calculated as the average yield of the crop multiplied by the area under cultivation and the crop's minimum support price (MSP)"],
+    ans: 0,
+    exp: "PMFBY was launched in the year 2016 (not 2020)."
+  },
+  {
+    id: "Ch13-SEQ2", pg: "pp.319, 320",
+    q: "The Hut Insurance Scheme provided for payment compensation to very poor families in rural areas when their huts and/or belongings are destroyed by fire. The compensation is:",
+    opts: ["Rs. 1,000 for huts and Rs. 500 for belongings", "Rs. 500 for huts and Rs. 1,000 for belongings", "Rs. 5,000 for huts and Rs. 1,000 for belongings", "Rs. 1,000 for huts and Rs. 5,000 for belongings"],
+    ans: 2,
+    exp: "Rs. 5,000/- for hut structure and Rs. 1,000/- for belongings/contents (total Rs. 6,000 agreed value)."
+  },
+  {
+    id: "Ch13-SEQ3", pg: "p.320",
+    q: "Which of the following is the cover provided in the case of Tribal Package Insurance if there is a death, loss of limbs, permanent total/partial disablement?",
+    opts: ["Rs. 2,000", "Rs. 1,000", "Rs. 4,000", "Rs. 10,000"],
+    ans: 3,
+    exp: "Tribal Package Insurance provides Rs. 10,000/- for Personal Accident (Death, Loss of limbs, PTD/PPD)."
+  },
+  {
+    id: "Ch13-SEQ4", pg: "p.320",
+    q: "Under the Animal Driven Cart Insurance, in case of damage to rubber tyres, the liability is limited to which of the following?",
+    opts: ["60% and in case of total loss to 75%", "50% and in case of total loss to 80%", "75% and in case of total loss to 90%", "50% and in case of total loss to 75%"],
+    ans: 3,
+    exp: "For rubber tyres, liability is limited to 50% for damage and 75% in case of total loss."
+  }
+];
+
+// Exact 6 Interactive Tables
+const TABLES_DATA = [
+  {
+    id: "t_quotas", title: "1. IRDAI Rural Sector Quotas (2015 Regs)", pg: "p.268",
+    cols: ["Financial Year / Insurer", "Rural % of Gross Direct Premium"],
+    rows: [
+      ["1st financial year (General)", "2%"],
+      ["2nd financial year (General)", "3%"],
+      ["3rd to 7th financial years (General)", "5%"],
+      ["8th financial year (General)", "6%"],
+      ["9th year & thereafter (General)", "7%"],
+      ["Standalone Health Insurers", "50% of General Insurer quota"]
+    ]
+  },
+  {
+    id: "t_cattle", title: "2. Cattle Premium Rates & Malus Ladder", pg: "p.273",
+    cols: ["Category / Claim Ratio Slab", "Textbook Rate / Malus"],
+    rows: [
+      ["Scheme Animals (Indig./Cross) - Death / PTD", "2.25% (Net) / 0.85% (Net)"],
+      ["Non-Scheme (Indig./Cross) - Death / PTD", "4.00% (Gross) / 1.00% (Gross)"],
+      ["Exotic Animals - Death / PTD", "4.00% + 2.00% (= 6.00%) / 1.00%"],
+      ["Claim Ratio 100% to 110%", "20% Malus"],
+      ["Claim Ratio 111% to 130%", "33% Malus"],
+      ["Claim Ratio 131% to 160%", "60% Malus"],
+      ["Claim Ratio 161% to 200%", "100% Malus"],
+      ["Claim Ratio Above 200%", "Adjust rate so Claim Ratio appears as 90%"]
+    ]
+  },
+  {
+    id: "t_aqua", title: "3. Aquaculture 9-Fortnight Valuation Table", pg: "p.287",
+    cols: ["Culture Period", "Value of Input (% of SI)"],
+    rows: [
+      ["1st fortnight", "15%"],
+      ["2nd fortnight", "19%"],
+      ["3rd fortnight", "24%"],
+      ["4th fortnight", "30%"],
+      ["5th fortnight", "40%"],
+      ["6th fortnight", "52%"],
+      ["7th fortnight", "67%"],
+      ["8th fortnight", "83%"],
+      ["9th fortnight", "100%"]
+    ]
+  },
+  {
+    id: "t_horti", title: "4. Horticulture, Plantations & Crop Rates", pg: "p.302",
+    cols: ["Crop Category / Claim Rule", "Textbook Rate / Rule"],
+    rows: [
+      ["Horticultural Crops (Grape, Citrus, Chikoo, Banana, Apple)", "5.00% of SI"],
+      ["Plantations (Rubber, Eucalyptus, Poplar/Kadam, Teak, Tea, Oil Palm)", "1.25% of SI"],
+      ["Sugarcane", "1.25% of SI"],
+      ["Flowering Plants (Orchids, Roses)", "5.00% of SI"],
+      ["Betelvine", "10.00% of SI"],
+      ["Franchise Threshold", "10% of SI/acre OR Rs. 1,000/affected acre (higher)"],
+      ["Liability Share above Franchise", "80% Insurer / 20% Insured"]
+    ]
+  },
+  {
+    id: "t_pkgs", title: "5. Farmers' Package & Tribal Package Limits", pg: "pp.312-313",
+    cols: ["Package & Section", "Exact Sum Insured"],
+    rows: [
+      ["Farmers' Pkg: Dwelling Hut + Contents", "Rs. 5,000 + Rs. 1,000"],
+      ["Farmers' Pkg: Indigenous Cattle (+ Breeding/Calving)", "2 heads @ Rs. 2,000 each"],
+      ["Farmers' Pkg: Agricultural Pumpset (up to 5 HP)", "100% of market value"],
+      ["Farmers' Pkg: Bullock Cart", "Rs. 2,000 (2 bullocks) + Rs. 1,000 (cart)"],
+      ["Farmers' Pkg: Gramin PA (Insured & Spouse)", "Rs. 6,000 each"],
+      ["Tribal Pkg: Huts / Sheds + Contents", "Rs. 2,000 + Rs. 1,000"],
+      ["Tribal Pkg: Personal Accident", "Rs. 10,000"],
+      ["Tribal Pkg: Hospitalisation (Accidents + 9 Major Diseases)", "Max Rs. 4,000 per person/period"],
+      ["Rural Accident Pkg: Optional Accidental Hospitalisation", "10% of Capital Sum Insured"]
+    ]
+  },
+  {
+    id: "t_animals", title: "6. Master Animal Ages, Rates & Claim Caps", pg: "pp.272-297",
+    cols: ["Animal / Bird", "Age | Rate | Death / PTD Indemnity"],
+    rows: [
+      ["Milch Cows / Buffaloes", "Cows 2-10y, Buff 3-12y | 2.25/4/6% | 100% Sch / MV-SI Non-Sch / 75% PTD"],
+      ["Stud Bulls / Bullocks", "Bulls 3-8y, Bullocks 3-12y | 2.25/4/6% | Same as Cattle"],
+      ["Sheep & Goats", "6m-6y (4m-7y Sch) | 4% / 5% / 6% | SI or MV (No salvage)"],
+      ["Ducks (>=100 birds, leg band)", "6m-2y | Not stated | 75% of age-table value"],
+      ["Draught Horses / Yaks", "2-8y | 4% (+1% PTD; 25% 3-5y Master) | 80% Death / 75% PTD"],
+      ["Camels", "3-12y | 4%-6% (+1% PTD) | 80% Death / 75% PTD (Bank SI max Rs. 3,000)"],
+      ["Elephants (SI excl. tusk)", "5-60y | 4.5% temple / 5% other | 80% of MV"],
+      ["Pigs", "6m-3y | 5% on peak value | 80% of SI (PTD excluded)"],
+      ["Rabbits", "3m-3y | 7% | 70% of SI or MV whichever less"],
+      ["Zoo / Circus Animals", "Curator valuation | Zoo 5.0% / Circus 7.5% | Wild animals banned in circuses"]
+    ]
+  }
+];
+
+// Exact 9 Verified Textbook Printing Anomalies & Notes
+const FLAGS = [
+  "p.268: Clause (e) prints 'Such insurance policies shall include insurance for crops??' with double question marks in the printed textbook.",
+  "p.275: Cattle Assam exclusion prints 'Lakimpur and Sitasagar district of Assam' (spelled as printed; standard names Lakhimpur & Sibsagar).",
+  "p.282: Poultry Good Features prints '10,000 batches' (layers) and '5000 batches' (broilers) — contextually likely birds, preserved verbatim.",
+  "p.288: Aquaculture underwriting point (iii) prints 'screaming or shutting the escape routes' — typographical error for 'screening'.",
+  "p.291 (Summary f): States erstwhile IRDP was founded on a 50:50 Central-State basis (not repeated in body text p.270).",
+  "p.308: Salt Works coverage (a) states 'earthwork / mud work', while excess (c: 30%) and rate (d: 15%) print 'earthquake/mud work' (typo preserved & noted).",
+  "p.312: Group Hut slab threshold for lower rates is printed as '15000/-' huts (currency-style formatting in source).",
+  "p.315-316: Textbook states PMFBY enrolment is voluntary and premium is exempt from 'Service Tax' (preserved as printed in IC-78 2024 Ed.).",
+  "pp.271, 276, 284: Three raster image diagrams (Rural Market Agreement forms p.271, Cattle Schedule p.276, Poultry Claim Docs p.284) are embedded JPEGs in the PDF; surrounding text is 100% extracted."
+];
+
+// =========================================================================
+// STATE, TOPICS & CORE HELPERS
+// =========================================================================
+const TOPICS = {
+  all: "All Ch. 12–13",
+  reg: "Regs & Govt",
+  cattle: "Cattle & Sheep/Goat",
+  poultry_aqua: "Poultry, Duck & Aqua",
+  animals: "Work & Other Animals",
+  crops_bees: "Sericulture, Bees & Crops",
+  agri_veh: "Agri Infra, Salt & Vehicles",
+  huts_pmfby: "Huts, Packages & PMFBY"
+};
+
+const TYPE_LABEL = {
+  age: "Animal Age",
+  num: "Number / Rate / Limit",
+  peril: "Perils Covered",
+  excl: "Exclusion",
+  cond: "Condition / Warranty",
+  claim: "Claims & Valuation",
+  scheme: "Scheme / Definition"
+};
+
+const F = FACTS_RAW.map(r => ({
+  id: r[0], t: r[1], g: r[2], top: r[3], p: r[4], q: r[5], a: r[6], v: r[7], s: r[8], k: r[9]
+}));
+const FMAP = Object.fromEntries(F.map(f => [f.id, f]));
+
+const STORE_KEY = "rira_v2_exhaustive";
+let S = {};
+try {
+  S = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+} catch (e) {
+  S = {};
+}
+
+let CUR_TOPIC = "all";
+let CUR_LEN = 10;
+let SES = null;
+
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(S));
+  } catch (e) {
+    // Gracefully ignore storage restriction in sandboxed iframes
+  }
+}
+
+function st(id) {
+  return S[id] || { c: 0, w: 0, lvl: 0, seen: 0 };
+}
+
+function isWeak(f) {
+  const s = st(f.id);
+  return (s.seen > 0 && s.lvl <= 1 && (s.w > 0 || s.lvl === 0 || s.lvl === 1)) || (s.w >= 2 && s.w >= s.c);
+}
+
+function isMastered(f) {
+  const s = st(f.id);
+  return s.lvl >= 3 || (s.c >= 2 && s.w === 0 && s.lvl >= 2);
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function shuffle(arr) {
+  const b = arr.slice();
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+function filteredPool(pred) {
+  return F.filter(f => (CUR_TOPIC === "all" || f.top === CUR_TOPIC) && (!pred || pred(f)));
+}
+
+// =========================================================================
+// CUSTOM ACCESSIBLE MODAL DIALOG (Replaces alert() & confirm())
+// =========================================================================
+function closeModal() {
+  const ov = document.getElementById("modal-overlay");
+  if (ov) ov.classList.remove("open");
+}
+
+function showNotice(title, msg) {
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-msg").textContent = msg;
+  const act = document.getElementById("modal-actions");
+  act.innerHTML = `<button class="btn" id="modal-ok-btn">OK</button>`;
+  document.getElementById("modal-ok-btn").onclick = closeModal;
+  document.getElementById("modal-overlay").classList.add("open");
+}
+
+function showConfirm(title, msg, confirmLabel, onConfirm) {
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-msg").textContent = msg;
+  const act = document.getElementById("modal-actions");
+  act.innerHTML = `
+    <button class="ghost" id="modal-cancel-btn">Cancel</button>
+    <button class="btn danger" id="modal-yes-btn">${esc(confirmLabel)}</button>
+  `;
+  document.getElementById("modal-cancel-btn").onclick = closeModal;
+  document.getElementById("modal-yes-btn").onclick = () => {
+    closeModal();
+    onConfirm();
+  };
+  document.getElementById("modal-overlay").classList.add("open");
+}
+
+// Close modal on backdrop tap
+document.getElementById("modal-overlay").addEventListener("click", (e) => {
+  if (e.target.id === "modal-overlay") closeModal();
+});
+
+// =========================================================================
+// SPACED REPETITION ENGINE & QUESTION BUILDERS
+// Priority 1 Weak/Due -> Priority 2 Never Seen -> Priority 3 Learning -> Priority 4 Oldest Mastered
+// Zero repeats inside a session guaranteed by slicing a deduplicated array
+// =========================================================================
+function buildSmartQueue(pool, maxLen) {
+  const p1 = shuffle(pool.filter(f => isWeak(f)));
+  const p2 = shuffle(pool.filter(f => !isWeak(f) && st(f.id).seen === 0));
+  const p3 = shuffle(pool.filter(f => !isWeak(f) && st(f.id).seen > 0 && !isMastered(f)));
+  const p4 = pool
+    .filter(f => !isWeak(f) && isMastered(f))
+    .sort((a, b) => st(a.id).seen - st(b.id).seen);
+  const ordered = [...p1, ...p2, ...p3, ...p4];
+  return maxLen === 0 ? ordered : ordered.slice(0, Math.min(maxLen, ordered.length));
+}
+
+function recResult(id, ok, ratingLvl) {
+  const s = S[id] || (S[id] = { c: 0, w: 0, lvl: 0, seen: 0 });
+  s.seen = Date.now();
+  if (ok) s.c++; else s.w++;
+  if (ratingLvl !== undefined) s.lvl = ratingLvl;
+  else s.lvl = ok ? Math.min(3, Math.max(2, s.lvl + 1)) : 0;
+  save();
+}
+
+function rateConf(id, lvl) {
+  const s = S[id] || (S[id] = { c: 0, w: 0, lvl: 0, seen: 0 });
+  s.lvl = lvl;
+  if (lvl === 0) s.w++;
+  s.seen = Date.now();
+  save();
+  nextQ();
+}
+
+function makeMCQ(f) {
+  let pool = [];
+  if (f.t === "age") {
+    pool = F.filter(x => x.t === "age" && x.a !== f.a).map(x => x.a);
+  } else if (f.t === "num") {
+    const sameG = F.filter(x => x.t === "num" && x.g === f.g && x.a !== f.a).map(x => x.a);
+    const sameTop = F.filter(x => x.t === "num" && x.top === f.top && x.a !== f.a).map(x => x.a);
+    const otherNum = F.filter(x => x.t === "num" && x.a !== f.a).map(x => x.a);
+    pool = [...new Set([...shuffle(sameG), ...shuffle(sameTop), ...shuffle(otherNum)])];
+  } else if (f.t === "excl" || f.t === "cond" || f.t === "peril") {
+    const opp = F.filter(x => x.t !== f.t && (x.t === "excl" || x.t === "cond" || x.t === "peril") && x.p === f.p && x.a !== f.a).map(x => x.a);
+    const sameType = F.filter(x => x.t === f.t && x.a !== f.a).map(x => x.a);
+    pool = [...new Set([...shuffle(opp), ...shuffle(sameType)])];
+  } else {
+    const sameType = F.filter(x => x.t === f.t && x.a !== f.a).map(x => x.a);
+    const sameTop = F.filter(x => (x.t === "claim" || x.t === "scheme" || x.t === "cond") && x.a !== f.a).map(x => x.a);
+    pool = [...new Set([...shuffle(sameType), ...shuffle(sameTop)])];
+  }
+  const dist = pool.slice(0, 3);
+  const qText = f.t === "age"
+    ? `Insurable age limit: ${f.p}?`
+    : f.t === "excl"
+      ? `[EXCLUSION] ${f.p}: ${f.q}?`
+      : f.t === "peril"
+        ? `[COVERAGE / PERILS] ${f.p}: ${f.q}?`
+        : f.t === "cond"
+          ? `[CONDITION / WARRANTY] ${f.p}: ${f.q}?`
+          : `${f.q}?`;
+  return { q: qText, a: f.a, opts: shuffle([f.a, ...dist]), f };
+}
+
+// Strict same-unit Face-Off builder (never silently falls back)
+const FACE_GROUPS = ["rpct","cprem","malus","days","hrs","cl","prem","birds","ncd","pm","rs","hp","dens","crore","aqua_val"];
+function buildFaceQueue(maxLen) {
+  const candidates = [];
+  const base = filteredPool(f => f.t === "num" && f.v !== null && FACE_GROUPS.includes(f.g));
+  const byG = {};
+  base.forEach(f => {
+    if (!byG[f.g]) byG[f.g] = [];
+    byG[f.g].push(f);
+  });
+  Object.values(byG).forEach(arr => {
+    for (let i = 0; i < arr.length; i++) {
+      for (let j = i + 1; j < arr.length; j++) {
+        if (arr[i].v !== arr[j].v) {
+          candidates.push([arr[i], arr[j]]);
+        }
+      }
+    }
+  });
+  const picked = [];
+  const usedPairs = new Set();
+  const usedIds = new Set();
+  const limit = maxLen === 0 ? candidates.length : maxLen;
+
+  // First pass: prefer distinct facts so items don't repeat inside a session
+  for (const pair of shuffle(candidates)) {
+    if (picked.length >= limit) break;
+    const key = [pair[0].id, pair[1].id].sort().join("|");
+    if (!usedPairs.has(key) && (!usedIds.has(pair[0].id) || !usedIds.has(pair[1].id))) {
+      usedPairs.add(key);
+      usedIds.add(pair[0].id);
+      usedIds.add(pair[1].id);
+      const hi = pair[0].v > pair[1].v ? pair[0] : pair[1];
+      picked.push({
+        q: "Which provision carries the HIGHER figure?",
+        a: hi.q,
+        opts: shuffle([pair[0].q, pair[1].q]),
+        f: pair[0],
+        f2: pair[1]
+      });
+    }
+  }
+  return picked;
+}
+
+const MODES = {
+  mix:     { t: "Smart Mix", d: "Zero-repeat spaced sweep across ALL categories", pred: () => true },
+  numage:  { t: "Ages & Numbers", d: "All animal ages, rates, limits, days, HP & densities", pred: f => f.t === "age" || f.t === "num" },
+  pec:     { t: "Perils, Exclusions & Warranties", d: "Covered perils vs exclusions vs conditions", pred: f => f.t === "peril" || f.t === "excl" || f.t === "cond" },
+  claims:  { t: "Claims, Valuation & Schemes", d: "Settlement %, salvage, authorities, formulas & govt", pred: f => f.t === "claim" || f.t === "scheme" },
+  tables:  { t: "Table Memory Drill", d: "6 core textbook tables with tap-to-reveal blanks", custom: "tables" },
+  face:    { t: "Face-Off (Higher Figure)", d: "Compare two same-unit textbook figures head-to-head", custom: "face" },
+  match:   { t: "Match the Column", d: "Rotates across 9 distinct groups (5 unique pairs each)", custom: "match" },
+  bookmcq: { t: "Official Textbook MCQs", d: "All 13 verbatim Ch. 12–13 Test Yourself & Self-Exam Qs", custom: "bookmcq" },
+  weak:    { t: "Weak & Due Queue", d: "Only items missed or rated Forgot / Hard", pred: f => isWeak(f) }
+};
+
+// =========================================================================
+// HOME DASHBOARD
+// =========================================================================
+function setTopic(t) { CUR_TOPIC = t; home(); }
+function setLen(n) { CUR_LEN = n; home(); }
+
+function home() {
+  const scoped = filteredPool();
+  const seenN = scoped.filter(f => st(f.id).seen > 0).length;
+  const mastN = scoped.filter(isMastered).length;
+  const weakN = scoped.filter(isWeak).length;
+  const tricksN = scoped.filter(f => !!f.k).length;
+  const pct = scoped.length ? Math.round((seenN / scoped.length) * 100) : 0;
+
+  document.getElementById("app").innerHTML = `
+    <h1>IC-78 Rural Insurance Exhaustive Trainer (Ch. 12 &amp; 13)</h1>
+    <p class="sub">IC-78 Miscellaneous Insurance (Revised Edition 2024, printed pp. 266–320) · Zero-repeat spaced sessions · Offline-ready</p>
+
+    <div class="stats">
+      <div class="stat"><strong>${scoped.length}</strong><span>Verified Facts</span></div>
+      <div class="stat"><strong>${seenN} (${pct}%)</strong><span>Seen</span></div>
+      <div class="stat"><strong>${mastN}</strong><span>Mastered</span></div>
+      <div class="stat weak-stat"><strong>${weakN}</strong><span>Weak / Due</span></div>
+      <div class="stat"><strong>${BOOK_MCQS.length}</strong><span>Book MCQs</span></div>
+    </div>
+    <div class="bar" aria-label="Progress ${pct}%"><i style="width:${pct}%"></i></div>
+
+    <span class="section-label">Filter by Topic:</span>
+    <div class="pillbar">
+      ${Object.entries(TOPICS).map(([k, v]) =>
+        `<button class="pill${CUR_TOPIC === k ? " on" : ""}" onclick="setTopic('${k}')">${esc(v)}</button>`
+      ).join("")}
+    </div>
+
+    <div class="seg-wrap">
+      <span class="section-label" style="margin:0">Session Length:</span>
+      <div class="seg" role="group" aria-label="Session length">
+        ${[[10, "5 min (10)"], [20, "10 min (20)"], [30, "15 min (30)"], [0, "Full Sweep"]].map(([n, lbl]) =>
+          `<button class="${CUR_LEN === n ? "on" : ""}" onclick="setLen(${n})">${lbl}</button>`
+        ).join("")}
+      </div>
+    </div>
+
+    <div class="grid">
+      ${Object.entries(MODES).map(([k, m]) => {
+        let cnt = "";
+        if (m.pred) cnt = filteredPool(m.pred).length + " facts";
+        else if (k === "tables") cnt = TABLES_DATA.length + " tables";
+        else if (k === "bookmcq") cnt = BOOK_MCQS.length + " official Qs";
+        else if (k === "face") cnt = buildFaceQueue(0).length + " pairs";
+        else if (k === "match") cnt = "9 sets · 5 pairs";
+        return `
+          <button class="tile${k === "weak" ? " weak-tile" : ""}" onclick="startMode('${k}')">
+            <div>
+              <b>${esc(m.t)}</b>
+              <small>${esc(m.d)}</small>
+            </div>
+            <span class="cnt">${esc(cnt)}</span>
+          </button>`;
+      }).join("")}
+      <button class="tile" onclick="openTricks(0)">
+        <div>
+          <b>Memory Trick Lab</b>
+          <small>Flip cards cycling through all facts with exam memory hooks</small>
+        </div>
+        <span class="cnt">${tricksN} hooks</span>
+      </button>
+      <button class="tile" onclick="openCoverage()">
+        <div>
+          <b>Source Coverage &amp; Audit</b>
+          <small>Live search across all ${F.length} facts + ${FLAGS.length} textbook notes</small>
+        </div>
+        <span class="cnt">pp. 268–320</span>
+      </button>
+    </div>
+
+    <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <button class="ghost" onclick="resetProgress()">Reset all progress</button>
+      <span class="src">Saved locally in browser (rira_v2_exhaustive)</span>
+    </div>
+  `;
+}
+
+// =========================================================================
+// QUIZ MODES (Smart Mix, Ages & Numbers, PEC, Claims, Weak, Face-Off)
+// =========================================================================
+function startMode(k) {
+  const M = MODES[k];
+  if (M.custom === "tables") return openTables(0);
+  if (M.custom === "match") return startMatch();
+  if (M.custom === "bookmcq") return startBookMCQ();
+  if (M.custom === "face") {
+    const q = buildFaceQueue(CUR_LEN === 0 ? 30 : CUR_LEN);
+    if (!q.length) {
+      showNotice("No Comparable Pairs in Current Topic", "Not enough comparable same-unit numerical facts exist inside this topic filter. Switch Topic Filter to 'All Ch. 12–13' to play Face-Off.");
+      return;
+    }
+    SES = { k, title: M.t, queue: q, idx: 0, score: 0, answered: false, isFace: true };
+    return renderQ();
+  }
+  const pool = filteredPool(M.pred);
+  if (!pool.length) {
+    if (k === "weak") {
+      showNotice("Weak & Due Queue is Empty", "Great work — no weak or due facts in this topic yet! Complete a round in Smart Mix or another mode and rate missed/tricky facts as Forgot or Hard.");
+    } else {
+      showNotice("No Facts in Selected Filter", "There are no facts matching this mode under the currently selected topic filter. Try selecting 'All Ch. 12–13'.");
+    }
+    return;
+  }
+  const qFacts = buildSmartQueue(pool, CUR_LEN);
+  SES = { k, title: M.t, queue: qFacts.map(makeMCQ), idx: 0, score: 0, answered: false, isFace: false };
+  renderQ();
+}
+
+function renderQ() {
+  if (SES.idx >= SES.queue.length) return finishSession();
+  const item = SES.queue[SES.idx];
+  const f = item.f;
+  const pct = Math.round((SES.idx / SES.queue.length) * 100);
+  document.getElementById("app").innerHTML = `
+    <p><button class="ghost" onclick="home()">&larr; Home</button></p>
+    <h2>${esc(SES.title)}</h2>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="card">
+      <div class="meta-row">
+        <span>Question ${SES.idx + 1} of ${SES.queue.length} · <strong>${esc(f.id)}</strong>${item.f2 ? " vs " + esc(item.f2.id) : ""}</span>
+        <span class="badge">${esc(SES.isFace ? "Same-Unit Face-Off" : (TYPE_LABEL[f.t] || f.t))}</span>
+      </div>
+      <div class="src">${esc(f.p)}${item.f2 ? " vs. " + esc(item.f2.p) : ""}</div>
+      <p class="prompt">${esc(item.q)}</p>
+    </div>
+    <div id="opts">
+      ${item.opts.map((o, i) => `<button class="opt" onclick="pickOpt(${i})">${esc(o)}</button>`).join("")}
+    </div>
+    <div id="fb"></div>
+  `;
+}
+
+function pickOpt(i) {
+  if (SES.answered) return;
+  SES.answered = true;
+  const item = SES.queue[SES.idx];
+  const ok = item.opts[i] === item.a;
+  if (ok) SES.score++;
+  recResult(item.f.id, ok);
+  if (item.f2) recResult(item.f2.id, ok);
+
+  document.querySelectorAll("#opts .opt").forEach((b, j) => {
+    b.disabled = true;
+    if (item.opts[j] === item.a) b.classList.add("ok");
+    else if (j === i) b.classList.add("no");
+  });
+
+  let html = `<p style="margin:0 0 6px"><strong>${ok ? "Correct!" : "Not quite."}</strong> Exact Answer: <strong>${esc(item.a)}</strong></p>`;
+  if (item.f2) {
+    html += `
+      <p class="src" style="margin:6px 0">
+        &bull; <strong>${esc(item.f.id)}</strong> (${esc(item.f.s)}) — ${esc(item.f.q)}: <strong>${esc(item.f.a)}</strong><br>
+        &bull; <strong>${esc(item.f2.id)}</strong> (${esc(item.f2.s)}) — ${esc(item.f2.q)}: <strong>${esc(item.f2.a)}</strong>
+      </p>`;
+  } else {
+    html += `<p class="src" style="margin:4px 0">Source: IC-78 (2024 Ed.), <strong>${esc(item.f.s)}</strong> · Fact ID: <strong>${esc(item.f.id)}</strong></p>`;
+  }
+
+  if (item.f.k) html += `<div class="trick"><strong>Memory Hook:</strong> ${esc(item.f.k)}</div>`;
+  if (item.f2 && item.f2.k) html += `<div class="trick"><strong>Memory Hook:</strong> ${esc(item.f2.k)}</div>`;
+
+  if (!item.f2) {
+    html += `
+      <div class="src" style="margin-top:10px">Rate recall confidence to record &amp; advance:</div>
+      <div class="rate-row">
+        <button class="rbtn r0" onclick="rateConf('${item.f.id}', 0)">Forgot</button>
+        <button class="rbtn r1" onclick="rateConf('${item.f.id}', 1)">Hard</button>
+        <button class="rbtn r2" onclick="rateConf('${item.f.id}', 2)">Good</button>
+        <button class="rbtn r3" onclick="rateConf('${item.f.id}', 3)">Easy</button>
+      </div>`;
+  } else {
+    html += `<button class="btn" onclick="nextQ()">${SES.idx + 1 >= SES.queue.length ? "See Session Result" : "Next Pair &rarr;"}</button>`;
+  }
+
+  document.getElementById("fb").innerHTML = `<div class="fb">${html}</div>`;
+}
+
+function nextQ() {
+  SES.idx++;
+  SES.answered = false;
+  if (SES.isBook) renderBookQ();
+  else renderQ();
+}
+
+// =========================================================================
+// OFFICIAL TEXTBOOK MCQS (13 Verbatim Ch. 12–13 MCQs)
+// =========================================================================
+function startBookMCQ() {
+  SES = {
+    k: "bookmcq",
+    title: "Official Textbook MCQs (Ch. 12–13)",
+    queue: shuffle(BOOK_MCQS),
+    idx: 0,
+    score: 0,
+    answered: false,
+    isBook: true
+  };
+  renderBookQ();
+}
+
+function renderBookQ() {
+  if (SES.idx >= SES.queue.length) return finishSession();
+  const m = SES.queue[SES.idx];
+  const pct = Math.round((SES.idx / SES.queue.length) * 100);
+  document.getElementById("app").innerHTML = `
+    <p><button class="ghost" onclick="home()">&larr; Home</button></p>
+    <h2>Official Textbook MCQs</h2>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="card">
+      <div class="meta-row">
+        <span>Question ${SES.idx + 1} of ${SES.queue.length}</span>
+        <span class="badge">${esc(m.id)} · ${esc(m.pg)}</span>
+      </div>
+      <p class="prompt">${esc(m.q)}</p>
+    </div>
+    <div id="opts">
+      ${m.opts.map((o, i) => `<button class="opt" onclick="pickBookOpt(${i})"><strong>${["I","II","III","IV"][i]}.</strong> ${esc(o)}</button>`).join("")}
+    </div>
+    <div id="fb"></div>
+  `;
+}
+
+function pickBookOpt(i) {
+  if (SES.answered) return;
+  SES.answered = true;
+  const m = SES.queue[SES.idx];
+  const ok = i === m.ans;
+  if (ok) SES.score++;
+  document.querySelectorAll("#opts .opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === m.ans) b.classList.add("ok");
+    else if (j === i) b.classList.add("no");
+  });
+  document.getElementById("fb").innerHTML = `
+    <div class="fb">
+      <p style="margin:0 0 6px"><strong>${ok ? "Correct!" : "Incorrect."}</strong> Official Answer: <strong>${["I","II","III","IV"][m.ans]}. ${esc(m.opts[m.ans])}</strong></p>
+      <p style="margin:6px 0">${esc(m.exp)}</p>
+      <p class="src">Source: IC-78 (2024 Ed.), ${esc(m.pg)} · ${esc(m.id)}</p>
+      <button class="btn" onclick="nextQ()">${SES.idx + 1 >= SES.queue.length ? "See Session Result" : "Next Question &rarr;"}</button>
+    </div>`;
+}
+
+function finishSession() {
+  const pct = SES.queue.length ? Math.round((SES.score / SES.queue.length) * 100) : 0;
+  const weakN = filteredPool(isWeak).length;
+  document.getElementById("app").innerHTML = `
+    <h1>Session Complete</h1>
+    <div class="card">
+      <div class="meta-row"><span>${esc(SES.title)}</span><span class="badge">${pct}% Accuracy</span></div>
+      <p class="prompt">${SES.score} of ${SES.queue.length} correct</p>
+      <p class="src" style="margin-top:8px">Zero questions repeated in this session. Weak / Due facts in current topic filter: <strong>${weakN}</strong>.</p>
+    </div>
+    <button class="btn" onclick="startMode('${SES.k}')">Start Fresh Round</button>
+    <button class="ghost" onclick="home()">Home</button>
+  `;
+}
+
+// =========================================================================
+// TABLE MEMORY DRILL (All 6 Core Textbook Tables)
+// =========================================================================
+let TBL_IDX = 0;
+function openTables(idx) {
+  TBL_IDX = (idx + TABLES_DATA.length) % TABLES_DATA.length;
+  const T = TABLES_DATA[TBL_IDX];
+  document.getElementById("app").innerHTML = `
+    <p><button class="ghost" onclick="home()">&larr; Home</button></p>
+    <h2>Table Memory Drill</h2>
+    <p class="sub">Tap any hidden cell to test exact textbook recall, or use Reveal All / Hide All.</p>
+    <div class="pillbar">
+      ${TABLES_DATA.map((x, i) => `<button class="pill${i === TBL_IDX ? " on" : ""}" onclick="openTables(${i})">Table ${i + 1}</button>`).join("")}
+    </div>
+    <div class="card">
+      <div class="meta-row"><strong>${esc(T.title)}</strong><span class="badge">${esc(T.pg)}</span></div>
+      <div style="margin:10px 0 12px">
+        <button class="ghost" onclick="toggleAllCells(true)">Reveal All</button>
+        <button class="ghost" onclick="toggleAllCells(false)">Hide All</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>${esc(T.cols[0])}</th><th>${esc(T.cols[1])}</th></tr></thead>
+          <tbody>
+            ${T.rows.map((r, rowIdx) => `
+              <tr>
+                <td>${esc(r[0])}</td>
+                <td><button class="blank" data-row="${rowIdx}" onclick="flipCell(this)">Tap to reveal</button></td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="margin-top:10px">
+      <button class="ghost" onclick="openTables(TBL_IDX - 1)">&larr; Previous Table</button>
+      <button class="ghost" onclick="openTables(TBL_IDX + 1)">Next Table &rarr;</button>
+    </div>
+  `;
+}
+
+function flipCell(btn) {
+  const rowIdx = Number(btn.getAttribute("data-row"));
+  const ans = TABLES_DATA[TBL_IDX].rows[rowIdx][1];
+  if (btn.classList.contains("shown")) {
+    btn.classList.remove("shown");
+    btn.textContent = "Tap to reveal";
+  } else {
+    btn.classList.add("shown");
+    btn.textContent = ans;
+  }
+}
+
+function toggleAllCells(show) {
+  document.querySelectorAll(".blank").forEach(btn => {
+    const rowIdx = Number(btn.getAttribute("data-row"));
+    const ans = TABLES_DATA[TBL_IDX].rows[rowIdx][1];
+    if (show) {
+      btn.classList.add("shown");
+      btn.textContent = ans;
+    } else {
+      btn.classList.remove("shown");
+      btn.textContent = "Tap to reveal";
+    }
+  });
+}
+
+// =========================================================================
+// MATCH THE COLUMN (Rotates across 9 distinct groups, 5 unique-answer pairs)
+// =========================================================================
+let MATCH_SET_IDX = 0;
+let MS = null;
+
+function startMatch() {
+  const pools = [
+    ["Animal Ages", F.filter(f => f.t === "age")],
+    ["Premium Rates", F.filter(f => f.g === "prem" || f.g === "cprem")],
+    ["Claim Indemnity % & Excesses", F.filter(f => f.g === "cl")],
+    ["Monetary Limits & Excesses (Rs.)", F.filter(f => f.g === "rs")],
+    ["Rural Quotas & Malus Slabs", F.filter(f => f.g === "rpct" || f.g === "malus")],
+    ["Timelines (Days & Hours)", F.filter(f => f.g === "days" || f.g === "hrs")],
+    ["Flock Sizes & Stocking Densities", F.filter(f => f.g === "birds" || f.g === "dens")],
+    ["Discounts & PMFBY Caps", F.filter(f => f.g === "ncd" || f.g === "pm" || f.g === "gf")],
+    ["HP, Crores & Counts", F.filter(f => f.g === "hp" || f.g === "crore" || f.g === "cnt" || f.g === "rate")]
+  ];
+  const setNum = (MATCH_SET_IDX % pools.length) + 1;
+  const [title, rawPool] = pools[MATCH_SET_IDX % pools.length];
+  MATCH_SET_IDX++;
+
+  const facts = [];
+  const seenAns = new Set();
+  for (const f of buildSmartQueue(rawPool, 0)) {
+    if (facts.length === 5) break;
+    if (!seenAns.has(f.a)) {
+      seenAns.add(f.a);
+      facts.push(f);
+    }
+  }
+  MS = { setNum, totalSets: pools.length, title, facts, left: shuffle(facts), right: shuffle(facts), sel: null, pairs: new Map() };
+  renderMatch();
+}
+
+function renderMatch() {
+  const M = MS;
+  const usedR = new Set(M.pairs.values());
+  const left = M.left.map(f => `
+    <button class="opt${M.sel === f.id ? " ok" : ""}" onclick="pickML('${f.id}')">
+      <strong>${esc(f.p)}</strong><br>
+      ${esc(f.q)}
+      ${M.pairs.has(f.id) ? `<br><span class="badge" style="margin-top:5px">Paired: ${esc(FMAP[M.pairs.get(f.id)].a)}</span>` : ""}
+    </button>`).join("");
+
+  const right = M.right.map(f => `
+    <button class="opt" ${usedR.has(f.id) ? 'disabled style="opacity:.45"' : ""} onclick="pickMR('${f.id}')">
+      ${esc(f.a)}
+    </button>`).join("");
+
+  document.getElementById("app").innerHTML = `
+    <p><button class="ghost" onclick="home()">&larr; Home</button></p>
+    <h2>Match the Column (${M.setNum}/${M.totalSets}): ${esc(M.title)}</h2>
+    <p class="sub">Tap a provision on the left, then its matching value on the right. Tap a paired left item to undo.</p>
+    <div class="match-grid">
+      <div>${left}</div>
+      <div>${right}</div>
+    </div>
+    <div style="margin-top:10px">
+      ${M.pairs.size === M.facts.length ? '<button class="btn" onclick="checkMatch()">Check My Matches</button>' : ""}
+      <button class="ghost" onclick="startMatch()">Skip to Next Set</button>
+    </div>
+  `;
+}
+
+function pickML(id) {
+  if (MS.pairs.has(id)) {
+    MS.pairs.delete(id);
+    MS.sel = null;
+  } else {
+    MS.sel = id;
+  }
+  renderMatch();
+}
+
+function pickMR(id) {
+  if (!MS.sel) return;
+  for (const [k, v] of [...MS.pairs]) {
+    if (v === id) MS.pairs.delete(k);
+  }
+  MS.pairs.set(MS.sel, id);
+  MS.sel = null;
+  renderMatch();
+}
+
+function checkMatch() {
+  let sc = 0;
+  const rows = MS.facts.map(f => {
+    const pairedId = MS.pairs.get(f.id);
+    const ok = pairedId === f.id;
+    if (ok) sc++;
+    recResult(f.id, ok);
+    return `
+      <div class="fb">
+        <div class="meta-row">
+          <span class="badge ${ok ? "" : "rust"}">${ok ? "Correct" : "Missed"}</span>
+          <span>${esc(f.id)} · ${esc(f.s)}</span>
+        </div>
+        <strong>${esc(f.p)}</strong> — ${esc(f.q)}<br>
+        Exact Answer: <strong>${esc(f.a)}</strong>
+        ${ok ? "" : `<br><span class="src" style="color:var(--rust)">Your pair: ${esc(FMAP[pairedId].a)}</span>`}
+        ${f.k ? `<div class="trick"><strong>Memory Hook:</strong> ${esc(f.k)}</div>` : ""}
+      </div>`;
+  }).join("");
+
+  document.getElementById("app").innerHTML = `
+    <p><button class="ghost" onclick="home()">&larr; Home</button></p>
+    <h2>Match Result: ${sc} of ${MS.facts.length}</h2>
+    <p class="sub">Set ${MS.setNum}/${MS.totalSets}: ${esc(MS.title)}</p>
+    ${rows}
+    <button class="btn" onclick="startMatch()">Next Category Set &rarr;</button>
+    <button class="ghost" onclick="home()">Home</button>
+  `;
+}
+
+// =========================================================================
+// MEMORY TRICK LAB (Respects Topic Filter)
+// =========================================================================
+let TR_IDX = 0;
+function openTricks(i) {
+  const list = filteredPool(f => !!f.k);
+  if (!list.length) {
+    showNotice("No Memory Hooks Here", "No memory hooks found under the current topic filter. Switch to 'All Ch. 12–13' to review all memory hooks.");
+    return home();
+  }
+  TR_IDX = (i + list.length) % list.length;
+  const f = list[TR_IDX];
+  window._curTrick = f;
+  document.getElementById("app").innerHTML = `
+    <p><button class="ghost" onclick="home()">&larr; Home</button></p>
+    <h2>Memory Trick Lab (${TR_IDX + 1} of ${list.length})</h2>
+    <p class="sub">Topic: ${esc(TOPICS[CUR_TOPIC])} · Test yourself before flipping the card.</p>
+    <div class="card">
+      <div class="meta-row">
+        <span><strong>${esc(f.id)}</strong> · ${esc(f.p)}</span>
+        <span class="badge">${esc(f.s)}</span>
+      </div>
+      <p class="prompt">${esc(f.q)}</p>
+      <div id="tr-rv" style="margin-top:12px">
+        <button class="btn" onclick="revealTrick()">Reveal Answer &amp; Memory Hook</button>
+      </div>
+    </div>
+    <div style="margin-top:10px">
+      <button class="ghost" onclick="openTricks(TR_IDX - 1)">&larr; Previous</button>
+      <button class="ghost" onclick="openTricks(TR_IDX + 1)">Next &rarr;</button>
+    </div>
+  `;
+}
+
+function revealTrick() {
+  const f = window._curTrick;
+  document.getElementById("tr-rv").innerHTML = `
+    <p style="margin:10px 0 6px"><strong>Exact Textbook Answer:</strong> ${esc(f.a)}</p>
+    <div class="trick"><strong>Memory Hook:</strong> ${esc(f.k)}</div>
+  `;
+}
+
+// =========================================================================
+// SOURCE COVERAGE & AUDIT (Live non-reloading search so input never loses focus)
+// =========================================================================
+let COV_Q = "";
+let COV_TYPE = "all";
+
+function renderCovRows() {
+  const list = filteredPool(f =>
+    (COV_TYPE === "all" || f.t === COV_TYPE) &&
+    (!COV_Q || (f.id + " " + f.p + " " + f.q + " " + f.a + " " + f.s + " " + f.k).toLowerCase().includes(COV_Q))
+  );
+  const cntEl = document.getElementById("cov-cnt");
+  const tbEl = document.getElementById("cov-body");
+  if (cntEl) cntEl.textContent = `${list.length} / ${F.length} Facts`;
+  if (tbEl) {
+    tbEl.innerHTML = list.length
+      ? list.map(f => `
+          <tr>
+            <td><strong>${esc(f.id)}</strong></td>
+            <td><span class="badge">${esc(f.t)}</span></td>
+            <td><strong>${esc(f.p)}</strong><br><span class="src">${esc(f.q)}</span></td>
+            <td>${esc(f.a)}${f.k ? `<div class="trick" style="margin:6px 0 0;padding:5px 8px;font-size:12.5px">${esc(f.k)}</div>` : ""}</td>
+            <td style="white-space:nowrap">${esc(f.s)}</td>
+          </tr>`).join("")
+      : `<tr><td colspan="5" style="text-align:center;color:var(--mut);padding:18px">No matching facts found. Try clearing your search or switching topic filter to All Ch. 12–13.</td></tr>`;
+  }
+}
+
+function setCovType(t) {
+  COV_TYPE = t;
+  document.querySelectorAll("#cov-pills .pill").forEach(btn => {
+    btn.classList.toggle("on", btn.getAttribute("data-type") === t);
+  });
+  renderCovRows();
+}
+
+function openCoverage() {
+  document.getElementById("app").innerHTML = `
+    <p><button class="ghost" onclick="home()">&larr; Home</button></p>
+    <h2>Source Coverage &amp; Audit (<span id="cov-cnt"></span>)</h2>
+    <p class="sub">Strictly verified against IC-78 Miscellaneous Insurance (Revised Edition 2024), Chapters 12 &amp; 13 (pp. 266–320). Active Topic: <strong>${esc(TOPICS[CUR_TOPIC])}</strong>.</p>
+
+    <details>
+      <summary><strong>Verified Textbook Printing Anomalies &amp; Notes (${FLAGS.length})</strong></summary>
+      <ul>${FLAGS.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    </details>
+
+    <input
+      id="cov-search"
+      class="search"
+      type="search"
+      placeholder="Live search any policy, ID, rate, disease, or page (e.g. p.279, Betelvine, NABARD, R162)..."
+      value="${esc(COV_Q)}"
+      aria-label="Search facts"
+    >
+
+    <div id="cov-pills" class="pillbar">
+      <button class="pill${COV_TYPE === "all" ? " on" : ""}" data-type="all" onclick="setCovType('all')">All Types</button>
+      ${Object.entries(TYPE_LABEL).map(([k, v]) =>
+        `<button class="pill${COV_TYPE === k ? " on" : ""}" data-type="${k}" onclick="setCovType('${k}')">${esc(v)}</button>`
+      ).join("")}
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Type</th><th>Policy / Provision</th><th>Textbook Fact</th><th>Page</th></tr>
+        </thead>
+        <tbody id="cov-body"></tbody>
+      </table>
+    </div>
+  `;
+
+  // Attach live input listener directly so typing never recreates the input or loses focus
+  const inp = document.getElementById("cov-search");
+  if (inp) {
+    inp.addEventListener("input", (e) => {
+      COV_Q = e.target.value.trim().toLowerCase();
+      renderCovRows();
+    });
+  }
+  renderCovRows();
+}
+
+// =========================================================================
+// RESET PROGRESS WITH CUSTOM MODAL CONFIRMATION
+// =========================================================================
+function resetProgress() {
+  showConfirm(
+    "Reset All Progress?",
+    "This will clear all saved progress, mastered status, confidence levels, and weak facts for IC-78 Rural Insurance.",
+    "Yes, Reset",
+    () => {
+      S = {};
+      save();
+      home();
+    }
+  );
+}
+
+// Safe bootstrap with error boundary
+try {
+  home();
+} catch (err) {
+  document.getElementById("app").innerHTML = `
+    <div class="card" style="border-left-color:var(--rust)">
+      <h2>Startup Error</h2>
+      <p>${esc(err.message || String(err))}</p>
+    </div>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IC-85 Rapid Revision Trainer (V3 — Ultra-Concise)</title>
+<style>
+  :root {
+    --bg: #0f172a; --surface: #1e293b; --surface-2: #273549; --border: #334155;
+    --text: #f8fafc; --muted: #94a3b8; --primary: #6366f1; --accent: #14b8a6;
+    --amber: #f59e0b; --rose: #f43f5e; --emerald: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.42; padding-bottom: 36px; }
+  header { background: #131c31; border-bottom: 1px solid var(--border); padding: 12px 16px; position: sticky; top: 0; z-index: 100; }
+  .header-top { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand h1 { font-size: 1.05rem; font-weight: 700; color: #fff; }
+  .stats-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stat-pill { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; font-size: 0.75rem; font-weight: 600; }
+  .stat-pill span { color: var(--accent); font-weight: 700; }
+  .nav-tabs { max-width: 1180px; margin: 10px auto 0; display: flex; gap: 5px; overflow-x: auto; }
+  .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 7px; padding: 6px 11px; font-size: 0.79rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  main { max-width: 1180px; margin: 14px auto; padding: 0 14px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .controls-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+  .search-input { flex: 1; min-width: 220px; background: var(--surface); border: 1px solid var(--border); color: #fff; padding: 8px 12px; border-radius: 7px; font-size: 0.85rem; }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .filter-pill { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+  .filter-pill.active { background: var(--accent); color: #042f2e; border-color: var(--accent); }
+
+  .unit-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .unit-strip-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+  .unit-strip-title { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+  .unit-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .unit-btn { background: var(--bg); border: 1px solid var(--border); color: #cbd5e1; padding: 5px 9px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .unit-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .unit-btn.done { border-color: var(--emerald); }
+  .unit-badge { font-size: 0.66rem; padding: 1px 5px; border-radius: 4px; background: rgba(16,185,129,0.2); color: #6ee7b7; font-weight: 700; }
+
+  /* Compact Cards & Cheat-Sheet Table */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
+  .study-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
+  .study-card.mastered { border-color: var(--emerald); }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; }
+  .vault-tag { padding: 1px 6px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
+  .vault-A { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+  .vault-B { background: rgba(20,184,166,0.2); color: #5eead4; }
+  .vault-C { background: rgba(245,158,11,0.2); color: #fcd34d; }
+  .card-title { font-size: 0.92rem; font-weight: 700; color: #fff; }
+  .card-defn { font-size: 0.81rem; color: #cbd5e1; }
+  .card-hook { font-size: 0.77rem; color: #fde68a; background: rgba(245,158,11,0.1); padding: 5px 8px; border-radius: 5px; border-left: 3px solid var(--amber); }
+  .card-actions { display: flex; gap: 6px; }
+  .mini-btn { flex: 1; padding: 4px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface-2); color: #e2e8f0; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+  .mini-btn.active-mastered { background: var(--emerald); color: #022c22; border-color: var(--emerald); }
+  .mini-btn.active-flag { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+  .cheat-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 10px; overflow: hidden; font-size: 0.8rem; }
+  .cheat-table th { background: #131c31; color: var(--accent); text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.75rem; text-transform: uppercase; }
+  .cheat-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: #cbd5e1; }
+  .cheat-table tr:hover { background: rgba(255,255,255,0.03); }
+
+  /* Flashcards */
+  .fc-stage { max-width: 640px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+  .fc-front-term { font-size: 1.3rem; font-weight: 800; text-align: center; margin: auto 0; color: #fff; }
+  .fc-hint { text-align: center; font-size: 0.74rem; color: var(--muted); }
+  .fc-back { display: flex; flex-direction: column; gap: 10px; }
+  .fc-nav { max-width: 640px; margin: 12px auto 0; display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+  .btn { background: var(--primary); color: #fff; border: none; border-radius: 7px; padding: 8px 13px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+  .btn-secondary { background: var(--surface-2); border: 1px solid var(--border); }
+  .btn-emerald { background: var(--emerald); color: #022c22; }
+  .btn-rose { background: var(--rose); color: #fff; }
+
+  /* Strict Side-by-Side Match the Column */
+  .match-wrapper { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .match-instructions { font-size: 0.8rem; color: #cbd5e1; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .match-table-header { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--accent); padding: 0 4px; }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .match-col { display: flex; flex-direction: column; gap: 7px; }
+  .match-cell { background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; }
+  .match-cell.selected { border-color: var(--amber); background: rgba(245,158,11,0.14); }
+  .match-cell.paired { border-color: var(--primary); background: rgba(99,102,241,0.14); }
+  .match-cell.correct { border-color: var(--emerald); background: rgba(16,185,129,0.18); }
+  .match-cell.wrong { border-color: var(--rose); background: rgba(244,63,94,0.18); }
+  .key-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 5px; background: var(--surface-2); color: #fff; font-weight: 800; font-size: 0.74rem; flex-shrink: 0; }
+  .pair-pill { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--primary); color: #fff; white-space: nowrap; flex-shrink: 0; }
+  .pair-pill.ok { background: var(--emerald); color: #022c22; }
+  .pair-pill.err { background: var(--rose); color: #fff; }
+
+  /* Sorter & Drills */
+  .buckets-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .bucket-box { background: var(--surface); border: 2px dashed var(--border); border-radius: 10px; padding: 10px; min-height: 120px; cursor: pointer; }
+  .bucket-title { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; text-align: center; }
+  .sort-pool { display: flex; flex-wrap: wrap; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; min-height: 56px; }
+  .sort-chip { background: var(--surface-2); border: 1.5px solid var(--border); color: #fff; padding: 5px 9px; border-radius: 6px; font-size: 0.77rem; font-weight: 600; cursor: pointer; }
+  .sort-chip.selected { border-color: var(--amber); background: rgba(245,158,11,0.2); }
+  .sort-chip.correct { border-color: var(--emerald); background: rgba(16,185,129,0.2); }
+  .sort-chip.wrong { border-color: var(--rose); background: rgba(244,63,94,0.2); }
+
+  .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 9px; }
+  .q-stem { font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
+  .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; }
+  .opt-btn { background: var(--bg); border: 1px solid var(--border); color: #e2e8f0; padding: 7px 10px; border-radius: 6px; text-align: left; font-size: 0.8rem; cursor: pointer; }
+  .opt-btn.chosen-correct { background: rgba(16,185,129,0.2); border-color: var(--emerald); color: #fff; font-weight: 700; }
+  .opt-btn.chosen-wrong { background: rgba(244,63,94,0.2); border-color: var(--rose); color: #fff; }
+  .q-exp { margin-top: 7px; font-size: 0.78rem; color: #cbd5e1; background: rgba(15,23,42,0.65); padding: 6px 9px; border-radius: 5px; border-left: 3px solid var(--primary); display: none; }
+  .q-exp.show { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>IC-85 Rapid Revision Tool (V3)</h1>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">Mastered: <span id="statMastered">0</span>/148</div>
+      <div class="stat-pill">Flagged: <span id="statFlagged">0</span></div>
+      <div class="stat-pill">Units: <span id="statUnits">0</span>/42</div>
+    </div>
+  </div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="vaults">1. Vaults (148)</button>
+    <button class="tab-btn" data-tab="flashcards">2. Flashcards (15)</button>
+    <button class="tab-btn" data-tab="numbers">3. Numbers (6)</button>
+    <button class="tab-btn" data-tab="match">4. Match Column (6)</button>
+    <button class="tab-btn" data-tab="sorter">5. Top & Drop (5)</button>
+    <button class="tab-btn" data-tab="tf">6. Trap T/F (5)</button>
+    <button class="tab-btn" data-tab="mcq">7. MCQs (5)</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: VAULTS -->
+  <section id="tab-vaults" class="section active">
+    <div class="controls-row">
+      <input type="text" id="vaultSearch" class="search-input" placeholder="Filter terms, numbers, timelines, ratings...">
+      <button class="btn btn-secondary" id="viewToggleBtn" onclick="toggleViewMode()">Table View</button>
+      <button class="btn btn-secondary" onclick="resetProgress()">Reset</button>
+    </div>
+    <div class="pill-group" id="vaultFilters">
+      <button class="filter-pill active" data-vault="ALL">All (148)</button>
+      <button class="filter-pill" data-vault="A">Glossary (100)</button>
+      <button class="filter-pill" data-vault="B">IRDAI Regs & Circulars (16)</button>
+      <button class="filter-pill" data-vault="C">Clauses, ART & Pools (32)</button>
+      <button class="filter-pill" data-vault="FLAGGED">Flagged</button>
+    </div>
+    <div class="pill-group" id="catFilters"></div>
+    <div id="vaultCount" style="font-size:0.76rem;color:var(--muted);margin-bottom:8px;"></div>
+    <div id="vaultOutput"></div>
+  </section>
+
+  <!-- TAB 2: FLASHCARDS -->
+  <section id="tab-flashcards" class="section">
+    <div class="unit-strip">
+      <div class="unit-strip-header">
+        <span class="unit-strip-title">Micro-Decks (8–12 Cards)</span>
+        <span id="fcDeckProgress" style="font-size:0.76rem;color:var(--muted);"></span>
+      </div>
+      <div class="unit-grid" id="fcDeckList"></div>
+    </div>
+    <div class="fc-stage" onclick="flipFlashcard()">
+      <div class="card-meta">
+        <span id="fcMetaTag" class="vault-tag vault-A">A001</span>
+        <span id="fcCounter" style="color:var(--muted);font-weight:700;">1 / 10</span>
+      </div>
+      <div id="fcFront" class="fc-front-term"></div>
+      <div id="fcBack" class="fc-back" style="display:none;">
+        <div id="fcBackTitle" style="font-size:0.98rem;font-weight:800;color:#fff;"></div>
+        <div id="fcBackDefn" class="card-defn"></div>
+        <div id="fcBackHook" class="card-hook"></div>
+      </div>
+      <div class="fc-hint" id="fcHint">Tap or press Space to flip</div>
+    </div>
+    <div class="fc-nav">
+      <button class="btn btn-secondary" onclick="prevCard()">← Prev</button>
+      <button class="btn btn-rose" onclick="toggleFlagCurrent()">⚑ Flag</button>
+      <button class="btn btn-emerald" onclick="markMasteredCurrent()">✓ Mastered</button>
+      <button class="btn" onclick="nextCard()">Next →</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: NUMBERS -->
+  <section id="tab-numbers" class="section">
+    <div class="unit-strip">
+      <div class="unit-strip-header">
+        <span class="unit-strip-title">Numbers & Timelines (6 Units × 6)</span>
+        <span id="numUnitScore" style="font-size:0.78rem;font-weight:700;color:var(--emerald);"></span>
+      </div>
+      <div class="unit-grid" id="numUnitList"></div>
+    </div>
+    <div id="numContainer"></div>
+  </section>
+
+  <!-- TAB 4: MATCH THE COLUMN -->
+  <section id="tab-match" class="section">
+    <div class="unit-strip">
+      <div class="unit-strip-header">
+        <span class="unit-strip-title">Match the Column (6 Units × 6 Pairs)</span>
+        <span id="matchUnitScore" style="font-size:0.78rem;font-weight:700;color:var(--emerald);"></span>
+      </div>
+      <div class="unit-grid" id="matchUnitList"></div>
+    </div>
+    <div class="match-wrapper">
+      <div class="match-instructions">
+        <span>Click <strong>Col A (1–6)</strong> → click match in <strong>Col B (A–F)</strong>. Click paired item to unlink.</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-secondary" onclick="resetMatchUnit()">Clear</button>
+          <button class="btn btn-emerald" onclick="checkMatchUnit()">Check Matches</button>
+        </div>
+      </div>
+      <div class="match-table-header">
+        <div>Column A</div>
+        <div>Column B</div>
+      </div>
+      <div class="match-grid">
+        <div class="match-col" id="matchColA"></div>
+        <div class="match-col" id="matchColB"></div>
+      </div>
+      <div id="matchFeedback" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: TOP & DROP -->
+  <section id="tab-sorter" class="section">
+    <div class="unit-strip">
+      <div class="unit-strip-header">
+        <span class="unit-strip-title">Top & Drop Sorter (5 Units × 8 Cards)</span>
+        <span id="sortUnitScore" style="font-size:0.78rem;font-weight:700;color:var(--emerald);"></span>
+      </div>
+      <div class="unit-grid" id="sortUnitList"></div>
+    </div>
+    <div class="match-instructions">
+      <span>Tap a chip below → tap target bucket above (tap placed chip to return).</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-secondary" onclick="resetSortUnit()">Reset</button>
+        <button class="btn btn-emerald" onclick="checkSortUnit()">Check</button>
+      </div>
+    </div>
+    <div class="buckets-row" id="sortBuckets"></div>
+    <div class="sort-pool" id="sortPool"></div>
+    <div id="sortFeedback" style="margin-top:8px;"></div>
+  </section>
+
+  <!-- TAB 6: TRAP T/F -->
+  <section id="tab-tf" class="section">
+    <div class="unit-strip">
+      <div class="unit-strip-header">
+        <span class="unit-strip-title">Trap True / False (5 Units × 8)</span>
+        <span id="tfUnitScore" style="font-size:0.78rem;font-weight:700;color:var(--emerald);"></span>
+      </div>
+      <div class="unit-grid" id="tfUnitList"></div>
+    </div>
+    <div id="tfContainer"></div>
+  </section>
+
+  <!-- TAB 7: MCQS -->
+  <section id="tab-mcq" class="section">
+    <div class="unit-strip">
+      <div class="unit-strip-header">
+        <span class="unit-strip-title">Exam MCQs (5 Units × 8)</span>
+        <span id="mcqUnitScore" style="font-size:0.78rem;font-weight:700;color:var(--emerald);"></span>
+      </div>
+      <div class="unit-grid" id="mcqUnitList"></div>
+    </div>
+    <div id="mcqContainer"></div>
+  </section>
+</main>
+
+<script>
+const CARDS = [{"id": "A001", "vault": "A", "cat": "Accounting", "term": "Acquisition Cost", "defn": "Direct cost of acquiring business (agent commission, brokerage, policy issue).", "hook": "Acquire = Cost to bring policy onto books."}, {"id": "A002", "vault": "A", "cat": "Accounting", "term": "Administration Expense", "defn": "Office & overhead running costs other than acquisition & claims—excluded from UNL.", "hook": "Admin = Office overheads/salaries; NEVER in UNL."}, {"id": "A003", "vault": "A", "cat": "Market", "term": "Admitted Insurance or Reinsurance", "defn": "Cover from an insurer/reinsurer licensed or approved in the local jurisdiction.", "hook": "Admitted = Locally licensed & approved."}, {"id": "A004", "vault": "A", "cat": "Principles", "term": "Adverse Selection", "defn": "Cedant passing poorer, unattractive risks to reinsurers while retaining the best.", "hook": "Adverse = Anti-selection against reinsurer."}, {"id": "A005", "vault": "A", "cat": "Market", "term": "Agency Reinsurance", "defn": "Pro-rata RI confined to business from one named agent to boost their capacity.", "hook": "Agency = Agent-specific capacity booster."}, {"id": "A006", "vault": "A", "cat": "Proportional & XL", "term": "Aggregate Excess", "defn": "XL indemnifying cumulative losses over a period above a fixed rupee aggregate deductible.", "hook": "Aggregate = Cumulative ₹ cap (vs. % in Stop-Loss)."}, {"id": "A007", "vault": "A", "cat": "Market", "term": "Alternative Risk Financing", "defn": "Tapping capital-market capacity (e.g., Cat Bonds, securitisation) for insurance risks.", "hook": "ARF = Capital markets meet Reinsurance."}, {"id": "A008", "vault": "A", "cat": "Clauses", "term": "Anniversary", "defn": "Annual renewal/review date (12 mos from inception); in run-off, refers to underlying policies.", "hook": "Anniversary = Yearly checkpoint; underlying dates in run-off."}, {"id": "A009", "vault": "A", "cat": "Clauses", "term": "Arbitration Clause", "defn": "Submits treaty disputes to insurance-expert arbitrators & an umpire instead of court.", "hook": "Arbitration = Industry experts + Umpire, no court."}, {"id": "A010", "vault": "A", "cat": "Accounting", "term": "\"As If \"", "defn": "Recalculating past years' results as if the proposed treaty programme had been in force.", "hook": "'As If' = Historical back-test of proposed treaty."}, {"id": "A011", "vault": "A", "cat": "Market", "term": "Assume (also Accept)", "defn": "Accepting all or part of a risk/exposure ceded by an insurer or retrocedent.", "hook": "Cede = Pass out; Assume = Take in."}, {"id": "A012", "vault": "A", "cat": "Proportional & XL", "term": "Balance", "defn": "Ratio of treaty written premium to reinsurer's maximum liability limit.", "hook": "Balance = Premium weight vs. Peak limit."}, {"id": "A013", "vault": "A", "cat": "Clauses", "term": "Binder", "defn": "Interim record of reinsurance placement pending issuance of formal contract wording.", "hook": "Binder = Temporary bridge before formal wording."}, {"id": "A014", "vault": "A", "cat": "Accounting", "term": "Bordereaux", "defn": "Policy-wise schedule of premiums/losses sent to reinsurers (omitted in 'blind treaties').", "hook": "Bordereaux = Line-by-line list (skipped in blind treaties)."}, {"id": "A015", "vault": "A", "cat": "Market", "term": "Broker", "defn": "Intermediary negotiating RI for the cedant, paid brokerage by the reinsurer.", "hook": "Broker = Works for cedant, paid by reinsurer."}, {"id": "A016", "vault": "A", "cat": "Proportional & XL", "term": "Burning Cost", "defn": "Ratio of past XL losses to GNPI—used to experience-rate Working XL (loaded ~25–30%).", "hook": "Burning Cost = Past XL losses ÷ GNPI."}, {"id": "A017", "vault": "A", "cat": "Market", "term": "Capacity", "defn": "Maximum risk size or total volume an insurer/reinsurer can accept.", "hook": "Capacity = Underwriting ceiling."}, {"id": "A018", "vault": "A", "cat": "Accounting", "term": "Cash Loss", "defn": "Proportional treaty clause for immediate cash settlement of large claims outside quarterly accounts.", "hook": "Cash Loss = Fast-track cash call for big claims."}, {"id": "A019", "vault": "A", "cat": "Proportional & XL", "term": "Catastrophe Reinsurance", "defn": "Per-occurrence XL protecting net retention against natural/man-made accumulations.", "hook": "Cat XL = Single-event accumulation shield."}, {"id": "A020", "vault": "A", "cat": "Market", "term": "Cedant", "defn": "The original direct insurer (reinsured) passing risk to a reinsurer.", "hook": "Cedant = Ceding insurer."}, {"id": "A021", "vault": "A", "cat": "Market", "term": "Cede", "defn": "Passing all or part of a risk/financial interest to a reinsurer.", "hook": "Cede = Send risk downstream."}, {"id": "A022", "vault": "A", "cat": "Clauses", "term": "Claims Made Basis", "defn": "Covers only losses occurring AND claims reported while the policy/treaty is active.", "hook": "Claims Made = Both loss & claim inside active window."}, {"id": "A023", "vault": "A", "cat": "Market", "term": "Closing Particular", "defn": "Final advice confirming full risk details once reinsurance placement is complete.", "hook": "Closing = Final placement wrap-up notice."}, {"id": "A024", "vault": "A", "cat": "Accounting", "term": "Commission", "defn": "Agent's (to agent); Brokerage (to broker); Ceding (reinsurer to cedant); Overriding/ORC (on retrocession or net marine rates).", "hook": "Ceding = To cedant; ORC = Extra slice on retrocession/net rates."}, {"id": "A025", "vault": "A", "cat": "Clauses", "term": "Commutation Clause", "defn": "Lump-sum cash buyout discharging all current & future (IBNR/OS) obligations permanently.", "hook": "Commutation = Clean-break buyout to close long-tail file."}, {"id": "A026", "vault": "A", "cat": "Clauses", "term": "Cover Note", "defn": "Written confirmation issued by broker/reinsurer proving cover is in place (also via Slip).", "hook": "Cover Note = Written proof of placement."}, {"id": "A027", "vault": "A", "cat": "Clauses", "term": "Cut-Through Clause", "defn": "On cedant's insolvency, directs reinsurer to pay loss directly to original insured (exception to privity).", "hook": "Cut-Through = Bypasses insolvent cedant straight to insured."}, {"id": "A028", "vault": "A", "cat": "Accounting", "term": "Deposit Premium", "defn": "Upfront provisional XL premium paid at inception, adjusted at expiry against actual GNPI.", "hook": "Deposit = Advance down-payment adjusted at year-end."}, {"id": "A029", "vault": "A", "cat": "Accounting", "term": "Direct Written Premium", "defn": "Total gross direct premium (net of returns/endorsements) before any RI ceded or assumed.", "hook": "DWP = Raw top-line direct premium."}, {"id": "A030", "vault": "A", "cat": "Accounting", "term": "Earned Premium", "defn": "Premium proportionate to expired risk period (Written + Opening UPR − Closing UPR).", "hook": "Earned = Time-expired premium."}, {"id": "A031", "vault": "A", "cat": "Proportional & XL", "term": "Excess of Loss Reinsurance", "defn": "Non-proportional RI paying losses above a chosen deductible/priority up to a layer limit.", "hook": "XL = Pays above deductible; ignores Sum Insured ratio."}, {"id": "A032", "vault": "A", "cat": "Clauses", "term": "Expiration", "defn": "Cessation of cover if not renewed; 'continuous until cancelled' treaties must be formally cancelled.", "hook": "Continuous treaties never expire—must be cancelled."}, {"id": "A033", "vault": "A", "cat": "Market", "term": "Facultative Reinsurance", "defn": "Case-by-case RI of a single risk where both cedant and reinsurer have option ('faculty') to accept/decline.", "hook": "Facultative = Both sides have 'faculty' (choice)."}, {"id": "A034", "vault": "A", "cat": "Clauses", "term": "Facultative Treaty", "defn": "Framework contract setting standard terms for optional individual facultative cessions.", "hook": "Facultative Treaty = Pre-agreed rulebook for optional cessions."}, {"id": "A035", "vault": "A", "cat": "Proportional & XL", "term": "Flat Rate", "defn": "Fixed percentage rate applied to GNPI with no year-end burning-cost adjustment (used in Cat XL).", "hook": "Flat Rate = Fixed % with zero adjustment."}, {"id": "A036", "vault": "A", "cat": "Principles", "term": "Follow the Fortunes", "defn": "Reinsurer shares cedant's technical insurance fate, NOT commercial/financial insolvency.", "hook": "Insurance fate = Shared; Commercial bankruptcy = Not shared."}, {"id": "A037", "vault": "A", "cat": "Principles", "term": "Fronting", "defn": "Licensed insurer writes policy and cedes ~100% to unlicensed reinsurer—strictly banned by IRDAI.", "hook": "Fronting = Hollow shell insurer; banned."}, {"id": "A038", "vault": "A", "cat": "Proportional & XL", "term": "Gross Line", "defn": "Total liability written on a risk before reinsurance (Net Line + Reinsurance = Gross Line).", "hook": "Gross Line = Net Retention + Ceded Share."}, {"id": "A039", "vault": "A", "cat": "Accounting", "term": "Gross Loss", "defn": "Total claim incurred by cedant before deducting any reinsurance recoveries.", "hook": "Gross Loss = Total loss before RI recoveries."}, {"id": "A040", "vault": "A", "cat": "Accounting", "term": "Ground-Up Loss", "defn": "Total loss from Rupee 1 before deductibles (or before a specific XL layer's deductible).", "hook": "Ground-Up = From Rupee 1 at the bottom."}, {"id": "A041", "vault": "A", "cat": "Market", "term": "Hard Market", "defn": "Scarce capacity, strict underwriting, and high rates (opposite of Soft Market).", "hook": "Hard = Hard to buy (high price, tight terms)."}, {"id": "A042", "vault": "A", "cat": "Clauses", "term": "Hours Clause", "defn": "Defines 1 Cat XL 'loss occurrence' by consecutive hours: 72h (Windstorm/EQ) & 168h (Riots/other).", "hook": "72h = Nature's fury (EQ/Cyclone); 168h (7d) = Riots/Other."}, {"id": "A043", "vault": "A", "cat": "Accounting", "term": "Incurred But Not Reported (IBNR)", "defn": "Reserve for losses already occurred but not yet reported, plus future development (IBNER) on known claims.", "hook": "IBNR = Occurred in past, still hidden in pipeline."}, {"id": "A044", "vault": "A", "cat": "Clauses", "term": "Insolvency Clause", "defn": "Mandates reinsurer pay full share to insolvent cedant's liquidator without reduction.", "hook": "Insolvency Clause = Reinsurer cannot profit from cedant bankruptcy."}, {"id": "A045", "vault": "A", "cat": "Clauses", "term": "Intermediary Clause", "defn": "Cedant payment to broker = paid to reinsurer; reinsurer payment counts ONLY when received by cedant.", "hook": "Broker credit risk sits 100% on Reinsurer."}, {"id": "A046", "vault": "A", "cat": "Clauses", "term": "Jurisdiction Clause", "defn": "Specifies the country and laws governing any dispute under the treaty.", "hook": "Jurisdiction = Which country's law rules."}, {"id": "A047", "vault": "A", "cat": "Principles", "term": "Law of Large Numbers", "defn": "Larger homogeneous exposure pools make actual loss outcomes converge predictably toward expected probability.", "hook": "More homogeneous units = Less random volatility."}, {"id": "A048", "vault": "A", "cat": "Proportional & XL", "term": "Layer", "defn": "Vertical slice of an XL tower attaching above an underlying deductible/layer up to its ceiling.", "hook": "Layer = Stacked floor in an XL tower."}, {"id": "A049", "vault": "A", "cat": "Market", "term": "Lead (or Leading) Underwriter", "defn": "Respected reinsurer who negotiates terms/rates first on a slip, whom following underwriters follow.", "hook": "Lead = Sets terms & price for market to follow."}, {"id": "A050", "vault": "A", "cat": "Proportional & XL", "term": "Limits", "defn": "Maximum monetary liability caps—for retention, gross capacity, or treaty indemnity.", "hook": "Limits = Financial guardrails."}, {"id": "A051", "vault": "A", "cat": "Proportional & XL", "term": "Line", "defn": "Unit of retention equal to cedant's retained amount on a risk (e.g., 10 lines = 10× retention); or class of business.", "hook": "1 Line = 1 × Cedant's Net Retention."}, {"id": "A052", "vault": "A", "cat": "Principles", "term": "Long-Tail Liability", "defn": "Liability lines (Products, Medical Malpractice, E&O) taking years to manifest and settle.", "hook": "Long-Tail = Long gap from incident to final payout."}, {"id": "A053", "vault": "A", "cat": "Accounting", "term": "Losses Outstanding", "defn": "Losses occurred (reported or IBNR) as of valuation date but still unpaid.", "hook": "Outstanding = Unpaid claims reserve."}, {"id": "A054", "vault": "A", "cat": "Clauses", "term": "Losses occurring basis", "defn": "XL basis covering all losses occurring during the treaty period regardless of when direct policies incepted.", "hook": "Losses Occurring = Incident date decides treaty."}, {"id": "A055", "vault": "A", "cat": "Accounting", "term": "Losses Paid", "defn": "Actual cash paid to claimants in settlement of claims.", "hook": "Paid = Cash already out the door."}, {"id": "A056", "vault": "A", "cat": "Accounting", "term": "Loss Ratio", "defn": "Incurred Losses ÷ Earned Premiums × 100.", "hook": "Loss Ratio = Incurred Losses ÷ Earned Premium."}, {"id": "A057", "vault": "A", "cat": "Clauses", "term": "Loss Ratio Stabilising Clause", "defn": "Textbook cross-reference to 'Stop Loss Reinsurance'.", "hook": "Cross-ref → Stop-Loss Reinsurance."}, {"id": "A058", "vault": "A", "cat": "Accounting", "term": "Loss Reserve", "defn": "Estimated liability for unpaid reported + IBNR claims (may include LAE).", "hook": "Loss Reserve = Reserve for unpaid claims."}, {"id": "A059", "vault": "A", "cat": "Proportional & XL", "term": "Net Line", "defn": "Liability retained by primary insurer on a risk after deducting reinsurance from Gross Line.", "hook": "Net Line = Gross Line − Reinsurance."}, {"id": "A060", "vault": "A", "cat": "Clauses", "term": "Net Retained Lines Clause", "defn": "Protects only cedant's net retained share after all inuring RI, unaffected by other reinsurers' insolvency.", "hook": "Protects net account only; unaffected if other RI defaults."}, {"id": "A061", "vault": "A", "cat": "Clauses", "term": "Obligatory Treaty", "defn": "Automatic treaty where cedant MUST cede covered risks and reinsurer MUST accept.", "hook": "Obligatory = Both sides bound automatically."}, {"id": "A062", "vault": "A", "cat": "Principles", "term": "Occurrence", "defn": "Continual, gradual, or repeated unintended exposure causing harm (vs. sudden 'accident'); or single cat event.", "hook": "Occurrence = Gradual/repeated exposure or 1 cat event."}, {"id": "A063", "vault": "A", "cat": "Accounting", "term": "Offset", "defn": "Verb: netting mutual balances owed between cedant and reinsurer across agreements.", "hook": "Offset (verb) = Netting mutual dues."}, {"id": "A064", "vault": "A", "cat": "Clauses", "term": "Original Conditions", "defn": "Incorporates all terms, amendments & waivers of the original policy not modified in the RI contract.", "hook": "Original Conditions = Back-to-back with direct policy."}, {"id": "A065", "vault": "A", "cat": "Market", "term": "Original Insurer", "defn": "The primary direct insurer issuing the policy to the policyholder.", "hook": "Original Insurer = Direct insurer / Cedant."}, {"id": "A066", "vault": "A", "cat": "Clauses", "term": "Original Policy", "defn": "The underlying direct insurance contract issued to the policyholder.", "hook": "Original Policy = Primary policy."}, {"id": "A067", "vault": "A", "cat": "Proportional & XL", "term": "PML", "defn": "Probable Maximum Loss (with protection working normally) vs. MFL (Maximum Foreseeable Loss: worst-case failure).", "hook": "PML = Normal protection works; MFL = Protection fails."}, {"id": "A068", "vault": "A", "cat": "Market", "term": "Pool", "defn": "Joint underwriting operation where members assume a fixed share of all business written (e.g., Terrorism Pool).", "hook": "Pool = Shared risk bucket across insurers."}, {"id": "A069", "vault": "A", "cat": "Accounting", "term": "Portfolio", "defn": "Defined body of in-force policies (Premium Portfolio), unpaid losses (Loss Portfolio), or investments.", "hook": "Portfolio = Book of active policies or unpaid losses."}, {"id": "A070", "vault": "A", "cat": "Clauses", "term": "Portfolio Runoff", "defn": "Continuing to reinsure existing ceded policies after termination until natural expiry/settlement.", "hook": "Run-off = Let existing policies run naturally to expiry."}, {"id": "A071", "vault": "A", "cat": "Accounting", "term": "Portfolio Transfer", "defn": "Clean-cut handover of UPR (premium portfolio) or OS loss reserve (loss portfolio) between outgoing & incoming reinsurers.", "hook": "Portfolio Transfer = Clean-cut reserve handover."}, {"id": "A072", "vault": "A", "cat": "Market", "term": "Professional Reinsurer", "defn": "Company transacting reinsurance almost exclusively (e.g., GIC Re, Munich Re, Swiss Re).", "hook": "Professional = Pure-play reinsurer."}, {"id": "A073", "vault": "A", "cat": "Accounting", "term": "Profit Margin", "defn": "Risk-adjusted return built into reinsurance pricing above expected losses and expenses.", "hook": "Profit Margin = Risk-adjusted return in pricing."}, {"id": "A074", "vault": "A", "cat": "Proportional & XL", "term": "Pro Rata Reinsurance", "defn": "Generic term for Quota Share & Surplus sharing liability, premiums, and losses in exact proportion.", "hook": "Pro Rata = Exact proportional split of SI, Prem & Claims."}, {"id": "A075", "vault": "A", "cat": "Proportional & XL", "term": "Quota-Share Reinsurance", "defn": "Pro-rata treaty where reinsurer takes a fixed % of EVERY risk and shares premiums/losses in that exact %.", "hook": "Quota Share = Fixed % slice of EVERY risk."}, {"id": "A076", "vault": "A", "cat": "Market", "term": "Reciprocity", "defn": "Mutual exchange of balanced reinsurance treaties to diversify portfolios and stabilize results.", "hook": "Reciprocity = You cede to me, I cede to you."}, {"id": "A077", "vault": "A", "cat": "Clauses", "term": "Reinstatement", "defn": "Automatic restoration of exhausted XL cover limit after a loss (often 1st free, subsequent at pro-rata AP).", "hook": "Reinstatement = Refilling XL tank after a claim."}, {"id": "A078", "vault": "A", "cat": "Clauses", "term": "Reinsuring Clause", "defn": "Core operative clause defining coverage (what & when): indemnity, business covered & attachment basis.", "hook": "Reinsuring Clause = Heart of the treaty."}, {"id": "A079", "vault": "A", "cat": "Proportional & XL", "term": "Retention", "defn": "Amount of risk (pro-rata) or loss (XL) retained by the insurer for its own net account.", "hook": "Retention = Skin in the game."}, {"id": "A080", "vault": "A", "cat": "Market", "term": "Retrocession", "defn": "Reinsuring of reinsurance—separate contract where a reinsurer cedes assumed risk to another reinsurer.", "hook": "Retrocession = Reinsurance for reinsurers."}, {"id": "A081", "vault": "A", "cat": "Market", "term": "Retrocessionnaire", "defn": "The assuming reinsurer in a retrocession (ceding reinsurer = Retrocedent).", "hook": "Retrocessionnaire = Receiver of retroceded risk."}, {"id": "A082", "vault": "A", "cat": "Accounting", "term": "Risk Based Capital", "defn": "Capital calibrated to the riskiness of an insurer's business (higher risk = higher capital).", "hook": "RBC = Capital matched to risk profile."}, {"id": "A083", "vault": "A", "cat": "Clauses", "term": "Run-Off Cancellation or Termination", "defn": "Termination clause keeping reinsurer liable for active policies until natural expiry (often capped at 12 mos).", "hook": "Run-Off = Old reinsurer stays on active policies till expiry."}, {"id": "A084", "vault": "A", "cat": "Accounting", "term": "Setoff", "defn": "Noun: contractual right to net unpaid dues across treaties between the two parties (vital in insolvency).", "hook": "Setoff = Netting dues across contracts."}, {"id": "A085", "vault": "A", "cat": "Accounting", "term": "Sliding Scale Commission", "defn": "Pro-rata ceding commission moving inversely with treaty loss ratio within a min–max band.", "hook": "Lower Loss Ratio → Higher Ceding Commission."}, {"id": "A086", "vault": "A", "cat": "Clauses", "term": "Slip", "defn": "Abridged term-sheet of risk/treaty terms circulated to underwriters to secure lead quotes & lines.", "hook": "Slip = Term-sheet signed by underwriters."}, {"id": "A087", "vault": "A", "cat": "Accounting", "term": "Solvency Margin", "defn": "Statutory excess of admissible assets over liabilities proving ability to meet obligations.", "hook": "Solvency Margin = Assets − Liabilities buffer."}, {"id": "A088", "vault": "A", "cat": "Proportional & XL", "term": "Stop-Loss Reinsurance", "defn": "XL cover indemnifying when annual net Loss Ratio % (or aggregate losses) exceeds an agreed threshold.", "hook": "Stop-Loss = Caps annual Loss Ratio %."}, {"id": "A089", "vault": "A", "cat": "Proportional & XL", "term": "Surplus Reinsurance", "defn": "Pro-rata RI ceding only the Sum Insured overflow above cedant's retained line (variable cession %).", "hook": "Surplus = Cedant keeps 1 Line; reinsurer takes overflow."}, {"id": "A090", "vault": "A", "cat": "Proportional & XL", "term": "Surplus Treaty", "defn": "Obligatory pro-rata treaty ceding gross liability above retained line up to treaty line limit.", "hook": "Surplus Treaty = Overflow pipe measured in Lines."}, {"id": "A091", "vault": "A", "cat": "Market", "term": "Syndicate", "defn": "Association of underwriters (at Lloyd's of London) pooling capital under a syndicate manager.", "hook": "Syndicate = Lloyd's underwriting unit."}, {"id": "A092", "vault": "A", "cat": "Clauses", "term": "Treaty", "defn": "Standing obligatory RI agreement (annual/continuous) setting technical & financial terms for a class.", "hook": "Treaty = Automatic standing contract for a class."}, {"id": "A093", "vault": "A", "cat": "Principles", "term": "Uberrimae Fidei", "defn": "Utmost good faith—continuing duty of full voluntary disclosure; breach allows rescission.", "hook": "Uberrimae Fidei = Complete candour & trust."}, {"id": "A094", "vault": "A", "cat": "Accounting", "term": "Ultimate Net Loss", "defn": "XL loss unit: Loss paid + external legal/survey fees (EXCLUDING insurer salaries/overheads) − salvage & inuring RI.", "hook": "UNL = Loss + External Fees − Recoveries (NO staff salaries!)."}, {"id": "A095", "vault": "A", "cat": "Proportional & XL", "term": "Underlying", "defn": "Retention/deductible or lower layer that must be exhausted before a higher excess layer attaches.", "hook": "Underlying = Layer beneath attachment point."}, {"id": "A096", "vault": "A", "cat": "Accounting", "term": "Underwriting Year Experience", "defn": "Segregating all premiums and claims back to the 12-month period in which policies incepted/renewed.", "hook": "UWY = Cohort accounting by policy issue year."}, {"id": "A097", "vault": "A", "cat": "Accounting", "term": "Underwriting-Year Basis", "defn": "Assigning all premiums and related losses to the year the policy was issued (standard in Marine & Aviation).", "hook": "UWY Basis = Standard for Marine & Aviation."}, {"id": "A098", "vault": "A", "cat": "Accounting", "term": "Unearned Premium Reserve", "defn": "Reserve representing premiums for the unexpired portion of policies on the books at valuation date.", "hook": "UPR = Premium for future unexpired days."}, {"id": "A099", "vault": "A", "cat": "Principles", "term": "Utmost Good Faith", "defn": "Absolute candour and absence of concealment; breach entitles reinsurer to avoid contract.", "hook": "Utmost Good Faith = Zero concealment."}, {"id": "A100", "vault": "A", "cat": "Proportional & XL", "term": "Working Excess", "defn": "Per-risk XL with low deductible absorbing frequent operational losses (rated on Burning Cost).", "hook": "Working Excess = Low deductible, works frequently."}, {"id": "B01", "vault": "B", "cat": "Reg 1–2: Scope & Board", "term": "Applicability, 3-Yr Review & 'Board' (Reg 1 & 2(4))", "defn": "Effective 1 Jan 2019; reviewed every 3 years from Aug 2023 Amendment (IIOs moved to IFSCA). 'Board' = Board of Directors (Indian Insurers/Reinsurers/Lloyd's India Service Cos), Executive Committee (FRBs), or Head of Insurance Division (Exempted Insurers u/s 118(c)).", "hook": "1-1-2019 start | 3-Yr review | FRB = Exec Committee; Exempted = Dept Head."}, {"id": "B02", "vault": "B", "cat": "Reg 2(16): Segments", "term": "15 Insurance Segments & >10% Misc Rule (Reg 2(16))", "defn": "Fire (excl. Oil & Energy), Marine Hull, Marine Cargo, Engineering, Aviation, Motor, Health (incl. PA & Travel, non-life), Crop, Trade Credit, Oil & Energy, Liability, Miscellaneous, Life (incl. Life-issued Health), any Misc sub-line >10% of Misc GWP, & notified segments.", "hook": "15 Segments | Misc >10% splits out | Fire ≠ Oil & Energy."}, {"id": "B03", "vault": "B", "cat": "Reg 3(2): Retentions", "term": "Minimum Retention Floors & Anti-Fronting (Reg 3(2))", "defn": "Board-approved segment retention policy; NO fronting. Min retentions: Life Pure Protection = 25% of sum at risk; Life Other = 50% of sum at risk; Indian Reinsurers & FRBs = 50% within India (retrocession to an IIO up to 20% counts toward the 50%).", "hook": "Life: 25% Pure / 50% Other | Reinsurer/FRB: 50% floor (20% IIO credit)."}, {"id": "B04", "vault": "B", "cat": "Reg 3(3) & 9: Timelines", "term": "IRDAI Filing Clocks (-45d / +45d / +90d / +15d)", "defn": "Proposed RI programme: ≥45 days BEFORE FY start. Board-approved Final RI programme + soft copies of reinsurers/ratings/shares + prior-year actual placements: within 45 days OF FY start. CEO certification of duly stamped & signed treaties: within 90 days of FY start. Mid-term treaty or UW policy change: within 15 days of Board approval.", "hook": "-45d Propose → +45d Finalize → +90d CEO Stamped Cert → +15d Revise."}, {"id": "B05", "vault": "B", "cat": "Reg 4: CBR Eligibility", "term": "CBR 5 Eligibility Criteria & Int'l Pools (Reg 4)", "defn": "CBR must have: (1) 3 continuous yrs home authorisation, (2) 3 continuous yrs min S&P 'BBB' rating, (3) DTAA with India, (4) 3 yrs home solvency margin, (5) satisfactory claims record. Non-eligible CBRs or International Pools with CBRs require prior IRDAI approval.", "hook": "CBR = 3-3-3 (Licence, BBB Rating, Solvency) + DTAA + Claims."}, {"id": "B06", "vault": "B", "cat": "Reg 5(1): Lead Terms", "term": "Seeking Lead Reinsurance Support (Reg 5(1))", "defn": "Seek lead terms first from ALL Indian Reinsurers with 3 continuous complete FYs + at least 4 Category 2 reinsurers. CBR/IIO lead rating floor = S&P 'A-' (waived if IIO is subsidiary/branch of an Indian insurer). No terms from non-exclusive RI insurers or group/associate of another Indian insurer.", "hook": "All 3-yr Indian RI + 4 Cat-2 | Lead Rating Floor = A- (Eligibility = BBB)."}, {"id": "B07", "vault": "B", "cat": "Reg 5(2)(A): Order of Pref", "term": "2023 4-Tier Order of Preference (Reg 5(2)(A))", "defn": "Cat 1: Indian Reinsurers → Cat 2: IIOs (investing 100% retained Indian-sourced premiums in DTA) & FRBs → Cat 3: Other IIOs → Cat 4: Other Indian Insurers (per-risk facultative only in registered segment) & CBRs. Cannot offer to FRB/IIO that declined/failed to quote.", "hook": "Cat 1: Indian RI → Cat 2: FRB + 100%-DTA IIO → Cat 3: Other IIO → Cat 4: Direct Fac + CBR."}, {"id": "B08", "vault": "B", "cat": "Reg 5(2)(B): FRB Parent", "term": "Direct Offer to FRB Parent/Applicant CBRs (Reg 5(2)(B))", "defn": "No direct offer to FRB parent/applicant CBRs (except via FRB) UNLESS: Property/MD/BI combined TSI ≥ ₹2,500 Cr at one location; OR Liability TSI ≥ ₹100 Cr per event; OR Aviation, Oil & Upstream Energy, or Marine Hull; OR prior IRDAI approval.", "hook": "FRB Parent Bypass: ₹2,500 Cr Property | ₹100 Cr Liability | Aviation / Oil / Hull."}, {"id": "B09", "vault": "B", "cat": "Reg 5(3)–(4): Exemptions", "term": "Order of Preference Exemptions & Life Arm's-Length (Reg 5(3)–(4))", "defn": "Reg 5(1)–(2) exempt: Retrocession/RI of Indian Reinsurers, FRBs, IIOs & Pools; existing inter-company arrangements; Sec. 101A Obligatory Cessions; Life Insurers (must still try domestic capacity first). Life RI with promoter/group requires prior approval unless arm's-length competitive.", "hook": "Exempt: Retrocessions, Pools, Sec. 101A & Life (Life tries domestic first + arm's length)."}, {"id": "B10", "vault": "B", "cat": "Reg 6–8: Caps & ART", "term": "CBR Cession Caps, ₹75 Cr Exemption, Pools & ART (Reg 6–8)", "defn": "Non-life annual cap per CBR (% of total RI ceded outside India): >A+ = 20%; >BBB+ to A+ = 15%; BBB & BBB+ = 10%. EXEMPT if total RI placed abroad ≤ ₹75 Cr in FY with CBRs rated BBB+ & above. ART allowed case-by-case; Domestic Pools permitted or directed suo-moto.", "hook": "20% (>A+) | 15% (A+/A/A-) | 10% (BBB+/BBB) | ≤ ₹75 Cr abroad (BBB+ & up) = Exempt!"}, {"id": "B11", "vault": "B", "cat": "Ch. 16: Obligatory Cession", "term": "4% Obligatory Cession to GIC Re & Commissions (Ch. 16)", "defn": "Sec. 101A mandatory cession: 20% → 15% → 10% → 5% → 4% (FY23 & FY25). Applies to all GI policies (no SI cap) EXCEPT Terrorism & Nuclear Pools. Min ceding commissions: 5% Motor TP & Oil/Energy; 7.5% Crop; 10% Group Health; Avg terms Aviation; 15% all others.", "hook": "4% GIC Re | 5% Motor TP/Oil | 7.5% Crop | 10% Grp Health | Avg Aviation | 15% Rest."}, {"id": "B12", "vault": "B", "cat": "Ch. 16: Obligatory PC", "term": "Obligatory Cession Profit Commission Formula (Ch. 16)", "defn": "50:50 split on obligatory portfolio surplus after: 3-yr incurred loss %, Mgmt Expenses = 2%, Profit = 5%, Commission = 15%, Loss Ratio band = 50%–78% (Nil if >78%). Capped at 14% maximum.", "hook": "50:50 split | 2% Exp / 5% Profit / 15% Comm | 50–78% LR band | 14% PC cap."}, {"id": "B13", "vault": "B", "cat": "Ch. 16: Circulars", "term": "Capital Gearing Treaties Ban (Circular 28 Mar 2020)", "defn": "Fresh Capital Gearing Treaties (Quota Share arrangements window-dressing Solvency Margin without real risk transfer) banned from 28 Mar 2020; existing treaties required Board phase-out & capital plan by 30 June 2020.", "hook": "28 Mar 2020 Ban | 30 June 2020 Phase-Out Plan | No fake solvency Quota Shares."}, {"id": "B14", "vault": "B", "cat": "Ch. 16: Circulars", "term": "Broker RI Placement Verification (Circular 1 Feb 2019)", "defn": "Verify genuineness of broker cover notes/slips, obtain direct confirmation from reinsurers of actual premium receipt, report fraud to IRDAI/police, and review via Risk Management Committee.", "hook": "1 Feb 2019: Verify Slip + Direct Reinsurer Premium Receipt + RMC Review."}, {"id": "B15", "vault": "B", "cat": "Ch. 16: Circulars", "term": "FRB / Lloyd's Assigned Capital Repatriation (26 Oct 2022)", "defn": "Prior IRDAI approval required; Parent Foreign Reinsurer NOF ≥ ₹5,000 Cr; min ₹100 Cr assigned capital retained; post-withdrawal Solvency ≥ 200.5% (50 bps above 200% control level); max withdrawal ≤ 20% of prior FY assigned capital; max 1 request/FY; Actuary + 2 CA/CS certs.", "hook": "NOF ₹5,000 Cr | Keep ₹100 Cr | Solvency ≥ 200.5% | Max 20% | 1 per FY."}, {"id": "B16", "vault": "B", "cat": "Ch. 8 & App V: Stamp & Ratings", "term": "Indian Stamp Act (1899) & S&P / A.M. Best Scales", "defn": "Domestic treaties stamped before execution (by cedant); foreign inward treaties stamped within 3 months of receipt in India. S&P: AAA–BBB (Investment), BB–CC (Vulnerable), R (Regulatory Supervision), pi (public info). AM Best: A++–B+ (Secure), B–D (Vulnerable), E (Supervision), F (Liquidation), S (Suspended).", "hook": "3 Mos Stamp | S&P 'R' = Reg Supervision | AM Best 'E' = Supervision, 'F' = Liquidation."}, {"id": "C01", "vault": "C", "cat": "Treaty Forms", "term": "Facultative Obligatory (Fac-Oblig) Treaty", "defn": "Cedant has option ('faculty') to cede; reinsurer is OBLIGED to accept within limits. Carries low ceding commission due to high adverse-selection exposure.", "hook": "Cedant = Optional; Reinsurer = Obligatory → Low ceding commission."}, {"id": "C02", "vault": "C", "cat": "Proportional", "term": "Variable Quota Share Treaty", "defn": "Proportional treaty where cedant's retention % decreases as Sum Insured or risk hazard increases.", "hook": "Higher Sum Insured → Lower Retention %."}, {"id": "C03", "vault": "C", "cat": "Administration", "term": "Blind Treaty", "defn": "Treaty dispensing with policy-wise bordereaux; cedant sends only consolidated quarterly/half-yearly premium, claim & commission summaries.", "hook": "Blind Treaty = Summary accounts only, NO policy bordereaux."}, {"id": "C04", "vault": "C", "cat": "XL Pricing", "term": "Minimum & Deposit Premium (Mindip)", "defn": "Upfront XL deposit premium at inception that also acts as the non-refundable minimum floor at year-end GNPI adjustment.", "hook": "Mindip = Floor + Upfront Deposit combined."}, {"id": "C05", "vault": "C", "cat": "XL Pricing", "term": "Rate on Line (ROL) & Payback Period", "defn": "ROL = (XL Layer Premium ÷ Layer Limit) × 100. Payback Period = 100 ÷ ROL (years to recoup 1 full layer loss). ROL falls on higher layers.", "hook": "ROL = Premium ÷ Limit | Payback Years = 100 ÷ ROL."}, {"id": "C06", "vault": "C", "cat": "Cat Clauses", "term": "Two-Risk Warranty", "defn": "Cat XL warranty requiring at least TWO separate insured risks to be hit by the same event before Cat XL pays.", "hook": "Min 2 risks hit by 1 event (stops Cat XL paying single-risk losses)."}, {"id": "C07", "vault": "C", "cat": "Liability XL", "term": "Index Clause (Stability Clause — 10% Trigger)", "defn": "Adjusts cedant's priority and XL limit in proportion to wage/inflation index change from inception to payment—triggered only if deviation ≥ 10%.", "hook": "Shares inflation once index moves ≥ 10% (ignored if < 10%)."}, {"id": "C08", "vault": "C", "cat": "Underwriting", "term": "PML Excess Clause (50% Cap)", "defn": "If actual loss exceeds estimated PML, reinsurer's extra share beyond PML is capped at 50% (aircraft impact exempt); overrides Errors & Omissions clause.", "hook": "PML Wrong → Reinsurer extra share capped at 50% (Aircraft exempt)."}, {"id": "C09", "vault": "C", "cat": "Termination", "term": "Extended Expiry Clause", "defn": "If an XL treaty expires while a covered loss occurrence is in progress, old reinsurer pays the entire event (provided no part is claimed on renewal).", "hook": "Storm in progress at expiry → Old treaty covers whole event."}, {"id": "C10", "vault": "C", "cat": "Termination", "term": "Sudden Death Clause", "defn": "Immediate termination without notice upon War, Insolvency, loss of paid-up capital, licence withdrawal, or 30-day communication blockade.", "hook": "Sudden Death = Instant termination on War, Insolvency, or Licence Loss."}, {"id": "C11", "vault": "C", "cat": "Termination", "term": "NCAD vs. Provisional Notice of Cancellation (PNC)", "defn": "NCAD builds automatic anniversary expiry into the slip upfront; PNC is a protective notice before the 90-day deadline to allow renewal renegotiation.", "hook": "NCAD = Built-in stop; PNC = Protective notice to renegotiate."}, {"id": "C12", "vault": "C", "cat": "Claims Clauses", "term": "Claims Co-operation vs. Claims Control Clause", "defn": "Co-operation = immediate notice & joint consultation (condition precedent); Control = strips cedant of authority and gives reinsurer total control.", "hook": "Co-operation = Consult together; Control = Reinsurer drives alone."}, {"id": "C13", "vault": "C", "cat": "Claims Clauses", "term": "Preliminary Loss Advice (PLA)", "defn": "Mandatory early warning notice when estimated loss hits a set threshold (often equal to Cash Loss limit), even before cash settlement is requested.", "hook": "PLA = Early warning bell; Cash Loss = Request for immediate cash."}, {"id": "C14", "vault": "C", "cat": "Accounting", "term": "Profit Commission (PC) Formula", "defn": "Share of annual treaty profit returned to cedant: Treaty Profit = Earned Premium − Incurred Losses − Ceding Commission − Mgmt Expenses.", "hook": "Profit = Earned Prem − Incurred Loss − Ceding Comm − Mgmt Exp."}, {"id": "C15", "vault": "C", "cat": "Structure", "term": "Inuring Reinsurance", "defn": "Underlying RI (Facultative/Proportional) whose recoveries are deducted first before computing recovery under a higher XL treaty.", "hook": "Inuring RI = First shield shrinking loss before XL gets hit."}, {"id": "C16", "vault": "C", "cat": "Structure", "term": "Common Account Excess of Loss", "defn": "XL cover protecting BOTH the cedant and its proportional treaty reinsurers jointly before proportional splitting.", "hook": "Common Account = Shared umbrella for Cedant + Proportional Treaty."}, {"id": "C17", "vault": "C", "cat": "ART Carriers", "term": "Captive Insurer", "defn": "Insurance subsidiary wholly owned by a non-insurance parent company primarily to insure and finance the parent's own risks.", "hook": "Captive = In-house insurer owned by its corporate parent."}, {"id": "C18", "vault": "C", "cat": "ART Carriers", "term": "Risk Retention Group (RRG)", "defn": "Member-owned liability insurer under US Liability Risk Retention Act, 1981, owned collectively by peer policyholders in similar businesses.", "hook": "RRG = 1981 US Act | Peer-owned liability mutual."}, {"id": "C19", "vault": "C", "cat": "Capital Markets", "term": "Catastrophe Bonds & Special Purpose Vehicle (SPV)", "defn": "ILS bond issued via a bankruptcy-remote SPV holding 100% collateral: if trigger event occurs, principal is forgiven to pay cedant's losses (zero credit risk).", "hook": "Cat Bond + SPV = 100% collateralized; principal forgives on disaster."}, {"id": "C20", "vault": "C", "cat": "Capital Markets", "term": "Finite Risk Reinsurance (10-10 Rule)", "defn": "Multi-year risk-financing contract with experience-account profit sharing; requires '10-10 rule' (≥10% chance of ≥10% underwriting loss) to qualify as RI.", "hook": "Finite Risk = 10-10 Rule (≥10% probability of ≥10% loss)."}, {"id": "C21", "vault": "C", "cat": "Capital Markets", "term": "Contingent Capital", "defn": "Pre-negotiated option giving an insurer the right to issue equity/debt at pre-agreed terms immediately after a major catastrophic loss.", "hook": "Contingent Capital = Pre-agreed post-disaster capital injection option."}, {"id": "C22", "vault": "C", "cat": "Capital Markets", "term": "Multi-Trigger Cover", "defn": "ART contract requiring TWO independent triggers simultaneously before payout—an insurance loss trigger PLUS a financial/commodity/index trigger.", "hook": "Multi-Trigger = Insurance Loss + Financial Trigger (both keys must turn)."}, {"id": "C23", "vault": "C", "cat": "Governance", "term": "Arm's Length Principle", "defn": "Group/promoter reinsurance arrangements must be priced and structured on commercially competitive market terms identical to independent third parties.", "hook": "Arm's Length = Price group treaties like unrelated third parties."}, {"id": "C24", "vault": "C", "cat": "Accounting", "term": "Clean-Cut vs. Run-Off Accounting", "defn": "Clean-Cut ends liability at year-end via Portfolio Withdrawal/Entry of UPR & OS losses; Run-Off leaves active policies with old reinsurer till expiry (Marine/Aviation).", "hook": "Clean-Cut = Portfolio Transfer handover; Run-Off = Stay till expiry."}, {"id": "C25", "vault": "C", "cat": "XL Types", "term": "Working XL vs. Cat XL vs. Stop-Loss", "defn": "Working XL = Per-risk low deductible (Burning Cost); Cat XL = Per-event accumulation cover (Flat Rate/ROL/Cat Model); Stop-Loss = Caps annual Loss Ratio %.", "hook": "Working = Per Risk | Cat = Per Event | Stop-Loss = Annual Loss Ratio %."}, {"id": "C26", "vault": "C", "cat": "Cat Modelling", "term": "Catastrophe Model Modules & Loss Types (Ch. 15)", "defn": "3 Modules: Hazard (frequency/intensity), Vulnerability (Damage Functions by construction/occupancy), Exposure (deductibles/limits). Estimates Direct, Indirect (BI/ALE) & Residual losses (Demand Surge). Driven by Hurricane Andrew (1992, $20B) & Katrina (2005).", "hook": "H-V-E Modules | Andrew 1992 ($20B) & Katrina 2005 (Demand Surge)."}, {"id": "C27", "vault": "C", "cat": "Cat Modelling", "term": "Cat Modelling Metrics & Vendors (Ch. 15)", "defn": "Exceedance Probability (EP) Curve ranks losses by exceedance probability; Average Annual Loss (AAL) averages losses across simulated years; Payback Method uses 250-yr return period. Vendors: RMS (~70% Lloyd's) & AIR (commercial) vs. Oasis LMF (free open-source on GitHub).", "hook": "EP Curve & AAL | 250-yr Payback | RMS/AIR vs. Oasis LMF (Open-Source)."}, {"id": "C28", "vault": "C", "cat": "Indian Pools", "term": "Indian Terrorism Insurance Pool (Ch. 17)", "defn": "Managed by GIC Re; all terrorism premiums (Fire, IAR, Mega, Engg) ceded 100% (exempt from 4% obligatory cession). Capacity = ₹2,500 Cr/location; protected by retrocession.", "hook": "Terrorism Pool = GIC Re Manager | ₹2,500 Cr/location | 100% ceded."}, {"id": "C29", "vault": "C", "cat": "Indian Pools", "term": "India Nuclear Insurance Pool — INIP (Ch. 17)", "defn": "Formed 2015 under CLND Act 2010. Insured = NPCIL; Policy Issuing = New India Assurance; Manager = GIC Re; Limit = ₹1,500 Cr; Premium = ₹100 Cr; 21 reactors, 10 sites, 12 members (11 GI + GIC Re), ₹10 Cr/unit.", "hook": "INIP 2015: ₹1,500 Cr Limit | New India Issues | GIC Re Manages | 21 Reactors / 10 Sites / 12 Members."}, {"id": "C30", "vault": "C", "cat": "Indian Pools", "term": "FAIR Natural Catastrophe (Nat/Cat) Pool (Ch. 17)", "defn": "Launched Sept 2013 in Beijing (started 1 Jan 2014); managed by GIC Re with 14 Afro-Asian members, >$20M initial capacity; covers non-marine cat exposures excluding terrorism.", "hook": "FAIR Nat/Cat: 1 Jan 2014 | 14 Members | >$20M | GIC Re Manager."}, {"id": "C31", "vault": "C", "cat": "Indian Pools", "term": "Indian Fertilizer Pool (Ch. 17)", "defn": "₹500 Cr pool formed by Indian non-life insurers (led by GIC Re) to cover fertilizer imports from Russia & Belarus after European reinsurers withdrew backing.", "hook": "Fertilizer Pool = ₹500 Cr | Russia & Belarus imports | GIC Re lead."}, {"id": "C32", "vault": "C", "cat": "Indian Pools", "term": "Dismantled Motor Pools in India (Ch. 17)", "defn": "(1) Motor Commercial Vehicle TP Pool (2007, dismantled 2011); (2) Motor TP Declined Risk Pool (2012, dismantled w.e.f. 1 April 2016). Both administered by GIC Re.", "hook": "Motor TP Pool: 2007–2011 | Declined Risk Pool: 2012–1 Apr 2016 (Both dismantled)."}];
+
+let state = JSON.parse(localStorage.getItem('ic85_trainer_v3') || '{}');
+if (!state.mastered) state.mastered = {};
+if (!state.flagged) state.flagged = {};
+if (!state.units) state.units = {};
+
+function saveState() {
+  localStorage.setItem('ic85_trainer_v3', JSON.stringify(state));
+  updateGlobalStats();
+}
+function resetProgress() {
+  if (!confirm('Reset all progress?')) return;
+  state = { mastered: {}, flagged: {}, units: {} };
+  saveState(); renderAll();
+}
+function updateGlobalStats() {
+  document.getElementById('statMastered').textContent = Object.keys(state.mastered).length;
+  document.getElementById('statFlagged').textContent = Object.keys(state.flagged).length;
+  document.getElementById('statUnits').textContent = Object.keys(state.units).length;
+}
+
+document.getElementById('navTabs').addEventListener('click', e => {
+  if (!e.target.classList.contains('tab-btn')) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + e.target.dataset.tab).classList.add('active');
+});
+
+// ================= 1. VAULTS (CARD & CHEAT-SHEET TABLE VIEW) =================
+let currentVault = 'ALL', currentCat = 'ALL', tableMode = false;
+
+function toggleViewMode() {
+  tableMode = !tableMode;
+  document.getElementById('viewToggleBtn').textContent = tableMode ? 'Card View' : 'Table View';
+  renderVaults();
+}
+
+function renderVaults() {
+  const q = document.getElementById('vaultSearch').value.trim().toLowerCase();
+  let filtered = CARDS.filter(c => {
+    if (currentVault === 'FLAGGED') { if (!state.flagged[c.id]) return false; }
+    else if (currentVault !== 'ALL' && c.vault !== currentVault) return false;
+    if (currentCat !== 'ALL' && c.cat !== currentCat) return false;
+    if (!q) return true;
+    return (c.term + ' ' + c.defn + ' ' + c.hook + ' ' + c.cat).toLowerCase().includes(q);
+  });
+
+  const baseForCats = CARDS.filter(c => currentVault === 'ALL' ? true : (currentVault === 'FLAGGED' ? state.flagged[c.id] : c.vault === currentVault));
+  const cats = ['ALL', ...new Set(baseForCats.map(c => c.cat))];
+  document.getElementById('catFilters').innerHTML = cats.map(cat =>
+    `<button class="filter-pill ${currentCat === cat ? 'active' : ''}" onclick="setCat('${cat.replace(/'/g, "\\'")}')">${cat === 'ALL' ? 'All' : cat}</button>`
+  ).join('');
+
+  document.getElementById('vaultCount').textContent = `${filtered.length} / ${CARDS.length} items`;
+
+  if (tableMode) {
+    document.getElementById('vaultOutput').innerHTML = `
+      <table class="cheat-table">
+        <thead><tr><th style="width:24%;">Term / Provision</th><th style="width:44%;">Core Rule / Definition</th><th style="width:32%;">Memory Hook</th></tr></thead>
+        <tbody>
+          ${filtered.map(c => `
+            <tr>
+              <td><strong style="color:#fff;">${c.term}</strong><br><span style="font-size:0.68rem;color:var(--muted);">${c.id} • ${c.cat}</span></td>
+              <td>${c.defn}</td>
+              <td style="color:#fde68a;">${c.hook}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>`;
+    return;
+  }
+
+  document.getElementById('vaultOutput').innerHTML = `<div class="cards-grid">` + filtered.map(c => {
+    const isM = !!state.mastered[c.id], isF = !!state.flagged[c.id];
+    return `
+      <div class="study-card ${isM ? 'mastered' : ''}">
+        <div>
+          <div class="card-meta">
+            <span class="vault-tag vault-${c.vault}">${c.id}</span>
+            <span style="color:var(--muted);">${c.cat}</span>
+          </div>
+          <div class="card-title" style="margin-top:4px;">${c.term}</div>
+          <div class="card-defn" style="margin-top:4px;">${c.defn}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="card-hook">${c.hook}</div>
+          <div class="card-actions">
+            <button class="mini-btn ${isM ? 'active-mastered' : ''}" onclick="toggleMastered('${c.id}')">${isM ? '✓ Mastered' : 'Mastered'}</button>
+            <button class="mini-btn ${isF ? 'active-flag' : ''}" onclick="toggleFlag('${c.id}')">${isF ? '⚑ Flagged' : '⚑ Flag'}</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('') + `</div>`;
+}
+
+function setCat(cat) { currentCat = cat; renderVaults(); }
+function toggleMastered(id) { state.mastered[id] ? delete state.mastered[id] : (state.mastered[id] = true); saveState(); renderVaults(); renderFlashcard(); }
+function toggleFlag(id) { state.flagged[id] ? delete state.flagged[id] : (state.flagged[id] = true); saveState(); renderVaults(); renderFlashcard(); }
+
+document.getElementById('vaultFilters').addEventListener('click', e => {
+  if (!e.target.classList.contains('filter-pill')) return;
+  document.querySelectorAll('#vaultFilters .filter-pill').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  currentVault = e.target.dataset.vault; currentCat = 'ALL'; renderVaults();
+});
+document.getElementById('vaultSearch').addEventListener('input', renderVaults);
+
+// ================= 2. FLASHCARDS =================
+const FC_DECKS = [
+  { id: 'fc1', title: '1: A–B', filter: c => c.vault === 'A' && ['A','B','"'].includes(c.term[0].toUpperCase()) },
+  { id: 'fc2', title: '2: C–E', filter: c => c.vault === 'A' && ['C','D','E'].includes(c.term[0].toUpperCase()) },
+  { id: 'fc3', title: '3: F–I', filter: c => c.vault === 'A' && ['F','G','H','I'].includes(c.term[0].toUpperCase()) },
+  { id: 'fc4', title: '4: J–L', filter: c => c.vault === 'A' && ['J','K','L'].includes(c.term[0].toUpperCase()) },
+  { id: 'fc5', title: '5: N–P', filter: c => c.vault === 'A' && ['N','O','P'].includes(c.term[0].toUpperCase()) },
+  { id: 'fc6', title: '6: Q–R', filter: c => c.vault === 'A' && ['Q','R'].includes(c.term[0].toUpperCase()) },
+  { id: 'fc7', title: '7: S–T', filter: c => c.vault === 'A' && ['S','T'].includes(c.term[0].toUpperCase()) },
+  { id: 'fc8', title: '8: U–W', filter: c => c.vault === 'A' && ['U','W'].includes(c.term[0].toUpperCase()) },
+  { id: 'fc9', title: '9: Regs 1–5', filter: c => c.vault === 'B' && parseInt(c.id.slice(1)) <= 8 },
+  { id: 'fc10', title: '10: Caps & Circulars', filter: c => c.vault === 'B' && parseInt(c.id.slice(1)) >= 9 },
+  { id: 'fc11', title: '11: Clauses C01–08', filter: c => c.vault === 'C' && parseInt(c.id.slice(1)) <= 8 },
+  { id: 'fc12', title: '12: Claims C09–16', filter: c => c.vault === 'C' && parseInt(c.id.slice(1)) >= 9 && parseInt(c.id.slice(1)) <= 16 },
+  { id: 'fc13', title: '13: ART C17–25', filter: c => c.vault === 'C' && parseInt(c.id.slice(1)) >= 17 && parseInt(c.id.slice(1)) <= 25 },
+  { id: 'fc14', title: '14: Cat & Pools', filter: c => c.vault === 'C' && parseInt(c.id.slice(1)) >= 26 },
+  { id: 'fc15', title: '15: Flagged', filter: c => !!state.flagged[c.id] }
+];
+let curDeckIdx = 0, curCardIdx = 0, isFlipped = false;
+
+function getDeckCards(idx) {
+  const list = CARDS.filter(FC_DECKS[idx].filter);
+  return list.length ? list : [{ id: 'EMPTY', vault: 'B', cat: 'Empty', term: 'No Flagged Cards', defn: 'Flag items in Study Vaults to review here.', hook: 'Zero flagged items.' }];
+}
+function renderDeckList() {
+  document.getElementById('fcDeckList').innerHTML = FC_DECKS.map((d, i) => {
+    const cards = CARDS.filter(d.filter), mCount = cards.filter(c => state.mastered[c.id]).length;
+    return `<button class="unit-btn ${i === curDeckIdx ? 'active' : ''} ${cards.length && mCount === cards.length ? 'done' : ''}" onclick="selectDeck(${i})">${d.title} <span class="unit-badge">${mCount}/${cards.length}</span></button>`;
+  }).join('');
+}
+function selectDeck(i) { curDeckIdx = i; curCardIdx = 0; isFlipped = false; renderFlashcard(); }
+function renderFlashcard() {
+  renderDeckList();
+  const list = getDeckCards(curDeckIdx);
+  if (curCardIdx >= list.length) curCardIdx = 0;
+  const c = list[curCardIdx];
+  document.getElementById('fcMetaTag').className = `vault-tag vault-${c.vault}`;
+  document.getElementById('fcMetaTag').textContent = `${c.id} • ${c.cat}`;
+  document.getElementById('fcCounter').textContent = `${curCardIdx + 1}/${list.length}`;
+  document.getElementById('fcFront').textContent = c.term;
+  document.getElementById('fcBackTitle').textContent = c.term;
+  document.getElementById('fcBackDefn').textContent = c.defn;
+  document.getElementById('fcBackHook').textContent = c.hook;
+  document.getElementById('fcFront').style.display = isFlipped ? 'none' : 'block';
+  document.getElementById('fcBack').style.display = isFlipped ? 'flex' : 'none';
+  document.getElementById('fcHint').textContent = isFlipped ? 'Tap to hide' : 'Tap or Space to flip';
+  document.getElementById('fcDeckProgress').textContent = `${list.filter(x => state.mastered[x.id]).length}/${list.length} mastered`;
+}
+function flipFlashcard() { isFlipped = !isFlipped; renderFlashcard(); }
+function nextCard() { curCardIdx = (curCardIdx + 1) % getDeckCards(curDeckIdx).length; isFlipped = false; renderFlashcard(); }
+function prevCard() { const l = getDeckCards(curDeckIdx).length; curCardIdx = (curCardIdx - 1 + l) % l; isFlipped = false; renderFlashcard(); }
+function markMasteredCurrent() { const c = getDeckCards(curDeckIdx)[curCardIdx]; if (c.id !== 'EMPTY') { state.mastered[c.id] = true; saveState(); renderVaults(); nextCard(); } }
+function toggleFlagCurrent() { const c = getDeckCards(curDeckIdx)[curCardIdx]; if (c.id !== 'EMPTY') { state.flagged[c.id] ? delete state.flagged[c.id] : (state.flagged[c.id] = true); saveState(); renderVaults(); renderFlashcard(); } }
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('tab-flashcards').classList.contains('active')) return;
+  if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+  if (e.code === 'ArrowRight') nextCard();
+  if (e.code === 'ArrowLeft') prevCard();
+});
+
+// ================= 3. NUMBERS SPRINT (6 UNITS x 6) =================
+const NUM_UNITS = [
+  { id: 'num1', title: '1: Filing Clocks', items: [
+    { q: 'Proposed RI programme filing deadline before FY start?', opts: ['15 days', '30 days', '45 days', '90 days'], ans: 2, exp: 'Reg 3(3)(A)(b): ≥45 days before FY start.' },
+    { q: 'Board-approved Final RI programme filing deadline (2023 Amendment)?', opts: ['15 days of FY', '30 days of FY', '45 days of FY', '60 days of FY'], ans: 2, exp: 'Reg 3(3)(A)(c): Within 45 days of FY start (extended from 30d in 2023).' },
+    { q: 'CEO certification of duly stamped & signed original treaties?', opts: ['45 days of FY', '60 days of FY', '90 days of FY', '120 days of FY'], ans: 2, exp: 'Reg 3(3)(A)(e): Within 90 days of FY start.' },
+    { q: 'Mid-term treaty revision or UW policy change filing deadline?', opts: ['7 days of Board', '15 days of Board', '30 days of Board', '45 days of Board'], ans: 1, exp: 'Reg 3(3)(A)(d), 3(3)(D) & 9(3): Within 15 days of Board approval.' },
+    { q: 'Mandatory review cycle of IRDAI RI Regulations post-2023 Amendment?', opts: ['1 year', '2 years', '3 years', '5 years'], ans: 2, exp: 'Reg 1(4): Every 3 years from 2023 Amendment notification.' },
+    { q: 'Indian Stamp Act deadline to stamp foreign inward treaties after receipt in India?', opts: ['1 month', '45 days', '3 months', '6 months'], ans: 2, exp: 'Ch. 8: Within 3 months of receipt in India.' }
+  ]},
+  { id: 'num2', title: '2: Retentions & GIC Re', items: [
+    { q: 'Life insurer minimum retention on Pure Protection portfolio?', opts: ['10%', '25%', '50%', '75%'], ans: 1, exp: 'Reg 3(2)(B)(a): 25% of sum at risk.' },
+    { q: 'Life insurer minimum retention on Other-than-Pure-Protection portfolio?', opts: ['25%', '40%', '50%', '60%'], ans: 2, exp: 'Reg 3(2)(B)(b): 50% of sum at risk.' },
+    { q: 'Indian Reinsurer/FRB min retention is 50%. Up to what % IIO retrocession counts toward it?', opts: ['10%', '15%', '20%', '25%'], ans: 2, exp: 'Reg 3(2)(C): Up to 20% retroceded to an IIO counts toward the 50% floor.' },
+    { q: 'Current Obligatory Cession % to GIC Re?', opts: ['4%', '5%', '10%', '15%'], ans: 0, exp: 'Ch. 16: 4% (Terrorism & Nuclear Pools exempt).' },
+    { q: 'Minimum GIC Re obligatory ceding commission for Crop Insurance?', opts: ['5%', '7.5%', '10%', '15%'], ans: 1, exp: 'Ch. 16: 7.5% Crop (5% Motor TP/Oil, 10% Grp Health, Avg Aviation, 15% Rest).' },
+    { q: 'Obligatory Cession Profit Commission (50:50) max cap & loss-ratio cutoff?', opts: ['10% cap; >70%', '14% cap; >78%', '15% cap; >80%', '20% cap; >75%'], ans: 1, exp: 'Ch. 16: Loss ratio band 50%–78% (Nil if >78%); max PC = 14%.' }
+  ]},
+  { id: 'num3', title: '3: CBR Ratings & Caps', items: [
+    { q: 'Minimum S&P rating for CBR eligibility (for past 3 continuous yrs)?', opts: ['A-', 'BBB+', 'BBB', 'BB+'], ans: 2, exp: 'Reg 4(1)(B): At least BBB for past 3 continuous years.' },
+    { q: 'Minimum S&P rating for CBR/non-subsidiary IIO to quote LEAD terms?', opts: ['BBB', 'BBB+', 'A-', 'A+'], ans: 2, exp: 'Reg 5(1)(B): Minimum A- (waived if IIO is Indian insurer subsidiary/branch).' },
+    { q: 'Annual cession cap per CBR rated GREATER than A+?', opts: ['10%', '15%', '20%', '25%'], ans: 2, exp: 'Reg 6(1): >A+ = 20%; >BBB+ to A+ = 15%; BBB & BBB+ = 10%.' },
+    { q: 'Annual cession cap per CBR rated BBB or BBB+?', opts: ['5%', '10%', '15%', '20%'], ans: 1, exp: 'Reg 6(1): 10% of total RI premium ceded outside India.' },
+    { q: 'Overseas cession ceiling exempting cedants (using BBB+ & above CBRs) from per-CBR caps?', opts: ['₹25 Cr', '₹50 Cr', '₹75 Cr', '₹100 Cr'], ans: 2, exp: 'Reg 6(2) Proviso: Up to ₹75 Cr placed outside India in an FY.' },
+    { q: 'TSI thresholds for direct offer to FRB parent/applicant CBR?', opts: ['₹1,000 Cr Prop / ₹50 Cr Liab', '₹2,500 Cr Prop / ₹100 Cr Liab', '₹5,000 Cr Prop / ₹250 Cr Liab', '₹2,000 Cr Prop / ₹100 Cr Liab'], ans: 1, exp: 'Reg 5(2)(B): ≥₹2,500 Cr Property/MD/BI at 1 location OR ≥₹100 Cr Liability/event.' }
+  ]},
+  { id: 'num4', title: '4: Circulars & Pools', items: [
+    { q: 'Minimum Parent NOF for FRB/Lloyd\'s India to repatriate excess assigned capital?', opts: ['₹1,000 Cr', '₹2,500 Cr', '₹5,000 Cr', '₹10,000 Cr'], ans: 2, exp: '26 Oct 2022 Circular: Parent NOF ≥ ₹5,000 Cr; keep ≥ ₹100 Cr assigned capital.' },
+    { q: 'FRB repatriation: min post-withdrawal Solvency Ratio & max withdrawal %?', opts: ['150%; 10%', '200.5%; 20%', '200%; 25%', '210%; 15%'], ans: 1, exp: '200.5% solvency (50 bps above 200% control level); max 20% withdrawal, 1/FY.' },
+    { q: 'Indian Terrorism Insurance Pool capacity per location?', opts: ['₹1,000 Cr', '₹1,500 Cr', '₹2,000 Cr', '₹2,500 Cr'], ans: 3, exp: 'Ch. 17: ₹2,500 Cr per location (managed by GIC Re).' },
+    { q: 'India Nuclear Insurance Pool (INIP) indemnity limit & member count?', opts: ['₹1,000 Cr; 10', '₹1,500 Cr; 12', '₹2,500 Cr; 15', '₹500 Cr; 8'], ans: 1, exp: 'Ch. 17: ₹1,500 Cr limit, ₹100 Cr prem, 21 reactors, 10 sites, 12 members (11 GI + GIC Re).' },
+    { q: 'Indian Fertilizer Pool size (for Russia & Belarus imports)?', opts: ['₹250 Cr', '₹500 Cr', '₹1,000 Cr', '₹1,500 Cr'], ans: 1, exp: 'Ch. 17: ₹500 Cr pool led by GIC Re.' },
+    { q: 'Date Motor TP Declined Risk Pool was dismantled by IRDAI?', opts: ['2011', '1 April 2016', '1 Jan 2019', '28 Mar 2020'], ans: 1, exp: 'Ch. 17: Motor Commercial TP Pool ended 2011; Declined Risk Pool ended 1 April 2016.' }
+  ]},
+  { id: 'num5', title: '5: Hours, Index & PML', items: [
+    { q: 'Hours Clause duration for Hurricane, Typhoon, Windstorm, or Earthquake?', opts: ['24 hrs', '48 hrs', '72 hrs', '168 hrs'], ans: 2, exp: 'Ch. 8: 72 consecutive hours.' },
+    { q: 'Hours Clause duration for Riots, Civil Commotions & Malicious Damage?', opts: ['48 hrs', '72 hrs', '120 hrs', '168 hrs'], ans: 3, exp: 'Ch. 8: 168 consecutive hours (7 days) within one State.' },
+    { q: 'Minimum index deviation % required to trigger the Index (Stability) Clause?', opts: ['5%', '10%', '15%', '20%'], ans: 1, exp: 'Ch. 8: ≥10% deviation (ignored if <10%).' },
+    { q: 'PML Excess Clause cap on reinsurer\'s extra liability beyond estimated PML?', opts: ['25%', '50%', '75%', '100%'], ans: 1, exp: 'Ch. 8: Capped at 50% (aircraft impact exempt; overrides E&O).' },
+    { q: 'Intra-year FX fluctuation % triggering revised exchange rate under Currency Clause?', opts: ['>5%', '>10%', '>15%', '>20%'], ans: 1, exp: 'Ch. 8: >10% fluctuation.' },
+    { q: 'Threshold defining the Finite Risk "10-10 Rule"?', opts: ['10% comm / 10% profit', '≥10% chance of ≥10% loss', '10 yrs / 10% deductible', '10 layers / 10% co-ins'], ans: 1, exp: 'Ch. 12: ≥10% probability of ≥10% underwriting loss.' }
+  ]},
+  { id: 'num6', title: '6: Segments, Leads & Cat', items: [
+    { q: 'Misc sub-line GWP % threshold to become a separate Insurance Segment?', opts: ['>5%', '>10%', '>15%', '>20%'], ans: 1, exp: 'Reg 2(16)(N): >10% of Miscellaneous GWP.' },
+    { q: 'Minimum Category 2 reinsurers approached for lead terms (alongside 3-yr Indian RIs)?', opts: ['At least 2', 'At least 3', 'At least 4', 'At least 5'], ans: 2, exp: 'Reg 5(1)(A): At least 4 Category 2 reinsurers.' },
+    { q: 'Catastrophe Modelling "Payback Method" return period?', opts: ['50 yrs', '100 yrs', '250 yrs', '500 yrs'], ans: 2, exp: 'Ch. 4 & 15: 250-year return period.' },
+    { q: 'Standard Notice of Cancellation before anniversary on continuous treaties?', opts: ['30 days', '60 days', '90 days', '120 days'], ans: 2, exp: 'Ch. 3 & 8: Not less than 90 days.' },
+    { q: 'Specimen Accounting Clause: confirmation + balance settlement timelines?', opts: ['7d + 7d', '15d + 15d', '30d + 30d', '45d + 15d'], ans: 1, exp: 'Ch. 8: Confirm within 15 days; settle within 15 days of confirmation.' },
+    { q: 'Insured loss from Hurricane Andrew (1992) that sparked modern Cat Modelling?', opts: ['$5B', '$10B', '$20B', '$70B'], ans: 2, exp: 'Ch. 15: $20B ($70B was WTC 2001).' }
+  ]}
+];
+let curNumUnit = 0, numAnswers = {};
+function renderNumUnit() {
+  document.getElementById('numUnitList').innerHTML = NUM_UNITS.map((u, i) => {
+    const s = state.units[u.id];
+    return `<button class="unit-btn ${i===curNumUnit?'active':''} ${s?'done':''}" onclick="curNumUnit=${i};renderNumUnit()">${u.title} <span class="unit-badge">${s||'6'}</span></button>`;
+  }).join('');
+  const u = NUM_UNITS[curNumUnit];
+  let ok = 0, ans = 0;
+  u.items.forEach((it, idx) => { const k = `${u.id}_${idx}`; if (numAnswers[k] !== undefined) { ans++; if (numAnswers[k] === it.ans) ok++; } });
+  if (ans === u.items.length) { state.units[u.id] = `${ok}/${u.items.length}`; saveState(); }
+  document.getElementById('numUnitScore').textContent = `${ok}/${u.items.length}`;
+  document.getElementById('numContainer').innerHTML = u.items.map((it, idx) => {
+    const ch = numAnswers[`${u.id}_${idx}`];
+    return `<div class="q-card"><div class="q-stem">${idx+1}. ${it.q}</div><div class="opt-grid">${it.opts.map((o, oi) => `<button class="opt-btn ${ch!==undefined?(oi===it.ans?'chosen-correct':(oi===ch?'chosen-wrong':'')):''}" onclick="numAnswers['${u.id}_${idx}']=${oi};renderNumUnit()">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div><div class="q-exp ${ch!==undefined?'show':''}">${it.exp}</div></div>`;
+  }).join('');
+}
+
+// ================= 4. MATCH THE COLUMN (6 UNITS x 6 PAIRS) =================
+const MATCH_UNITS = [
+  { id: 'm1', title: '1: Core Terms', pairs: [
+    { left: 'Cedant', right: 'Direct insurer passing risk to a reinsurer', exp: 'Cedant = Ceding insurer.' },
+    { left: 'Retrocessionnaire', right: 'Reinsurer assuming risk from another reinsurer', exp: 'Retrocedent → Retrocessionnaire.' },
+    { left: 'Fronting', right: 'Ceding ~100% to unlicensed reinsurer (prohibited)', exp: 'Banned u/r Reg 3(2)(A)(c).' },
+    { left: 'Bordereaux', right: 'Policy-wise schedule of premiums & claims', exp: 'Skipped in Blind Treaties.' },
+    { left: 'Slip', right: 'Abridged term-sheet signed by underwriters', exp: 'First step in RI placement.' },
+    { left: 'Reciprocity', right: 'Mutual exchange of balanced treaties', exp: 'Common in Fire & Hull.' }
+  ]},
+  { id: 'm2', title: '2: Clauses & Doctrines', pairs: [
+    { left: 'Cut-Through Clause', right: 'Pays insolvent cedant\'s insured directly', exp: 'Exception to privity of contract.' },
+    { left: 'Follow the Fortunes', right: 'Shares technical insurance fate, not bankruptcy', exp: 'Commercial insolvency excluded.' },
+    { left: 'Intermediary Clause', right: 'Places broker credit risk on reinsurer', exp: 'Cedant→Broker = Paid; RI→Broker ≠ Paid till received.' },
+    { left: 'Commutation Clause', right: 'Lump-sum buyout closing all future IBNR dues', exp: 'Clean-break settlement.' },
+    { left: 'Setoff Clause', right: 'Nets mutual unpaid balances across treaties', exp: 'Vital in insolvency.' },
+    { left: 'Errors & Omissions', right: 'Protects inadvertent mistakes if fixed promptly', exp: 'Cannot increase treaty limit.' }
+  ]},
+  { id: 'm3', title: '3: RI Methods', pairs: [
+    { left: 'Quota Share', right: 'Fixed % split of EVERY risk in class', exp: 'High ceding commission.' },
+    { left: 'Surplus Treaty', right: 'Cedes Sum Insured overflow above 1 Line', exp: 'Variable cession % per risk.' },
+    { left: 'Fac-Oblig Treaty', right: 'Optional to cede; mandatory to accept', exp: 'Low ceding commission.' },
+    { left: 'Working XL', right: 'Per-risk low deductible (Burning Cost)', exp: 'Absorbs frequent losses.' },
+    { left: 'Catastrophe XL', right: 'Per-event accumulation cover (Hours Clause)', exp: 'Requires Two-Risk Warranty.' },
+    { left: 'Stop-Loss', right: 'Caps annual net Loss Ratio % for a class', exp: 'Excess of Loss Ratio cover.' }
+  ]},
+  { id: 'm4', title: '4: Reg Timelines & Floors', pairs: [
+    { left: '45 Days Before FY', right: 'Proposed RI programme summary filing', exp: 'Reg 3(3)(A)(b).' },
+    { left: 'Within 45 Days of FY', right: 'Board-approved Final RI Programme filing', exp: 'Reg 3(3)(A)(c) (2023 update).' },
+    { left: 'Within 90 Days of FY', right: 'CEO cert of stamped & signed treaties', exp: 'Reg 3(3)(A)(e).' },
+    { left: 'Within 15 Days', right: 'Mid-term revision / UW policy change filing', exp: 'Reg 3(3)(A)(d) & 9(3).' },
+    { left: '25% Sum at Risk', right: 'Life min retention on Pure Protection', exp: 'Reg 3(2)(B)(a).' },
+    { left: '50% (20% IIO Credit)', right: 'Indian Reinsurer/FRB min retention in India', exp: 'Reg 3(2)(C).' }
+  ]},
+  { id: 'm5', title: '5: Order of Pref & Caps', pairs: [
+    { left: 'Category 1', right: 'Indian Reinsurers (GIC Re)', exp: 'Top priority after obligatory cession.' },
+    { left: 'Category 2', right: '100%-DTA IIOs & FRBs', exp: 'Merged in Aug 2023 Amendment.' },
+    { left: 'Category 3', right: 'Other IIOs', exp: 'Third tier in Reg 5(2)(A).' },
+    { left: 'Category 4', right: 'Direct Insurers (per-risk Fac) & CBRs', exp: 'Fourth tier in Reg 5(2)(A).' },
+    { left: '₹75 Cr Overseas Limit', right: 'Exempts BBB+ & up placements from CBR caps', exp: 'Reg 6(2) Proviso.' },
+    { left: '₹2,500 Cr / ₹100 Cr', right: 'Property / Liability FRB parent bypass TSI', exp: 'Reg 5(2)(B).' }
+  ]},
+  { id: 'm6', title: '6: ART, Cat & Pools', pairs: [
+    { left: 'Cat Bond & SPV', right: '100% collateralized bond forgiving principal on event', exp: 'Zero reinsurer credit risk.' },
+    { left: 'Finite Risk (10-10)', right: '≥10% chance of ≥10% underwriting loss', exp: 'Blends risk transfer & profit sharing.' },
+    { left: 'Contingent Capital', right: 'Option to issue equity/debt post-disaster', exp: 'Restores depleted solvency.' },
+    { left: 'Terrorism Pool', right: '₹2,500 Cr/location; 100% ceded; GIC Re manager', exp: 'Exempt from 4% obligatory.' },
+    { left: 'Nuclear Pool (INIP)', right: '₹1,500 Cr limit; New India issues; GIC Re manages', exp: '2015; 12 members; 21 reactors.' },
+    { left: 'Fertilizer Pool', right: '₹500 Cr pool for Russia & Belarus imports', exp: 'Led by GIC Re.' }
+  ]}
+];
+let curMatchUnit = 0, matchShuffledRight = [], matchSelectedLeft = null, matchPairsMap = {}, matchChecked = false;
+function initMatchUnit(i) {
+  curMatchUnit = i; matchSelectedLeft = null; matchPairsMap = {}; matchChecked = false;
+  const n = MATCH_UNITS[i].pairs.length;
+  matchShuffledRight = [...Array(n).keys()].sort(() => Math.random() - 0.5);
+  if (matchShuffledRight.every((v, idx) => v === idx)) matchShuffledRight.reverse();
+  renderMatchUnit();
+}
+function renderMatchUnit() {
+  document.getElementById('matchUnitList').innerHTML = MATCH_UNITS.map((u, i) => {
+    const s = state.units[u.id];
+    return `<button class="unit-btn ${i===curMatchUnit?'active':''} ${s?'done':''}" onclick="initMatchUnit(${i})">${u.title} <span class="unit-badge">${s||'6'}</span></button>`;
+  }).join('');
+  const u = MATCH_UNITS[curMatchUnit], r2l = {};
+  Object.entries(matchPairsMap).forEach(([l, r]) => { r2l[r] = parseInt(l); });
+  document.getElementById('matchColA').innerHTML = u.pairs.map((p, lIdx) => {
+    const rPos = matchPairsMap[lIdx], lettr = rPos !== undefined ? String.fromCharCode(65 + rPos) : null;
+    let cls = 'match-cell', badge = '';
+    if (matchChecked) {
+      const ok = rPos !== undefined && matchShuffledRight[rPos] === lIdx;
+      cls += ok ? ' correct' : ' wrong';
+      badge = ok ? `<span class="pair-pill ok">✓ ${lettr}</span>` : `<span class="pair-pill err">✗ ${String.fromCharCode(65 + matchShuffledRight.indexOf(lIdx))}</span>`;
+    } else {
+      if (matchSelectedLeft === lIdx) cls += ' selected';
+      else if (lettr) cls += ' paired';
+      if (lettr) badge = `<span class="pair-pill">→ ${lettr}</span>`;
+    }
+    return `<div class="${cls}" onclick="clickMatchLeft(${lIdx})"><div style="display:flex;align-items:center;gap:6px;"><span class="key-badge">${lIdx+1}</span><strong>${p.left}</strong></div>${badge}</div>`;
+  }).join('');
+  document.getElementById('matchColB').innerHTML = matchShuffledRight.map((origIdx, rPos) => {
+    const p = u.pairs[origIdx], lIdx = r2l[rPos];
+    let cls = 'match-cell', badge = '';
+    if (matchChecked) {
+      const ok = lIdx === origIdx; cls += ok ? ' correct' : ' wrong';
+      badge = lIdx !== undefined ? `<span class="pair-pill ${ok?'ok':'err'}">← ${lIdx+1}</span>` : '';
+    } else if (lIdx !== undefined) { cls += ' paired'; badge = `<span class="pair-pill">← ${lIdx+1}</span>`; }
+    return `<div class="${cls}" onclick="clickMatchRight(${rPos})"><div style="display:flex;align-items:center;gap:6px;"><span class="key-badge">${String.fromCharCode(65+rPos)}</span><span>${p.right}</span></div>${badge}</div>`;
+  }).join('');
+  if (!matchChecked) { document.getElementById('matchFeedback').innerHTML = ''; document.getElementById('matchUnitScore').textContent = `${Object.keys(matchPairsMap).length}/${u.pairs.length}`; }
+}
+function clickMatchLeft(l) {
+  if (matchChecked) return;
+  if (matchPairsMap[l] !== undefined && matchSelectedLeft === null) { delete matchPairsMap[l]; renderMatchUnit(); return; }
+  matchSelectedLeft = (matchSelectedLeft === l) ? null : l; renderMatchUnit();
+}
+function clickMatchRight(r) {
+  if (matchChecked) return;
+  const ex = Object.keys(matchPairsMap).find(k => matchPairsMap[k] === r);
+  if (matchSelectedLeft === null) { if (ex !== undefined) { delete matchPairsMap[ex]; renderMatchUnit(); } return; }
+  if (ex !== undefined) delete matchPairsMap[ex];
+  matchPairsMap[matchSelectedLeft] = r; matchSelectedLeft = null; renderMatchUnit();
+}
+function resetMatchUnit() { initMatchUnit(curMatchUnit); }
+function checkMatchUnit() {
+  const u = MATCH_UNITS[curMatchUnit];
+  if (Object.keys(matchPairsMap).length < u.pairs.length) { alert('Match all 6 rows first.'); return; }
+  matchChecked = true;
+  let score = 0; u.pairs.forEach((_, i) => { if (matchShuffledRight[matchPairsMap[i]] === i) score++; });
+  state.units[u.id] = `${score}/${u.pairs.length}`; saveState();
+  document.getElementById('matchUnitScore').textContent = `${score}/${u.pairs.length}`;
+  renderMatchUnit();
+  document.getElementById('matchFeedback').innerHTML = `<div class="q-exp show">${u.pairs.map((p, i) => `<strong>${i+1}→${String.fromCharCode(65+matchShuffledRight.indexOf(i))}</strong> (${p.left}): ${p.exp}`).join(' • ')}</div>`;
+}
+
+// ================= 5. TOP & DROP SORTER (5 UNITS x 8) =================
+const SORT_UNITS = [
+  { id: 's1', title: '1: Prop vs. XL', buckets: ['Proportional', 'Non-Proportional (XL)'], cards: [
+    { text: 'Fixed Quota Share', bucket: 0 }, { text: 'Variable Quota Share', bucket: 0 }, { text: 'Surplus Treaty', bucket: 0 }, { text: 'Sliding Scale Commission', bucket: 0 },
+    { text: 'Working Per-Risk XL', bucket: 1 }, { text: 'Catastrophe XL', bucket: 1 }, { text: 'Stop-Loss (Loss Ratio)', bucket: 1 }, { text: 'Aggregate Excess', bucket: 1 }
+  ]},
+  { id: 's2', title: '2: Order of Pref', buckets: ['Cat 1 & 2 (Top Priority)', 'Cat 3 & 4 (Lower Priority)'], cards: [
+    { text: 'GIC Re & Indian RIs', bucket: 0 }, { text: 'FRBs', bucket: 0 }, { text: '100%-DTA Investing IIOs', bucket: 0 }, { text: 'Lloyd\'s India via FRB', bucket: 0 },
+    { text: 'Other IIOs', bucket: 1 }, { text: 'Cross Border RIs (CBRs)', bucket: 1 }, { text: 'Direct Insurers (Fac only)', bucket: 1 }, { text: 'Overseas Lloyd\'s Syndicates', bucket: 1 }
+  ]},
+  { id: 's3', title: '3: Filing Clocks', buckets: ['-45d / +45d FY', '+90d FY / +15d Board'], cards: [
+    { text: 'Proposed RI Summary (-45d)', bucket: 0 }, { text: 'Final Board RI Prog (+45d)', bucket: 0 }, { text: 'Prior-Yr Actual Placements (+45d)', bucket: 0 }, { text: 'Reinsurer Ratings Soft Copy (+45d)', bucket: 0 },
+    { text: 'CEO Stamped Treaty Cert (+90d)', bucket: 1 }, { text: 'Mid-Term Treaty Revision (+15d)', bucket: 1 }, { text: 'Inward UW Policy Change (+15d)', bucket: 1 }, { text: 'Indian RI/FRB UW Policy Change (+15d)', bucket: 1 }
+  ]},
+  { id: 's4', title: '4: Traditional vs. ART', buckets: ['Traditional RI', 'ART Solutions'], cards: [
+    { text: 'Per-Risk Surplus', bucket: 0 }, { text: 'Catastrophe XL', bucket: 0 }, { text: 'Fac-Oblig Treaty', bucket: 0 }, { text: 'Quota Share + PC', bucket: 0 },
+    { text: 'Cat Bonds + SPV', bucket: 1 }, { text: 'Finite Risk (10-10)', bucket: 1 }, { text: 'Contingent Capital', bucket: 1 }, { text: 'Multi-Trigger Cover', bucket: 1 }
+  ]},
+  { id: 's5', title: '5: Allowed vs. Banned/Approval', buckets: ['Permitted / Exempt', 'Banned / Prior Approval'], cards: [
+    { text: '≤₹75 Cr to BBB+ CBRs (caps exempt)', bucket: 0 }, { text: 'FRB parent offer ≥₹2,500 Cr Prop', bucket: 0 }, { text: '20% IIO retro toward 50% retention', bucket: 0 }, { text: 'Life arm\'s-length group treaty', bucket: 0 },
+    { text: 'Fronting (~100% cession)', bucket: 1 }, { text: 'Capital Gearing Treaties', bucket: 1 }, { text: 'Int\'l Pool with CBR members', bucket: 1 }, { text: 'FRB parent offer on ₹50 Cr Liab', bucket: 1 }
+  ]}
+];
+let curSortUnit = 0, sortSelectedCard = null, sortPlacements = {}, sortChecked = false;
+function initSortUnit(i) { curSortUnit = i; sortSelectedCard = null; sortPlacements = {}; sortChecked = false; renderSortUnit(); }
+function renderSortUnit() {
+  document.getElementById('sortUnitList').innerHTML = SORT_UNITS.map((u, i) => {
+    const s = state.units[u.id];
+    return `<button class="unit-btn ${i===curSortUnit?'active':''} ${s?'done':''}" onclick="initSortUnit(${i})">${u.title} <span class="unit-badge">${s||'8'}</span></button>`;
+  }).join('');
+  const u = SORT_UNITS[curSortUnit];
+  document.getElementById('sortBuckets').innerHTML = u.buckets.map((b, bi) => {
+    const placed = Object.keys(sortPlacements).map(Number).filter(ci => sortPlacements[ci] === bi);
+    return `<div class="bucket-box" onclick="if(!sortChecked&&sortSelectedCard!==null){sortPlacements[sortSelectedCard]=${bi};sortSelectedCard=null;renderSortUnit();}"><div class="bucket-title">${b} (${placed.length})</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${placed.map(ci => `<span class="sort-chip ${sortChecked?(u.cards[ci].bucket===bi?'correct':'wrong'):''}" onclick="event.stopPropagation();if(!sortChecked){delete sortPlacements[${ci}];renderSortUnit();}">${u.cards[ci].text}</span>`).join('')}</div></div>`;
+  }).join('');
+  const unplaced = u.cards.map((_, i) => i).filter(i => sortPlacements[i] === undefined);
+  document.getElementById('sortPool').innerHTML = unplaced.length ? unplaced.map(ci => `<span class="sort-chip ${sortSelectedCard===ci?'selected':''}" onclick="if(!sortChecked){sortSelectedCard=(sortSelectedCard===${ci}?null:${ci});renderSortUnit();}">${u.cards[ci].text}</span>`).join('') : '<span style="font-size:0.78rem;color:var(--muted);">All placed — click Check.</span>';
+  if (!sortChecked) { document.getElementById('sortFeedback').innerHTML = ''; document.getElementById('sortUnitScore').textContent = `${Object.keys(sortPlacements).length}/8`; }
+}
+function resetSortUnit() { initSortUnit(curSortUnit); }
+function checkSortUnit() {
+  const u = SORT_UNITS[curSortUnit];
+  if (Object.keys(sortPlacements).length < 8) { alert('Place all 8 chips first.'); return; }
+  sortChecked = true; let sc = 0; u.cards.forEach((c, i) => { if (sortPlacements[i] === c.bucket) sc++; });
+  state.units[u.id] = `${sc}/8`; saveState(); document.getElementById('sortUnitScore').textContent = `${sc}/8`; renderSortUnit();
+}
+
+// ================= 6. TRAP T/F (5 UNITS x 8) =================
+const TF_UNITS = [
+  { id: 'tf1', title: '1: Glossary Traps', items: [
+    { s: 'Under the Intermediary Clause, reinsurer payment to a broker immediately discharges the reinsurer.', ans: false, exp: 'FALSE: Reinsurer payment counts ONLY when actually received by the cedant.' },
+    { s: 'Under "Follow the Fortunes", if an insolvent cedant\'s policyholders waive 30% of claims, the reinsurer cuts its share by 30%.', ans: false, exp: 'FALSE: Reinsurer shares insurance fate, NOT commercial insolvency—pays 100% to liquidator.' },
+    { s: 'Salaries of the cedant\'s claims staff and office overheads are excluded from Ultimate Net Loss (UNL).', ans: true, exp: 'TRUE: Only external legal/survey/adjuster expenses are included in UNL.' },
+    { s: 'Cut-Through Clause lets an original insured recover directly from the reinsurer if the cedant becomes insolvent.', ans: true, exp: 'TRUE: Contractual exception to privity of contract.' },
+    { s: 'Continuous reinsurance treaties expire automatically on their annual anniversary date.', ans: false, exp: 'FALSE: Continuous treaties remain in force until formal cancellation notice (usually 90d).' },
+    { s: 'Marine and Aviation proportional treaties routinely use Portfolio Entry/Withdrawal at year-end.', ans: false, exp: 'FALSE: Marine/Aviation operate on Underwriting Year (run-off) basis.' },
+    { s: 'PML assumes fire protection works normally, whereas MFL assumes worst-case failure of protection.', ans: true, exp: 'TRUE: Probable Maximum Loss vs. Maximum Foreseeable Loss.' },
+    { s: 'Lowering retention on a risk from ₹10L to ₹5L on a 10-line Surplus treaty cuts treaty capacity from ₹100L to ₹50L.', ans: true, exp: 'TRUE: 1 Line = actual retention on that risk.' }
+  ]},
+  { id: 'tf2', title: '2: Reg 2018 & 2023 Traps', items: [
+    { s: 'Post-August 2023 Amendment, IIOs are directly governed by IRDAI (Re-insurance) Regulations, 2018.', ans: false, exp: 'FALSE: Removed in 2023; IIOs are regulated by IFSCA.' },
+    { s: 'A cedant can seek LEAD reinsurance terms from a CBR rated "BBB" by S&P.', ans: false, exp: 'FALSE: BBB is eligibility floor (Reg 4); LEAD terms require min A- (Reg 5(1)(B)).' },
+    { s: 'An IIO that is a subsidiary/branch of an Indian insurer is exempt from the "A-" lead rating floor.', ans: true, exp: 'TRUE: Proviso to Reg 5(1)(B).' },
+    { s: 'Under the 2023 Order of Preference, FRBs and 100%-DTA-investing IIOs share Category 2.', ans: true, exp: 'TRUE: Reg 5(2)(A)(b).' },
+    { s: 'A non-life insurer placing ₹60 Cr total RI abroad with BBB+ & up CBRs is exempt from per-CBR % caps.', ans: true, exp: 'TRUE: Exempt up to ₹75 Cr overseas cession (Reg 6(2) Proviso).' },
+    { s: 'Indian Reinsurers & FRBs can count retrocessions to an IIO up to 20% toward their 50% domestic retention floor.', ans: true, exp: 'TRUE: Reg 3(2)(C) (2023 Amendment).' },
+    { s: 'Direct Indian insurers can participate in treaties of other direct insurers under Category 4.', ans: false, exp: 'FALSE: Category 4 allows per-risk FACULTATIVE only, never treaties or leading.' },
+    { s: 'Life insurers must follow the 4-tier Order of Preference under Reg 5(2) just like non-life insurers.', ans: false, exp: 'FALSE: Exempt u/r Reg 5(3)(D), though they must try domestic capacity first.' }
+  ]},
+  { id: 'tf3', title: '3: Timelines & Pools Traps', items: [
+    { s: 'Board-approved Final RI Programme must be filed within 30 days of FY start (post-2023 Amendment).', ans: false, exp: 'FALSE: Amended to within 45 days of FY start (Reg 3(3)(A)(c)).' },
+    { s: 'CEO certification of duly stamped & signed treaties is due within 90 days of FY start.', ans: true, exp: 'TRUE: Reg 3(3)(A)(e).' },
+    { s: 'Capital Gearing Treaties in Quota Share form are allowed if certified by the Appointed Actuary.', ans: false, exp: 'FALSE: Prohibited by IRDAI Circular dated 28 March 2020.' },
+    { s: 'An FRB may repatriate excess assigned capital twice per FY if post-withdrawal solvency is ≥150%.', ans: false, exp: 'FALSE: Max 1/FY, solvency ≥200.5%, parent NOF ≥₹5,000 Cr, max 20% withdrawal.' },
+    { s: 'The 4% Obligatory Cession to GIC Re applies to Terrorism and Nuclear Pool premiums.', ans: false, exp: 'FALSE: Terrorism and Nuclear Pool cessions are exempt from 4% obligatory cession.' },
+    { s: 'Under Obligatory Cession Profit Commission, an 80% loss ratio earns a reduced profit commission.', ans: false, exp: 'FALSE: Payable only for 50%–78% loss ratio; >78% = Nil (capped at 14%).' },
+    { s: 'Both Motor Commercial TP Pool and Motor Declined Risk Pool have been dismantled by IRDAI.', ans: true, exp: 'TRUE: Dismantled in 2011 and 1 April 2016.' },
+    { s: 'Under INIP (Nuclear Pool), GIC Re is both Pool Manager and Policy Issuing Member.', ans: false, exp: 'FALSE: New India Assurance issues policies; GIC Re manages the pool.' }
+  ]},
+  { id: 'tf4', title: '4: XL & ART Traps', items: [
+    { s: 'PML Excess Clause caps reinsurer\'s extra share at 50% even when loss is caused by aircraft impact.', ans: false, exp: 'FALSE: Aircraft impact is explicitly exempt from the 50% cap.' },
+    { s: 'Index Clause adjusts priority if inflation index rises by 8% between inception and settlement.', ans: false, exp: 'FALSE: Triggered only when index deviates by ≥10%.' },
+    { s: 'Rate on Line (ROL) increases on higher catastrophe excess layers.', ans: false, exp: 'FALSE: ROL decreases on successive higher layers.' },
+    { s: 'Under Two-Risk Warranty, a ₹50 Cr loss to a single mega-factory triggers Cat XL recovery.', ans: false, exp: 'FALSE: Requires at least TWO separate risks damaged by the same event.' },
+    { s: 'Finite Risk "10-10 Rule" requires ≥10% probability of ≥10% underwriting loss.', ans: true, exp: 'TRUE: Required to qualify as reinsurance rather than a deposit.' },
+    { s: 'Catastrophe Bonds expose the cedant to high reinsurer credit default risk.', ans: false, exp: 'FALSE: 100% collateralized inside a bankruptcy-remote SPV.' },
+    { s: 'In Cat Modelling, "Demand Surge" is classified as an indirect loss rather than residual loss.', ans: false, exp: 'FALSE: Demand surge, labor delays & material inflation are Residual losses.' },
+    { s: 'Oasis LMF is a commercial proprietary vendor charging high licensing fees.', ans: false, exp: 'FALSE: Oasis LMF is free open-source on GitHub (RMS & AIR are commercial).' }
+  ]},
+  { id: 'tf5', title: '5: Mixed Exam Traps', items: [
+    { s: 'A Miscellaneous sub-segment contributing 12% of Misc GWP becomes a separate Insurance Segment.', ans: true, exp: 'TRUE: Reg 2(16)(N) (>10% rule).' },
+    { s: 'A cedant may offer treaty participation to an FRB that declined to quote lead terms.', ans: false, exp: 'FALSE: Reg 5(2)(A) Explanation 2 bars offering to non-quoting FRBs/IIOs.' },
+    { s: 'Direct offer to an FRB\'s parent CBR is allowed for Marine Hull or Aviation regardless of Sum Insured.', ans: true, exp: 'TRUE: Reg 5(2)(B)(c) exempts Aviation, Oil & Upstream Energy, and Marine Hull.' },
+    { s: 'Under Hours Clause, a 10-day riot in one State can be split into two non-overlapping 168-hr occurrences.', ans: true, exp: 'TRUE: Cedant may divide longer events into non-overlapping periods.' },
+    { s: 'S&P rating "R" means the insurer is in liquidation.', ans: false, exp: 'FALSE: S&P "R" = Regulatory Supervision (AM Best "E" = Supervision, "F" = Liquidation).' },
+    { s: 'Using a licensed broker relieves the cedant of responsibility for CBR eligibility compliance.', ans: false, exp: 'FALSE: Cedant remains strictly accountable (Reg 5(1)(D) & 5(2)(C)).' },
+    { s: 'Under Extended Expiry Clause, a cyclone straddling renewal date can be split across old and new XL treaties.', ans: false, exp: 'FALSE: Old treaty pays entire event provided NO part is claimed on renewal.' },
+    { s: 'In Marine Cargo Surplus, reducing retention on a poor vessel allows ceding the full number of treaty lines.', ans: false, exp: 'FALSE: Cession must be reduced in the exact same proportion as retention.' }
+  ]}
+];
+let curTfUnit = 0, tfAnswers = {};
+function renderTfUnit() {
+  document.getElementById('tfUnitList').innerHTML = TF_UNITS.map((u, i) => {
+    const s = state.units[u.id];
+    return `<button class="unit-btn ${i===curTfUnit?'active':''} ${s?'done':''}" onclick="curTfUnit=${i};renderTfUnit()">${u.title} <span class="unit-badge">${s||'8'}</span></button>`;
+  }).join('');
+  const u = TF_UNITS[curTfUnit]; let ok = 0, ans = 0;
+  u.items.forEach((it, idx) => { const k = `${u.id}_${idx}`; if (tfAnswers[k] !== undefined) { ans++; if (tfAnswers[k] === it.ans) ok++; } });
+  if (ans === u.items.length) { state.units[u.id] = `${ok}/${u.items.length}`; saveState(); }
+  document.getElementById('tfUnitScore').textContent = `${ok}/${u.items.length}`;
+  document.getElementById('tfContainer').innerHTML = u.items.map((it, idx) => {
+    const ch = tfAnswers[`${u.id}_${idx}`];
+    return `<div class="q-card"><div class="q-stem">${idx+1}. ${it.s}</div><div class="opt-grid" style="grid-template-columns:1fr 1fr;"><button class="opt-btn ${ch!==undefined?(it.ans===true?'chosen-correct':(ch===true?'chosen-wrong':'')):''}" onclick="tfAnswers['${u.id}_${idx}']=true;renderTfUnit()">TRUE</button><button class="opt-btn ${ch!==undefined?(it.ans===false?'chosen-correct':(ch===false?'chosen-wrong':'')):''}" onclick="tfAnswers['${u.id}_${idx}']=false;renderTfUnit()">FALSE</button></div><div class="q-exp ${ch!==undefined?'show':''}">${it.exp}</div></div>`;
+  }).join('');
+}
+
+// ================= 7. MCQS (5 UNITS x 8) =================
+const MCQ_UNITS = [
+  { id: 'mcq1', title: '1: Glossary & Mechanics', items: [
+    { q: '10-line Surplus Treaty (max retention ₹20L). On a ₹1.50 Cr risk, cedant retains ₹10L. Max treaty cession?', opts: ['₹1.40 Cr', '₹1.00 Cr', '₹2.00 Cr', '₹1.30 Cr'], ans: 1, exp: '1 Line = ₹10L actual retention → 10 lines = ₹1.00 Cr.' },
+    { q: 'Clause creating exception to privity of contract by paying insolvent cedant\'s policyholder directly?', opts: ['Insolvency Clause', 'Cut-Through Clause', 'Follow Fortunes', 'Net Retained Lines'], ans: 1, exp: 'Cut-Through pays insured directly; Insolvency Clause pays liquidator.' },
+    { q: 'Cedant pays ₹50L to broker who defaults before paying reinsurer. Under Intermediary Clause, who bears loss?', opts: ['Cedant', 'Reinsurer', '50:50 split', 'IRDAI'], ans: 1, exp: 'Payment to broker = deemed paid to reinsurer.' },
+    { q: 'Method recalculating past loss years as if proposed treaty structure had been in force?', opts: ['Burning Cost', 'Portfolio Transfer', '"As If" Method', 'Sliding Scale'], ans: 2, exp: '"As If" recalculates historical experience under proposed terms.' },
+    { q: 'Quota Share limit ₹10L (cedant keeps 10% = ₹1L) + "9 Gross Lines" Surplus. Surplus capacity?', opts: ['₹9L', '₹90L', '₹100L', '₹81L'], ans: 1, exp: '9 Gross Lines = 9 × ₹10L = ₹90L (9 Net Lines = ₹9L).' },
+    { q: 'Commission paid on retrocessions or net-rate Marine proportional treaties?', opts: ['Ceding Comm', 'Profit Comm', 'Overriding Comm (ORC)', 'Sliding Scale'], ans: 2, exp: 'ORC covers expenses on retrocessions or Original Net Rate cessions.' },
+    { q: 'Clean-cut transfer of UPR for unexpired policies from outgoing to incoming reinsurer?', opts: ['Portfolio Run-Off', 'Portfolio Transfer', 'Commutation', 'Cash Loss'], ans: 1, exp: 'Portfolio Transfer (UPR = premium portfolio; OS = loss portfolio).' },
+    { q: 'Excluded when computing Ultimate Net Loss (UNL) in an XL treaty?', opts: ['Legal fees', 'Surveyor fees', 'Cedant staff salaries', 'Salvage (deducted)'], ans: 2, exp: 'Insurer staff salaries & office overheads are excluded from UNL.' }
+  ]},
+  { id: 'mcq2', title: '2: Clauses & Accounting', items: [
+    { q: '₹100 Cr risk ceded on 30% PML (₹30 Cr) suffers ₹60 Cr fire loss. Under PML Excess Clause, reinsurer\'s extra share beyond PML is:', opts: ['100% of overflow', 'Capped at 50%', 'Zero', 'Cancelled'], ans: 1, exp: 'Capped at 50% of what would have resulted had PML not been exceeded (aircraft exempt).' },
+    { q: 'Liability XL priority ₹10L with Index Clause; IMF wage index rises 18% to award date. Adjusted priority?', opts: ['₹10.00L', '₹10.80L', '₹11.80L', '₹12.00L'], ans: 2, exp: '18% ≥ 10% trigger → ₹10L × 1.18 = ₹11.80L.' },
+    { q: 'Paid Losses = ₹40L, OS Losses = ₹20L, GNPI = ₹30 Cr. Pure Burning Cost?', opts: ['0.20%', '2.00%', '0.67%', '1.50%'], ans: 1, exp: '₹60L ÷ ₹3,000L = 0.02 = 2.00%.' },
+    { q: 'Earned Prem ₹200L, Incurred Loss ₹110L, Ceding Comm ₹50L, Mgmt Exp ₹10L. Treaty Profit?', opts: ['₹90L', '₹40L', '₹30L', '₹20L'], ans: 2, exp: '200 − 110 − 50 − 10 = ₹30L.' },
+    { q: 'Specimen Accounting Clause: Q1 account rendered 15 Apr, confirmed 28 Apr. Settlement due within:', opts: ['7 days', '15 days (13 May)', '30 days', 'Year-end'], ans: 1, exp: 'Confirm in 15d; settle within 15d of confirmation.' },
+    { q: 'Purpose of Provisional Notice of Cancellation (PNC) before 90-day deadline?', opts: ['Sudden Death exit', 'Preserve right to renegotiate renewal terms', 'Commute losses', 'Invoke E&O'], ans: 1, exp: 'Protects renegotiation window before 90-day notice deadline passes.' },
+    { q: 'Clause stripping cedant of settlement authority and giving reinsurer total claim control?', opts: ['Claims Co-operation', 'Claims Control', 'Follow Fortunes', 'Arbitration'], ans: 1, exp: 'Claims Control gives complete control; Co-operation mandates consultation.' },
+    { q: 'Cat XL Rate on Line (ROL) = 12.5%. Implied Payback Period?', opts: ['5 yrs', '8 yrs', '10 yrs', '12.5 yrs'], ans: 1, exp: '100 ÷ 12.5 = 8 years.' }
+  ]},
+  { id: 'mcq3', title: '3: IRDAI Regs 2018 & 2023', items: [
+    { q: 'Category 2 in 2023 Order of Preference includes:', opts: ['Only FRBs', 'Only IIOs', '100%-DTA-investing IIOs & FRBs', 'CBRs rated >A+'], ans: 2, exp: 'Reg 5(2)(A)(b): IIOs investing 100% retained Indian premiums in DTA & FRBs.' },
+    { q: 'Direct offer to FRB parent CBR on ₹3,000 Cr single-location Property risk (after Cat 1 & 2) is:', opts: ['Prohibited', 'Allowed (TSI ≥ ₹2,500 Cr)', 'Only if AAA', 'Only Marine Hull'], ans: 1, exp: 'Reg 5(2)(B)(a): Allowed when Property/MD/BI TSI at 1 location ≥ ₹2,500 Cr.' },
+    { q: 'Who is "Board" for an FRB under Reg 2(4)(B)?', opts: ['GIC Re Board', 'FRB Executive Committee authorized by applicant Board', 'Mumbai CUO', 'IRDAI Chair'], ans: 1, exp: 'Executive Committee duly authorized by applicant company\'s Board.' },
+    { q: 'Non-life cedant cedes ₹400 Cr abroad. Max cession to a single CBR rated "A" by S&P?', opts: ['₹40 Cr (10%)', '₹60 Cr (15%)', '₹80 Cr (20%)', 'Unlimited'], ans: 1, exp: 'Reg 6(1): >BBB+ to A+ band = 15% of ₹400 Cr = ₹60 Cr.' },
+    { q: 'Exempt from Order of Preference under Reg 5(3)?', opts: ['Fire Surplus Treaty', 'Retrocession of Indian RIs, FRBs, IIOs & Pools', 'Engg Cat XL', 'Motor XL'], ans: 1, exp: 'Reg 5(3)(A) exempts retrocessions/RI of reinsurers, FRBs, IIOs & Pools.' },
+    { q: 'Exact filing timeline trio (Proposed / Final / CEO Treaty Cert)?', opts: ['-30d / +30d / +60d', '-45d / +45d / +90d', '-60d / +45d / +90d', '-45d / +30d / +90d'], ans: 1, exp: 'Reg 3(3)(A): -45d Proposed, +45d Final, +90d CEO stamped treaty cert.' },
+    { q: 'Continuous years required for CBR home licence, BBB rating & solvency (Reg 4)?', opts: ['1 yr', '2 yrs', '3 yrs', '5 yrs'], ans: 2, exp: 'Immediate past 3 continuous years.' },
+    { q: 'Lead terms must first be sought from:', opts: ['Any 2 A+ CBRs', 'All 3-yr Indian RIs + min 4 Category 2 reinsurers', 'Only GIC Re', 'All Cat 4 insurers'], ans: 1, exp: 'Reg 5(1)(A): All 3-yr Indian RIs + ≥4 Category 2 reinsurers.' }
+  ]},
+  { id: 'mcq4', title: '4: Circulars & Pools', items: [
+    { q: 'Obligatory Cession min commissions for (i) Motor TP and (ii) Group Health?', opts: ['15% & 15%', '5% & 10%', '7.5% & 10%', '10% & 5%'], ans: 1, exp: '5% Motor TP/Oil; 7.5% Crop; 10% Group Health; Avg Aviation; 15% Rest.' },
+    { q: 'Obligatory Profit Commission: Mgmt Expenses % & Reinsurer Profit %?', opts: ['5% & 2%', '2% & 5%', '3% & 5%', '2% & 10%'], ans: 1, exp: '2% Mgmt Exp, 5% Profit, 15% Comm, 50%–78% LR band, 50:50 split, 14% cap.' },
+    { q: 'Why did IRDAI ban Capital Gearing Treaties (28 Mar 2020)?', opts: ['Exceeded 20% cap', 'Artificial solvency boost without genuine risk transfer', 'No DTAA', 'High brokerage'], ans: 1, exp: 'Financial window-dressing of Solvency Margin without real risk transfer.' },
+    { q: 'FRB with ₹400 Cr assigned capital: max withdrawal in 1 FY (Oct 2022 Circular)?', opts: ['₹40 Cr', '₹80 Cr (20%)', '₹100 Cr', '₹200 Cr'], ans: 1, exp: 'Max 20% of prior FY assigned capital (= ₹80 Cr), retaining ≥ ₹100 Cr.' },
+    { q: 'Designated Policy Issuing Member for India Nuclear Insurance Pool (INIP)?', opts: ['GIC Re', 'New India Assurance', 'Oriental Insurance', 'NPCIL'], ans: 1, exp: 'New India issues policies; GIC Re manages; NPCIL is insured.' },
+    { q: 'Indian Terrorism Insurance Pool capacity per location?', opts: ['₹500 Cr', '₹1,500 Cr', '₹2,000 Cr', '₹2,500 Cr'], ans: 3, exp: '₹2,500 Cr per location.' },
+    { q: '₹500 Cr pool for fertilizer imports from Russia & Belarus?', opts: ['FAIR Nat Cat', 'Indian Fertilizer Pool', 'Marine Cargo Pool', 'Agri Pool'], ans: 1, exp: 'Indian Fertilizer Pool (₹500 Cr) led by GIC Re.' },
+    { q: '1 Feb 2019 Broker Placement Directive requires insurer to get from reinsurers:', opts: ['Broker balance sheet', 'Direct confirmation of actual premium receipt', '50% cash deposit', 'Cut-Through clause'], ans: 1, exp: 'Verify cover notes + direct confirmation of premium receipt from reinsurers.' }
+  ]},
+  { id: 'mcq5', title: '5: ART, Cat & Scenarios', items: [
+    { q: 'Cover triggered ONLY if Category-4 cyclone hits AND interest rates jump >200 bps?', opts: ['Surplus Treaty', 'Multi-Trigger Cover', 'Fac-Oblig', 'Quota Share'], ans: 1, exp: 'Multi-Trigger requires both insurance loss trigger + financial/index trigger.' },
+    { q: 'How do Catastrophe Bonds eliminate reinsurer credit default risk?', opts: ['Cut-Through', '100% collateral held in bankruptcy-remote SPV', 'GIC Re guarantee', '10-10 account'], ans: 1, exp: 'Investor proceeds are held 100% in collateral inside an SPV trust.' },
+    { q: 'Cat Model module using "Damage Functions" (construction & occupancy)?', opts: ['Hazard', 'Vulnerability', 'Exposure', 'Pricing'], ans: 1, exp: 'Hazard = event intensity; Vulnerability = Damage Functions; Exposure = policy terms.' },
+    { q: 'Free open-source catastrophe modelling platform on GitHub?', opts: ['CoreLogic', 'Oasis LMF', 'JBA Risk', 'SWIFT'], ans: 1, exp: 'Oasis Loss Modelling Framework (Oasis LMF) is open-source on GitHub.' },
+    { q: 'Cat XL ₹50 Cr xs ₹20 Cr (Two-Risk Warranty). Single factory burns for ₹45 Cr net. XL pays:', opts: ['₹25 Cr', '₹45 Cr', '₹0 (Nil)', '₹12.5 Cr'], ans: 2, exp: 'Two-Risk Warranty requires ≥2 separate risks hit by 1 event → ₹0 recovery.' },
+    { q: 'Working XL ₹40L xs ₹10L. Claim ₹30L + ₹6L legal fees − ₹2L salvage. XL recovery?', opts: ['₹26L', '₹24L', '₹20L', '₹18L'], ans: 1, exp: 'UNL = 30 + 6 − 2 = ₹34L; XL pays 34 − 10 = ₹24L.' },
+    { q: 'Key difference between a Captive Insurer and a Risk Retention Group (RRG)?', opts: ['Captives write life only', 'Captive is parent-owned; RRG is collectively owned by peer policyholders', 'RRGs are illegal', 'Captives cannot reinsure'], ans: 1, exp: 'RRG (1981 US Act) is owned by multiple peer policyholders in similar industries.' },
+    { q: 'A.M. Best rating indicating an insurer is under an order of liquidation?', opts: ['D', 'E', 'F', 'S'], ans: 2, exp: 'E = Supervision; F = Liquidation; S = Suspended.' }
+  ]}
+];
+let curMcqUnit = 0, mcqAnswers = {};
+function renderMcqUnit() {
+  document.getElementById('mcqUnitList').innerHTML = MCQ_UNITS.map((u, i) => {
+    const s = state.units[u.id];
+    return `<button class="unit-btn ${i===curMcqUnit?'active':''} ${s?'done':''}" onclick="curMcqUnit=${i};renderMcqUnit()">${u.title} <span class="unit-badge">${s||'8'}</span></button>`;
+  }).join('');
+  const u = MCQ_UNITS[curMcqUnit]; let ok = 0, ans = 0;
+  u.items.forEach((it, idx) => { const k = `${u.id}_${idx}`; if (mcqAnswers[k] !== undefined) { ans++; if (mcqAnswers[k] === it.ans) ok++; } });
+  if (ans === u.items.length) { state.units[u.id] = `${ok}/${u.items.length}`; saveState(); }
+  document.getElementById('mcqUnitScore').textContent = `${ok}/${u.items.length}`;
+  document.getElementById('mcqContainer').innerHTML = u.items.map((it, idx) => {
+    const ch = mcqAnswers[`${u.id}_${idx}`];
+    return `<div class="q-card"><div class="q-stem">${idx+1}. ${it.q}</div><div class="opt-grid">${it.opts.map((o, oi) => `<button class="opt-btn ${ch!==undefined?(oi===it.ans?'chosen-correct':(oi===ch?'chosen-wrong':'')):''}" onclick="mcqAnswers['${u.id}_${idx}']=${oi};renderMcqUnit()">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div><div class="q-exp ${ch!==undefined?'show':''}">${it.exp}</div></div>`;
+  }).join('');
+}
+
+function renderAll() {
+  updateGlobalStats(); renderVaults(); renderFlashcard();
+  renderNumUnit(); initMatchUnit(0); initSortUnit(0); renderTfUnit(); renderMcqUnit();
+}
+renderAll();
+</script>
+</body>
+</html>

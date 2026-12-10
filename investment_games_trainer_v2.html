@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Function Arcade V2 — Complete 2026 Second Amendment Edition</title>
+<style>
+  :root {
+    --bg: #0b1120; --surface: #162033; --surface-2: #1f2d47; --border: #2e4063;
+    --text: #f8fafc; --muted: #94a3b8; --primary: #6366f1; --accent: #14b8a6;
+    --amber: #f59e0b; --rose: #f43f5e; --emerald: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.4; padding-bottom: 44px; }
+  header { background: linear-gradient(135deg, #172038 0%, #0b1120 100%); border-bottom: 1px solid var(--border); padding: 12px 16px; position: sticky; top: 0; z-index: 100; }
+  .header-top { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand h1 { font-size: 1.05rem; font-weight: 800; color: #fff; }
+  .brand span { font-size: 0.74rem; color: var(--amber); font-weight: 700; }
+  .hud { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hud-pill { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; font-size: 0.75rem; font-weight: 700; }
+  .hud-pill b { color: var(--amber); }
+  .hud-pill em { color: var(--emerald); font-style: normal; }
+  .nav-tabs { max-width: 1140px; margin: 10px auto 0; display: flex; gap: 6px; overflow-x: auto; }
+  .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 0.79rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.15s; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  main { max-width: 1140px; margin: 14px auto; padding: 0 14px; }
+  .game-sec { display: none; }
+  .game-sec.active { display: block; }
+
+  .round-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .round-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+  .round-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+  .round-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .r-btn { background: var(--bg); border: 1px solid var(--border); color: #cbd5e1; padding: 5px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .r-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .r-btn.done { border-color: var(--emerald); }
+  .r-badge { font-size: 0.66rem; padding: 1px 5px; border-radius: 4px; background: rgba(16,185,129,0.2); color: #6ee7b7; }
+
+  .btn { background: var(--primary); color: #fff; border: none; border-radius: 7px; padding: 7px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+  .btn-sec { background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0; }
+  .btn-ok { background: var(--emerald); color: #022c22; }
+
+  /* Interactive 2026 Image Diagram Builder */
+  .diagram-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .bar-visual { display: grid; grid-template-columns: 2fr 1.5fr 4fr 1.5fr; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin: 10px 0 6px; font-size: 0.74rem; font-weight: 800; text-align: center; }
+  .bar-seg { padding: 10px 6px; display: flex; align-items: center; justify-content: center; }
+  .seg-1 { background: #0f2942; color: #fff; border-right: 1px solid #334155; }
+  .seg-2 { background: #0d7377; color: #fff; border-right: 1px solid #334155; }
+  .seg-3 { background: #cbd5e1; color: #0f172a; border-right: 1px solid #94a3b8; }
+  .seg-4 { background: #d97706; color: #fff; }
+  .brackets-note { display: grid; grid-template-columns: 3.5fr 5.5fr; gap: 8px; font-size: 0.73rem; color: #93c5fd; font-weight: 700; margin-bottom: 6px; text-align: center; }
+  .bracket-sub { border-top: 2px solid #475569; padding-top: 3px; }
+  .bracket-full { border-top: 2px solid var(--accent); padding-top: 3px; text-align: center; font-size: 0.75rem; font-weight: 800; color: var(--accent); margin-bottom: 12px; }
+
+  .builder-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 8px; }
+  .builder-table th { background: #0f172a; color: var(--amber); text-align: left; padding: 8px 9px; border: 1px solid var(--border); font-size: 0.73rem; text-transform: uppercase; }
+  .builder-table td { padding: 8px 9px; border: 1px solid var(--border); vertical-align: middle; color: #e2e8f0; }
+  .slot-select { width: 100%; background: var(--bg); color: #fff; border: 1.5px solid var(--primary); border-radius: 6px; padding: 5px 7px; font-size: 0.77rem; font-weight: 600; }
+  .slot-select.ok { border-color: var(--emerald); background: rgba(16,185,129,0.18); }
+  .slot-select.err { border-color: var(--rose); background: rgba(244,63,94,0.18); }
+
+  /* Play Cards */
+  .play-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 9px; }
+  .q-stem { font-size: 0.89rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
+  .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+  .opt-btn { background: var(--bg); border: 1px solid var(--border); color: #e2e8f0; padding: 8px 10px; border-radius: 7px; text-align: left; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.12s; }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.hit { background: rgba(16,185,129,0.22); border-color: var(--emerald); color: #fff; }
+  .opt-btn.miss { background: rgba(244,63,94,0.22); border-color: var(--rose); color: #fff; }
+  .hook-pop { margin-top: 7px; font-size: 0.78rem; color: #fde68a; background: rgba(245,158,11,0.12); padding: 6px 9px; border-radius: 6px; border-left: 3px solid var(--amber); display: none; }
+  .hook-pop.show { display: block; }
+
+  /* Strict Match the Column */
+  .match-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .match-top { font-size: 0.8rem; color: #cbd5e1; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .match-cols-head { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--accent); padding: 0 4px; }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .m-col { display: flex; flex-direction: column; gap: 7px; }
+  .m-cell { background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.79rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 50px; }
+  .m-cell.sel { border-color: var(--amber); background: rgba(245,158,11,0.16); }
+  .m-cell.paired { border-color: var(--primary); background: rgba(99,102,241,0.15); }
+  .m-cell.ok { border-color: var(--emerald); background: rgba(16,185,129,0.2); }
+  .m-cell.err { border-color: var(--rose); background: rgba(244,63,94,0.2); }
+  .k-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 5px; background: var(--surface-2); color: #fff; font-weight: 800; font-size: 0.74rem; flex-shrink: 0; }
+  .p-pill { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--primary); color: #fff; white-space: nowrap; flex-shrink: 0; }
+  .p-pill.ok { background: var(--emerald); color: #022c22; }
+  .p-pill.err { background: var(--rose); color: #fff; }
+
+  /* Bucket Blitz */
+  .buckets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .b-zone { background: var(--surface); border: 2px dashed var(--border); border-radius: 10px; padding: 10px; min-height: 125px; cursor: pointer; }
+  .b-zone:hover { border-color: var(--accent); }
+  .b-head { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 7px; text-align: center; }
+  .tray { display: flex; flex-wrap: wrap; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; min-height: 54px; }
+  .chip { background: var(--surface-2); border: 1.5px solid var(--border); color: #fff; padding: 6px 9px; border-radius: 6px; font-size: 0.77rem; font-weight: 600; cursor: pointer; }
+  .chip.sel { border-color: var(--amber); background: rgba(245,158,11,0.22); }
+  .chip.ok { border-color: var(--emerald); background: rgba(16,185,129,0.22); }
+  .chip.err { border-color: var(--rose); background: rgba(244,63,94,0.22); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>Investment Function Arcade (V2 — Complete 2026 Second Amendment Edition)</h1>
+      <span>100% Image Matrix + High-Yield PPT Core • Zero Bloat • Pure Games</span>
+    </div>
+    <div class="hud">
+      <div class="hud-pill">XP: <b id="hudXp">0</b></div>
+      <div class="hud-pill">Streak: <b id="hudStreak">0</b>🔥</div>
+      <div class="hud-pill">Rounds: <em id="hudRounds">0</em>/27</div>
+      <button class="btn btn-sec" style="padding:4px 9px;font-size:0.72rem;" onclick="resetAll()">Reset</button>
+    </div>
+  </div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="builder">🏗️ 1. 2026 Image Builder (2)</button>
+    <button class="tab-btn" data-tab="sniper">🎯 2. Limit Sniper (5)</button>
+    <button class="tab-btn" data-tab="match">🔗 3. Match Column (6)</button>
+    <button class="tab-btn" data-tab="blitz">🪣 4. Bucket Blitz (5)</button>
+    <button class="tab-btn" data-tab="traps">⚡ 5. Trap Buster (4)</button>
+    <button class="tab-btn" data-tab="sim">🏆 6. Exam MCQs (5)</button>
+  </div>
+</header>
+
+<main>
+  <!-- GAME 1: 2026 IMAGE MATRIX BUILDER -->
+  <section id="tab-builder" class="game-sec active">
+    <div class="round-bar">
+      <div class="round-head">
+        <span class="round-title">🏗️ Reconstruct the Exact 2026 Second Amendment Summary Image</span>
+        <span id="builderScore" style="font-size:0.78rem;font-weight:800;color:var(--emerald);"></span>
+      </div>
+      <div class="round-grid">
+        <button class="r-btn active" id="bBtn0" onclick="switchBuilder(0)">Part A: Pattern & Statutory Refs (5 Rows)</button>
+        <button class="r-btn" id="bBtn1" onclick="switchBuilder(1)">Part B: New & Updated 2026 Sub-Limits (5 Rows)</button>
+      </div>
+    </div>
+
+    <!-- PART A -->
+    <div id="builderPart0" class="diagram-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <strong style="color:#fff;font-size:0.9rem;">Pattern of Investment – General Insurers (Updated per 2026 Second Amendment)</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sec" onclick="resetBuilder(0)">Clear</button>
+          <button class="btn btn-ok" onclick="gradeBuilder(0)">Check Table A</button>
+        </div>
+      </div>
+      <div class="bar-visual">
+        <div class="bar-seg seg-1">Central Govt. securities ≥ 20%</div>
+        <div class="bar-seg seg-2">State Govt. & other approved</div>
+        <div class="bar-seg seg-3">Approved investments (incl. other investments)</div>
+        <div class="bar-seg seg-4">Other investments ≤ 15%</div>
+      </div>
+      <div class="brackets-note">
+        <div class="bracket-sub">Government & approved securities ≥ 30%</div>
+        <div class="bracket-sub">Approved investments incl. other investments ≤ 70% (Other investments sits inside the 70%)</div>
+      </div>
+      <div class="bracket-full">Housing and infrastructure (from any category) ≥ 15%</div>
+
+      <table class="builder-table">
+        <thead>
+          <tr>
+            <th style="width:25%;">Category</th>
+            <th style="width:21%;">Limit (of investment assets)</th>
+            <th style="width:26%;">Statutory Ref. (2026 Update)</th>
+            <th style="width:28%;">What it means</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyA"></tbody>
+      </table>
+      <div id="feedA" class="hook-pop" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- PART B -->
+    <div id="builderPart1" class="diagram-card" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <strong style="color:#fff;font-size:0.9rem;">New & Updated Sub-Limits (2026 Second Amendment)</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sec" onclick="resetBuilder(1)">Clear</button>
+          <button class="btn btn-ok" onclick="gradeBuilder(1)">Check Table B</button>
+        </div>
+      </div>
+      <table class="builder-table">
+        <thead>
+          <tr>
+            <th style="width:20%;">Instrument / Exposure</th>
+            <th style="width:20%;">Bucket</th>
+            <th style="width:26%;">Limit (General Insurers)</th>
+            <th style="width:34%;">Key Conditions</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyB"></tbody>
+      </table>
+      <div id="feedB" class="hook-pop" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- GAME 2: LIMIT SNIPER -->
+  <section id="tab-sniper" class="game-sec">
+    <div class="round-bar">
+      <div class="round-head">
+        <span class="round-title">🎯 Limit Sniper — Exact 2026 % / ₹ Cap / Statutory Ref / Condition (5 Rounds × 6)</span>
+        <span id="sniperScore" style="font-size:0.78rem;font-weight:800;color:var(--emerald);"></span>
+      </div>
+      <div class="round-grid" id="sniperRounds"></div>
+    </div>
+    <div id="sniperBoard"></div>
+  </section>
+
+  <!-- GAME 3: MATCH THE COLUMN -->
+  <section id="tab-match" class="game-sec">
+    <div class="round-bar">
+      <div class="round-head">
+        <span class="round-title">🔗 Match the Column — Strict Exam Layout (6 Micro-Rounds × 6 Pairs)</span>
+        <span id="matchScore" style="font-size:0.78rem;font-weight:800;color:var(--emerald);"></span>
+      </div>
+      <div class="round-grid" id="matchRounds"></div>
+    </div>
+    <div class="match-box">
+      <div class="match-top">
+        <span>Tap <strong>Col A (1–6)</strong> → tap match in <strong>Col B (A–F)</strong>. Tap paired row to unlink.</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sec" onclick="clearMatch()">Clear</button>
+          <button class="btn btn-ok" onclick="gradeMatch()">Check Matches</button>
+        </div>
+      </div>
+      <div class="match-cols-head">
+        <div>Column A</div>
+        <div>Column B</div>
+      </div>
+      <div class="match-grid">
+        <div class="m-col" id="mColA"></div>
+        <div class="m-col" id="mColB"></div>
+      </div>
+      <div id="matchFeed" class="hook-pop" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- GAME 4: BUCKET BLITZ -->
+  <section id="tab-blitz" class="game-sec">
+    <div class="round-bar">
+      <div class="round-head">
+        <span class="round-title">🪣 Bucket Blitz — Sort 2026 Buckets, Offices & Ind AS Rules (5 Rounds × 8 Cards)</span>
+        <span id="blitzScore" style="font-size:0.78rem;font-weight:800;color:var(--emerald);"></span>
+      </div>
+      <div class="round-grid" id="blitzRounds"></div>
+    </div>
+    <div class="match-top">
+      <span>Tap a card in the tray → tap its bucket above (tap placed card to return).</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sec" onclick="resetBlitz()">Reset</button>
+        <button class="btn btn-ok" onclick="gradeBlitz()">Verify Buckets</button>
+      </div>
+    </div>
+    <div class="buckets-grid" id="blitzBuckets"></div>
+    <div class="tray" id="blitzTray"></div>
+    <div id="blitzFeed" class="hook-pop" style="margin-top:8px;"></div>
+  </section>
+
+  <!-- GAME 5: TRAP BUSTER -->
+  <section id="tab-traps" class="game-sec">
+    <div class="round-bar">
+      <div class="round-head">
+        <span class="round-title">⚡ Trap Buster — Spot 2026 Amendment & Regulatory Traps (4 Rounds × 7)</span>
+        <span id="trapScore" style="font-size:0.78rem;font-weight:800;color:var(--emerald);"></span>
+      </div>
+      <div class="round-grid" id="trapRounds"></div>
+    </div>
+    <div id="trapBoard"></div>
+  </section>
+
+  <!-- GAME 6: EXAM MCQS -->
+  <section id="tab-sim" class="game-sec">
+    <div class="round-bar">
+      <div class="round-head">
+        <span class="round-title">🏆 3–5 Mark Exam Simulator (5 Micro-Rounds × 6 MCQs)</span>
+        <span id="simScore" style="font-size:0.78rem;font-weight:800;color:var(--emerald);"></span>
+      </div>
+      <div class="round-grid" id="simRounds"></div>
+    </div>
+    <div id="simBoard"></div>
+  </section>
+</main>
+
+<script>
+let st = JSON.parse(localStorage.getItem('inv_arcade_v2') || '{}');
+if (!st.xp) st.xp = 0;
+if (!st.streak) st.streak = 0;
+if (!st.done) st.done = {};
+
+function save() {
+  localStorage.setItem('inv_arcade_v2', JSON.stringify(st));
+  document.getElementById('hudXp').textContent = st.xp;
+  document.getElementById('hudStreak').textContent = st.streak;
+  document.getElementById('hudRounds').textContent = Object.keys(st.done).length;
+}
+function reward(ok) {
+  if (ok) { st.streak++; st.xp += 10 + Math.min(st.streak * 2, 20); }
+  else { st.streak = 0; }
+  save();
+}
+function resetAll() {
+  if (!confirm('Reset XP, streak, and completed rounds?')) return;
+  st = { xp: 0, streak: 0, done: {} };
+  sniperAns = {}; trapAns = {}; simAns = {};
+  save(); renderAll();
+}
+
+document.getElementById('navTabs').addEventListener('click', e => {
+  if (!e.target.classList.contains('tab-btn')) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.game-sec').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + e.target.dataset.tab).classList.add('active');
+});
+
+// ================= GAME 1: 2026 IMAGE MATRIX BUILDER =================
+const TABLE_A_DATA = [
+  { cat: 'Central Government securities', lim: 'Not less than 20%', ref: 'Clause 7 (s. 27B omitted)', mean: 'The sovereign floor' },
+  { cat: 'Central + State Govt + other approved securities', lim: 'Not less than 30%', ref: 'Clause 7 (s. 27B omitted)', mean: 'The 20% above is counted inside this 30%' },
+  { cat: 'Housing and infrastructure (from any category)', lim: 'Not less than 15%', ref: 'Clause 7', mean: 'Met through housing/infra bonds, SGrBs, InvIT debt, etc.' },
+  { cat: 'Approved investments (incl. other investments)', lim: 'Not exceeding 70%', ref: 'Clause 7', mean: 'Whatever is left after the 30% government floor' },
+  { cat: 'Other investments', lim: 'Not more than 15%', ref: 'Proviso to Section 27(1) (previously s. 27A(2))', mean: 'Non-approved, riskier paper – sits inside the 70%' }
+];
+const LIM_A_OPTS = ['Not less than 20%', 'Not less than 30%', 'Not less than 15%', 'Not exceeding 70%', 'Not more than 15%'];
+const REF_A_OPTS = ['Clause 7 (s. 27B omitted)', 'Clause 7', 'Proviso to Section 27(1) (previously s. 27A(2))'];
+const MEAN_A_OPTS = [
+  'The sovereign floor',
+  'The 20% above is counted inside this 30%',
+  'Met through housing/infra bonds, SGrBs, InvIT debt, etc.',
+  'Whatever is left after the 30% government floor',
+  'Non-approved, riskier paper – sits inside the 70%'
+];
+
+const TABLE_B_DATA = [
+  {
+    inst: 'Infrastructure SPV Debt',
+    bucket: 'Approved Investments',
+    lim: 'Lower of 20% of SPV debt issue OR Clause 8(2)(a) limit',
+    cond: 'Project operational with stabilized cash flows; refinances existing standard debt; min AA rating; quarterly cash-flow disclosures'
+  },
+  {
+    inst: 'Private Limited Companies + AIFs + Venture Funds',
+    bucket: 'Other Investments (inside ≤ 15%)',
+    lim: 'Not more than 5% of Investment Assets (combined)',
+    cond: 'Investee Pvt. Ltd. co. must have net worth ≥ ₹25 crore, net profit in 2 of last 3 years, and NOT be in the promoter group'
+  },
+  {
+    inst: 'Promoter Group Companies',
+    bucket: 'Across Portfolio',
+    lim: 'Max 5% per company; max 5% in aggregate',
+    cond: 'No private placements (except QIPs of BSE100/NSE100 & CPSEs) or unlisted instruments'
+  },
+  {
+    inst: 'Repo & G-Sec Lending',
+    bucket: 'G-Secs (excess over Clause 7 floor)',
+    lim: 'Lower of 25% of excess available G-Secs or ₹10,000 crore',
+    cond: 'Must comply with RBI directions and Board-approved counterparty credit policy'
+  },
+  {
+    inst: 'Reverse Repo – Corporate Debt',
+    bucket: 'Corporate Debt',
+    lim: 'Not more than 10% of Investment Assets',
+    cond: 'Subject to Clause 8 exposure/prudential norms; no 10% cap for Reverse Repo in Government Securities'
+  }
+];
+const BUK_B_OPTS = ['Approved Investments', 'Other Investments (inside ≤ 15%)', 'Across Portfolio', 'G-Secs (excess over Clause 7 floor)', 'Corporate Debt'];
+const LIM_B_OPTS = TABLE_B_DATA.map(r => r.lim);
+const COND_B_OPTS = TABLE_B_DATA.map(r => r.cond);
+
+function renderBuilders() {
+  document.getElementById('tbodyA').innerHTML = TABLE_A_DATA.map((r, i) => `
+    <tr>
+      <td><strong>${r.cat}</strong></td>
+      <td><select class="slot-select" id="a_lim_${i}"><option value="">-- Select Limit --</option>${LIM_A_OPTS.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td>
+      <td><select class="slot-select" id="a_ref_${i}"><option value="">-- Select Statutory Ref --</option>${REF_A_OPTS.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td>
+      <td><select class="slot-select" id="a_mean_${i}"><option value="">-- Select Meaning --</option>${MEAN_A_OPTS.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td>
+    </tr>
+  `).join('');
+
+  document.getElementById('tbodyB').innerHTML = TABLE_B_DATA.map((r, i) => `
+    <tr>
+      <td><strong>${r.inst}</strong></td>
+      <td><select class="slot-select" id="b_buk_${i}"><option value="">-- Select Bucket --</option>${BUK_B_OPTS.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td>
+      <td><select class="slot-select" id="b_lim_${i}"><option value="">-- Select Limit --</option>${LIM_B_OPTS.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td>
+      <td><select class="slot-select" id="b_cond_${i}"><option value="">-- Select Key Conditions --</option>${COND_B_OPTS.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td>
+    </tr>
+  `).join('');
+}
+
+function switchBuilder(idx) {
+  document.getElementById('bBtn0').classList.toggle('active', idx === 0);
+  document.getElementById('bBtn1').classList.toggle('active', idx === 1);
+  document.getElementById('builderPart0').style.display = idx === 0 ? 'block' : 'none';
+  document.getElementById('builderPart1').style.display = idx === 1 ? 'block' : 'none';
+}
+
+function resetBuilder(idx) {
+  renderBuilders();
+  document.getElementById(idx === 0 ? 'feedA' : 'feedB').classList.remove('show');
+}
+
+function gradeBuilder(idx) {
+  let ok = 0, total = 15;
+  if (idx === 0) {
+    TABLE_A_DATA.forEach((r, i) => {
+      [['lim', r.lim], ['ref', r.ref], ['mean', r.mean]].forEach(([k, ans]) => {
+        const el = document.getElementById(`a_${k}_${i}`);
+        el.classList.remove('ok', 'err');
+        if (el.value === ans) { el.classList.add('ok'); ok++; } else { el.classList.add('err'); }
+      });
+    });
+    st.done['bldA'] = `${ok}/15`;
+    document.getElementById('builderScore').textContent = `Table A: ${ok}/15`;
+    const f = document.getElementById('feedA');
+    f.innerHTML = `<strong>Table A Score: ${ok}/15.</strong> Key Statutory Catch: Rows 1 & 2 cite <em>Clause 7 (s. 27B omitted)</em>, Row 3 & 4 cite <em>Clause 7</em>, and Row 5 (Other Investments ≤15%) cites <em>Proviso to Section 27(1) (previously s. 27A(2))</em>.`;
+    f.classList.add('show');
+  } else {
+    TABLE_B_DATA.forEach((r, i) => {
+      [['buk', r.bucket], ['lim', r.lim], ['cond', r.cond]].forEach(([k, ans]) => {
+        const el = document.getElementById(`b_${k}_${i}`);
+        el.classList.remove('ok', 'err');
+        if (el.value === ans) { el.classList.add('ok'); ok++; } else { el.classList.add('err'); }
+      });
+    });
+    st.done['bldB'] = `${ok}/15`;
+    document.getElementById('builderScore').textContent = `Table B: ${ok}/15`;
+    const f = document.getElementById('feedB');
+    f.innerHTML = `<strong>Table B Score: ${ok}/15.</strong> Every bucket, cap, and condition from the 2026 Second Amendment Sub-Limits table is now locked in!`;
+    f.classList.add('show');
+  }
+  reward(ok >= 12);
+  save();
+}
+
+// ================= GAME 2: LIMIT SNIPER (5 ROUNDS x 6) =================
+const SNIPER = [
+  { id: 'sn1', title: 'R1: 2026 Image Table A', items: [
+    { q: 'Under the 2026 Second Amendment image, which statutory reference governs Central Govt (≥20%) and Total Govt/Approved (≥30%) floors?', opts: ['Section 27B', 'Clause 7 (s. 27B omitted)', 'Proviso to Section 27(1)', 'Clause 8(2)(a)'], ans: 1, hook: 'Both CGS (≥20%) and Total Govt/Approved (≥30%) cite "Clause 7 (s. 27B omitted)".' },
+    { q: 'Which statutory reference governs "Other investments (Not more than 15%)" in the 2026 update?', opts: ['Clause 7 (s. 27B omitted)', 'Proviso to Section 27(1) (previously s. 27A(2))', 'Section 27E', 'Clause 8(2)(a)'], ans: 1, hook: 'Proviso to Section 27(1) (previously s. 27A(2)) — sits inside the ≤70% bucket!' },
+    { q: 'Which instruments are specifically listed in the 2026 image for meeting the ≥15% Housing & Infrastructure floor?', opts: ['Equity ETFs & Liquid MFs', 'Housing/infra bonds, SGrBs (Sovereign Green Bonds), InvIT debt, etc.', 'Commercial Paper & CDs', 'Gold ETFs & AT-1 Bonds'], ans: 1, hook: 'Housing/infra bonds, SGrBs, InvIT debt, etc. (Health insurers exempt).' },
+    { q: 'Combined Central + State Govt + Other Approved Securities floor (with 20% CGS counted inside)?', opts: ['≥ 20%', '≥ 25%', '≥ 30%', '≥ 35%'], ans: 2, hook: '≥ 30% total Govt/Approved floor (20% CGS is counted inside this 30%).' },
+    { q: 'Maximum cap on Approved Investments INCLUDING Other Investments?', opts: ['≤ 55%', '≤ 65%', '≤ 70%', '≤ 85%'], ans: 2, hook: '≤ 70% (whatever is left after the 30% government floor; Other ≤15% sits inside it).' },
+    { q: 'Minimum Sovereign / AAA (LT) or A1+ (ST) share in Debt investments for GI?', opts: ['≥ 50%', '≥ 65%', '≥ 75%', '≥ 80%'], ans: 1, hook: '≥ 65% Sovereign/AAA/A1+; ≤ 8% rated A or below (excludes Corp Reverse Repo, Bank FDs, Promoter/unrated MFs).' }
+  ]},
+  { id: 'sn2', title: 'R2: 2026 Image Table B (Sub-Limits)', items: [
+    { q: 'Under 2026 Sub-Limits, what is the limit and bucket for Infrastructure SPV Debt?', opts: ['Other Investments; ≤5%', 'Approved Investments; Lower of 20% of SPV debt issue OR Clause 8(2)(a) limit', 'Across Portfolio; ≤10%', 'Corporate Debt; ≤15%'], ans: 1, hook: 'Approved Investments | Lower of 20% of SPV debt OR Clause 8(2)(a) | Operational + stabilized cash flows + refinances standard debt + min AA + quarterly cash-flow disclosures.' },
+    { q: 'Under 2026 Sub-Limits, what are ALL THREE conditions for Private Limited Companies (inside ≤5% combined Pvt Ltd + AIF + VF cap)?', opts: ['Net worth ≥ ₹10 Cr, AAA rating, listed in 2 yrs', 'Net worth ≥ ₹25 Cr, net profit in 2 of last 3 years, and NOT in promoter group', 'Net worth ≥ ₹50 Cr, 10% dividend in 3 yrs, AA rating', 'Net worth ≥ ₹25 Cr, profit in 1 of 3 yrs, QIP eligible'], ans: 1, hook: 'Bucket: Other Investments (inside ≤15%) | Cap: ≤5% combined | Pvt Ltd: Net worth ≥ ₹25 Cr, net profit in 2 of last 3 yrs, NOT in promoter group.' },
+    { q: 'Under 2026 Sub-Limits, what is the Promoter Group limit, bucket, and private placement exception?', opts: ['Across Portfolio; Max 5% per co & 5% aggregate; No private placements except QIPs of BSE100/NSE100 & CPSEs', 'Other Investments; Max 10% aggregate; Unlisted debt allowed', 'Approved Investments; Max 5% per co & 10% aggregate; All QIPs allowed', 'Corporate Debt; Max 2% per co; No equity allowed'], ans: 0, hook: 'Across Portfolio | Max 5% per company & 5% aggregate | No private placements (except QIPs of BSE100/NSE100 & CPSEs) or unlisted instruments.' },
+    { q: 'Under 2026 Sub-Limits, what is the exact bucket, cap, and compliance rule for Repo & G-Sec Lending?', opts: ['Total G-Secs; ≤10% or ₹5,000 Cr', 'G-Secs (excess over Clause 7 floor); Lower of 25% of excess G-Secs or ₹10,000 Cr; RBI directions + Board counterparty credit policy', 'Corporate Debt; ≤25% of Investment Assets', 'Approved Investments; ₹15,000 Cr flat'], ans: 1, hook: 'G-Secs (excess over Clause 7 floor) | Lower of 25% of excess G-Secs or ₹10,000 Cr | Must comply with RBI directions & Board-approved counterparty credit policy.' },
+    { q: 'Under 2026 Sub-Limits, what is the cap and key condition for Reverse Repo – Corporate Debt?', opts: ['≤10% of Investment Assets; subject to Clause 8 norms; NO 10% cap for Reverse Repo in G-Secs', '≤10% of Investment Assets; applies equally to G-Sec Reverse Repo', '≤5% of Corporate Debt; min AAA rating', '≤15% of excess G-Secs; quarterly disclosure'], ans: 0, hook: 'Corporate Debt | ≤10% of Investment Assets | Subject to Clause 8 exposure/prudential norms; NO 10% cap for Reverse Repo in Government Securities.' },
+    { q: 'Which disclosure periodicity is mandatory for operational Infrastructure SPV Debt under the 2026 Second Amendment?', opts: ['Monthly', 'Quarterly cash-flow disclosures to the insurer', 'Half-yearly', 'Annual only'], ans: 1, hook: 'SPV must make quarterly cash-flow disclosures + project must be operational with stabilized cash flows.' }
+  ]},
+  { id: 'sn3', title: 'R3: Ratings & Exposure Norms', items: [
+    { q: 'Minimum credit rating for Corporate Bonds/Debentures to be Deemed Approved?', opts: ['A+', 'AA-', 'AA', 'AAA'], ans: 2, hook: 'Corporate Bonds = min AA (LT) & A1 (ST); AA- or below = Other Investments.' },
+    { q: 'Minimum rating for Infrastructure Debt to qualify as Approved Investment?', opts: ['BBB+', 'A with EL1', 'AA with EL1', 'AAA'], ans: 1, hook: 'Infra Debt = min A rating + Expected Loss rating EL1.' },
+    { q: 'Minimum dividend track record for Approved Equity Shares (Reg 2(1))?', opts: ['5% in 2 of 3 yrs', '10% in 2 of 3 consecutive FYs', '10% in all 3 FYs', '15% in 2 of 3 FYs'], ans: 1, hook: 'Listed, actively traded + ≥ 10% dividend in at least 2 of last 3 consecutive FYs.' },
+    { q: 'Asset cover required for first-charge secured debentures (where interest default test is not used)?', opts: ['> 1.5 times', '> 2 times', '> 3 times (lower of BV or MV)', '> 4 times'], ans: 2, hook: 'Lower of Book Value or Market Value > 3 times debenture value.' },
+    { q: 'Maximum Fixed Deposit (FD) exposure & Group / Industry Sector limits (Reg 8)?', opts: ['10% each', '15% each', '20% each', '25% each'], ans: 1, hook: 'FDs ≤ 15%; Group ≤ 15%; Industry Sector ≤ 15% (Financial/Insurance NIC Sec K = 30%).' },
+    { q: 'Investee Company exposure limit slab (Assets <₹50k Cr / ₹50k–2.5L Cr / ≥₹2.5L Cr)?', opts: ['5% / 8% / 10%', '10% / 12% / 15%', '10% / 15% / 20%', '15% / 20% / 25%'], ans: 1, hook: '10% / 12% / 15% of investee capital (or 10% of insurer Investment Assets, whichever is lower).' }
+  ]},
+  { id: 'sn4', title: 'R4: Mutual Funds & IPOs', items: [
+    { q: 'Total Mutual Fund cap (Gilt/G-Sec/Liquid/Debt/Income) for Assets <₹50k Cr / ₹50k–2.5L Cr / >₹2.5L Cr?', opts: ['15% / 10% / 5%', '10% / 7% / 5%', '10% / 8% / 6%', '20% / 15% / 10%'], ans: 1, hook: '10% (<₹50k Cr) → 7% (₹50k–2.5L Cr) → 5% (>₹2.5L Cr).' },
+    { q: 'Single Mutual Fund house cap (including ETFs) & rectification timeline for passive breach?', opts: ['10% cap; 15 days', '15% cap; 45 days', '20% cap; 30 days', '25% cap; 60 days'], ans: 2, hook: 'Max 20% of total MF investments in any single MF; fix passive breach within 30 days.' },
+    { q: 'Maximum IPO bid amount for a General Insurer?', opts: ['5% of IPO size', 'Least of 10% of investee Subscribed Capital (FV) OR 10% of GI Investment Assets', '15% of Investment Assets', '20% of Subscribed Capital'], ans: 1, hook: 'Least of 10% Subscribed Capital (incl. IPO) OR 10% Investment Assets (not margin money).' },
+    { q: 'Within how many months of IPO listing must shares meet "actively traded" & "liquid" norms?', opts: ['1 month', '3 months', '6 months', '12 months'], ans: 1, hook: 'Must satisfy actively traded & liquid norms within 3 months of listing.' },
+    { q: 'Stewardship voting is MANDATORY when insurer holding exceeds what % of investee paid-up capital?', opts: ['1%', '2%', '3%', '5%'], ans: 2, hook: 'Mandatory voting above 3% of investee paid-up capital (7 Stewardship Principles).' },
+    { q: 'Minimum residual tenure required for IDF-NBFC debt securities at time of investment?', opts: ['Not less than 3 years', 'Not less than 5 years', 'Not less than 7 years', 'Not less than 10 years'], ans: 1, hook: 'IDF-NBFC debt residual tenure ≥ 5 years; min AA rating; 20% limit (+5% with Board nod).' }
+  ]},
+  { id: 'sn5', title: 'R5: NPA, Valuation & Clocks', items: [
+    { q: 'Standard Asset loan provisioning percentage?', opts: ['0.25%', '0.40%', '1.00%', '5.00%'], ans: 1, hook: 'Standard = 0.40% | Sub-Standard (≤12m NPA) = 10% | Doubtful (>12m NPA) = 20–100%.' },
+    { q: 'Sub-Standard Asset provisioning % (NPA period not exceeding 12 months)?', opts: ['5%', '10%', '15%', '20%'], ans: 1, hook: 'Sub-Standard (≤12 mos) = 10% provision; NPA income booked ONLY when realized.' },
+    { q: 'Revaluation frequency for Real Estate / Investment Property?', opts: ['Annually', 'At least once every 2 years', 'At least once every 3 years', 'Every 5 years'], ans: 2, hook: 'Revalued at least once every 3 years → Revaluation Reserve.' },
+    { q: 'Quarterly IRDAI Investment Returns (Forms 1 to 7) submission deadline?', opts: ['Within 15 days', 'Within 30 days', 'Within 45 days of quarter-end', 'Within 60 days'], ans: 2, hook: 'All quarterly investment returns (Forms 1–7) due within 45 days of quarter-end.' },
+    { q: 'Review frequency of (i) Investment Policy by Board and (ii) Investment Risk Management Systems?', opts: ['Quarterly & Annually', 'Half-yearly & Every 2 years', 'Annually & Every 3 years', 'Half-yearly & Every 3 years'], ans: 1, hook: 'Board reviews Investment Policy half-yearly; Risk Mgmt Systems reviewed every 2 years.' },
+    { q: 'Effective date of Ind AS adoption (Ind AS 117 & 109) for Indian Insurance Companies?', opts: ['1 April 2024', '1 April 2025', '1 April 2026', '1 April 2027'], ans: 2, hook: 'Effective 01-April-2026 (IRDAI has power to grant 1-year forbearance).' }
+  ]}
+];
+let curSn = 0, sniperAns = {};
+function renderSniper() {
+  document.getElementById('sniperRounds').innerHTML = SNIPER.map((r, i) => {
+    const d = st.done[r.id];
+    return `<button class="r-btn ${i===curSn?'active':''} ${d?'done':''}" onclick="curSn=${i};renderSniper()">${r.title} <span class="r-badge">${d||'6'}</span></button>`;
+  }).join('');
+  const r = SNIPER[curSn]; let ok = 0, ans = 0;
+  r.items.forEach((it, idx) => { const k = `${r.id}_${idx}`; if (sniperAns[k] !== undefined) { ans++; if (sniperAns[k] === it.ans) ok++; } });
+  if (ans === r.items.length) { st.done[r.id] = `${ok}/6`; save(); }
+  document.getElementById('sniperScore').textContent = `Score: ${ok}/6`;
+  document.getElementById('sniperBoard').innerHTML = r.items.map((it, idx) => {
+    const ch = sniperAns[`${r.id}_${idx}`];
+    return `<div class="play-card"><div class="q-stem">${idx+1}. ${it.q}</div><div class="opt-grid">${it.opts.map((o, oi) => `<button class="opt-btn ${ch!==undefined?(oi===it.ans?'hit':(oi===ch?'miss':'')):''}" onclick="hitSniper(${idx},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div><div class="hook-pop ${ch!==undefined?'show':''}">💡 ${it.hook}</div></div>`;
+  }).join('');
+}
+function hitSniper(idx, oi) {
+  const r = SNIPER[curSn], k = `${r.id}_${idx}`;
+  if (sniperAns[k] !== undefined) return;
+  sniperAns[k] = oi; reward(oi === r.items[idx].ans); renderSniper();
+}
+
+// ================= GAME 3: MATCH THE COLUMN (6 ROUNDS x 6 PAIRS) =================
+const MATCHES = [
+  { id: 'mt1', title: 'R1: 2026 Pattern & Statutory Refs', pairs: [
+    { a: 'Central Govt Securities (≥20%)', b: 'Clause 7 (s. 27B omitted) — Sovereign floor', h: '20% sovereign floor.' },
+    { a: 'Central + State + Approved (≥30%)', b: 'Clause 7 (s. 27B omitted) — 20% CGS counted inside', h: '30% total Govt floor.' },
+    { a: 'Housing & Infrastructure (≥15%)', b: 'Clause 7 — Housing/infra bonds, SGrBs, InvIT debt', h: 'Health insurers exempt.' },
+    { a: 'Approved incl. Other (≤70%)', b: 'Clause 7 — Whatever is left after 30% Govt floor', h: 'Other ≤15% sits inside 70%.' },
+    { a: 'Other Investments (≤15%)', b: 'Proviso to Section 27(1) (previously s. 27A(2))', h: 'Non-approved riskier paper.' },
+    { a: 'Section 27(2) & 27E', b: 'Free of encumbrance (except Repo/SLB); No funds outside India', h: 'Core statutory prohibitions.' }
+  ]},
+  { id: 'mt2', title: 'R2: 2026 Sub-Limits & Buckets', pairs: [
+    { a: 'Infrastructure SPV Debt', b: 'Approved Investments | Lower of 20% of issue OR Cl. 8(2)(a)', h: 'Operational, stabilized cash flows, min AA, quarterly disclosures.' },
+    { a: 'Pvt Ltd + AIF + Venture Funds', b: 'Other Investments (inside ≤15%) | Max 5% combined', h: 'Pvt Ltd: NW ≥₹25 Cr, profit in 2/3 yrs, non-promoter.' },
+    { a: 'Promoter Group Companies', b: 'Across Portfolio | Max 5% per co & 5% aggregate', h: 'No private placements (except QIPs of BSE100/NSE100 & CPSEs).' },
+    { a: 'Repo & G-Sec Lending', b: 'G-Secs (excess over Cl. 7) | Lower of 25% excess OR ₹10,000 Cr', h: 'RBI directions + Board counterparty credit policy.' },
+    { a: 'Reverse Repo – Corporate Debt', b: 'Corporate Debt | Not more than 10% of Investment Assets', h: 'Subject to Clause 8; NO 10% cap for G-Sec Reverse Repo.' },
+    { a: 'Securitized Assets & Inv. Property', b: 'Max 5% each of Investment Assets (min AAA for MBS/ABS)', h: 'Self-use property only from Shareholders\' Funds.' }
+  ]},
+  { id: 'mt3', title: 'R3: 2026 Key Conditions Match', pairs: [
+    { a: 'Infra SPV Debt Conditions', b: 'Operational, stabilized cash flows, refinances standard debt, min AA, quarterly cash-flow disclosures', h: '2026 Second Amendment SPV rule.' },
+    { a: 'Pvt Ltd Company Conditions', b: 'Net worth ≥ ₹25 Cr, net profit in 2 of last 3 years, NOT in promoter group', h: 'Combined with AIF & VF within 5%.' },
+    { a: 'Promoter Group Conditions', b: 'No private placements (except QIPs of BSE100/NSE100 & CPSEs) or unlisted instruments', h: 'Also no FDs/CDs in promoter FIs.' },
+    { a: 'Repo & G-Sec Lending Conditions', b: 'Comply with RBI directions and Board-approved counterparty credit policy', h: 'Applies only to G-Secs in excess of Clause 7 floor.' },
+    { a: 'Corp Reverse Repo Conditions', b: 'Subject to Clause 8 exposure/prudential norms; no 10% cap for G-Sec Reverse Repo', h: 'Important G-Sec vs Corp distinction.' },
+    { a: 'Excess Shareholders\' Funds', b: 'Outside Pattern of Investment, held in separate custody, subject to Exposure Norms', h: 'Certified by Appointed Actuary & Concurrent Auditor.' }
+  ]},
+  { id: 'mt4', title: 'R4: Valuation & NPA Rules', pairs: [
+    { a: 'Debt & Redeemable Pref Shares', b: 'Held to Maturity at historical cost subject to amortisation', h: 'Premium/discount amortised over residual maturity.' },
+    { a: 'Actively Traded Equity', b: 'Last quoted closing price on NSE (else BSE) → FV Change A/c', h: 'NSE first, BSE fallback.' },
+    { a: 'Mutual Funds / ETFs', b: 'Net Asset Value (NAV) → Fair Value Change Account', h: 'Purchased at Weighted Average Value (WAV).' },
+    { a: 'Venture Capital Funds', b: 'Historical Cost (provide for difference if NAV < Cost)', h: 'Asymmetric downward-only provisioning.' },
+    { a: 'Standard Loan Asset', b: '0.40% general provisioning', h: '0.40% Standard | 10% Sub-Standard.' },
+    { a: 'Sub-Standard Loan Asset', b: '10% provisioning (NPA ≤ 12 months)', h: 'Doubtful (>12m) = 20% to 100%.' }
+  ]},
+  { id: 'mt5', title: 'R5: Ind AS 109 & Stewardship', pairs: [
+    { a: 'Amortised Cost (Ind AS 109)', b: 'Hold to collect + SPPI pass; measured via EIR less ECL', h: 'ECL = PD × LGD × EAD × Discount Factor.' },
+    { a: 'FVOCI — Debt', b: 'Hold to collect & sell + SPPI; OCI recycled to P&L on sale', h: 'Debt OCI recycles to P&L on derecognition.' },
+    { a: 'FVOCI — Equity Option', b: 'Irrevocable election; OCI NEVER recycled to P&L', h: 'Equity OCI never recycles to P&L.' },
+    { a: 'FVTPL', b: 'Held for trading / fails SPPI; all FV changes in P&L', h: 'Default/residual category.' },
+    { a: 'Stewardship Principle 6', b: 'Mandatory voting where holding > 3% of paid-up capital', h: '7 Stewardship Principles under 2024 CG Circular.' },
+    { a: 'Investment Committee', b: '≥2 NEDs + CEO + CFO + CIO + CRO + Appointed Actuary', h: 'Meets at least once every quarter.' }
+  ]},
+  { id: 'mt6', title: 'R6: Office Segregation & Clocks', pairs: [
+    { a: 'Front Office (CIO)', b: 'Fund management, dealing, research, restructuring & OTS', h: 'Executes & sanctions deals.' },
+    { a: 'Mid Office (Non-CIO/CFO KMP)', b: 'Exposure limits, Stewardship, IRDAI returns, credit risk', h: 'Independent risk & compliance watch.' },
+    { a: 'Back Office (CFO)', b: 'Deal settlement, bank/holding reconciliation, corporate actions', h: 'Accounting & custody reconciliation.' },
+    { a: '45 Days (Quarter-End)', b: 'Submission of Quarterly IRDAI Forms 1 to 7', h: 'Verified by Principal Officer / CIO / CFO.' },
+    { a: '30 Days', b: 'Rectification window for passive >20% single MF breach', h: 'Passive breach fix clock.' },
+    { a: '3 Months', b: 'Window for newly listed IPO shares to become actively traded/liquid', h: 'Post-IPO liquidity compliance clock.' }
+  ]}
+];
+let curMt = 0, mtRight = [], mtSelA = null, mtMap = {}, mtDone = false;
+function initMatch(i) {
+  curMt = i; mtSelA = null; mtMap = {}; mtDone = false;
+  mtRight = [0,1,2,3,4,5].sort(() => Math.random() - 0.5);
+  if (mtRight.every((v, x) => v === x)) mtRight.reverse();
+  renderMatch();
+}
+function renderMatch() {
+  document.getElementById('matchRounds').innerHTML = MATCHES.map((r, i) => {
+    const d = st.done[r.id];
+    return `<button class="r-btn ${i===curMt?'active':''} ${d?'done':''}" onclick="initMatch(${i})">${r.title} <span class="r-badge">${d||'6'}</span></button>`;
+  }).join('');
+  const r = MATCHES[curMt], r2l = {};
+  Object.entries(mtMap).forEach(([l, rp]) => { r2l[rp] = parseInt(l); });
+  document.getElementById('mColA').innerHTML = r.pairs.map((p, li) => {
+    const rp = mtMap[li], lettr = rp !== undefined ? String.fromCharCode(65 + rp) : null;
+    let cls = 'm-cell', badge = '';
+    if (mtDone) {
+      const ok = rp !== undefined && mtRight[rp] === li;
+      cls += ok ? ' ok' : ' err';
+      badge = ok ? `<span class="p-pill ok">✓ ${lettr}</span>` : `<span class="p-pill err">✗ ${String.fromCharCode(65 + mtRight.indexOf(li))}</span>`;
+    } else {
+      if (mtSelA === li) cls += ' sel'; else if (lettr) cls += ' paired';
+      if (lettr) badge = `<span class="p-pill">→ ${lettr}</span>`;
+    }
+    return `<div class="${cls}" onclick="tapA(${li})"><div style="display:flex;align-items:center;gap:6px;"><span class="k-badge">${li+1}</span><strong>${p.a}</strong></div>${badge}</div>`;
+  }).join('');
+  document.getElementById('mColB').innerHTML = mtRight.map((oi, rp) => {
+    const p = r.pairs[oi], li = r2l[rp];
+    let cls = 'm-cell', badge = '';
+    if (mtDone) {
+      const ok = li === oi; cls += ok ? ' ok' : ' err';
+      badge = li !== undefined ? `<span class="p-pill ${ok?'ok':'err'}">← ${li+1}</span>` : '';
+    } else if (li !== undefined) { cls += ' paired'; badge = `<span class="p-pill">← ${li+1}</span>`; }
+    return `<div class="${cls}" onclick="tapB(${rp})"><div style="display:flex;align-items:center;gap:6px;"><span class="k-badge">${String.fromCharCode(65+rp)}</span><span>${p.b}</span></div>${badge}</div>`;
+  }).join('');
+  if (!mtDone) { document.getElementById('matchFeed').classList.remove('show'); document.getElementById('matchScore').textContent = `Paired: ${Object.keys(mtMap).length}/6`; }
+}
+function tapA(li) {
+  if (mtDone) return;
+  if (mtMap[li] !== undefined && mtSelA === null) { delete mtMap[li]; renderMatch(); return; }
+  mtSelA = (mtSelA === li) ? null : li; renderMatch();
+}
+function tapB(rp) {
+  if (mtDone) return;
+  const ex = Object.keys(mtMap).find(k => mtMap[k] === rp);
+  if (mtSelA === null) { if (ex !== undefined) { delete mtMap[ex]; renderMatch(); } return; }
+  if (ex !== undefined) delete mtMap[ex];
+  mtMap[mtSelA] = rp; mtSelA = null; renderMatch();
+}
+function clearMatch() { initMatch(curMt); }
+function gradeMatch() {
+  const r = MATCHES[curMt];
+  if (Object.keys(mtMap).length < 6) { alert('Pair all 6 items first.'); return; }
+  mtDone = true; let sc = 0;
+  r.pairs.forEach((_, i) => { const ok = mtRight[mtMap[i]] === i; if (ok) sc++; reward(ok); });
+  st.done[r.id] = `${sc}/6`; save();
+  document.getElementById('matchScore').textContent = `Score: ${sc}/6`;
+  renderMatch();
+  const f = document.getElementById('matchFeed');
+  f.innerHTML = r.pairs.map((p, i) => `<strong>${i+1}→${String.fromCharCode(65+mtRight.indexOf(i))}</strong>: ${p.h}`).join(' | ');
+  f.classList.add('show');
+}
+
+// ================= GAME 4: BUCKET BLITZ (5 ROUNDS x 8) =================
+const BLITZ = [
+  { id: 'bz1', title: 'R1: 2026 Sub-Limit Buckets', buckets: ['Approved / Excess G-Secs / Corp Debt', 'Other Investments (≤15%) / Across Portfolio'], cards: [
+    { t: 'Infrastructure SPV Debt (≤20% or Cl. 8(2)(a))', b: 0 },
+    { t: 'Repo & G-Sec Lending (≤25% excess G-Secs or ₹10,000 Cr)', b: 0 },
+    { t: 'Reverse Repo – Corporate Debt (≤10% of Assets)', b: 0 },
+    { t: 'Reverse Repo – Government Securities (No 10% cap)', b: 0 },
+    { t: 'Private Ltd Co + AIF + Venture Funds (≤5% combined)', b: 1 },
+    { t: 'Promoter Group Companies (Max 5% per co & 5% agg)', b: 1 },
+    { t: 'Corporate Bonds downgraded to AA- or below', b: 1 },
+    { t: 'Debt & Income Mutual Funds', b: 1 }
+  ]},
+  { id: 'bz2', title: 'R2: 2026 Pattern Buckets', buckets: ['Govt & Approved ≥ 30%', 'Housing & Infra ≥ 15%', 'Other Investments ≤ 15%'], cards: [
+    { t: 'Central Govt Securities (≥20% sovereign floor)', b: 0 }, { t: 'State Development Loans (SDLs)', b: 0 }, { t: 'Govt-Guaranteed Oil Bonds', b: 0 },
+    { t: 'Sovereign Green Bonds (SGrBs) for Infra', b: 1 }, { t: 'InvIT Debt & Housing/Infra Bonds', b: 1 }, { t: 'Operational Infra SPV Debt (min AA)', b: 1 },
+    { t: 'Pvt Ltd Co (NW ≥₹25 Cr, 2/3 yrs profit) + AIF + VF', b: 2 }, { t: 'ABS / PTC downgraded below AAA', b: 2 }
+  ]},
+  { id: 'bz3', title: 'R3: FO vs. MO vs. BO', buckets: ['Front Office (CIO)', 'Mid Office (Non-CIO/CFO KMP)', 'Back Office (CFO)'], cards: [
+    { t: 'Dealing in Primary & Secondary Markets', b: 0 }, { t: 'Investment Decisions, Sanctions & OTS', b: 0 }, { t: 'Investment Planning & Research', b: 0 },
+    { t: 'Monitoring Exposure & Regulatory Limits', b: 1 }, { t: 'Stewardship Compliance & IRDAI Returns', b: 1 }, { t: 'Credit Risk Review & Portfolio Returns', b: 1 },
+    { t: 'Settlement of Deals & Security Master', b: 2 }, { t: 'Bank, Holding & Fund Transfer Reconciliation', b: 2 }
+  ]},
+  { id: 'bz4', title: 'R4: Ind AS 109 Measurement', buckets: ['Amortised Cost (EIR − ECL)', 'FVOCI (OCI Reserve)', 'FVTPL (Direct P&L)'], cards: [
+    { t: 'Hold-to-Collect Debt passing SPPI', b: 0 }, { t: 'Term Loans & Govt Bonds held to maturity', b: 0 },
+    { t: 'Hold-to-Collect-&-Sell Debt (recycles to P&L)', b: 1 }, { t: 'Irrevocable Non-Trading Equity (never recycles)', b: 1 },
+    { t: 'Held-for-Trading Equity & Derivatives', b: 2 }, { t: 'Debt failing SPPI cash-flow test', b: 2 },
+    { t: 'Mutual Fund Units (fair value swings)', b: 2 }, { t: 'Asset designated to fix accounting mismatch', b: 2 }
+  ]},
+  { id: 'bz5', title: 'R5: Asset Valuation Basis', buckets: ['Historical / Amortised Cost', 'Fair Value / NAV'], cards: [
+    { t: 'Govt Securities & Debt (HTM)', b: 0 }, { t: 'Redeemable Preference Shares', b: 0 },
+    { t: 'Unlisted / Thinly Traded Equity', b: 0 }, { t: 'Real Estate (revalued every 3 yrs)', b: 0 },
+    { t: 'Actively Traded Equity (NSE/BSE close)', b: 1 }, { t: 'Exchange Traded Derivatives', b: 1 },
+    { t: 'Mutual Funds & ETFs (NAV)', b: 1 }, { t: 'Policyholders\' Fair Value Change A/c items', b: 1 }
+  ]}
+];
+let curBz = 0, bzSel = null, bzMap = {}, bzDone = false;
+function initBlitz(i) { curBz = i; bzSel = null; bzMap = {}; bzDone = false; renderBlitz(); }
+function renderBlitz() {
+  document.getElementById('blitzRounds').innerHTML = BLITZ.map((r, i) => {
+    const d = st.done[r.id];
+    return `<button class="r-btn ${i===curBz?'active':''} ${d?'done':''}" onclick="initBlitz(${i})">${r.title} <span class="r-badge">${d||'8'}</span></button>`;
+  }).join('');
+  const r = BLITZ[curBz];
+  document.getElementById('blitzBuckets').innerHTML = r.buckets.map((bn, bi) => {
+    const placed = Object.keys(bzMap).map(Number).filter(ci => bzMap[ci] === bi);
+    return `<div class="b-zone" onclick="if(!bzDone&&bzSel!==null){bzMap[bzSel]=${bi};bzSel=null;renderBlitz();}"><div class="b-head">${bn} (${placed.length})</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${placed.map(ci => `<span class="chip ${bzDone?(r.cards[ci].b===bi?'ok':'err'):''}" onclick="event.stopPropagation();if(!bzDone){delete bzMap[${ci}];renderBlitz();}">${r.cards[ci].t}</span>`).join('')}</div></div>`;
+  }).join('');
+  const unplaced = r.cards.map((_, i) => i).filter(i => bzMap[i] === undefined);
+  document.getElementById('blitzTray').innerHTML = unplaced.length ? unplaced.map(ci => `<span class="chip ${bzSel===ci?'sel':''}" onclick="if(!bzDone){bzSel=(bzSel===${ci}?null:${ci});renderBlitz();}">${r.cards[ci].t}</span>`).join('') : '<span style="font-size:0.78rem;color:var(--muted);">Tray empty — click Verify Buckets!</span>';
+  if (!bzDone) { document.getElementById('blitzFeed').classList.remove('show'); document.getElementById('blitzScore').textContent = `Sorted: ${Object.keys(bzMap).length}/8`; }
+}
+function resetBlitz() { initBlitz(curBz); }
+function gradeBlitz() {
+  const r = BLITZ[curBz];
+  if (Object.keys(bzMap).length < 8) { alert('Sort all 8 cards into buckets first.'); return; }
+  bzDone = true; let sc = 0;
+  r.cards.forEach((c, i) => { const ok = bzMap[i] === c.b; if (ok) sc++; reward(ok); });
+  st.done[r.id] = `${sc}/8`; save();
+  document.getElementById('blitzScore').textContent = `Score: ${sc}/8`;
+  renderBlitz();
+  const f = document.getElementById('blitzFeed');
+  f.textContent = `Sorted ${sc}/8 correctly! Green = right bucket, Red = wrong bucket.`;
+  f.classList.add('show');
+}
+
+// ================= GAME 5: TRAP BUSTER T/F (4 ROUNDS x 7) =================
+const TRAPS = [
+  { id: 'tr1', title: 'R1: 2026 Image Traps', items: [
+    { s: 'The 15% cap on "Other Investments" is over and above the 70% limit on Approved Investments.', ans: false, hook: 'FALSE: Other Investments (≤15%) sits INSIDE the ≤70% Approved+Other bucket (30% Govt + 70% Rest = 100%).' },
+    { s: 'Under the 2026 Second Amendment image, Section 27B has been omitted and core investment pattern rules sit under Clause 7 & Proviso to Section 27(1).', ans: true, hook: 'TRUE: Clause 7 (s. 27B omitted) and Proviso to Section 27(1) (previously s. 27A(2)).' },
+    { s: 'Reverse Repo in Government Securities is capped at 10% of Investment Assets under the 2026 Second Amendment.', ans: false, hook: 'FALSE: The ≤10% cap applies ONLY to Reverse Repo in Corporate Debt; there is NO 10% cap for Reverse Repo in Government Securities.' },
+    { s: 'Within the 5% Promoter Group cap, insurers may subscribe to private placements of unlisted promoter group companies.', ans: false, hook: 'FALSE: No private placements (except QIPs of BSE100/NSE100 & CPSEs) or unlisted instruments are allowed in Promoter Group companies.' },
+    { s: 'An investee Private Limited company (within the 5% combined Pvt Ltd + AIF + VF limit) must have net worth ≥ ₹25 Cr and net profit in 2 of the last 3 years.', ans: true, hook: 'TRUE: All 3 conditions apply: net worth ≥ ₹25 Cr, net profit in 2 of last 3 yrs, and NOT in promoter group.' },
+    { s: 'Repo & G-Sec Lending is capped at the higher of 25% of excess available G-Secs or ₹10,000 crore.', ans: false, hook: 'FALSE (Trap!): It is the LOWER of 25% of excess available G-Secs OR ₹10,000 crore (subject to RBI directions & Board counterparty credit policy).' },
+    { s: 'Operational Infrastructure SPV Debt (refinancing existing standard debt) requires a minimum AA rating and quarterly cash-flow disclosures to qualify under Approved Investments.', ans: true, hook: 'TRUE: Capped at lower of 20% of SPV debt issue OR Clause 8(2)(a) limit.' }
+  ]},
+  { id: 'tr2', title: 'R2: Debt, MF & Exposure Traps', items: [
+    { s: 'Standalone Health Insurers are exempt from the mandatory 15% minimum investment in Housing & Infrastructure.', ans: true, hook: 'TRUE: Annexure INV-II exempts Health Insurers from the 15% Housing & Infra floor.' },
+    { s: 'Pattern of Investment applies to excess Shareholders\' Funds held beyond Required Solvency Margin.', ans: false, hook: 'FALSE: Pattern of Investment does NOT apply to excess Shareholders\' Funds (in separate custody), though Exposure Norms DO apply!' },
+    { s: 'When computing the 65% AAA/Sovereign debt floor, Bank Fixed Deposits and Corporate Reverse Repo are included in the denominator.', ans: false, hook: 'FALSE: Corporate Reverse Repo, Bank FDs, Promoter MFs, and unrated MFs are excluded from BOTH numerator and denominator.' },
+    { s: 'Debt and Income Mutual Funds are classified as Approved Investments alongside Liquid and Gilt Mutual Funds.', ans: false, hook: 'FALSE: Only Gilt, G-Sec, Overnight, Ultra-Short & Liquid MFs are Approved; Debt & Income MFs fall under Other Investments.' },
+    { s: 'NIC Industry Sector exposure limits (15%) apply to investments in Housing and Infrastructure sectors.', ans: false, hook: 'FALSE: NIC Industry Sector norms do NOT apply to Housing and Infrastructure investments.' },
+    { s: 'Insurers are prohibited from investing in Section 8 (not-for-profit) companies.', ans: true, hook: 'TRUE: Reg 2(4) bars investments in Section 8 companies and entities not formed under Indian company law.' },
+    { s: 'If a single Mutual Fund exposure passively breaches 20% due to market movement, it must be rectified within 30 days.', ans: true, hook: 'TRUE: 30-day rectification window for passive breaches of the 20% single-MF limit.' }
+  ]},
+  { id: 'tr3', title: 'R3: Valuation & NPA Traps', items: [
+    { s: 'Unrealized fair value gains on actively traded equity shares are credited directly to the Profit & Loss Account under IRDAI norms.', ans: false, hook: 'FALSE: Taken to Fair Value Change Account in the Balance Sheet (not P&L).' },
+    { s: 'If an equity share is listed on both NSE and BSE, its fair value on the Balance Sheet date is taken as the BSE closing price.', ans: false, hook: 'FALSE: Last quoted closing price on NSE first; BSE is used only if not listed on NSE.' },
+    { s: 'Units of Venture Capital Funds are valued at NAV if NAV exceeds cost, and at cost if NAV is below cost.', ans: false, hook: 'FALSE (Exact Opposite!): Valued at Cost; if latest NAV is BELOW cost, provision is made for the difference.' },
+    { s: 'Accrued interest on a loan classified as a Non-Performing Asset (NPA) can be recognized on an accrual basis if secured.', ans: false, hook: 'FALSE: Income on any NPA asset is recognized ONLY when actually realized (cash basis).' },
+    { s: 'A loan that has remained an NPA for 10 months requires a 10% Sub-Standard provision.', ans: true, hook: 'TRUE: NPA ≤ 12 months = Sub-Standard (10%); >12 months = Doubtful (20% to 100%).' },
+    { s: 'Interim dividend is accounted in the financial year where dividend warrants are dated 31st March or earlier.', ans: true, hook: 'TRUE: Regular dividend when right to receive is established; interim dividend if warrant dated ≤ 31 March.' },
+    { s: 'General Insurers may outsource Back Office deal settlement to a third-party vendor to reduce costs.', ans: false, hook: 'FALSE: Outsourcing of core investment operations (FO/MO/BO) is strictly prohibited; servers must stay in India.' }
+  ]},
+  { id: 'tr4', title: 'R4: Ind AS 109 & Governance Traps', items: [
+    { s: 'Under Ind AS 109, fair value gains/losses on FVOCI Equity instruments are recycled to P&L when the shares are sold.', ans: false, hook: 'FALSE: FVOCI Debt recycles to P&L on derecognition, whereas FVOCI Equity NEVER recycles to P&L!' },
+    { s: 'Expected Credit Loss (ECL) under Ind AS 109 equals Probability of Default × Loss Given Default × Exposure at Default × Discount Factor.', ans: true, hook: 'TRUE: ECL = PD × LGD × EAD × Discount Factor.' },
+    { s: 'Under the 2024 Corporate Governance Master Circular, stewardship voting is optional regardless of shareholding size.', ans: false, hook: 'FALSE: Voting is MANDATORY when insurer\'s investment exceeds 3% of the investee company\'s paid-up capital.' },
+    { s: 'The Board of an insurer must review the Investment Policy and its implementation at least once every quarter.', ans: false, hook: 'FALSE: Investment Committee meets quarterly, whereas the Board reviews the Investment Policy HALF-YEARLY.' },
+    { s: 'Investment Risk Management Systems and Processes must be reviewed at least once every two years.', ans: true, hook: 'TRUE: Reviewed at least once in every 2 years (reported via Form 4).' },
+    { s: 'IRDAI has power to grant a 1-year forbearance to insurers facing hurdles in adopting Ind AS from 1 April 2026.', ans: true, hook: 'TRUE: Effective 01-April-2026 with 1-year forbearance power with IRDAI.' },
+    { s: 'Under Section 30 of the Insurance Act, 1938, Directors are personally liable to make good policyholder losses caused by contraventions of Sections 27–29.', ans: true, hook: 'TRUE: Sec 30 imposes personal restitution liability on Directors/Officers.' }
+  ]}
+];
+let curTr = 0, trapAns = {};
+function renderTraps() {
+  document.getElementById('trapRounds').innerHTML = TRAPS.map((r, i) => {
+    const d = st.done[r.id];
+    return `<button class="r-btn ${i===curTr?'active':''} ${d?'done':''}" onclick="curTr=${i};renderTraps()">${r.title} <span class="r-badge">${d||'7'}</span></button>`;
+  }).join('');
+  const r = TRAPS[curTr]; let ok = 0, ans = 0;
+  r.items.forEach((it, idx) => { const k = `${r.id}_${idx}`; if (trapAns[k] !== undefined) { ans++; if (trapAns[k] === it.ans) ok++; } });
+  if (ans === r.items.length) { st.done[r.id] = `${ok}/7`; save(); }
+  document.getElementById('trapScore').textContent = `Score: ${ok}/7`;
+  document.getElementById('trapBoard').innerHTML = r.items.map((it, idx) => {
+    const ch = trapAns[`${r.id}_${idx}`];
+    return `<div class="play-card"><div class="q-stem">${idx+1}. "${it.s}"</div><div class="opt-grid" style="grid-template-columns:1fr 1fr;"><button class="opt-btn ${ch!==undefined?(it.ans===true?'hit':(ch===true?'miss':'')):''}" onclick="hitTrap(${idx},true)">TRUE</button><button class="opt-btn ${ch!==undefined?(it.ans===false?'hit':(ch===false?'miss':'')):''}" onclick="hitTrap(${idx},false)">FALSE (Trap)</button></div><div class="hook-pop ${ch!==undefined?'show':''}">💡 ${it.hook}</div></div>`;
+  }).join('');
+}
+function hitTrap(idx, val) {
+  const r = TRAPS[curTr], k = `${r.id}_${idx}`;
+  if (trapAns[k] !== undefined) return;
+  trapAns[k] = val; reward(val === r.items[idx].ans); renderTraps();
+}
+
+// ================= GAME 6: EXAM SIMULATOR (5 ROUNDS x 6 MCQS) =================
+const SIM = [
+  { id: 'sm1', title: 'R1: 2026 Image Scenarios', items: [
+    { q: 'A General Insurer has Investment Assets of ₹20,000 Cr. Under the 2026 Second Amendment pattern, what is the minimum Central Govt Securities floor AND maximum Other Investments allowed?', opts: ['₹4,000 Cr CGS; ₹3,000 Cr Other', '₹6,000 Cr CGS; ₹3,000 Cr Other', '₹4,000 Cr CGS; ₹2,000 Cr Other', '₹3,000 Cr CGS; ₹3,000 Cr Other'], ans: 0, hook: '20% of ₹20,000 Cr = ₹4,000 Cr CGS floor; 15% of ₹20,000 Cr = ₹3,000 Cr Other cap (inside the 70% bucket).' },
+    { q: 'An insurer holds ₹6,000 Cr in G-Secs against a mandatory Clause 7 requirement of ₹4,000 Cr (excess = ₹2,000 Cr). What is its maximum Repo & G-Sec Lending limit under the 2026 Second Amendment?', opts: ['₹500 Cr', '₹1,500 Cr', '₹2,000 Cr', '₹10,000 Cr'], ans: 0, hook: 'Lower of 25% of excess available G-Secs (25% of ₹2,000 Cr = ₹500 Cr) OR ₹10,000 Cr → ₹500 Cr.' },
+    { q: 'Under the 2026 Second Amendment, an insurer wants to invest in Promoter Group equity. Which transaction is permitted within the 5% per-company / 5% aggregate cap?', opts: ['Unlisted debentures of promoter group', 'Private placement of a promoter subsidiary', 'QIPs of BSE100 / NSE100 & CPSEs', 'Fixed Deposits in a promoter group bank'], ans: 2, hook: 'No private placements (except QIPs of BSE100/NSE100 & CPSEs) or unlisted instruments in Promoter Group.' },
+    { q: 'An insurer invests ₹200 Cr in an unlisted non-promoter Private Limited Company (NW ₹30 Cr, profitable in 2 of last 3 years) and ₹300 Cr in AIFs/Venture Funds. If Investment Assets are ₹10,000 Cr, which bucket and limit apply?', opts: ['Approved Investments; 10% cap', 'Other Investments (inside ≤15%); Not more than 5% combined (₹500 Cr)', 'Housing & Infra; 15% floor', 'Across Portfolio; 15% group limit'], ans: 1, hook: 'Pvt Ltd + AIF + Venture Funds sit in Other Investments (inside ≤15%) capped at ≤5% combined (₹500 Cr).' },
+    { q: 'Which statement accurately contrasts Reverse Repo limits under the 2026 Second Amendment?', opts: ['10% cap applies to both Corporate Debt and G-Sec Reverse Repo', 'Corporate Debt Reverse Repo is capped at ≤10% of Investment Assets (subject to Clause 8); NO 10% cap applies to G-Sec Reverse Repo', 'G-Sec Reverse Repo is capped at 10%; Corporate Debt has no cap', 'Both are capped at ₹10,000 Cr'], ans: 1, hook: 'Corporate Debt Reverse Repo ≤10% of Investment Assets (Clause 8 norms); NO 10% cap for Reverse Repo in Government Securities.' },
+    { q: 'Which statutory provision replaced erstwhile Section 27A(2) for the ≤15% Other Investments ceiling in the 2026 update?', opts: ['Clause 7 (s. 27B omitted)', 'Proviso to Section 27(1) (previously s. 27A(2))', 'Section 27E', 'Section 30'], ans: 1, hook: 'Proviso to Section 27(1) (previously s. 27A(2)).' }
+  ]},
+  { id: 'sm2', title: 'R2: Exposure, MF & IPO Math', items: [
+    { q: 'A company issues an IPO bringing its post-issue Subscribed Capital (Face Value) to ₹400 Cr. A General Insurer has Investment Assets of ₹6,000 Cr. What is the maximum IPO bid amount?', opts: ['₹40 Cr', '₹60 Cr', '₹400 Cr', '₹600 Cr'], ans: 0, hook: 'Least of 10% of Subscribed Capital (10% of ₹400 Cr = ₹40 Cr) OR 10% of Investment Assets (₹600 Cr) → ₹40 Cr.' },
+    { q: 'A General Insurer has Investment Assets of ₹80,000 Cr. What is its maximum combined investment in Gilt/G-Sec/Liquid/Debt/Income Mutual Funds?', opts: ['₹8,000 Cr (10%)', '₹5,600 Cr (7%)', '₹4,000 Cr (5%)', '₹12,000 Cr (15%)'], ans: 1, hook: 'Slab ₹50,000 Cr to <₹2,50,000 Cr → 7% of ₹80,000 Cr = ₹5,600 Cr.' },
+    { q: 'What is the maximum industry sector exposure limit for "Financial and Insurance Activities" (NIC Section K)?', opts: ['15% of Investment Assets', '20% of Investment Assets', '25% of Investment Assets', '30% of Investment Assets'], ans: 3, hook: 'Standard NIC sector limit is 15%, EXCEPT Financial & Insurance Activities (NIC Sec K) = 30%.' },
+    { q: 'An insurer buys partly paid-up equity shares (₹40 paid, ₹60 uncalled). How is exposure computed under Regulation 8?', opts: ['Only ₹40 paid-up is counted', '₹100 (paid-up + ₹60 uncalled liability) is counted', '₹50 average is counted', 'Partly paid shares are banned'], ans: 1, hook: 'Uncalled liability on partly paid shares MUST be added to compute exposure norms.' },
+    { q: 'For operational Infrastructure SPV Debt (refinancing standard debt, 2026 update), what is the cap and minimum rating?', opts: ['10% of SPV debt; A+', 'Lower of 20% of SPV debt OR Clause 8(2)(a) limit; min AA', '25% of SPV debt; AAA', '15% of project cost; BBB+'], ans: 1, hook: 'Lower of 20% of SPV debt issue OR Clause 8(2)(a) limit; min AA rating + quarterly cash-flow disclosures.' },
+    { q: 'Which debentures qualify as Approved Investments under Reg 2(1) even without 2/3 years dividend history?', opts: ['Unsecured debentures', 'First-charge secured debentures with no interest default OR asset cover > 3x', 'Convertible debentures of startups', 'Subordinated AT-1 bonds'], ans: 1, hook: 'First-charge secured debentures with zero interest default OR >3x asset cover (lower of BV/MV).' }
+  ]},
+  { id: 'sm3', title: 'R3: Governance & Operations', items: [
+    { q: 'Who heads the Mid Office of an insurer\'s Investment Department?', opts: ['Chief Investment Officer (CIO)', 'Chief Financial Officer (CFO)', 'A KMP other than CIO and CFO', 'Appointed Actuary'], ans: 2, hook: 'FO = CIO | MO = KMP other than CIO/CFO | BO = CFO.' },
+    { q: 'Which office is responsible for Security Master Creation, Deal Settlement, and Accounting of Corporate Actions?', opts: ['Front Office', 'Mid Office', 'Back Office', 'Investment Committee'], ans: 2, hook: 'Back Office (under CFO) handles settlement, reconciliation, security master & corporate actions.' },
+    { q: 'Which of the following is NOT a mandatory member of the Investment Committee?', opts: ['At least 2 Non-Executive Directors', 'Chief Risk Officer & Appointed Actuary', 'Statutory Central Auditor', 'CEO, CFO & CIO'], ans: 2, hook: 'IC = ≥2 NEDs + CEO + CFO + CIO + CRO + Appointed Actuary (Auditors are NOT members).' },
+    { q: 'Under the 2024 Corporate Governance Master Circular, how many Stewardship Principles are laid down and when is voting mandatory?', opts: ['5 Principles; >1% holding', '7 Principles; >3% paid-up capital', '10 Principles; >5% paid-up capital', '7 Principles; >10% paid-up capital'], ans: 1, hook: '7 Stewardship Principles; mandatory voting when holding exceeds 3% of investee paid-up capital.' },
+    { q: 'Which quarterly return reports Downgraded Investments and Details of Rated Instruments?', opts: ['Form 1', 'Form 2 (Part A, B, C)', 'Form 4A', 'Form 7'], ans: 1, hook: 'Form 1 = Income; Form 2 = Downgrades; Form 3B = GI Assets; Form 4A = Exposure; Form 7 = NPAs.' },
+    { q: 'Interest, Dividend, and Rent are allocated between Policyholders\' Revenue Account and Shareholders\' P&L Account on the basis of:', opts: ['Gross Written Premium ratio', 'Policyholders\' Funds & Shareholders\' Funds on Balance Sheet date', 'Equal 50:50 split', 'Net Claim ratio'], ans: 1, hook: 'Allocated in the ratio of Policyholders\' Funds to Shareholders\' Funds as on Balance Sheet date.' }
+  ]},
+  { id: 'sm4', title: 'R4: Valuation, NPA & Ind AS', items: [
+    { q: 'How are Debt Securities (including G-Secs) and Redeemable Preference Shares valued by an insurer?', opts: ['Market value on NSE', 'Historical cost subject to amortisation (Held to Maturity)', 'Lower of cost or NAV', 'Revalued every 3 years'], ans: 1, hook: 'HTM at historical cost; purchase premium/discount amortised over residual maturity.' },
+    { q: 'A loan of ₹100 Cr becomes an NPA and remains unpaid for 8 months. What provision is required?', opts: ['₹0.40 Cr (0.40%)', '₹10 Cr (10%)', '₹20 Cr (20%)', '₹100 Cr (100%)'], ans: 1, hook: 'NPA ≤ 12 months = Sub-Standard → 10% provision (₹10 Cr).' },
+    { q: 'Under Ind AS 109, how is a non-trading equity investment measured if the insurer makes the irrevocable FVOCI election at initial recognition?', opts: ['FV changes in P&L', 'FV changes in OCI, recycled to P&L on sale', 'FV changes in OCI, NEVER recycled to P&L', 'Amortised Cost'], ans: 2, hook: 'FVOCI Equity Option = OCI only, NEVER recycled to P&L on derecognition.' },
+    { q: 'Under Ind AS 109, which business model + cash flow test leads to Amortised Cost measurement?', opts: ['Hold to collect & sell + SPPI', 'Hold to collect contractual cash flows + passes SPPI test', 'Held for trading', 'Fails SPPI test'], ans: 1, hook: 'Hold to collect + SPPI = Amortised Cost (EIR less ECL).' },
+    { q: 'Which Ind AS standard governs Insurance Contracts and which governs Investment Property?', opts: ['Ind AS 109 & Ind AS 116', 'Ind AS 117 & Ind AS 40', 'Ind AS 101 & Ind AS 1', 'Ind AS 117 & Ind AS 109'], ans: 1, hook: 'Ind AS 117 = Insurance Contracts | Ind AS 109 = Financial Instruments | Ind AS 40 = Investment Property.' },
+    { q: 'Profit or loss on sale/redemption of investments is computed by taking the average cost as at:', opts: ['Date of purchase', 'Close of the preceding day of sale/redemption', 'Balance sheet date', 'Quarter-end date'], ans: 1, hook: 'Computed using weighted average cost as at the close of the preceding day of sale/redemption.' }
+  ]},
+  { id: 'sm5', title: 'R5: Final Rapid-Fire Mix', items: [
+    { q: 'Which Mutual Fund categories qualify as "Approved Investments" (rather than Other Investments)?', opts: ['Equity & Balanced MFs', 'Gilt, G-Sec, Overnight, Ultra-Short Term & Liquid MFs', 'Debt & Income MFs', 'Sectoral & Small-Cap MFs'], ans: 1, hook: 'Gilt, G-Sec, Overnight, Ultra-Short & Liquid MFs = Approved; Debt & Income MFs = Other.' },
+    { q: 'What is the minimum credit rating for Housing Finance Company (HFC) debt to qualify for the 20% (+5% Board) exposure limit?', opts: ['AA-', 'AA', 'AA+', 'AAA'], ans: 2, hook: 'HFC enhanced debt limit (20% + 5% = 25%) requires rating ≥ AA+ (IDF-NBFC requires ≥ AA).' },
+    { q: 'Which section of the Insurance Act, 1938 prohibits investing policyholders\' funds directly or indirectly outside India?', opts: ['Section 27(2)', 'Section 27(3)', 'Section 27E', 'Section 29'], ans: 2, hook: 'Sec 27E = No policyholders\' funds outside India.' },
+    { q: 'What is the Effective Interest Rate (EIR) under Ind AS 109?', opts: ['Coupon rate printed on bond', 'Exact IRR discounting estimated future cash flows back to initial net carrying amount', 'RBI Repo Rate + 2%', 'Simple average yield'], ans: 1, hook: 'EIR = Exact IRR equating future cash flows to initial net carrying amount.' },
+    { q: 'Which of the following is a "Source of Funds (Inflow)" for the Investment Department?', opts: ['Remittance of TDS', 'Parking in Reverse Repo', 'Maturity proceeds of bonds/deposits & AIF redemptions', 'Transfer to Central A/cs against requisition'], ans: 2, hook: 'Inflows = Surplus from Central A/cs, interest, dividends, maturity/sale proceeds, AIF distributions.' },
+    { q: 'In Expected Credit Loss (ECL = PD × LGD × EAD × DF), what does EAD stand for?', opts: ['Estimated Asset Depreciation', 'Exposure at Default (gross carrying amount at risk)', 'Effective Annual Discount', 'Equity Asset Deviation'], ans: 1, hook: 'PD = Probability of Default | LGD = Loss Given Default | EAD = Exposure at Default.' }
+  ]}
+];
+let curSm = 0, simAns = {};
+function renderSim() {
+  document.getElementById('simRounds').innerHTML = SIM.map((r, i) => {
+    const d = st.done[r.id];
+    return `<button class="r-btn ${i===curSm?'active':''} ${d?'done':''}" onclick="curSm=${i};renderSim()">${r.title} <span class="r-badge">${d||'6'}</span></button>`;
+  }).join('');
+  const r = SIM[curSm]; let ok = 0, ans = 0;
+  r.items.forEach((it, idx) => { const k = `${r.id}_${idx}`; if (simAns[k] !== undefined) { ans++; if (simAns[k] === it.ans) ok++; } });
+  if (ans === r.items.length) { st.done[r.id] = `${ok}/6`; save(); }
+  document.getElementById('simScore').textContent = `Score: ${ok}/6`;
+  document.getElementById('simBoard').innerHTML = r.items.map((it, idx) => {
+    const ch = simAns[`${r.id}_${idx}`];
+    return `<div class="play-card"><div class="q-stem">${idx+1}. ${it.q}</div><div class="opt-grid">${it.opts.map((o, oi) => `<button class="opt-btn ${ch!==undefined?(oi===it.ans?'hit':(oi===ch?'miss':'')):''}" onclick="hitSim(${idx},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}</div><div class="hook-pop ${ch!==undefined?'show':''}">💡 ${it.hook}</div></div>`;
+  }).join('');
+}
+function hitSim(idx, oi) {
+  const r = SIM[curSm], k = `${r.id}_${idx}`;
+  if (simAns[k] !== undefined) return;
+  simAns[k] = oi; reward(oi === r.items[idx].ans); renderSim();
+}
+
+function renderAll() {
+  save();
+  renderBuilders();
+  renderSniper();
+  initMatch(0);
+  initBlitz(0);
+  renderTraps();
+  renderSim();
+}
+renderAll();
+</script>
+</body>
+</html>

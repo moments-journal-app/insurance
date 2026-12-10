@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC-78 Miscellaneous Insurance (2024) — Quick Revision App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    button, input {
+      font-family: inherit;
+    }
+    /* Hide scrollbars cleanly for horizontal pill bars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      width: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+    /* Explicit fallback layout rules so downloaded HTML renders cleanly offline */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: #1E293B;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .app-container {
+      max-width: 1024px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .mode-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+      background-color: rgba(30, 41, 59, 0.92);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    @media (min-width: 640px) {
+      .mode-nav-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    .chapter-bar {
+      background-color: #0F172A;
+      border-top: 1px solid rgba(51, 65, 85, 0.85);
+    }
+    .chapter-bar-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+    .chapter-bar-inner button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .mode-nav-grid button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    @media (max-width: 639px) {
+      .app-header {
+        position: static;
+      }
+      .mode-nav-grid button:last-child {
+        grid-column: span 2;
+      }
+    }
+    .surface-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .grid-responsive-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .grid-responsive-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid-responsive-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 768px) {
+      .grid-responsive-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .grid-responsive-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#1E293B]">
+
+  <!-- Sticky Top App Header & Primary Mode Navigation -->
+  <header class="app-header sticky top-0 z-30 bg-[#1E293B] text-white shadow-md">
+    <div class="app-container max-w-5xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold tracking-wider uppercase bg-[#0F766E] text-white">
+              IC-78 • 2024 Ed.
+            </span>
+            <span class="text-xs text-slate-300 hidden sm:inline">Ch. 1, 3, 4, 5, 6, 7, 8 &amp; 10</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight mt-0.5">Miscellaneous Insurance Quick Revision</h1>
+        </div>
+        <div class="text-right text-xs text-slate-300">
+          <div id="headerStatBadge" class="font-semibold text-teal-300">32 Policies • 55 Cards • 46 MCQs • 48 Pairs • 42 T/F</div>
+          <div class="text-[11px] text-slate-400">Excludes Ch. 2, 9, 11–13</div>
+        </div>
+      </div>
+
+      <!-- 5 Mode Navigation Tabs -->
+      <nav class="mode-nav-grid grid grid-cols-2 sm:grid-cols-5 gap-1.5 mt-3 bg-slate-800/90 p-1 rounded-xl" role="tablist" aria-label="Study Modes">
+        <button id="tab-explorer" type="button" onclick="switchMode('explorer')" role="tab" aria-selected="true"
+          class="mode-tab py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all bg-[#0F766E] text-white shadow-sm flex items-center justify-center gap-1.5">
+          <span>📋</span><span>Policy Explorer</span>
+        </button>
+        <button id="tab-flashcards" type="button" onclick="switchMode('flashcards')" role="tab" aria-selected="false"
+          class="mode-tab py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5">
+          <span>⚡</span><span>Limits Flashcards</span>
+        </button>
+        <button id="tab-mcq" type="button" onclick="switchMode('mcq')" role="tab" aria-selected="false"
+          class="mode-tab py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5">
+          <span>🎯</span><span>Quick MCQ</span>
+        </button>
+        <button id="tab-match" type="button" onclick="switchMode('match')" role="tab" aria-selected="false"
+          class="mode-tab py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5">
+          <span>🔗</span><span>Match Column</span>
+        </button>
+        <button id="tab-tf" type="button" onclick="switchMode('tf')" role="tab" aria-selected="false"
+          class="mode-tab col-span-2 sm:col-span-1 py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5">
+          <span>⚖️</span><span>True / False</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Shared Chapter Filter Bar -->
+    <div class="chapter-bar bg-slate-900/90 border-t border-slate-700/80">
+      <div class="app-container chapter-bar-inner max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="chapterFilterBar">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="app-container flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-14">
+
+    <!-- ============================================================ -->
+    <!-- MODE 1: POLICY EXPLORER                                      -->
+    <!-- ============================================================ -->
+    <section id="view-explorer" class="space-y-4">
+      <!-- Search & Quick Filter Controls -->
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">🔍</span>
+          <input id="searchInput" type="text" placeholder="Search policies, limits, deductibles, exclusions (e.g., Key Clause, 104 weeks, Angadia, 48 hours)..."
+            oninput="renderExplorer()"
+            class="w-full pl-9 pr-8 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:border-transparent" />
+          <button id="clearSearchBtn" type="button" onclick="clearSearch()" title="Clear search"
+            class="hidden absolute inset-y-0 right-2.5 flex items-center text-slate-400 hover:text-slate-700 text-sm font-bold">✕</button>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl cursor-pointer select-none">
+            <input type="checkbox" id="irdaiOnlyToggle" onchange="renderExplorer()" class="rounded text-[#B45309] focus:ring-amber-500" />
+            <span>IRDAI Rule Updates Only</span>
+          </label>
+          <span id="explorerCount" class="text-xs font-semibold text-slate-500 whitespace-nowrap px-1">32 Policies</span>
+        </div>
+      </div>
+
+      <!-- Chapter Quick Snapshot Banner -->
+      <div id="chapterSnapshotBox"></div>
+
+      <!-- Policy Cards Container -->
+      <div id="policyList" class="space-y-4"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODE 2: NUMBERS & LIMITS FLASHCARDS                          -->
+    <!-- ============================================================ -->
+    <section id="view-flashcards" class="hidden space-y-4">
+      <!-- Flashcard Controls -->
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+          <button id="fcFilterAll" type="button" onclick="setFlashcardFilter('all')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E293B] text-white transition">All Cards</button>
+          <button id="fcFilterMarked" type="button" onclick="setFlashcardFilter('marked')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">★ Marked Only (<span id="markedCountBadge">0</span>)</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="fcProgressText" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">Card 1 of 55</span>
+          <button type="button" onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-[#0F766E] border border-teal-200 hover:bg-teal-100 transition">
+            🔀 Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Flashcard Stage -->
+      <div id="flashcardStage" class="max-w-2xl mx-auto">
+        <div class="perspective-1000 cursor-pointer select-none" onclick="flipCard()">
+          <div id="flipCardInner" class="flip-card-inner min-h-[270px] sm:min-h-[300px]">
+            <!-- Front -->
+            <div class="flip-card-front surface-card bg-white rounded-2xl border-2 border-slate-200 shadow-md p-6 flex flex-col justify-between min-h-[270px] sm:min-h-[300px]">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fcFrontChapter" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Ch. 1</span>
+                <button id="fcStarBtnFront" type="button" onclick="event.stopPropagation(); toggleMarkCard()"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+                  ☆ Mark for Revision
+                </button>
+              </div>
+              <div class="my-auto py-4 text-center">
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-[#0F766E] mb-2">Recall Prompt</p>
+                <h2 id="fcQuestion" class="text-lg sm:text-xl font-bold text-[#1E293B] leading-snug">Loading...</h2>
+              </div>
+              <div class="text-center text-xs text-slate-400 font-medium">
+                Tap card anywhere to reveal exact figure &amp; rule ↻
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="flip-card-back bg-[#1E293B] text-white rounded-2xl border-2 border-[#0F766E] shadow-md p-6 flex flex-col justify-between min-h-[270px] sm:min-h-[300px] absolute inset-0">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fcBackChapter" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-teal-900/80 text-teal-200 border border-teal-700">Answer</span>
+                <button id="fcStarBtnBack" type="button" onclick="event.stopPropagation(); toggleMarkCard()"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-amber-400/50 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 transition">
+                  ☆ Mark for Revision
+                </button>
+              </div>
+              <div class="my-auto py-3 text-center space-y-2.5">
+                <div id="fcAnswer" class="text-lg sm:text-xl font-extrabold text-teal-300 leading-snug">Answer</div>
+                <p id="fcDetail" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">Detail</p>
+              </div>
+              <div class="text-center text-xs text-slate-400">
+                Tap card to flip back ↺
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prev / Next Controls -->
+        <div class="grid-2col grid grid-cols-2 gap-3 mt-4">
+          <button type="button" onclick="prevFlashcard()" class="py-3 px-4 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 active:scale-[0.99] transition shadow-sm">
+            ← Previous Card
+          </button>
+          <button type="button" onclick="nextFlashcard()" class="py-3 px-4 rounded-xl bg-[#0F766E] text-sm font-semibold text-white hover:bg-teal-800 active:scale-[0.99] transition shadow-sm">
+            Next Card →
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty Marked State -->
+      <div id="fcEmptyState" class="hidden surface-card bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+        <p class="text-base font-bold text-slate-700">No Marked Flashcards in this Filter</p>
+        <p class="text-xs text-slate-500">Tap “Mark for Revision” on any flashcard while studying to build your custom high-risk drill deck.</p>
+        <button type="button" onclick="setFlashcardFilter('all')" class="mt-2 px-4 py-2 rounded-xl bg-[#0F766E] text-white text-xs font-semibold">Show All Flashcards</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODE 3: QUICK MCQ DRILL                                      -->
+    <!-- ============================================================ -->
+    <section id="view-mcq" class="hidden space-y-4">
+      <!-- Score & Reset Bar -->
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200">
+            Score: <span id="mcqScore">0</span> / <span id="mcqAttempted">0</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-600">
+            Question <span id="mcqIndexLabel">1</span> of <span id="mcqTotalLabel">46</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shuffleMcqs()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            🔀 Shuffle
+          </button>
+          <button type="button" onclick="resetMcqQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+            ↺ Reset Score
+          </button>
+        </div>
+      </div>
+
+      <!-- MCQ Card -->
+      <div id="mcqCardContainer" class="surface-card max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="mcqChapterTag" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Ch. 1</span>
+          <span id="mcqTopicTag" class="text-xs font-semibold text-[#0F766E]">Limits &amp; Rating</span>
+        </div>
+
+        <h2 id="mcqQuestionText" class="text-base sm:text-lg font-bold text-[#1E293B] leading-snug">
+          Loading question...
+        </h2>
+
+        <div id="mcqOptionsList" class="space-y-2.5"></div>
+
+        <!-- Instant Feedback Box -->
+        <div id="mcqFeedbackBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
+          <div id="mcqFeedbackTitle" class="font-bold mb-1"></div>
+          <p id="mcqFeedbackExplanation" class="text-xs sm:text-sm"></p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" onclick="prevMcq()" class="py-2.5 px-4 rounded-xl bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-200 transition">
+            ← Previous
+          </button>
+          <button type="button" onclick="nextMcq()" class="py-2.5 px-5 rounded-xl bg-[#1E293B] text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 transition">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODE 4: MATCH THE COLUMN (TAP-TO-PAIR)                       -->
+    <!-- ============================================================ -->
+    <section id="view-match" class="hidden space-y-4">
+      <!-- Match Controls & Score -->
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200">
+            Matched: <span id="matchSolvedCount">0</span> / <span id="matchTotalCount">5</span>
+          </span>
+          <span class="text-xs font-semibold text-slate-600">
+            Rounds Cleared: <span id="matchRoundsCleared" class="font-bold text-[#1E293B]">0</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="revealAllMatches()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+            👁️ Reveal Pairs
+          </button>
+          <button type="button" onclick="rebuildMatchBoard()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0F766E] text-white hover:bg-teal-800 transition">
+            🔄 New Set
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Toast Banner -->
+      <div id="matchStatusBanner" class="bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-700 text-center">
+        Tap an item in <strong>Column A</strong>, then tap its matching limit, rule, or timeline in <strong>Column B</strong>.
+      </div>
+
+      <!-- Two-Column Row-Aligned Matching Board -->
+      <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-sm space-y-3">
+        <div class="grid-2col grid grid-cols-2 gap-2.5 sm:gap-4 border-b border-slate-200 pb-2">
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1E293B] flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#1E293B] shrink-0"></span>
+            <span>Column A • Policy / Provision</span>
+          </div>
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F766E] flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#0F766E] shrink-0"></span>
+            <span>Column B • Figure / Rule / Term</span>
+          </div>
+        </div>
+
+        <div id="matchGridRows" class="grid-2col grid grid-cols-2 gap-x-2.5 sm:gap-x-4 gap-y-2.5 items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODE 5: TRUE / FALSE DRILL                                   -->
+    <!-- ============================================================ -->
+    <section id="view-tf" class="hidden space-y-4">
+      <!-- T/F Score & Controls -->
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200">
+            Score: <span id="tfScore">0</span> / <span id="tfAttempted">0</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-600">
+            Statement <span id="tfIndexLabel">1</span> of <span id="tfTotalLabel">42</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shuffleTf()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            🔀 Shuffle
+          </button>
+          <button type="button" onclick="resetTfQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+            ↺ Reset Score
+          </button>
+        </div>
+      </div>
+
+      <!-- T/F Card -->
+      <div id="tfCardContainer" class="surface-card max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="tfChapterTag" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Ch. 1</span>
+          <span id="tfTopicTag" class="text-xs font-semibold text-[#0F766E]">Exam Trap Check</span>
+        </div>
+
+        <h2 id="tfStatementText" class="text-base sm:text-lg font-bold text-[#1E293B] leading-snug">
+          Loading statement...
+        </h2>
+
+        <!-- True / False Big Touch Buttons -->
+        <div class="grid-2col grid grid-cols-2 gap-3">
+          <button id="tfBtnTrue" type="button" onclick="answerTf(true)"
+            class="py-3.5 px-4 rounded-xl border-2 border-slate-300 bg-slate-50 text-sm sm:text-base font-bold text-slate-800 hover:border-emerald-500 hover:bg-emerald-50/70 transition flex items-center justify-center gap-2">
+            <span>✓</span><span>TRUE</span>
+          </button>
+          <button id="tfBtnFalse" type="button" onclick="answerTf(false)"
+            class="py-3.5 px-4 rounded-xl border-2 border-slate-300 bg-slate-50 text-sm sm:text-base font-bold text-slate-800 hover:border-rose-500 hover:bg-rose-50/70 transition flex items-center justify-center gap-2">
+            <span>✕</span><span>FALSE</span>
+          </button>
+        </div>
+
+        <!-- Instant Feedback Box -->
+        <div id="tfFeedbackBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
+          <div id="tfFeedbackTitle" class="font-bold mb-1"></div>
+          <p id="tfFeedbackExplanation" class="text-xs sm:text-sm"></p>
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" onclick="prevTf()" class="py-2.5 px-4 rounded-xl bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-200 transition">
+            ← Previous
+          </button>
+          <button type="button" onclick="nextTf()" class="py-2.5 px-5 rounded-xl bg-[#1E293B] text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 transition">
+            Next Statement →
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA: CHAPTERS METADATA & QUICK SNAPSHOTS (Chapters 1, 3, 4, 5, 6, 7, 8, 10)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 'all',
+        label: 'All (8 Ch.)',
+        icon: '📚',
+        title: 'IC-78 Miscellaneous Insurance — Full Revision Scope',
+        subtitle: 'Chapters 1, 3, 4, 5, 6, 7, 8 & 10 (Excludes Health, Package, Reinsurance & Rural)',
+        bullets: [
+          '<strong>Benefit vs. Indemnity:</strong> Personal Accident (Ch. 1) is a benefit cover (no contribution/subrogation on capital sums), whereas Burglary, Money, Fidelity, Bankers & Jewellers (Ch. 4–7) are strict indemnity covers.',
+          '<strong>Occurrence vs. Discovery Triggers:</strong> PA & Travel trigger on <strong>accidental occurrence</strong>; Fidelity Guarantee (<strong>12 mos</strong>), Bankers Indemnity (<strong>2-yr retro + 6-mo tail</strong>), and Jewellers Block (<strong>60 days</strong>) trigger on <strong>discovery</strong>.',
+          '<strong>Under-Insurance (Average) Rules:</strong> Applies item-wise in <strong>Burglary</strong> and across Sections I–IV in <strong>Jewellers Block</strong>, but does <strong>NOT</strong> apply in <strong>Money Insurance</strong> or <strong>Commercial Fidelity Guarantee</strong>.',
+          '<strong>Regulatory & Modern Covers:</strong> Covers <strong>IRDAI 2024 Free Look/Cancellation updates</strong>, <strong>Drone Rules 2021</strong>, <strong>Surety Contracts (2022)</strong>, <strong>Cyber Security</strong>, and <strong>Trade Credit Insurance</strong>.'
+        ]
+      },
+      {
+        id: '1',
+        label: 'Ch 1: Personal Accident',
+        icon: '🩺',
+        title: 'Chapter 1: Personal Accident Insurance Snapshot',
+        subtitle: 'Detariffed w.e.f. 31/03/1994 • 24-Hour Worldwide Benefit Cover',
+        bullets: [
+          '<strong>4 Core Benefits:</strong> Death (<strong>100%</strong>), PTD / 2 limbs or eyes (<strong>100%</strong>), 1 limb/eye (<strong>50%</strong>), PPD (table %), and TTD (<strong>1% CSI/week</strong> up to <strong>104 weeks</strong>, capped ~₹3k–₹5k/week overall).',
+          '<strong>Rating & CSI Caps:</strong> Rated by occupation (<strong>Risk Groups I, II, III</strong>). Max CSI = <strong>72 months (6 yrs)</strong> gross gainful earnings; TTD max <strong>2× annual income</strong>; Entry age <strong>5–70 yrs</strong> (renewable to <strong>80</strong>).',
+          '<strong>Free Add-ons & Discounts:</strong> Cumulative Bonus (<strong>+5%/yr up to 50%</strong>); Dead body carriage (<strong>2% max ₹2,500</strong>); Education fund (<strong>10%</strong>); Group discount (<strong>&gt;100 members</strong>); On-duty (<strong>75%</strong>) / Off-duty (<strong>50%</strong>).',
+          '<strong>Key Schemes:</strong> <strong>JPA</strong> (Death/PTD only, max ₹1L, 3–5 yrs), <strong>Student Safety</strong>, <strong>Rasta Aapathi Kavach</strong>, <strong>Suhana Safar</strong>, <strong>Amartya Shiksha</strong>, <strong>Rajarajeshwari</strong> (₹15/₹23), <strong>Bhagyashree</strong> (₹15), and <strong>PMSBY</strong> (₹20 p.a. for ₹2L).'
+        ]
+      },
+      {
+        id: '3',
+        label: 'Ch 3: Overseas Health',
+        icon: '✈️',
+        title: 'Chapter 3: Overseas Health Policy Snapshot',
+        subtitle: 'Emergency Medical & Travel Assistance • Governed by Indian Law',
+        bullets: [
+          '<strong>Core Plans (A, B, E &amp; F, G, H):</strong> Plans <strong>A/F</strong> exclude USA &amp; Canada; Plans <strong>B/G</strong> include USA &amp; Canada; Plans <strong>E/H</strong> cover Corporate Frequent Travellers (max <strong>180 days/yr</strong>, <strong>60 days/trip</strong>).',
+          '<strong>Critical Timelines:</strong> Trip must start within <strong>14 days</strong> of policy inception; max absence <strong>180 days</strong>; free <strong>+7-day</strong> auto-extension for carrier delay; non-emergency claims filed within <strong>31 days</strong> of return.',
+          '<strong>Deductibles &amp; Prior Approval:</strong> Medical deductible <strong>US$ 100</strong>; Passport <strong>US$ 30</strong>; Personal Liability PD <strong>US$ 200</strong>; Checked Baggage Delay <strong>&gt;12 hrs</strong>. Agency pre-approval mandatory for medical costs <strong>&gt;US$ 100</strong>.',
+          '<strong>Specialist Overseas Covers:</strong> <strong>Employment &amp; Study</strong> (Plans C/D, <strong>US$ 1,50,000</strong> limit, $750/mo student sponsor contingency), <strong>Destination India</strong> (inbound foreigners + Hijack cover up to <strong>5 days</strong>), and <strong>Global Health</strong> (planned treatment).'
+        ]
+      },
+      {
+        id: '4',
+        label: 'Ch 4: Burglary',
+        icon: '🔐',
+        title: 'Chapter 4: Burglary Insurance Snapshot',
+        subtitle: 'Forcible & Violent Entry/Exit with Visible Marks • Item-Wise Average',
+        bullets: [
+          '<strong>Core Trigger &amp; Key Clause:</strong> Requires theft via <strong>actual forcible &amp; violent entry/exit</strong> leaving visible marks (or hold-up). Cash-in-Safe is subject to the mandatory <strong>Key Clause</strong> (cannot be deleted even on extra premium).',
+          '<strong>Policy Forms:</strong> <strong>Non-Declaration</strong> (fixed SI), <strong>Declaration</strong> (monthly declaration, min <strong>50%</strong> premium retention), <strong>First Loss</strong> (min <strong>25%</strong> SI for bulky stock; excludes building damage), <strong>Floating</strong>, <strong>Valued</strong>, and <strong>Inventory &amp; Valuation</strong>.',
+          '<strong>Average &amp; Timelines:</strong> Pro-rata Condition of Average applies <strong>separately per scheduled item</strong>. Immediate police/insurer notice; detailed written loss statement within <strong>7 days</strong>.',
+          '<strong>Allied Covers:</strong> <strong>Private Dwellings</strong> include simple theft (jewellery capped at <strong>1/3rd</strong> SI, single article <strong>5%</strong>); <strong>All Risks</strong> covers valuables/cameras; <strong>Baggage</strong> covers accompanied travel luggage.'
+        ]
+      },
+      {
+        id: '5',
+        label: 'Ch 5: Money',
+        icon: '💵',
+        title: 'Chapter 5: Money Insurance Snapshot',
+        subtitle: 'Modified Burglary Cover • Transit (Sec I) & Safe (Sec II)',
+        bullets: [
+          '<strong>Dual Section Structure:</strong> <strong>Section I (Transit)</strong> covers robbery, theft, or accident during customary cash carryings; <strong>Section II (Safe)</strong> covers burglary/hold-up of cash in a burglar-resistant safe.',
+          '<strong>Dual Sum Insured &amp; NO Average:</strong> Requires <strong>Per Carrying Limit</strong> + <strong>Estimated Annual Transit</strong>. <strong>Under-insurance / Condition of Average does NOT apply</strong>—losses are paid up to the Per Carrying Limit.',
+          '<strong>Rating &amp; Adjustment:</strong> Section I is rated <strong>per mille</strong> on estimated annual transit and adjusted within <strong>1 month</strong> of expiry; Section II Safe is rated at a fixed <strong>per cent</strong>.',
+          '<strong>Critical Windows &amp; Add-ons:</strong> Unpaid wages in safe covered for <strong>48/72 hrs</strong>; employee fraud covered only if discovered within <strong>48 hrs</strong> (extendable via <strong>Infidelity Extension</strong>); transit norm <strong>9 a.m.–5 p.m.</strong> within <strong>25 km</strong>.'
+        ]
+      },
+      {
+        id: '6',
+        label: 'Ch 6: Fidelity & Bonds',
+        icon: '🤝',
+        title: 'Chapter 6: Fidelity Guarantee & Bonds Snapshot',
+        subtitle: 'Tri-Partite Surety & Employee Dishonesty Covers',
+        bullets: [
+          '<strong>Commercial Fidelity (6 Forms):</strong> Covers direct pecuniary loss from employee fraud during uninterrupted service via <strong>Individual, Collective, Floating, Position, Blanket, or Excess Floating</strong> policies (rate <strong>0.20%–1.00%</strong>).',
+          '<strong>Discovery, Set-Off &amp; No Average:</strong> Must be discovered within <strong>12 months</strong> of employee exit or policy expiry (whichever earlier); proof within <strong>3 months</strong>. Due employee salary is deducted; <strong>NO Condition of Average</strong>.',
+          '<strong>Court &amp; Govt Bonds:</strong> <strong>Administration, Receiver, Liquidator, Customs (up to 7 yrs) &amp; Excise (annual)</strong> bonds are <strong>specialty contracts under seal</strong>—proposal is NOT part of contract, paid on authority demand, backed by <strong>Counter-Guarantee</strong>.',
+          '<strong>IRDAI Surety Contracts (2022):</strong> Tri-partite project/contract performance guarantees (distinct from fidelity); 2023–24 IRDAI rules removed the 30% single-contract cap and lowered solvency to 1.0x.'
+        ]
+      },
+      {
+        id: '7',
+        label: 'Ch 7: Bankers & Jewellers',
+        icon: '🏦',
+        title: 'Chapter 7: Bankers Indemnity & Jewellers Block Snapshot',
+        subtitle: 'Detariffed w.e.f. 01/04/1994 • High-Value Specialist Covers',
+        bullets: [
+          '<strong>Bankers Indemnity (8 Sections A–H):</strong> Discovery basis with <strong>2-year retroactive period</strong> &amp; <strong>6-month post-expiry tail</strong>. Sub-limits: Post (<strong>10% or ₹50k</strong>), Appraisers (<strong>5% or ₹25k</strong>), Janata Agents (<strong>5% or ₹10k</strong>).',
+          '<strong>Bankers Excess &amp; Reinstatement:</strong> Sec A–E excess = higher of <strong>25% loss or 2% Basic SI, max ₹50k</strong> (Nil for Fire/RSMD/Burglary); Sec F–H = <strong>25% flat</strong>. Auto-reinstatement up to <strong>2× Basic SI/yr</strong>.',
+          '<strong>Jewellers Block (4 Sections I–IV):</strong> <strong>Section I (Premises)</strong> is compulsory (rated Class I/II/III by watchmen); Sec II+III limits cannot exceed Sec I SI; Registered Post capped at <strong>₹5 lakh or 10% of Sec I SI</strong>.',
+          '<strong>Jewellers Valuation &amp; Rules:</strong> Valued at <strong>Cost + 10%</strong>; <strong>60-day</strong> discovery period; <strong>24-hr</strong> notice to insurer &amp; police (<strong>14 days</strong> for details); strict <strong>Night Safe Warranty</strong>.'
+        ]
+      },
+      {
+        id: '8',
+        label: 'Ch 8: Other Misc.',
+        icon: '🚁',
+        title: 'Chapter 8: Other Miscellaneous Policies Snapshot',
+        subtitle: 'Non-Living Equipment, Drones (RPAS) & Living Animal Covers',
+        bullets: [
+          '<strong>Non-Living Covers:</strong> <strong>Pedal Cycle</strong> (₹25 OD excess), <strong>Plate Glass</strong> (5%–10% rate, fixed plain glass only), <strong>Missing Documents</strong> (counter-indemnity), <strong>Neon Sign</strong> (6-monthly inspection), <strong>Sports</strong> (amateurs only, 7 sports), and <strong>TV</strong>.',
+          '<strong>Drone / RPAS Insurance (Drone Rules 2021):</strong> Registered on <strong>Digital Sky (UIN)</strong>; mandatory TPL except <strong>Nano (≤250g)</strong>. IRDAI Model Policy: Hull deductible <strong>5% (min ₹2,500)</strong>; Operator PTD = <strong>125% SI</strong>; <strong>15-day</strong> claim notice.',
+          '<strong>Blood Stock (Horse) Insurance:</strong> Covers death by accident/disease; <strong>2 vet certs</strong> if SI <strong>≥₹10L</strong>; age +1 every <strong>1st Jan</strong>; void if inoculated/operated without consent; <strong>12h</strong> death notice, <strong>24h</strong> carcass hold, <strong>21d</strong> proof.',
+          '<strong>Pet Dog Insurance:</strong> Pedigree/watch/sheep dogs aged <strong>2 months to 8 years</strong>; covers death only (vaccination required; tattoo/nose-print ID); show-career loss of value extension capped at <strong>50% SI</strong>.'
+        ]
+      },
+      {
+        id: '10',
+        label: 'Ch 10: Specialised',
+        icon: '🛡️',
+        title: 'Chapter 10: Specialised Covers Snapshot',
+        subtitle: 'Contingency, Lifestyle, Cyber Security & Trade Credit Policies',
+        bullets: [
+          '<strong>Contingency &amp; Events:</strong> <strong>Machinery Special Contingency</strong> (1%–2% rate); <strong>Cricket Abandonment</strong> (zero liability if even <strong>1 ball is bowled</strong>; no cancellation refund); <strong>Event Insurance</strong> (non-recoverable costs + TPL + LoP).',
+          '<strong>Lifestyle &amp; Corporate:</strong> <strong>Identity Theft</strong> (card charges within prescribed hours <em>prior</em> to reporting); <strong>ATM Robbery</strong>; <strong>Kidnap &amp; Ransom</strong> (strictly reimbursement—insured pays ransom first); <strong>IP Insurance</strong> (Patents, Trademarks, Copyrights).',
+          '<strong>Cyber Security Insurance:</strong> Covers both businesses &amp; individuals (SI <strong>₹50k–₹5 Cr</strong>; 13.91L CERT-In incidents in 2022); 1st-party BI/forensics/ransomware + 3rd-party liability; no standard wording; excludes password sharing.',
+          '<strong>Trade Credit Insurance:</strong> Covers B2B non-payment from commercial default &amp; export political risks; excludes <strong>Reverse Factoring, Government Buyers (except export political), and Financial Guarantees</strong>.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 32 POLICIES
+    // =========================================================================
+    const POLICIES = [
+      {
+        id: 'ch1-ind-pa',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Individual Personal Accident Policy',
+        tag: 'Detariffed w.e.f. 31/03/1994',
+        badges: {
+          rating: 'Occupation Risk Groups I, II & III',
+          deductible: 'Nil (TTD capped ~₹3k–₹5k/wk overall)',
+          limit: 'Max CSI: 72 mos (6 yrs) gainful income',
+          timeline: 'Notice: Immediate | Death/Limb: 1 mo'
+        },
+        sections: [
+          '<strong>Table 1.1 Capital Benefits:</strong> Death (<strong>100%</strong>); Loss of 2 limbs / both eyes / 1 limb + 1 eye (<strong>100%</strong>); Loss of 1 limb / 1 eye (<strong>50%</strong>); Other PTD (<strong>100%</strong>); PPD per schedule table (little finger 4%, 4 fingers 35%, both ears 75%).',
+          '<strong>Weekly Benefit (TTD):</strong> <strong>1% of CSI per week</strong> up to max <strong>104 weeks</strong> (paid as lump sum on recovery to prevent malingering; subject to Contribution across policies).',
+          '<strong>Free Add-ons:</strong> Dead body carriage (<strong>2% CSI max ₹2,500</strong>); Education Fund on Death/PTD (1 child &lt;25 yrs: <strong>10% max ₹5,000</strong>; &gt;1 child: <strong>10% max ₹10,000</strong>); Cumulative Bonus (<strong>+5%/yr up to 50%</strong>, preserved if renewed within 30 days).',
+          '<strong>Optional Extensions:</strong> Medical Expenses (actual indemnity basis; hospitalisation not required) &amp; War/Allied Risks for civilians abroad (<strong>+50%</strong> peace time; <strong>+150%</strong> imminent/active war).'
+        ],
+        rules: [
+          '<strong>Age &amp; Family Package:</strong> Entry <strong>5–70 yrs</strong> (renewable to <strong>80 yrs</strong> with loading). Family Package (<strong>5% discount</strong>): Non-earning spouse = 50% CSI (max ₹1L–₹3L); Child (5–25 yrs) = 25% CSI (max ₹50,000).',
+          '<strong>Benefit Policy Rule:</strong> Indemnity, Contribution &amp; Subrogation do NOT apply to capital benefits (only to TTD weekly cap &amp; Medical extension). Policy ends once Death/PTD/Limbs is paid.',
+          '<strong>Exclusions:</strong> Suicide/self-injury, liquor/drugs, non-passenger aviation, venereal disease/insanity, breach of law with <em>criminal intent</em> (technical traffic offences covered), armed forces, pregnancy/childbirth, war/nuclear.'
+        ],
+        irdaiCallout: 'Under IRDAI (Protection of Policyholders\' Interests) Regulations, 2024 & Master Circular 2024: (1) Free Look Period for PA policies ≥1 year is 30 days (up from 15 days); (2) Retail policyholders can cancel anytime with 7 days\' notice for a proportionate refund (if no claim); (3) Mandatory arbitration clauses are removed from retail policies.'
+      },
+      {
+        id: 'ch1-group-pa',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Group Personal Accident Policy',
+        tag: '7 Notified Group Categories',
+        badges: {
+          rating: 'By Occupation + Group Discount (>100)',
+          deductible: 'Nil (On-duty 75% / Off-duty 50% prem)',
+          limit: 'Fixed or linked to employee emoluments',
+          timeline: 'Renewal Bonus/Malus neutral at 70% ICR'
+        },
+        sections: [
+          '<strong>Core Coverage:</strong> Same Death, PTD, PPD &amp; TTD benefits as Individual PA, <strong>EXCEPT Cumulative Bonus and Education Grant do NOT apply</strong>.',
+          '<strong>Death Cover Exclusion Option:</strong> Allowed if a Group Life policy exists for the same group AND group size is <strong>≥100 persons</strong> (with premium discount).'
+        ],
+        rules: [
+          '<strong>7 Eligible Categories:</strong> (1) Employer–employee, (2) Govt-funded segments, (3) Co-op societies, (4) Service clubs, (5) Bank credit cardholders, (6) Bank/NBFC deposit holders, (7) Bank/public ltd shareholders.',
+          '<strong>Administration:</strong> "All or None" principle; discount based strictly on actual registered size at inception (&gt;100 members); claims discharged solely by master Insured\'s receipt.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch1-flight-coupon',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Flight Insurance Coupons',
+        tag: 'Scheduled Airline Travel PA',
+        badges: {
+          rating: 'Flat per flight OR Annual Declaration',
+          deductible: 'Nil (Flight duration only)',
+          limit: 'Per PA benefit chart during flight',
+          timeline: 'Year-end flight log declaration'
+        },
+        sections: [
+          '<strong>Coverage:</strong> Accidental bodily injury (Death, PTD, PPD, TTD) while in, entering into, or descending from a licensed regular airline aircraft on a scheduled route.'
+        ],
+        rules: [
+          '<strong>Issuance Modes:</strong> (a) Specific flight coupon (flat rate by SI &amp; flight duration); (b) Annual Declaration policy (deposit premium adjusted at year-end on declared actual flights; requires high moral hazard).'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch1-jpa',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Janata Personal Accident (JPA) & Group JPA',
+        tag: 'Economically Weaker Sections',
+        badges: {
+          rating: 'Long-Term Discount: 2y 5% to 5y 20%',
+          deductible: 'No refund on early claim',
+          limit: 'Max Sum Insured: ₹1,00,000 per person',
+          timeline: 'Policy Term: 3 to 5 years (advance prem)'
+        },
+        sections: [
+          '<strong>Restricted Coverage:</strong> Covers <strong>Death and Permanent Total Disablement (PTD) ONLY</strong>. PPD, TTD, and Medical Expenses extension are NOT allowed.'
+        ],
+        rules: [
+          '<strong>Underwriting &amp; Claims:</strong> Group JPA claims paid strictly to individual insured or legal heirs; no renewal encouraged if loss ratio ≥70%; death-only cover not allowed.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch1-student-safety',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Student Safety Insurance',
+        tag: 'Schools, Colleges & Institutions',
+        badges: {
+          rating: '% on 1-yr limit + per-capita student charge',
+          deductible: 'Per-student, AOA & AOY limits apply',
+          limit: 'Death, PTD & PPD (+ optional inpatient med)',
+          timeline: 'Annual; additions allowed, NO deletions'
+        },
+        sections: [
+          '<strong>Core &amp; Optional Cover:</strong> Covers registered students for Death, PTD &amp; PPD, plus optional inpatient hospitalisation medical expenses up to specified limits.'
+        ],
+        rules: [
+          '<strong>Beneficiary Rule:</strong> Issued in institution\'s name; students are insured persons; claims paid to parent/guardian recorded in school register; all students must be covered.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch1-rasta-aapathi',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Traffic Accident Policy / Rasta Aapathi Kavach',
+        tag: 'Road & Rail Motor Accidents',
+        badges: {
+          rating: 'Annual policy; identical SI in Sec I & II',
+          deductible: 'OPD capped at specified sub-limit',
+          limit: 'SI Slabs: ₹25k, ₹50k, ₹75k, ₹1,00,000',
+          timeline: 'Annual cover'
+        },
+        sections: [
+          '<strong>Two Identical-SI Sections:</strong> Section I covers accidental Death/Permanent Disability from road/rail motor vehicle accidents; Section II covers inpatient hospitalisation + OPD sub-limit.'
+        ],
+        rules: [
+          '<strong>Key Rule:</strong> Both Section I and Section II carry the exact same chosen Sum Insured (₹25,000 to ₹1,00,000).'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch1-suhana-safar',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Domestic Traveller\'s / Suhana Safar Policy',
+        tag: 'Domestic Travel Within India',
+        badges: {
+          rating: 'Based on number of travellers & trip days',
+          deductible: 'Incidental expenses capped ~₹1,000/head',
+          limit: 'PA + Accompanied Family Baggage',
+          timeline: 'Departure to scheduled/actual return'
+        },
+        sections: [
+          '<strong>Coverage:</strong> (a) PA to proposer &amp; family across Rail/Road/Air/Water/own vehicle in India; (b) Loss/damage to accompanied family baggage; (c) Emergency incidental expenses up to ~₹1,000/head.'
+        ],
+        rules: [
+          '<strong>Duration:</strong> Starts from declared departure place and ends on scheduled return date or actual return, whichever is earlier.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch1-amartya-shiksha',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Amartya Shiksha Yojana Policy',
+        tag: 'Student Education Fee Protection',
+        badges: {
+          rating: 'Long-term matching course duration',
+          deductible: 'Nil (Deposited in financial institution)',
+          limit: 'SI = Total educational expenses of course',
+          timeline: 'Covers parent surgery death within 7 days'
+        },
+        sections: [
+          '<strong>Coverage:</strong> Pays educational course fees of insured student if providing parent/guardian suffers accidental Death or PTD (includes parent death during surgery or within 7 days thereof).'
+        ],
+        rules: [
+          '<strong>Disbursement:</strong> Claim corpus deposited in a financial institution which pays institution fees as demanded; unspent balance paid to student after course end (or scheduled end date if discontinued).'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch1-rajarajeshwari',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Rajarajeshwari Mahila Kalyan Yojana',
+        tag: 'Social PA • Women (10–75 yrs)',
+        badges: {
+          rating: '₹15 p.a. (Basic) | ₹23 p.a. (With Add-on)',
+          deductible: 'Group disc. 5–30% | Long-term 5–20%',
+          limit: '₹25,000 Death/PTD | ₹12,500 1 limb/eye',
+          timeline: 'Covers childbirth/surgery death within 7d'
+        },
+        sections: [
+          '<strong>Basic Cover (₹25,000):</strong> Insured woman\'s PTD/2 limbs/eyes (₹12,500 for 1 limb/eye); Married woman: husband\'s accidental death; Unmarried woman: own accidental death. Includes death/disability within 7 days of hospital childbirth, caesarean, sterilisation, hysterectomy, or breast cancer surgery.',
+          '<strong>Additional Cover:</strong> TTD ₹500/mo (max ₹1,500); Divorce legal costs (max ₹2,000); Household goods loss by fire/flood/riot/terrorism (max ₹2,000).'
+        ],
+        rules: [
+          '<strong>Eligibility:</strong> All women aged 10 to 75 years irrespective of income, vocation, or occupation.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch1-bhagyashree',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Bhagyashree Child Welfare Policy',
+        tag: 'Social PA • Girl Child (≤18 yrs)',
+        badges: {
+          rating: '₹15 per girl child per annum',
+          deductible: 'Group discounts based on group size',
+          limit: '₹25,000 corpus in financial institution',
+          timeline: 'Parent death within 6 mos of accident'
+        },
+        sections: [
+          '<strong>Coverage:</strong> Deposits ₹25,000 in a financial institution if either or both parents (aged ≤60) die within 6 months of an accident, covering one girl child (aged ≤18).'
+        ],
+        rules: [
+          '<strong>Annual Scholarship Payouts:</strong> Ages 0–5: ₹1,200 p.a.; Ages 6–11: ₹1,200 p.a. (if in school); Ages 12–17: ₹2,400 p.a. (if in school); Age 18: balance lump sum to girl child (paid to parent if child dies earlier).'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch1-pmsby',
+        chapter: '1',
+        chapterTitle: 'Ch 1: Personal Accident Insurance',
+        title: 'Pradhan Mantri Suraksha Bima Yojana (PMSBY)',
+        tag: 'Govt-Backed Bank Account PA',
+        badges: {
+          rating: '₹20 p.a. via auto-debit (by 31st May)',
+          deductible: 'Nil (One savings account per person)',
+          limit: '₹2 Lakh Death/PTD | ₹1 Lakh 1 eye/limb',
+          timeline: 'Annual: 1st June to 31st May (18–70 yrs)'
+        },
+        sections: [
+          '<strong>Benefits:</strong> Accidental Death = ₹2 Lakh; Loss of both eyes / both hands or feet / 1 eye + 1 limb = ₹2 Lakh; Loss of sight of 1 eye / loss of use of 1 hand or foot = ₹1 Lakh.'
+        ],
+        rules: [
+          '<strong>Key Rules:</strong> Age 18–70 yrs (terminates at 70); Aadhaar is primary KYC; simplified claim docs (Claim form, Discharge receipt, original Death Certificate, original FIR/Panchnama, Post-Mortem Report).'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch3-vym',
+        chapter: '3',
+        chapterTitle: 'Ch 3: Overseas Health Policy',
+        title: 'Videsh Yatra Mitra / Overseas Mediclaim (OMP)',
+        tag: 'Plans A, B, E (Std) & F, G, H, K (VYM)',
+        badges: {
+          rating: 'By age, trip days & geographical plan',
+          deductible: '$100 Med | $30 Passport | $200 Liab PD',
+          limit: 'Med: $50k–$500k | Bag: $1k | Liab: $200k',
+          timeline: 'Start ≤14d | Max 180d | Claim ≤31d'
+        },
+        sections: [
+          '<strong>6 VYM Sections (Plans F, G, H):</strong> Sec A: PA ($25k; <16 yrs death max $2,000); Sec B: Emergency Medical & Repatriation ($250k Plan F excl. US/Can; $500k Plans G/H incl. US/Can; dental pain max $225; India follow-up ≤90d); Sec C: Total Checked Baggage Loss ($1,000); Sec D: Baggage Delay >12h outbound ($100); Sec E: Passport Loss ($250); Sec F: Personal Liability ($200k).',
+          '<strong>Standard OMP (Plans A, B, E):</strong> Medical $50k (A) / $100k (B/E), In-flight PA $10k, Passport $150. Plan K covers Asia excl. Japan.'
+        ],
+        rules: [
+          '<strong>Corporate Frequent Traveller:</strong> Annual cover; max 180 travel days/yr, max 60 days/trip (exceeding 180d cuts cover 5%/day to $10k); age 61–70 requires medical report + 100% loading.',
+          '<strong>Critical Conditions:</strong> Agency pre-approval mandatory for medical costs >US$ 100; skipping requested medical exam caps illness cover at US$ 10,000; medical report needed if >40 yrs (North America) or >60 yrs (worldwide); cancellation only if trip not undertaken (requested ≥14d after start with passport proof).'
+        ],
+        irdaiCallout: 'PSU Videsh Yatra Mitra plans have been replaced by insurer-filed Overseas Travel policies. Under IRDAI Master Circular (2024), retail travel policies cannot enforce mandatory arbitration clauses, and annual multi-trip policies ≥1 year carry a 30-day free look period.'
+      },
+      {
+        id: 'ch3-emp-study',
+        chapter: '3',
+        chapterTitle: 'Ch 3: Overseas Health Policy',
+        title: 'Employment and Study Policy',
+        tag: 'Introduced 1991 • Plans C & D',
+        badges: {
+          rating: 'FX prem (Executives) | INR prem (Students)',
+          deductible: 'Deductible applies; 25% mental cap (Sec II)',
+          limit: 'Overall Limit: US$ 1,50,000 (Age 18–60)',
+          timeline: 'Med: 52 wks onset or 12 wks post-expiry'
+        },
+        sections: [
+          '<strong>Section I (Medical &amp; Evacuation):</strong> (A) Medical up to 52 wks from onset or 12 wks post-expiry; (B) India evacuation + India treatment up to $10,000; (C) Remains repatriation/funeral up to $10,000; (D) Emergency Reunion up to $5,000 (1 relative ticket + stay ≤10 days).',
+          '<strong>Section II (Student Sponsor Contingency):</strong> Pays sponsor US$ 750/month of completed study if student cannot finish course due to covered death, sight loss, or PTD.'
+        ],
+        rules: [
+          '<strong>Plans &amp; Restrictions:</strong> Plan C (excl. US/Can) &amp; Plan D (incl. US/Can). Section II pays 25% if discontinuance is due to mental/nervous disorder, and Nil for poor academic performance.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch3-dest-india',
+        chapter: '3',
+        chapterTitle: 'Ch 3: Overseas Health Policy',
+        title: 'Destination India Policy',
+        tag: 'Foreign Travellers Visiting India',
+        badges: {
+          rating: 'By age, stay duration in India & plan',
+          deductible: 'Hijack excess: first 24 hours',
+          limit: 'Hijack cover up to max 5 consecutive days',
+          timeline: '24-hr Agency emergency helpline in India'
+        },
+        sections: [
+          '<strong>7 Sections:</strong> Sec I PA, Sec II Emergency Medical/Repatriation/1 Escort, Sec III Checked Baggage Loss, Sec IV Baggage Delay, Sec V Passport Loss, Sec VI Personal Liability, and <strong>Sec VII Hijack Risk</strong> (>24h detainment up to 5 days).'
+        ],
+        rules: [
+          '<strong>Assistance:</strong> Backed by 24-hour Claim Settling Agency liaison with Indian hospitals, payment guarantee, and emergency repatriation.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch3-global-health',
+        chapter: '3',
+        chapterTitle: 'Ch 3: Overseas Health Policy',
+        title: 'Global Health Insurance & Modern Travel Add-ons',
+        tag: 'Includes Planned Overseas Treatment',
+        badges: {
+          rating: 'By age, zone & planned cover option',
+          deductible: 'Time excess & monetary deductibles',
+          limit: 'Sum Insured: ₹20 Lakh to ₹6 Crore',
+          timeline: 'Domestic + Planned & Emergency Abroad'
+        },
+        sections: [
+          '<strong>Global Health Cover:</strong> Covers both domestic hospitalisation AND <strong>planned (non-emergency) hospitalisation abroad</strong> alongside overseas emergencies.',
+          '<strong>Modern Travel Extensions:</strong> Covid-19, Hijack Distress, Flight/Trip Cancellation, Emergency Cash Advance, Adventure Sports, Home Burglary, Legal Bail Bond, Substitute Employee.'
+        ],
+        rules: [
+          '<strong>Key Distinction:</strong> Unlike standard overseas travel policies which strictly exclude planned medical treatment abroad, Global Health covers planned international procedures.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch4-burglary-biz',
+        chapter: '4',
+        chapterTitle: 'Ch 4: Burglary Insurance',
+        title: 'Burglary (Business Premises) Policy',
+        tag: '6 Policy Forms • Item-Wise Average',
+        badges: {
+          rating: '% on SI (First Loss: 75→90, 50→70, 25→50)',
+          deductible: 'Item-wise Pro-Rata Average applies',
+          limit: 'Declaration retains min 50% prov. prem',
+          timeline: 'Immediate notice; loss statement ≤7 days'
+        },
+        sections: [
+          '<strong>Core Perils:</strong> Theft following actual forcible &amp; violent entry/exit leaving visible marks (by tools, explosives, electricity, chemicals) + Hold-up; covers stock-in-trade, goods in trust, fixtures, and burglary damage to premises.',
+          '<strong>Cash-in-Safe:</strong> Covered in approved burglar-proof safe under mandatory <strong>Key Clause</strong> (cannot be deleted even on extra premium; forcing cupboard to take key IS covered) + cash ledger kept outside safe.',
+          '<strong>6 Policy Forms:</strong> Non-Declaration, Declaration (monthly max stock in 30d), First Loss (min 25% SI for bulky stocks; excludes building damage), Floating (same city/town), Valued (no depreciation on total loss), Inventory &amp; Valuation (allows appreciation/depreciation).'
+        ],
+        rules: [
+          '<strong>Exclusions &amp; Extensions:</strong> Excludes household/staff connivance, persons lawfully on premises, fire/RSMD/terrorism, stock-taking shortages, deeds/cash/stamps unless specified. Extensions: RSMD/terrorism, simple theft/larceny (excl. stock-taking), debris clearance (10% of loss).',
+          '<strong>Reinstatement &amp; Alarms:</strong> SI reduces on claim unless reinstated via pro-rata extra premium; alarm/CCTV discount carries strict working-condition warranty.'
+        ],
+        irdaiCallout: 'Under IRDAI Oct 2023 Circular / Jan 2024 Notification, mandatory arbitration clauses are removed from retail policies and no longer automatic in commercial policies unless separately agreed. IPC Sections 378 (Theft), 390 (Robbery), 391 (Dacoity), and 445 (Housebreaking) are replaced by Bharatiya Nyaya Sanhita (BNS), 2023.'
+      },
+      {
+        id: 'ch4-burglary-dwell',
+        chapter: '4',
+        chapterTitle: 'Ch 4: Burglary Insurance',
+        title: 'Burglary (Private Dwellings) Policy',
+        tag: 'Includes Simple Theft',
+        badges: {
+          rating: '% on full value of household contents',
+          deductible: 'Pair & Set Clause (proportionate part only)',
+          limit: 'Jewellery ≤1/3rd total SI | Single item ≤5%',
+          timeline: 'Annual cover on full contents value'
+        },
+        sections: [
+          '<strong>Coverage:</strong> Covers <strong>simple Theft</strong> in addition to Burglary and Housebreaking across furniture, household goods, personal effects, and jewellery/valuables.'
+        ],
+        rules: [
+          '<strong>Sub-Limits:</strong> Jewellery/valuables capped at 1/3rd (33.33%) of total SI unless extra premium paid; single article limit 5% of total SI; excludes deeds, cheques, stamps, manuscripts unless agreed.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch4-all-risks-baggage',
+        chapter: '4',
+        chapterTitle: 'Ch 4: Burglary Insurance',
+        title: 'All Risks & Baggage Insurance Policies',
+        tag: 'Valuables & Travel Luggage',
+        badges: {
+          rating: 'Agreed value (art) | Pro-rata average (Baggage)',
+          deductible: 'Single Article & Pair/Set limits apply',
+          limit: 'Baggage: Accompanied luggage on tour/holiday',
+          timeline: 'Baggage: Start of trip to return/expiry'
+        },
+        sections: [
+          '<strong>All Risks Policy:</strong> Fire, burglary, theft, or fortuitous accidental loss for jewellery, art, watches, cameras.',
+          '<strong>Baggage Policy:</strong> Accompanied family luggage during tour/holiday against fire, RSMD, terrorism, theft, or accident (excludes dealer stock/samples).'
+        ],
+        rules: [
+          '<strong>Key Exclusions:</strong> All Risks excludes cleaning/repairing, wear/moth/vermin, brittle breakage (unless conveyance accident), watch overwinding, and theft from unattended/unlocked cars. Baggage excludes routine travel, consumables/perishables, sticks/umbrellas, property in use, clothes worn, and liquid leakage.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch5-money',
+        chapter: '5',
+        chapterTitle: 'Ch 5: Money Insurance',
+        title: 'Money Insurance Policy',
+        tag: 'Section I (Transit) & Section II (Safe)',
+        badges: {
+          rating: 'Sec I: Per mille (adjustable) | Sec II: % (fixed)',
+          deductible: 'NO Condition of Average / Under-insurance',
+          limit: 'Per Carrying Limit + Est. Annual Transit',
+          timeline: 'Wages safe: 48/72h | Transit audit: ≤1 mo'
+        },
+        sections: [
+          '<strong>Section I (Transit — Robbery/Theft/Accident):</strong> Wages from bank/main to branch; cash to bank/PO for drafts/stamps; cheques/drafts/notes to &amp; from bank; non-wage cash between bank/premises/branches; employee collections delivered same day.',
+          '<strong>Section II (Safe — Burglary):</strong> Unpaid wages in burglar-resistant safe/strong room for <strong>48 or 72 hours</strong> + general cash in safe.',
+          '<strong>Extensions:</strong> Infidelity of employees (&gt;48 hrs), RSMD/Terrorism, Disbursement Risk (during wage payout), Safe &gt;48 hrs, Money at Business Counter/Till (hold-up).'
+        ],
+        rules: [
+          '<strong>No Average Rule:</strong> If cash carried exceeds Per Carrying Limit, loss is paid up to Per Carrying Limit with NO pro-rata under-insurance penalty.',
+          '<strong>Benchmarks &amp; Exclusions:</strong> Normal transit 9 a.m.–5 p.m. within 25 km. Excludes accounting shortages, non-employee custody, employee fraud discovered &gt;48 hrs (unless Infidelity Extension), Key Clause, simple theft.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch6-comm-fg',
+        chapter: '6',
+        chapterTitle: 'Ch 6: Fidelity Guarantee',
+        title: 'Commercial Fidelity Guarantee Policy',
+        tag: '6 Policy Forms • No Average Clause',
+        badges: {
+          rating: '0.20%–1.00% (+ per capita on Floating)',
+          deductible: 'Unpaid salary/dues set off against loss',
+          limit: 'NO Under-insurance / Condition of Average',
+          timeline: 'Discovery ≤12 mos of exit/expiry | Proof ≤3m'
+        },
+        sections: [
+          '<strong>Coverage:</strong> Direct pecuniary loss of money, securities, or goods from employee fraud/dishonesty during uninterrupted service and specified duties (+ optional negligence extension).',
+          '<strong>6 Forms:</strong> Individual, Collective (named + individual SI), Floating (named + single floated SI), Position (covers role), Blanket (all staff unnamed), Excess Floating (collective + floating top-up).'
+        ],
+        rules: [
+          '<strong>Controls &amp; Termination:</strong> Strict dual control, daily cash deposits, separation of cash handling &amp; books, and audits are mandatory; unconsented duty changes void cover. Cover ends immediately for defaulting employee upon discovery.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch6-court-govt-bonds',
+        chapter: '6',
+        chapterTitle: 'Ch 6: Fidelity Guarantee',
+        title: 'Court Bonds, Government Bonds & Surety Insurance',
+        tag: 'Specialty Contracts Under Seal',
+        badges: {
+          rating: '% of bond amount + higher deed stamp duty',
+          deductible: 'Backed by mandatory Counter-Guarantee',
+          limit: 'Paid on authority demand (no loss proof)',
+          timeline: 'Customs: up to 7 yrs | Excise: mostly annual'
+        },
+        sections: [
+          '<strong>Court Bonds:</strong> Administration Bonds (intestate/unadministered estates), Receivership Bonds (disputed/minor/incapable estates), Liquidator\'s Bonds (insolvent estates).',
+          '<strong>Government Bonds:</strong> Customs Bonds (importers of personal cars, concessional raw materials, returnable containers) &amp; Excise Bonds (manufacturers of dutiable goods).',
+          '<strong>Surety Insurance (2022):</strong> Tri-partite project/contract performance guarantees (separate from fidelity).'
+        ],
+        rules: [
+          '<strong>Specialty Contract Rules:</strong> Executed under seal; proposal is NOT part of contract (misrepresentation does not void bond); automatically renewable; no discovery time bar.'
+        ],
+        irdaiCallout: 'Per IRDAI Modification Circulars (Jan & May 2023), Master Circular (June 2024), and DFS Mandate (Sept 2024): (1) Single-contract exposure cap of 30% is removed; (2) Solvency requirement lowered from 1.25x to 1.0x control level; (3) 10% GWP / ₹500 Cr cap removed for monoline surety insurers; (4) Scope expanded to all commercial contracts and accepted across Central Govt departments.'
+      },
+      {
+        id: 'ch7-bankers-indemnity',
+        chapter: '7',
+        chapterTitle: 'Ch 7: Bankers & Jewellers Block',
+        title: 'Bankers\' Blanket Indemnity Policy',
+        tag: 'Detariffed 01/04/1994 • Discovery Basis',
+        badges: {
+          rating: 'Basic + Addl SI + Staff(+5%) − Branch Disc.',
+          deductible: 'A–E: 25% or 2% SI max ₹50k | F–H: 25% flat',
+          limit: 'F: 10%/₹50k | G: 5%/₹25k | H: 5%/₹10k',
+          timeline: '2-yr Retroactive + 6-mo Discovery Tail'
+        },
+        sections: [
+          '<strong>Sections A–E (Basic SI + optional Additional SI for A/B):</strong> (A) On Premises, (B) In Transit (covers employee negligence/fraud here), (C) Forgery/Alteration, (D) Employee Dishonesty, (E) Hypothecated Goods fraud.',
+          '<strong>Sections F–H (Sub-limited):</strong> (F) Registered Postal Sendings, (G) Approved Appraisers infidelity, (H) Janata / Pygmy Agents infidelity.'
+        ],
+        rules: [
+          '<strong>Reinstatement &amp; Discounts:</strong> Auto-reinstatement up to 1× original SI (max 2× Basic SI/yr; 1× SI per person). Branch discount: ≤50 (20%), 51–100 (15%), 101–250 (10%), 251–500 (5%), &gt;500 (Nil). Nil excess on Fire, RSMD &amp; Burglary.',
+          '<strong>Key Exclusions:</strong> Non-salaried directors, trading/fictitious loan losses, faulty/fraudulent EDP programming, EQ/flood/STFI, acts after discovering prior default by same employee. Cancellation: 15 days\' notice.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch7-jewellers-block',
+        chapter: '7',
+        chapterTitle: 'Ch 7: Bankers & Jewellers Block',
+        title: 'Jewellers Block Insurance Policy',
+        tag: 'Detariffed 01/04/1994 • 4 Sections',
+        badges: {
+          rating: 'Sec I Class I/II/III (watchmen) + device disc.',
+          deductible: 'Pro-rata Average across Sections I–IV',
+          limit: 'Valuation: Cost + 10% | Reg Post ≤₹5L or 10%',
+          timeline: 'Discovery: 60d | Notice: 24h | Details: 14d'
+        },
+        sections: [
+          '<strong>4 Sections:</strong> Sec I (Compulsory: stock/cash on premises), Sec II (Custody of staff/sorters or external brokers/cutters/goldsmiths — excl. cash &amp; unendorsed exhibitions), Sec III (All Risks Transit: Reg. Post, Air Freight, Angadia), Sec IV (Furniture/fixtures + tenant damage).'
+        ],
+        rules: [
+          '<strong>Warranties &amp; Limits:</strong> Total of Sec II + Sec III cannot exceed Sec I SI. Mandatory Night Safe Warranty (window display at night excluded). Excludes daily stock-taking shortages, wear/use by family/friends, unattended vehicle theft, Key Clause.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch8-cycle-glass-missing',
+        chapter: '8',
+        chapterTitle: 'Ch 8: Other Miscellaneous Policies',
+        title: 'Pedal Cycle, Plate Glass & Missing Documents Indemnity',
+        tag: 'Non-Living Covers — Part A',
+        badges: {
+          rating: 'Cycle: 10% multi-disc | Glass: 5%–10% rate',
+          deductible: 'Cycle OD excess: ₹25 per claim',
+          limit: 'Cycle TPL: ~₹50,000 | Glass: Intrinsic value',
+          timeline: 'Missing Docs: Active until shares transferred'
+        },
+        sections: [
+          '<strong>Pedal Cycle:</strong> Own Damage (fire, lightning, explosion, burglary/theft, external accident) + Public TPL.',
+          '<strong>Plate Glass:</strong> Breakage of fixed plain ordinary glazing glass (excludes embossing/silvering/lettering, frames, fire/EQ/RSMD, scratched glass).',
+          '<strong>Missing Documents Indemnity:</strong> Indemnifies authority issuing duplicate share certificates/FDRs (backed by counter-indemnity).'
+        ],
+        rules: [
+          '<strong>Key Rules:</strong> Cycle tyres/lamps/accessories covered ONLY if cycle is damaged/stolen simultaneously. Plate Glass cover ceases if premises are altered or occupancy/tenancy changes.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch8-neon-sports-tv',
+        chapter: '8',
+        chapterTitle: 'Ch 8: Other Miscellaneous Policies',
+        title: 'Neon Sign, Sports & Television Insurance',
+        tag: 'Non-Living Covers — Part B',
+        badges: {
+          rating: 'Sports: By # of sports & persons | TV: % value',
+          deductible: 'Sports: Excludes balls, bats, strings, lines',
+          limit: 'Sports: Equip ₹2k, Club ₹1k, TPL ₹5L, PA ₹1L',
+          timeline: 'Neon Sign inspection every 6 months'
+        },
+        sections: [
+          '<strong>Neon Sign:</strong> External accident, fire, lightning, explosion, theft (+ optional TPL/RSMD); excludes tube short-circuit burnout or damage without glass fracture.',
+          '<strong>Sports Insurance (Amateurs Only — 7 Sports: Angling, Badminton, Cricket, Golf, Lawn Tennis, Squash, Sporting Guns):</strong> Equipment (₹2,000), Clubhouse effects (₹1,000), TPL (₹5,00,000 AOA), PA (₹1,00,000, ages 17–70).',
+          '<strong>Television Insurance:</strong> Apparatus + aerial fittings, TPL (~₹25,000), aerial collapse property damage (~₹2,000).'
+        ],
+        rules: [
+          '<strong>Key Rules:</strong> Neon sign requires mandatory inspection every 6 months by qualified electrician/engineer. Sports insurance excludes professional sportsmen and power-driven boats.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch8-drone',
+        chapter: '8',
+        chapterTitle: 'Ch 8: Other Miscellaneous Policies',
+        title: 'RPAS / Drone Insurance (DGCA Drone Rules, 2021)',
+        tag: 'IRDAI Model Product • 4 Sections + 9 Add-ons',
+        badges: {
+          rating: 'TPL rate: 0.35%–0.95% of Sum Insured',
+          deductible: 'Sec II Hull: 5% of claim (min ₹2,500)',
+          limit: 'Operator PTD: 125% SI | Death: 100% SI',
+          timeline: 'Claim notice within 15 days of event'
+        },
+        sections: [
+          '<strong>4 Model Sections:</strong> Sec I Third-Party Liability (incl. defence costs); Sec II Drone Body/Hull &amp; Payload (Agreed Value); Sec III Operator PA (Death 100%, PTD 125%, remains carriage 2% max ₹5,000); Sec IV Operator Hospitalisation + ambulance up to ₹1,000.',
+          '<strong>9 Optional Extensions:</strong> Alternate Hire, Drone War (AVN 52E), Cyber Liability, Invasion of Privacy, Night Flying, BVLOS, Transit, Non-owned UAS, Personal &amp; Advertising Injury.'
+        ],
+        rules: [
+          '<strong>DGCA Rules 2021 (Rule 44):</strong> Mandatory TPL for all drones (Micro, Small, Medium, Large) EXCEPT <strong>Nano drones (≤250 grams)</strong>. Requires Digital Sky UIN registration and UAOP for commercial flights.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch8-horse-dog',
+        chapter: '8',
+        chapterTitle: 'Ch 8: Other Miscellaneous Policies',
+        title: 'Blood Stock (Horse) & Pet Dog Insurance',
+        tag: 'Living Animal Covers',
+        badges: {
+          rating: 'Horse: By SI, use & age (Jan 1 birthday)',
+          deductible: 'Dog Show-Career Loss extension: max 50% SI',
+          limit: 'Horse: 2 vet certs if SI ≥₹10L | Dog: 2m–8y',
+          timeline: 'Horse: 12h notice, 24h carcass, 21d proof'
+        },
+        sections: [
+          '<strong>Blood Stock (Horse) (Detariffed 31/03/1994):</strong> Death from accident/disease within specified area/transit; pays SI or market value whichever less.',
+          '<strong>Pet Dog Insurance:</strong> Pedigree, watch &amp; sheep dogs (2 months–8 years); covers death by disease/accident (NO disability unless show-value add-on taken).'
+        ],
+        rules: [
+          '<strong>Key Rules:</strong> Horse policy VOID if inoculated or operated without consent; excludes osteoporosis/kumrie &amp; air/sea transit. Dog requires vaccination cert and tattoo/nose-print ID.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch10-contingency-events',
+        chapter: '10',
+        chapterTitle: 'Ch 10: Specialised Covers',
+        title: 'Special Contingency: Machinery, Cricket Abandonment & Events',
+        tag: 'Bespoke Multi-Departmental Covers',
+        badges: {
+          rating: 'Machinery: 1%–2% of value (+ fragile excess)',
+          deductible: 'Cricket: Zero payout if even 1 ball bowled',
+          limit: 'Events: Audited non-recoverable expenses',
+          timeline: 'No premium refund on Cricket cancellation'
+        },
+        sections: [
+          '<strong>Machinery / Portables:</strong> Clubs fire, lightning, burglary &amp; accidental damage (or marine/theft for laptops/cameras on agreed value).',
+          '<strong>Cricket Match Abandonment:</strong> Indemnifies audited non-recoverable expenses from fire, rain/weather, RSMD, terrorism (+ optional TPL &amp; LoP).',
+          '<strong>Event Insurance:</strong> Cancellation due to performer illness/accident or insured perils, spectator/performer TPL, and Loss of Profit.'
+        ],
+        rules: [
+          '<strong>Cricket Strict Condition:</strong> Zero liability attaches if even a single ball is bowled; venue change or postponement is NOT a claim; tickets must state "no refund".'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch10-id-atm-kr-ip',
+        chapter: '10',
+        chapterTitle: 'Ch 10: Specialised Covers',
+        title: 'Identity Theft, ATM Money, Kidnap & Ransom (K&R) & IP Insurance',
+        tag: 'Modern Lifestyle & Corporate Protection',
+        badges: {
+          rating: 'By territory, limit & IP search verification',
+          deductible: 'ID Theft: Only charges prior to card report',
+          limit: 'K&R: Reimbursement only (pay ransom first)',
+          timeline: 'ATM: Robbery within specified time window'
+        },
+        sections: [
+          '<strong>Identity Theft &amp; ATM Money:</strong> Fraudulent card charges within prescribed hours <em>prior</em> to reporting + resolution costs; ATM cash robbery within time window + medical/document add-ons.',
+          '<strong>Kidnap &amp; Ransom (K&R):</strong> Reimburses ransom paid, transit loss, PA death/PTD, medical &amp; crisis consultant fees.',
+          '<strong>Intellectual Property (IP):</strong> Legal costs to defend/enforce Patents, Trademarks, and Copyrights + damages + expert witness fees.'
+        ],
+        rules: [
+          '<strong>Key Rules:</strong> K&R never pays ransom directly—insured pays first and claims reimbursement. IP requires prior IP search/filing and no known infringement at inception.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch10-cyber',
+        chapter: '10',
+        chapterTitle: 'Ch 10: Specialised Covers',
+        title: 'Cyber Security Insurance (Business & Retail)',
+        tag: 'No Standard Wording (2020 IRDAI Panel)',
+        badges: {
+          rating: 'By limits, deductibles & threat perception',
+          deductible: 'Time excess (for BI) + monetary deductible',
+          limit: 'Sum Insured: ₹50,000 to ₹5 Crore',
+          timeline: '13.91 Lakh CERT-In incidents in India (2022)'
+        },
+        sections: [
+          '<strong>First-Party Costs:</strong> Business Interruption income loss, ransomware/extortion, forensics, PR/crisis management, data/system recovery, customer notification/credit monitoring, fraudulent fund transfer, fines/penalties.',
+          '<strong>Third-Party Liability:</strong> Data breach/privacy &amp; network security lawsuits + multimedia liability.'
+        ],
+        rules: [
+          '<strong>Exclusions:</strong> Dishonest/intentional acts, contractual liability, immoral services, sharing/divulging user ID &amp; password, loss of reputation/goodwill, war/terrorism, prior/pending litigation.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'ch10-trade-credit',
+        chapter: '10',
+        chapterTitle: 'Ch 10: Specialised Covers',
+        title: 'Trade Credit Insurance',
+        tag: 'B2B Non-Payment & Export Political Risk',
+        badges: {
+          rating: '% of insured turnover / buyer portfolio',
+          deductible: 'Agreed indemnity % + buyer credit limits',
+          limit: 'Overall Policy Maximum Liability Amount',
+          timeline: 'Linked strictly to delivery of goods/services'
+        },
+        sections: [
+          '<strong>Commercial Risks:</strong> Insolvency or protracted default of buyer, LC bank, or consignment agent; post-delivery or bespoke pre-shipment rejection; collecting bank failure.',
+          '<strong>Political Risks (Overseas Buyers Only):</strong> War, licence cancellation, export/import restriction, payment transfer restriction.'
+        ],
+        rules: [
+          '<strong>Exclusions:</strong> Pure financial loans, Reverse Factoring, Government Buyers (except overseas political risk), and Financial Guarantees in any form. General insurers (excl. ECGC) can offer MSME covers.'
+        ],
+        irdaiCallout: 'Under IRDAI (Trade Credit Insurance) Guidelines, 2021 & Master Circular on General Insurance Business (June 2024), general insurers may offer customised covers to MSMEs/SMEs and factoring companies, while prohibiting credit default swaps/financial guarantees and reverse factoring.'
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 55 HIGH-YIELD FLASHCARDS
+    // =========================================================================
+    const FLASHCARDS = [
+      { id: 'fc1', chapter: '1', q: 'Personal Accident: Weekly TTD benefit rate & maximum duration?', a: '1% of CSI per week for max 104 weeks', d: 'Capped overall across all policies on the insured\'s life at ~₹3,000 or ₹5,000 per week; subject to Contribution.' },
+      { id: 'fc2', chapter: '1', q: 'Personal Accident: Cumulative Bonus rate & maximum cap?', a: '+5% per claim-free year up to max 50%', d: 'Applies to Death, Loss of Limbs/Sight, and PTD; preserved if policy is renewed within 30 days of expiry.' },
+      { id: 'fc3', chapter: '1', q: 'Personal Accident: Maximum CSI & TTD income multiples?', a: 'CSI: 72 months (6 yrs) earnings | TTD: 2× annual income', d: 'Considers gross gainful employment income only (excludes unearned rent). Non-earners get capital benefits only.' },
+      { id: 'fc4', chapter: '1', q: 'Personal Accident: War extension extra premium for civilians abroad?', a: 'Peace time: +50% (150%) | Imminent/Active war: +150% (250%)', d: 'Charged over the normal occupational premium rate.' },
+      { id: 'fc5', chapter: '1', q: 'Group PA: Minimum members for Group Discount & Death Cover exclusion?', a: '>100 members for Group Discount | ≥100 members (+ Group Life) to exclude Death', d: 'Calculated on actual registered members at inception, never anticipated size.' },
+      { id: 'fc6', chapter: '1', q: 'Group PA: On-duty vs. Off-duty restricted cover premium rates?', a: 'On-duty only: 75% | Off-duty only: 50% of normal premium', d: 'Renewal Bonus/Malus is neutral at ~70% claims ratio.' },
+      { id: 'fc7', chapter: '1', q: 'Janata PA (JPA): Maximum Sum Insured & Long-Term Discounts?', a: 'Max SI ₹1 Lakh | 2y: 5%, 3y: 10%, 4y: 15%, 5y: 20%', d: 'Covers Death & PTD only (no PPD, TTD, or medical extension); issued for 3–5 years.' },
+      { id: 'fc8', chapter: '1', q: 'PMSBY: Age group, annual premium, cycle & benefits?', a: 'Age 18–70 yrs | ₹20 p.a. | 1 June–31 May | ₹2L Death/PTD, ₹1L 1 eye/limb', d: 'Auto-debit consent by 31 May; Aadhaar primary KYC; one bank account only.' },
+      { id: 'fc9', chapter: '1', q: 'Rajarajeshwari & Bhagyashree annual premiums & capital cover?', a: 'Rajarajeshwari: ₹15 (Basic) / ₹23 (Add-on) | Bhagyashree: ₹15 p.a. | ₹25,000 corpus', d: 'Rajarajeshwari covers women 10–75 yrs; Bhagyashree covers girl child ≤18 yrs (parents ≤60).' },
+      { id: 'fc10', chapter: '1', q: 'PA Notice timelines for Death, Limb/Sight Loss & Post-Mortem report?', a: 'Death/Limb/Sight: 1 calendar month | Post-Mortem: 14 days of demand', d: 'Death notice must also be given before interment/cremation unless reasonable cause shown.' },
+      { id: 'fc11', chapter: '3', q: 'Videsh Yatra Mitra (Plans F, G, H) Medical, Baggage & Liability limits?', a: 'Med: $250k (F) / $500k (G/H) | Bag Loss: $1,000 | Delay: $100 (>12h) | Liability: $200k', d: 'Deductibles: $100 Medical, $30 Passport ($250 SI), $200 Personal Liability PD, Nil PA ($25k).' },
+      { id: 'fc12', chapter: '3', q: 'Standard OMP (Plans A, B, E) Medical, In-flight PA & Passport limits?', a: 'Med: $50k (A) / $100k (B/E) | In-flight PA: $10k | Passport: $150', d: 'Deductibles: $100 Medical, Nil In-flight PA, $30 Passport.' },
+      { id: 'fc13', chapter: '3', q: 'VYM: Journey start deadline, max stay, transport delay & claim notice?', a: 'Start ≤14 days | Max stay 180 days | Delay extension +7 days | Claim notice ≤31 days', d: 'Prior agency consultation mandatory for medical bills >US$ 100; follow-up in India up to 90 days.' },
+      { id: 'fc14', chapter: '3', q: 'Corporate Frequent Traveller Endorsement: Annual days, per-trip & age loading?', a: 'Max 180 days/yr, 60 days/trip | Excess cut 5%/day to $10k | Age 61–70: +100% loading', d: 'Age ≤60 gets flat rate with no medical report; 61–70 requires medical report + 100% loading.' },
+      { id: 'fc15', chapter: '3', q: 'Employment & Study Policy: Overall SI, medical duration & student contingency?', a: 'SI $1,50,000 | Med: 52 wks onset / 12 wks post-expiry | Student Sponsor: $750/mo', d: 'Evacuation/Repatriation $10k each; Emergency Reunion $5k; Mental disorder benefit capped at 25%.' },
+      { id: 'fc16', chapter: '3', q: 'Destination India Hijack Risk & Global Health Insurance SI range?', a: 'Hijack: >24 hrs up to max 5 days | Global Health SI: ₹20 Lakh to ₹6 Crore', d: 'Global Health covers both emergency and planned hospitalisation abroad.' },
+      { id: 'fc17', chapter: '4', q: 'Burglary First Loss Policy: Minimum SI % & Rating Scale?', a: 'Min 25% of full value | 75%→90%, 65%→80%, 50%→70%, 25%→50% premium', d: 'Excludes building/premises damage; Partial Condition of Average applies.' },
+      { id: 'fc18', chapter: '4', q: 'Burglary Declaration Policy: Declaration frequency & minimum retention?', a: 'Monthly declaration (highest stock in 30 days) | Min 50% provisional premium retained', d: 'Used for fluctuating stocks like food grains, cotton, jute, and rubber.' },
+      { id: 'fc19', chapter: '4', q: 'Private Dwelling Burglary: Jewellery cap & Single Article limit?', a: 'Jewellery/Valuables: 1/3rd (33.33%) of total SI | Single Article: 5% of total SI', d: 'Higher jewellery share requires extra premium; Pair & Set clause applies.' },
+      { id: 'fc20', chapter: '4', q: 'Burglary Cash-in-Safe Key Clause: Can it be deleted & when is key theft covered?', a: 'Cannot be deleted even on extra premium | Covered ONLY if key obtained by violence/force/threat', d: 'Forcing open a locked cupboard containing the safe key counts as force against property and is covered.' },
+      { id: 'fc21', chapter: '4', q: 'Burglary claim statement deadline & Debris clearance extension limit?', a: 'Detailed loss statement within 7 days | Debris clearance up to 10% of loss', d: 'Item-wise pro-rata Condition of Average applies separately to each item in the schedule.' },
+      { id: 'fc22', chapter: '5', q: 'Money Insurance: Unpaid wages in safe & Employee fraud discovery windows?', a: 'Unpaid wages in safe: 48 or 72 hours | Employee fraud discovery: 48 hours', d: 'Infidelity Extension covers employee dishonesty discovered beyond 48 hours.' },
+      { id: 'fc23', chapter: '5', q: 'Money Insurance: Year-end declaration deadline & Underinsurance rule?', a: 'Declare actual transit within 1 month of expiry | NO Underinsurance / Average', d: 'Section I rated per mille (adjustable); Section II Safe rated per cent (fixed).' },
+      { id: 'fc24', chapter: '5', q: 'Money Insurance: Normal transit hours & maximum distance benchmark?', a: '9:00 a.m. to 5:00 p.m. | Distance not exceeding 25 km', d: 'Key underwriting benchmarks for cash-in-transit risk evaluation.' },
+      { id: 'fc25', chapter: '6', q: 'Commercial Fidelity Guarantee: Discovery period & Claim lodging window?', a: 'Discovery: ≤12 months of employee exit or policy expiry | Claim proof: ≤3 months', d: 'Immediate initial notice required; previous 5 years\' employer references checked.' },
+      { id: 'fc26', chapter: '6', q: 'Commercial Fidelity Guarantee: Typical premium rate range & Average rule?', a: '0.20% to 1.00% of guaranteed amount | NO Underinsurance / Average', d: 'Floating policy charges % on SI + per capita charge per employee. Due salary is deducted from loss.' },
+      { id: 'fc27', chapter: '6', q: 'Customs Bonds vs. Excise Bonds typical policy durations?', a: 'Customs Bonds: Few months up to 7 years | Excise Bonds: Mostly 1 year (annual)', d: 'Both are specialty contracts under seal with mandatory counter-guarantees.' },
+      { id: 'fc28', chapter: '7', q: 'Bankers Indemnity: Sub-limits for Registered Post, Appraisers & Janata Agents?', a: 'Post: 10% or ₹50k | Appraisers: 5% or ₹25k | Janata Agents: 5% or ₹10k (whichever less)', d: 'Each of Sections F, G, and H carries a flat 25% excess on every claim.' },
+      { id: 'fc29', chapter: '7', q: 'Bankers Indemnity: Excess for Sections A–E & Automatic Reinstatement cap?', a: 'Excess: Higher of 25% loss or 2% Basic SI, max ₹50k | Auto-reinstatement up to 2× Basic SI/yr', d: 'Nil excess for Fire, RSMD, and Burglary/Housebreaking. Max 1× Basic SI for acts of any one person.' },
+      { id: 'fc30', chapter: '7', q: 'Bankers Indemnity: Discovery tail, Retroactive period & Branch Discounts?', a: '6-mo post-expiry tail | 2-yr retroactive period | Branch discount: 20% (≤50) to 5% (251–500)', d: 'Zero branch discount above 500 branches; staff count loaded by +5% for renewal rating.' },
+      { id: 'fc31', chapter: '7', q: 'Jewellers Block: Valuation basis, Discovery period & Claim notice timelines?', a: 'Valuation: Cost + 10% | Discovery: 60 days | Notice: 24 hrs (insurer & police), details 14 days', d: 'Registered Post limit = ₹5 lakh or 10% of Section I SI (whichever less); Section I is compulsory.' },
+      { id: 'fc32', chapter: '8', q: 'RPAS / Drone Insurance: Nano weight exemption & Hull partial loss deductible?', a: 'Nano ≤250g exempt from mandatory TPL | Hull deductible: 5% of claim (min ₹2,500)', d: 'DGCA Drone Rules 2021 (Rule 44); TPL rate 0.35%–0.95%; claim notice within 15 days.' },
+      { id: 'fc33', chapter: '8', q: 'RPAS / Drone Model Policy: Operator PA Death vs. PTD benefit?', a: 'Death within 12m: 100% SI | PTD within 12m: 125% SI', d: 'Mortal remains transport: 2% SI max ₹5,000; Ambulance: up to ₹1,000.' },
+      { id: 'fc34', chapter: '8', q: 'Sports Insurance (Amateurs): Equipment, Clubhouse, TPL & PA limits?', a: 'Equipment ₹2,000 | Clubhouse ₹1,000 | Public Liability ₹5,00,000 | PA ₹1,00,000', d: 'Covers 7 named amateur sports (age 17–70); excludes professional sportsmen and balls/strings/bats.' },
+      { id: 'fc35', chapter: '8', q: 'Blood Stock (Horse): Vet certificate threshold, Jan 1 birthday & Death timelines?', a: '2 vet certs if SI ≥₹10L | Age +1 every 1st Jan | 12h notice, 24h carcass hold, 21d proof', d: 'Detariffed 31/03/1994; void if inoculated/operated without insurer consent.' },
+      { id: 'fc36', chapter: '8', q: 'Pet Dog Insurance: Eligible age range & Show-career loss of value cap?', a: 'Age 2 months to 8 years | Show-career loss of value extension: max 50% of SI', d: 'Covers death only (no disability); requires vaccination certificate and tattoo/nose-print ID.' },
+      { id: 'fc37', chapter: '8', q: 'Plate Glass rate range & Neon Sign mandatory inspection interval?', a: 'Plate Glass rate: 5%–10% of value | Neon Sign inspection: every 6 months', d: 'Pedal Cycle accidental damage excess is ₹25; multi-cycle discount ~10%.' },
+      { id: 'fc38', chapter: '10', q: 'Cricket Match Abandonment: Ball-bowled rule & cancellation refund?', a: 'Zero liability if even 1 ball is bowled | No refund on policy cancellation', d: 'Indemnifies audited non-recoverable expenses; venue change/postponement is not a claim.' },
+      { id: 'fc39', chapter: '10', q: 'Cyber Security Insurance: Sum Insured range & 2022 CERT-In incidents?', a: 'SI: ₹50,000 to ₹5 Crore | 13.91 lakh incidents in 2022', d: 'No standard policy wording (2020 IRDAI Working Committee); excludes sharing passwords.' },
+      { id: 'fc40', chapter: '10', q: 'Machinery Special Contingency rate & K&R ransom payout mechanism?', a: 'Machinery rate: 1%–2% | K&R: Reimbursement only (insured pays ransom first)', d: 'Trade Credit excludes Reverse Factoring, Government Buyers (except overseas political), and Financial Guarantees.' },
+      { id: 'fc41', chapter: '1', q: 'PA Family Package: Non-earning spouse, child & discount limits?', a: 'Spouse: 50% CSI (max ₹1L–₹3L) | Child (5–25y): 25% CSI (max ₹50k) | 5% discount', d: 'For non-earning spouse and children, cover is generally restricted to capital benefits (Death/PTD/PPD).' },
+      { id: 'fc42', chapter: '1', q: 'PA Free Add-ons: Dead body carriage & Education Fund caps?', a: 'Dead body carriage: 2% CSI (max ₹2,500) | Education Fund: 10% (max ₹5k / ₹10k)', d: 'Education Fund (Death/PTD, child <25 yrs): max ₹5,000 for 1 child; max ₹10,000 for >1 child.' },
+      { id: 'fc43', chapter: '1', q: 'Rasta Aapathi Kavach, Suhana Safar & Amartya Shiksha key rules?', a: 'Rasta Aapathi: Identical SI in Sec I & II | Suhana Safar: ~₹1,000 incidental | Amartya: Parent surgery death ≤7d', d: 'Amartya Shiksha deposits fee corpus in a financial institution; Suhana Safar covers domestic travel & family baggage.' },
+      { id: 'fc44', chapter: '1', q: 'Bhagyashree Child Welfare: Corpus trigger & annual scholarships?', a: '₹25,000 corpus if parent dies ≤6m | ₹1,200 p.a. (0–11y) / ₹2,400 p.a. (12–17y)', d: 'Covers 1 girl child (≤18 yrs; parents ≤60 yrs); remaining balance paid at age 18.' },
+      { id: 'fc45', chapter: '3', q: 'VYM: Follow-up treatment in India & skipped medical exam cap?', a: 'India follow-up: up to 90 days (if Agency advised) | Skipped med exam: illness capped at $10,000', d: 'Agency pre-approval is required for medical expenses exceeding US$ 100.' },
+      { id: 'fc46', chapter: '3', q: 'VYM: Dental pain sub-limit, under-16 PA death & medical report ages?', a: 'Dental pain: max $225 | Under-16 PA death: max $2,000 | Med report: >40y (US/Can) / >60y (World)', d: 'Plan K covers Asian countries excluding Japan.' },
+      { id: 'fc47', chapter: '4', q: 'Burglary Floating Policy rule & Debris Clearance extension limit?', a: 'Floating: Same city/town/village (identical items) | Debris clearance: up to 10% of loss', d: 'Floating policy is restricted to trusted clients with strong moral hazard and claims history.' },
+      { id: 'fc48', chapter: '4', q: 'All Risks car-theft rule & Baggage exclusions?', a: 'All Risks: Enclosed locked saloon car | Baggage: Excludes consumables, sticks/umbrellas, property in use', d: 'Baggage policy covers accompanied family luggage during tour/holiday (excludes dealer stock/samples).' },
+      { id: 'fc49', chapter: '5', q: 'Money Insurance: Disbursement Risk & Money at Business Counter?', a: 'Disbursement Risk: Loss during wage payout | Counter Money: Hold-up during business hours', d: 'Both are optional extensions (at extra premium); hold-up requires violence/threat by a non-employee.' },
+      { id: 'fc50', chapter: '6', q: 'Fidelity Guarantee: Previous employer lookback & Excess Floating policy?', a: 'Previous employer check: past 5 years | Excess Floating: Collective + floated top-up layer', d: 'Excess Floating protects against large concealed defaults exceeding scheduled individual employee limits.' },
+      { id: 'fc51', chapter: '7', q: 'Bankers Indemnity auto-reinstatement & Jewellers Block night custody rule?', a: 'Bankers: Auto-reinstatement up to 2× Basic SI/yr (1× per person) | Jewellers: Locked burglar-proof safe at night', d: 'Jewellers Block excludes window display at night and theft from unattended vehicles; 15-day cancellation notice for Bankers.' },
+      { id: 'fc52', chapter: '8', q: 'Pedal Cycle OD excess & accessory theft rule?', a: 'Pedal Cycle OD excess: ₹25 | Tyres/lamps/accessories covered only with cycle accident/theft', d: 'Multi-cycle discount is around 10%; TPL limit is typically ~₹50,000.' },
+      { id: 'fc53', chapter: '8', q: 'Television Insurance sub-limits & Drone operator remains/ambulance caps?', a: 'TV: TPL ~₹25,000; aerial collapse property ~₹2,000 | Drone: Remains 2% SI (max ₹5,000); Ambulance ₹1,000', d: 'Drone operator remains carriage is subject to 2% of SI up to a maximum of INR 5,000.' },
+      { id: 'fc54', chapter: '10', q: 'Event Insurance: Covered cancellations/LoP & IP Insurance prerequisite?', a: 'Events: Performer illness/accident & LoP on cancellation/postponement | IP: Prior search/filing & no known infringement', d: 'Unlike Cricket Abandonment, Event Insurance can cover loss of profit on cancellation or postponement.' },
+      { id: 'fc55', chapter: '10', q: 'Identity Theft: Covered card charges & excluded losses?', a: 'Covers card charges within prescribed hours pre-report | Excludes post-report, cash advances, entrusted card', d: 'Also excludes physical injury, emotional distress, and losses already compensated by another source.' }
+    ];
+
+    // =========================================================================
+    // DATA: 46 EXAM-STYLE PRACTICE MCQS
+    // =========================================================================
+    const MCQS = [
+      {
+        id: 'q1', chapter: '1', topic: 'Ch 1 • Basic Principles',
+        q: 'Samit holds two Personal Accident policies of ₹1,00,000 and ₹2,00,000 and dies in an accident. How much is payable under the policies?',
+        options: ['₹1,00,000', '₹1,50,000', '₹2,00,000', '₹3,00,000'],
+        correct: 3,
+        exp: 'Personal Accident policies are benefit policies (not strict indemnity), so the principle of contribution does NOT apply to capital benefits. Both policies pay in full (₹3,00,000 total).'
+      },
+      {
+        id: 'q2', chapter: '1', topic: 'Ch 1 • Proximate Cause',
+        q: 'An insured suffering from asthma falls into a street excavation, fractures his leg, is hospitalised, and contracts a fatal infectious disease from another patient in the ward. Is the death covered under PA?',
+        options: ['Yes, because the fall initiated the hospital stay', 'No, because the hospital infectious disease is a new intervening proximate cause', 'Yes, up to 50% of CSI', 'Only if medical extension was opted'],
+        correct: 1,
+        exp: 'Contracting an infectious disease from another hospital patient breaks the chain of causation ("solely and directly"), making the disease the proximate cause rather than the accident.'
+      },
+      {
+        id: 'q3', chapter: '1', topic: 'Ch 1 • Janata PA',
+        q: 'Which of the following is NOT true regarding Janata Personal Accident (JPA) Insurance?',
+        options: ['Designed for economically weaker sections', 'Covers Death and Permanent Total Disablement only', 'Medical expenses extension is generally allowed', 'Can be issued for 3 to 5 years with long-term discounts up to 20%'],
+        correct: 2,
+        exp: 'Janata PA covers Death and PTD only; PPD, TTD, and the Medical Expenses extension are NOT allowed.'
+      },
+      {
+        id: 'q4', chapter: '1', topic: 'Ch 1 • Social PA Schemes',
+        q: 'Under Pradhan Mantri Suraksha Bima Yojana (PMSBY), what is the annual premium and benefit for irrecoverable loss of sight of one eye?',
+        options: ['₹12 p.a. and ₹2 Lakh', '₹20 p.a. and ₹1 Lakh', '₹20 p.a. and ₹2 Lakh', '₹15 p.a. and ₹50,000'],
+        correct: 1,
+        exp: 'PMSBY charges ₹20 per annum (1 June–31 May cycle) and pays ₹2 Lakh for Death/PTD and ₹1 Lakh for loss of one eye or one limb.'
+      },
+      {
+        id: 'q5', chapter: '1', topic: 'Ch 1 • IRDAI 2024 Update',
+        q: 'Under the IRDAI (Protection of Policyholders\' Interests) Regulations, 2024, what is the Free Look Period for a Personal Accident policy with a term of 1 year or more?',
+        options: ['7 days', '15 days', '30 days', '45 days'],
+        correct: 2,
+        exp: 'While older textbook editions cited 15 days, IRDAI Regulations 2024 extended the Free Look Period to 30 days for health and PA policies of 1 year or more.'
+      },
+      {
+        id: 'q6', chapter: '3', topic: 'Ch 3 • Videsh Yatra Mitra',
+        q: 'A Videsh Yatra Mitra policy is valid only if the insured journey commences within how many days of the first day of insurance?',
+        options: ['1 day', '7 days', '14 days', '31 days'],
+        correct: 2,
+        exp: 'Under General Condition (i), the insured journey must commence within 14 days of the first day of insurance shown in the schedule.'
+      },
+      {
+        id: 'q7', chapter: '3', topic: 'Ch 3 • Overseas Limits',
+        q: 'Under Videsh Yatra Mitra (Plans F, G, H), what are the deductibles for Illness/Accident medical claims and Personal Liability property damage claims respectively?',
+        options: ['US$ 50 and US$ 100', 'US$ 100 and US$ 200', 'US$ 200 and US$ 100', 'Nil and US$ 250'],
+        correct: 1,
+        exp: 'Plans F, G, and H carry a US$ 100 deductible on Illness/Accident medical claims and a US$ 200 deductible on Personal Liability (property damage only).'
+      },
+      {
+        id: 'q8', chapter: '3', topic: 'Ch 3 • Employment & Study',
+        q: 'Under the Employment and Study Policy (Section II Contingency Cover), what happens if a sponsored student cannot complete studies due to a mental/nervous disorder vs. poor academic performance?',
+        options: ['100% paid for both', '25% of benefit due for mental/nervous disorder; Nil for poor academic performance', 'Nil for both', '50% for mental disorder; 25% for poor performance'],
+        correct: 1,
+        exp: 'Sponsored student contingency pays US$ 750/month of completed study, limited to 25% if caused by mental/nervous/emotional disorder, and Nil if due to unsatisfactory academic performance/attitude.'
+      },
+      {
+        id: 'q9', chapter: '3', topic: 'Ch 3 • Destination India',
+        q: 'Which special section is included in the Destination India Policy (for foreigners visiting India) that does not appear in standard Videsh Yatra Mitra plans?',
+        options: ['Emergency Dental Care', 'Loss of Checked Baggage', 'Hijack Risk (detainment >24 hrs up to 5 days)', 'Personal Liability'],
+        correct: 2,
+        exp: 'Section VII of Destination India covers Hijack Risk, paying a daily allowance for detainment exceeding 24 hours up to a maximum of 5 consecutive days.'
+      },
+      {
+        id: 'q10', chapter: '4', topic: 'Ch 4 • Burglary Average',
+        q: 'A shopkeeper insures stock for ₹2,00,000 under a Burglary policy. At the time of burglary, actual stock value is ₹4,00,000 and loss is ₹10,000. How much is payable?',
+        options: ['₹10,000', '₹5,000', '₹2,500', '₹20,000'],
+        correct: 1,
+        exp: 'Under item-wise pro-rata Condition of Average: (Sum Insured ₹2,00,000 ÷ Value at Risk ₹4,00,000) × Loss ₹10,000 = ₹5,000.'
+      },
+      {
+        id: 'q11', chapter: '4', topic: 'Ch 4 • First Loss Rating',
+        q: 'Under a Burglary First Loss Policy, if the proposer selects cover for 50% of the full value of bulky stock, what percentage of the full-value premium is normally charged?',
+        options: ['50%', '65%', '70%', '80%'],
+        correct: 2,
+        exp: 'First Loss rating scale: 75% SI → 90% premium; 65% SI → 80% premium; 50% SI → 70% premium; 25% SI → 50% premium.'
+      },
+      {
+        id: 'q12', chapter: '4', topic: 'Ch 4 • Valued vs. Inventory',
+        q: 'How does a policy with an "Inventory & Valuation Clause" differ from a "Valued (Agreed Value) Policy"?',
+        options: ['Inventory & Valuation requires purchase invoices at claim time', 'Valued Policy ignores appreciation/depreciation on total loss, whereas Inventory & Valuation allows reasonable appreciation/depreciation', 'Valued Policy applies pro-rata average', 'There is no difference'],
+        correct: 1,
+        exp: 'Both accept pre-agreed values without invoices, but a Valued Policy pays the agreed value on total loss without depreciation/appreciation, whereas Inventory & Valuation permits reasonable appreciation/depreciation within SI.'
+      },
+      {
+        id: 'q13', chapter: '4', topic: 'Ch 4 • Declaration & Key Clause',
+        q: 'In a Burglary Declaration Policy, what minimum percentage of provisional premium is usually retained by the insurer, and can the Cash-in-Safe Key Clause be deleted for extra premium?',
+        options: ['25% retained; Key Clause can be deleted for 10% extra', '50% retained; Key Clause CANNOT be deleted even on extra premium', '75% retained; Key Clause deleted on request', '50% retained; Key Clause applies only to duplicate keys'],
+        correct: 1,
+        exp: 'Under a Declaration Policy, the insurer retains at least 50% of the provisional premium upon year-end adjustment. The Cash-in-Safe Key Clause cannot be deleted even by payment of extra premium.'
+      },
+      {
+        id: 'q14', chapter: '5', topic: 'Ch 5 • Money Insurance',
+        q: 'Which statement is TRUE regarding under-insurance and rating in a Money Insurance Policy?',
+        options: ['Pro-rata Condition of Average applies to both transit and safe sections', 'Under-insurance / Condition of Average does NOT apply; Section I is rated per mille and adjusted on year-end actual transit', 'Section II Safe is rated per mille and adjusted annually', 'Transit cover applies only to distances above 25 km'],
+        correct: 1,
+        exp: 'Money Insurance has NO Condition of Average (claims are simply capped at Per Carrying Limit). Section I is rated per mille (adjustable within 1 month of expiry) and Section II Safe at a fixed %.'
+      },
+      {
+        id: 'q15', chapter: '5', topic: 'Ch 5 • Money Extensions',
+        q: 'In Money Insurance, unpaid wages in a burglar-resistant safe are normally covered for 48 or 72 hours, and employee fraud is excluded unless discovered within 48 hours. Which extension removes the 48-hour fraud discovery limit?',
+        options: ['Disbursement Risk Extension', 'Money at Business Counter Extension', 'Infidelity Extension', 'Key Clause Deletion'],
+        correct: 2,
+        exp: 'The Infidelity Extension (at extra premium) covers fraud/dishonesty by employees carrying money even if discovered after the standard 48-hour window.'
+      },
+      {
+        id: 'q16', chapter: '6', topic: 'Ch 6 • Fidelity Discovery',
+        q: 'Under a Commercial Fidelity Guarantee policy, within what timeframe must an act of employee fraud be discovered after the employee\'s resignation or dismissal?',
+        options: ['6 months (or 6 months post-expiry)', '12 months (or 12 months post-policy termination, whichever earlier)', '24 months', '3 months'],
+        correct: 1,
+        exp: 'The customary discovery period is not later than 12 months after resignation, dismissal, retirement, or death of the employee, or 12 months after policy termination, whichever is earlier.'
+      },
+      {
+        id: 'q17', chapter: '6', topic: 'Ch 6 • Court & Govt Bonds',
+        q: 'Which of the following is FALSE regarding Court Bonds compared to Commercial Fidelity Guarantees?',
+        options: ['Court bonds are specialty contracts executed under seal', 'Court bonds attract higher deed stamp duty', 'Material misrepresentation in the proposal renders a Court Bond voidable', 'Court bonds are paid upon demand by the court/authority without proving pecuniary loss'],
+        correct: 2,
+        exp: 'In Court Bonds, the proposal does NOT form part of the contract—so materially inaccurate particulars in the proposal do not void the bond (the insurer relies on a Counter-Guarantee instead).'
+      },
+      {
+        id: 'q18', chapter: '6', topic: 'Ch 6 • Government Bonds',
+        q: 'What are the typical policy durations for Customs Bonds versus Excise Bonds?',
+        options: ['Customs: 1 year | Excise: up to 7 years', 'Customs: Few months up to 7 years | Excise: Mostly annual (1 year)', 'Both are strictly 3-year contracts', 'Both are strictly annual'],
+        correct: 1,
+        exp: 'Customs Bonds vary from a few months up to 7 years depending on imported goods/containers, whereas Excise Bonds are mostly annual contracts.'
+      },
+      {
+        id: 'q19', chapter: '7', topic: 'Ch 7 • Bankers Indemnity',
+        q: 'In Bankers\' Blanket Indemnity, what is the insurer\'s limit per Janata / Pygmy Agent and what excess applies to Sections F, G, and H?',
+        options: ['10% Basic SI or ₹50,000; 10% excess', '5% Basic SI or ₹10,000 (whichever less); flat 25% excess', '5% Basic SI or ₹25,000 (whichever less); 2% Basic SI excess', '5% Basic SI or ₹10,000; Nil excess'],
+        correct: 1,
+        exp: 'Janata/Pygmy Agents (Sec H) are capped at 5% of Basic SI or ₹10,000 (whichever less), Appraisers (Sec G) at 5% or ₹25,000, and Registered Post (Sec F) at 10% or ₹50,000—all subject to a flat 25% excess.'
+      },
+      {
+        id: 'q20', chapter: '7', topic: 'Ch 7 • Bankers Discovery',
+        q: 'Bankers\' Blanket Indemnity operates on a discovery basis. What is the maximum retroactive period prior to discovery and post-expiry discovery tail?',
+        options: ['1-year retroactive; 3-month tail', '2-year retroactive; 6-calendar-month tail (if no other insurance)', '3-year retroactive; 12-month tail', '6-month retroactive; 2-year tail'],
+        correct: 1,
+        exp: 'Losses must be discovered during the policy period (or within 6 calendar months after non-renewal/cancellation if no other insurance exists) and sustained within a 2-year retroactive period.'
+      },
+      {
+        id: 'q21', chapter: '7', topic: 'Ch 7 • Jewellers Block',
+        q: 'Under a Jewellers Block Insurance policy, what is the basis of valuation, discovery period, and Registered Post parcel limit?',
+        options: ['Market value; 30 days discovery; ₹10 lakh', 'Insured\'s cost + 10%; 60 days discovery; ₹5 lakh or 10% of Sec I SI (whichever less)', 'Cost price; 90 days discovery; ₹2 lakh', 'Cost + 20%; 60 days discovery; ₹5 lakh'],
+        correct: 1,
+        exp: 'Jewellers Block values stock at Cost + 10%, requires discovery within 60 days, and caps Registered Post parcels at ₹5 lakh or 10% of Section I SI (whichever is less).'
+      },
+      {
+        id: 'q22', chapter: '8', topic: 'Ch 8 • Drone Insurance',
+        q: 'Under Rule 44 of the Drone Rules, 2021, which category of drones is exempt from mandatory third-party liability insurance, and what is the IRDAI Model Policy Operator PTD payout?',
+        options: ['Micro drones (≤2 kg); 100% SI', 'Nano drones (≤250 grams); 125% SI', 'Small drones; 150% SI', 'All drones require mandatory TPL; 100% SI'],
+        correct: 1,
+        exp: 'Nano drones (≤250 grams) are exempt from mandatory TPL under Rule 44. Under the IRDAI Model Drone Policy (Section III), Operator PTD within 12 months pays 125% of SI (Death pays 100%).'
+      },
+      {
+        id: 'q23', chapter: '8', topic: 'Ch 8 • Sports & Neon Sign',
+        q: 'Which statement is CORRECT regarding Sports Insurance and Neon Sign Insurance?',
+        options: ['Sports insurance covers professional cricketers and footballers', 'Neon sign policies require mandatory inspection every 6 months by a qualified electrician/engineer', 'Sports insurance covers broken racquet strings and cricket bats', 'Neon sign covers short-circuit burnout of tubes without glass fracture'],
+        correct: 1,
+        exp: 'Neon sign policies mandate 6-monthly inspections by a qualified electrician/engineer. Sports insurance is strictly for amateurs across 7 named sports (excluding football, balls, bats, and strings).'
+      },
+      {
+        id: 'q24', chapter: '8', topic: 'Ch 8 • Blood Stock & Pet Dog',
+        q: 'In Blood Stock (Horse) Insurance, when is a horse deemed to reach 1 year of age, and what is the notice period for death?',
+        options: ['On actual birth anniversary; 24 hours notice', 'On 1st January following birth; 12 hours notice (carcass held 24 hours)', 'On 1st April following birth; 48 hours notice', 'On 1st January following birth; 7 days notice'],
+        correct: 1,
+        exp: 'Every insured horse reaches 1 year of age on the 1st January following its birth; death must be notified within 12 hours and the carcass kept unremoved for at least 24 hours.'
+      },
+      {
+        id: 'q25', chapter: '10', topic: 'Ch 10 • Cricket Abandonment',
+        q: 'Under a Total Abandonment of Cricket Match policy, what happens if rain stops play after just one legal ball has been bowled?',
+        options: ['Pro-rata expenses are paid', 'Zero liability attaches to the insurer once even a single ball is bowled', '50% of ticket revenue is reimbursed', 'Claim is payable if match is abandoned before 20 overs'],
+        correct: 1,
+        exp: 'It is a strict policy condition that no liability attaches if even a single ball is bowled; once a match commences, subsequent abandonment is not covered.'
+      },
+      {
+        id: 'q26', chapter: '10', topic: 'Ch 10 • Kidnap & Ransom',
+        q: 'How does a Kidnap & Ransom (K&R) policy settle a ransom payment?',
+        options: ['The insurer pays the ransom directly to kidnappers on behalf of the insured', 'It is an indemnity/reimbursement policy: the insured pays the ransom first and then claims reimbursement', 'It pays a fixed benefit regardless of ransom paid', 'Ransom payments are excluded; only crisis fees are paid'],
+        correct: 1,
+        exp: 'K&R policies are reimbursement policies—the insured must first pay the ransom (thereby incurring the loss) and then seek reimbursement under the policy.'
+      },
+      {
+        id: 'q27', chapter: '10', topic: 'Ch 10 • Cyber Security',
+        q: 'Which of the following is TRUE regarding Cyber Security Insurance in India as per IC-78?',
+        options: ['IRDAI has mandated a single standard Cyber Liability policy wording', 'Sum insured generally ranges from ₹50,000 to ₹5 Crore, and sharing user ID/password is excluded', 'Cyber insurance covers only businesses, not individuals', 'Reputation/goodwill loss is automatically covered'],
+        correct: 1,
+        exp: 'Cyber insurance covers both individuals and businesses (SI ₹50,000 to ₹5 Crore), has NO standard wording (per 2020 IRDAI Working Committee), and excludes sharing user ID/password and loss of reputation/goodwill.'
+      },
+      {
+        id: 'q28', chapter: '10', topic: 'Ch 10 • Trade Credit',
+        q: 'Which of the following transactions is EXPRESSLY EXCLUDED from Trade Credit Insurance?',
+        options: ['Buyer insolvency on credit sale of goods', 'Protracted default on an export Letter of Credit', 'Reverse Factoring and Financial Guarantees', 'Transfer-of-payment restriction in an approved overseas buyer\'s country'],
+        correct: 2,
+        exp: 'Trade Credit Insurance covers commercial defaults and overseas political risks linked to delivery of goods/services, while expressly excluding Reverse Factoring, Government Buyers (except export political risk), and Financial Guarantees.'
+      },
+      {
+        id: 'q29', chapter: '1', topic: 'Ch 1 • Family Package & Add-Ons',
+        q: 'Under a PA Family Package policy, what are the capital sum insured proportions for a non-earning spouse and a dependent child (aged 5–25 years)?',
+        options: ['Spouse: 100% CSI; Child: 50% CSI', 'Spouse: 50% CSI (max ₹1L–₹3L); Child: 25% CSI (max ₹50,000)', 'Spouse: 25% CSI; Child: 10% CSI', 'Spouse: 75% CSI; Child: 25% CSI'],
+        correct: 1,
+        exp: 'Family Package provides 50% of earning member\'s CSI for a non-earning spouse (subject to cap, e.g., ₹1L–₹3L) and 25% for a child aged 5–25 years (e.g., max ₹50,000), usually with a 5% package discount.'
+      },
+      {
+        id: 'q30', chapter: '1', topic: 'Ch 1 • Free Add-Ons',
+        q: 'In a standard Individual PA policy, what are the typical limits for carriage of dead body and the education fund for more than one dependent child (<25 years)?',
+        options: ['Dead body: 5% CSI; Education fund: ₹25,000', 'Dead body: 2% CSI (max ₹2,500); Education fund (>1 child): 10% CSI (max ₹10,000)', 'Dead body: 1% CSI; Education fund: ₹5,000', 'Dead body: ₹10,000; Education fund: 20% CSI'],
+        correct: 1,
+        exp: 'Carriage of dead body is typically 2% of CSI up to a max of ₹2,500; Education Fund on Death/PTD is 10% of CSI up to ₹5,000 for one child (<25 yrs) and up to ₹10,000 for more than one child.'
+      },
+      {
+        id: 'q31', chapter: '1', topic: 'Ch 1 • Amartya Shiksha & Bhagyashree',
+        q: 'Under Amartya Shiksha Yojana, when is death of the parent/guardian treated as an accident, and under Bhagyashree, within what period must parental accidental death occur for the ₹25,000 corpus?',
+        options: ['Surgery death within 14 days; parent death within 12 months', 'Surgery death within 7 days; parent death within 6 months of accident', 'Surgery death within 3 days; parent death within 3 months', 'Any illness death; parent death within 1 year'],
+        correct: 1,
+        exp: 'Amartya Shiksha covers parent death due to surgery or within 7 days thereof as an accident. Bhagyashree deposits ₹25,000 if parent(s) die within 6 months of an accident.'
+      },
+      {
+        id: 'q32', chapter: '1', topic: 'Ch 1 • Rasta Aapathi & Suhana Safar',
+        q: 'How are the Sum Insured in Section I and Section II structured under Rasta Aapathi Kavach, and what is Suhana Safar?',
+        options: ['Section II is 50% of Section I; Suhana Safar is overseas travel', 'Section I and Section II have identical Sum Insured; Suhana Safar covers domestic travel & family baggage', 'Section I is double Section II; Suhana Safar covers air travel only', 'Only Section I has a Sum Insured; Suhana Safar covers cargo'],
+        correct: 1,
+        exp: 'Rasta Aapathi Kavach has identical Sum Insured (₹25k, ₹50k, ₹75k, ₹1L) across Section I (PA) and Section II (Hospitalisation). Suhana Safar covers domestic travel (any mode) and accompanied family baggage.'
+      },
+      {
+        id: 'q33', chapter: '3', topic: 'Ch 3 • VYM India Follow-Up & Exam Cap',
+        q: 'Under Videsh Yatra Mitra, up to how many days can treatment continue in India if recommended by the Claim Settling Agency, and to what limit is illness cover reduced if the proposer cannot attend a requested medical exam?',
+        options: ['30 days in India; US$ 25,000 illness limit', '90 days from first manifestation in India; US$ 10,000 illness limit', '60 days in India; US$ 5,000 illness limit', '180 days in India; Nil illness cover'],
+        correct: 1,
+        exp: 'If recommended by the Agency, treatment in India is covered within 90 days of first manifestation. If the proposer cannot attend a called medical exam, illness/disease medical cover is restricted to US$ 10,000.'
+      },
+      {
+        id: 'q34', chapter: '3', topic: 'Ch 3 • VYM Sub-Limits & Medical Reports',
+        q: 'Under Videsh Yatra Mitra, what are the sub-limits for emergency dental pain relief and PA death under age 16, and above what age is a medical report generally required for North America vs. other countries?',
+        options: ['Dental $500; Under-16 PA $5,000; Ages 50 & 65', 'Dental max $225; Under-16 PA death max $2,000; >40 yrs (North America) & >60 yrs (other countries)', 'Dental $100; Under-16 PA $1,000; Ages 45 & 55', 'Dental $225; Under-16 PA $10,000; Ages 35 & 60'],
+        correct: 1,
+        exp: 'VYM caps dental pain relief at US$ 225 per occurrence and PA death under age 16 at US$ 2,000, with medical reports typically sought above age 40 for North America and age 60 for other countries.'
+      },
+      {
+        id: 'q35', chapter: '4', topic: 'Ch 4 • Floating & Debris Extension',
+        q: 'Under a Burglary Floating Policy, how must locations be situated, and up to what percentage of loss does the debris clearance / movement & protection extension pay?',
+        options: ['Across any country; up to 5% of loss', 'In the same city, town, or village (identical property); up to 10% of loss', 'Across different states only; up to 25% of loss', 'In one building only; up to 2% of loss'],
+        correct: 1,
+        exp: 'Floating policies cover identical property across multiple locations in the same city, town, or village. Debris clearance and movement/protection extension covers up to 10% of loss (subject to a prescribed cap).'
+      },
+      {
+        id: 'q36', chapter: '4', topic: 'Ch 4 • All Risks & Baggage Exclusions',
+        q: 'Which of the following is TRUE regarding theft from a car under an All Risks policy and excluded items under a Baggage policy?',
+        options: ['Theft from any open jeep is covered; clothes worn are covered', 'Theft from a car requires a fully enclosed saloon car securely locked; Baggage excludes consumables, sticks/umbrellas, and property in use', 'All Risks covers watches against overwinding; Baggage covers dealer stock', 'Neither policy has exclusions for car theft or baggage items'],
+        correct: 1,
+        exp: 'All Risks excludes theft from cars unless of fully enclosed saloon type with all doors/windows/openings locked; Baggage excludes routine travel, consumables/perishables, sticks/umbrellas, property in use, and clothes worn.'
+      },
+      {
+        id: 'q37', chapter: '5', topic: 'Ch 5 • Disbursement & Counter Extensions',
+        q: 'In a Money Insurance policy, what does the Disbursement Risk extension cover, and under what peril is Money at Business Counter/Till covered?',
+        options: ['Covers bank cheque clearing delays; covered against burglary at night', 'Covers loss of earmarked wages while disbursing them; Counter money is covered against hold-up during business hours', 'Covers accounting shortages; Counter money is covered against employee theft', 'Covers transit beyond 100 km; Counter money is covered against fire'],
+        correct: 1,
+        exp: 'Disbursement Risk covers loss of money earmarked for wages while disbursing them; Money at Business Counter/Till covers cash during business hours against hold-up (violent theft by a non-employee).'
+      },
+      {
+        id: 'q38', chapter: '6', topic: 'Ch 6 • Fidelity Lookback & Excess Floating',
+        q: 'In Fidelity Guarantee underwriting, for how many prior years are previous employers\' references sought, and what does an Excess Floating policy provide?',
+        options: ['Past 2 years; covers only part-time staff', 'Past 5 years; combines collective individual limits with a floated excess layer for large concealed defaults', 'Past 10 years; covers court bonds only', 'Past 1 year; applies pro-rata average'],
+        correct: 1,
+        exp: 'Insurers seek references from all employers over the past 5 years. An Excess Floating policy provides a floating guarantee for losses exceeding the scheduled individual amounts.'
+      },
+      {
+        id: 'q39', chapter: '7', topic: 'Ch 7 • Bankers Reinstatement & Jewellers Safe',
+        q: 'In Bankers\' Blanket Indemnity, what is the maximum total liability after automatic reinstatement in a policy year, and what is the night custody rule in Jewellers Block?',
+        options: ['3× Basic SI/yr; jewellery may stay in window display at night', 'Up to 2× Basic SI/yr (and 1× Basic SI per person); stocks outside business hours must be in locked burglar-proof safes', '1.5× Basic SI/yr; no safe required if watchman present', 'Unlimited reinstatement; 24-hour window display allowed'],
+        correct: 1,
+        exp: 'Bankers Indemnity auto-reinstatement is capped at 1× original SI (max 2× Basic SI in a year and 1× Basic SI for any one person). Jewellers Block warrants stocks are kept in locked burglar-proof safes outside business hours (window display at night is excluded).'
+      },
+      {
+        id: 'q40', chapter: '8', topic: 'Ch 8 • Pedal Cycle & TV Sub-Limits',
+        q: 'In Pedal Cycle insurance, what is the typical accidental damage excess and accessory rule, and what are the typical third-party and aerial collapse limits in Television insurance?',
+        options: ['Cycle excess ₹100; TV TPL ₹1,00,000', 'Cycle accidental excess ₹25 (accessories covered only with cycle); TV TPL ~₹25,000 & aerial collapse property ~₹2,000', 'Cycle excess Nil; TV TPL ₹10,000', 'Cycle excess ₹50; TV TPL ₹50,000 & aerial collapse ₹20,000'],
+        correct: 1,
+        exp: 'Pedal Cycle carries an accidental damage excess of ~₹25 (tyres/lamps/accessories covered only if damaged/stolen with the cycle). Television insurance includes TPL (~₹25,000) and aerial/mast collapse property damage (~₹2,000).'
+      },
+      {
+        id: 'q41', chapter: '8', topic: 'Ch 8 • Drone Remains & Ambulance',
+        q: 'Under Section III and Section IV of the IRDAI Model Drone Insurance policy, what are the limits for transportation of operator\'s mortal remains and operator\'s ambulance charges?',
+        options: ['Remains: 5% SI max ₹25,000; Ambulance: ₹5,000', 'Remains: 2% of SI (max ₹5,000); Ambulance: up to ₹1,000 per claim', 'Remains: 10% of SI; Ambulance: ₹2,500', 'Remains: ₹10,000 fixed; Ambulance: Nil'],
+        correct: 1,
+        exp: 'Under Section III, cost of transporting the insured/authorised operator\'s mortal remains is 2% of SI up to max ₹5,000; under Section IV, ambulance charges are payable up to ₹1,000 per claim.'
+      },
+      {
+        id: 'q42', chapter: '10', topic: 'Ch 10 • Event Insurance & IP Prerequisites',
+        q: 'What can Event Insurance cover that is distinct from a basic Cricket Match Abandonment policy, and what must an applicant show for Intellectual Property Insurance?',
+        options: ['Only weather rain; no prior search needed', 'Cancellation due to performer accident/illness and Loss of Profit on cancellation/postponement; IP requires no known infringement + prior IP search/filing', 'Only spectator travel tickets; mandatory 5-year prior trademark use', 'War and criminal copyright fines; no filing needed'],
+        correct: 1,
+        exp: 'Event Insurance covers cancellation due to performer illness/accident, spectator/performer TPL, and Loss of Profit on cancellation/postponement. IP insurance requires no known infringement and proof of an IP search or registration filing.'
+      },
+      {
+        id: 'q43', chapter: '1', topic: 'Ch 1 • PA Proximate Cause & Suicide',
+        q: 'When evidence surrounding an insured\'s death is equally consistent with suicide and accident, what presumption applies under Personal Accident insurance?',
+        options: ['Presumption of suicide (claim rejected)', 'Presumption of law against suicide (accident is presumed)', '50% of CSI is paid ex-gratia', 'Claim is kept pending for 3 years'],
+        correct: 1,
+        exp: 'Where circumstances and evidence are equally consistent with either suicide or accident, the presumption of law against suicide applies and an accident is presumed.'
+      },
+      {
+        id: 'q44', chapter: '3', topic: 'Ch 3 • VYM Pre-Existing & Passport',
+        q: 'Under Videsh Yatra Mitra, how is a "pre-existing condition" defined, and within how many hours must passport theft be reported to the police?',
+        options: ['Preceding 6 months; reported within 48 hours', 'Medical advice/treatment in preceding 12 months; theft reported to police within 24 hours of discovery', 'Preceding 24 months; reported within 7 days', 'Preceding 3 months; reported within 12 hours'],
+        correct: 1,
+        exp: 'Pre-existing condition means any sickness for which medical advice/treatment was taken in the 12 months preceding travel; passport theft must be reported to police within 24 hours of discovery.'
+      },
+      {
+        id: 'q45', chapter: '4', topic: 'Ch 4 • Burglary Reinstatement & Premises',
+        q: 'In a Burglary policy, what happens to the Sum Insured after a claim is paid, and when does cover cease under a Plate Glass policy?',
+        options: ['SI automatically restores free; Plate Glass continues on business change', 'SI is reduced by claim paid unless reinstated at pro-rata extra premium; Plate Glass ceases if premises are altered or tenancy/occupancy/business changes', 'SI doubles on claim; Plate Glass ceases only on fire', 'SI is unaffected; Plate Glass ceases only after 30 days'],
+        correct: 1,
+        exp: 'Burglary SI reduces by the claim paid unless reinstated on pro-rata additional premium; Plate Glass cover ceases if premises are altered or tenancy, occupancy, or business changes.'
+      },
+      {
+        id: 'q46', chapter: '6', topic: 'Ch 6 • Fidelity Default & Re-Engagement',
+        q: 'In Commercial Fidelity Guarantee, what happens if a guaranteed employee leaves service and is later re-engaged without insurer consent, or if a loss is discovered after employment ends?',
+        options: ['Re-engagement is covered automatically; discovery allowed up to 24 months', 'No liability attaches on unconsented re-engagement; loss must be discovered within 12 months of exit/expiry (whichever earlier)', 'Only 50% is payable on re-engagement; discovery allowed up to 5 years', 'Cover continues for 6 months after exit without discovery limit'],
+        correct: 1,
+        exp: 'Re-engaging a former guaranteed employee requires insurer consent, and acts/losses must be discovered within 12 months of resignation/dismissal/retirement/death or 12 months of policy expiry, whichever is earlier.'
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 48 MATCH-THE-COLUMN PAIRS
+    // =========================================================================
+    const MATCH_PAIRS = [
+      { id: 'mp1', chapter: '1', left: 'PA Weekly TTD Benefit Rate', right: '1% of CSI per week (max 104 weeks)' },
+      { id: 'mp2', chapter: '1', left: 'PA Cumulative Bonus Scale', right: '+5% per claim-free year (up to 50%)' },
+      { id: 'mp3', chapter: '1', left: 'Group PA On-Duty Only Cover', right: '75% of normal annual premium' },
+      { id: 'mp4', chapter: '1', left: 'Janata PA (JPA) Coverage', right: 'Death & PTD only (max SI ₹1 Lakh)' },
+      { id: 'mp5', chapter: '1', left: 'PMSBY Annual Premium & Benefits', right: '₹20 p.a. (₹2L Death/PTD; ₹1L 1 eye/limb)' },
+      { id: 'mp6', chapter: '1', left: 'Rajarajeshwari Mahila Kalyan Prem', right: '₹15 p.a. (Basic) / ₹23 p.a. (With Add-on)' },
+      { id: 'mp7', chapter: '3', left: 'Videsh Yatra Mitra Plans F, G, H', right: 'Medical $250k/$500k + Baggage + Liability' },
+      { id: 'mp8', chapter: '3', left: 'VYM Agency Prior Approval Threshold', right: 'Medical services costing > US$ 100' },
+      { id: 'mp9', chapter: '3', left: 'VYM Journey Start & Claim Deadlines', right: 'Start ≤14 days; non-emergency claim ≤31 days' },
+      { id: 'mp10', chapter: '3', left: 'Corporate Frequent Traveller Cap', right: 'Max 180 days/yr; max 60 days per trip' },
+      { id: 'mp11', chapter: '3', left: 'Employment & Study Sponsor Benefit', right: 'US$ 750/month of completed study' },
+      { id: 'mp12', chapter: '3', left: 'Destination India Hijack Risk Cover', right: 'Detainment >24 hours up to max 5 days' },
+      { id: 'mp13', chapter: '4', left: 'Burglary Cash-in-Safe Key Clause', right: 'Cannot be deleted even on extra premium' },
+      { id: 'mp14', chapter: '4', left: 'Burglary Declaration Policy Retention', right: 'Minimum 50% of provisional premium' },
+      { id: 'mp15', chapter: '4', left: 'Burglary First Loss Policy Min SI', right: 'At least 25% of full property value' },
+      { id: 'mp16', chapter: '4', left: 'Private Dwelling Jewellery Sub-Limit', right: '1/3rd (33.33%) of total SI; 5% single item' },
+      { id: 'mp17', chapter: '4', left: 'Burglary Detailed Claim Statement', right: 'Lodged within 7 days of immediate notice' },
+      { id: 'mp18', chapter: '4', left: 'Inventory & Valuation vs. Valued Policy', right: 'Allows appreciation/depreciation within SI' },
+      { id: 'mp19', chapter: '5', left: 'Money Insurance Under-Insurance Rule', right: 'NO Condition of Average applies' },
+      { id: 'mp20', chapter: '5', left: 'Money Section I (Transit) Rating', right: 'Rate per mille (adjusted on actual transit)' },
+      { id: 'mp21', chapter: '5', left: 'Money Section II (Safe) Rating', right: 'Rate per cent (fixed, no year-end audit)' },
+      { id: 'mp22', chapter: '5', left: 'Unpaid Wages in Safe Time Limit', right: '48 or 72 hours after arrival at premises' },
+      { id: 'mp23', chapter: '5', left: 'Money Standard Employee Fraud Window', right: 'Discovered within 48 hours of occurrence' },
+      { id: 'mp24', chapter: '5', left: 'Money Transit Time & Distance Norm', right: '9:00 a.m. to 5:00 p.m. within 25 km' },
+      { id: 'mp25', chapter: '6', left: 'Commercial Fidelity Discovery Period', right: '≤12 months of employee exit or policy expiry' },
+      { id: 'mp26', chapter: '6', left: 'Commercial Fidelity Premium Rate Range', right: '0.20% to 1.00% of guaranteed amount' },
+      { id: 'mp27', chapter: '6', left: 'Position Fidelity Guarantee Policy', right: 'Guarantees job role rather than named staff' },
+      { id: 'mp28', chapter: '6', left: 'Court Bonds Contract Execution', right: 'Specialty contract under seal + deed stamp' },
+      { id: 'mp29', chapter: '6', left: 'Customs Bond vs. Excise Bond Term', right: 'Customs up to 7 yrs; Excise mostly annual' },
+      { id: 'mp30', chapter: '6', left: 'Employee Salary Set-Off in Fidelity', right: 'Unpaid salary/dues deducted from loss' },
+      { id: 'mp31', chapter: '7', left: 'Bankers Indemnity Registered Post Cap', right: 'Lesser of 10% Basic SI or ₹50,000' },
+      { id: 'mp32', chapter: '7', left: 'Bankers Indemnity Appraisers Cap', right: 'Lesser of 5% Basic SI or ₹25,000' },
+      { id: 'mp33', chapter: '7', left: 'Bankers Indemnity Janata Agent Cap', right: 'Lesser of 5% Basic SI or ₹10,000' },
+      { id: 'mp34', chapter: '7', left: 'Bankers Indemnity Discovery Window', right: '2-yr retroactive + 6-mo post-expiry tail' },
+      { id: 'mp35', chapter: '7', left: 'Jewellers Block Valuation Basis', right: 'Insured\'s cost plus 10% (60-day discovery)' },
+      { id: 'mp36', chapter: '7', left: 'Jewellers Block Registered Post Limit', right: 'Lesser of ₹5 lakh or 10% of Section I SI' },
+      { id: 'mp37', chapter: '8', left: 'Drone Rule 44 Mandatory TPL Exemption', right: 'Nano drones weighing ≤ 250 grams' },
+      { id: 'mp38', chapter: '8', left: 'Drone Model Policy Hull Deductible', right: '5% of each claim (minimum ₹2,500)' },
+      { id: 'mp39', chapter: '8', left: 'Drone Model Policy Operator PTD', right: '125% of Sum Insured (Death = 100%)' },
+      { id: 'mp40', chapter: '8', left: 'Neon Sign Mandatory Inspection', right: 'Every 6 months by qualified engineer' },
+      { id: 'mp41', chapter: '8', left: 'Sports Insurance Eligible Players', right: 'Amateurs only across 7 named sports' },
+      { id: 'mp42', chapter: '8', left: 'Blood Stock Horse Death Timelines', right: '12h notice; carcass held 24h; proof 21d' },
+      { id: 'mp43', chapter: '10', left: 'Cricket Match Abandonment Condition', right: 'Zero liability if even 1 ball is bowled' },
+      { id: 'mp44', chapter: '10', left: 'Kidnap & Ransom Settlement Rule', right: 'Reimbursement only (pay ransom first)' },
+      { id: 'mp45', chapter: '10', left: 'Identity Theft Card Fraud Window', right: 'Charges within prescribed hours pre-report' },
+      { id: 'mp46', chapter: '10', left: 'Cyber Security Policy Exclusions', right: 'Sharing password & goodwill/reputation loss' },
+      { id: 'mp47', chapter: '10', left: 'Trade Credit Excluded Transactions', right: 'Reverse Factoring & Financial Guarantees' },
+      { id: 'mp48', chapter: '10', left: 'Machinery Special Contingency Rate', right: '1% to 2% of property value' }
+    ];
+
+    // =========================================================================
+    // DATA: 42 TRUE / FALSE STATEMENTS
+    // =========================================================================
+    const TF_QUESTIONS = [
+      { id: 'tf1', chapter: '1', topic: 'Ch 1 • Group PA', statement: 'In a Group Personal Accident policy, Cumulative Bonus and Education Fund benefits apply in the same manner as in an Individual PA policy.', answer: false, exp: 'False. Group PA covers Death, PTD, PPD, and TTD, but Cumulative Bonus and Education Grant do NOT apply.' },
+      { id: 'tf2', chapter: '1', topic: 'Ch 1 • PA Exclusions', statement: 'A technical breach of traffic law (such as accidental overspeeding) is NOT excluded under a PA policy unless committed with criminal intent.', answer: true, exp: 'True. The exclusion applies only to breach of law with "criminal intent"—technical traffic offences remain covered.' },
+      { id: 'tf3', chapter: '1', topic: 'Ch 1 • PA Assignment', statement: 'Assigning a Personal Accident policy on the policy document itself attracts no stamp duty, whereas assigning it on a separate paper attracts stamp duty.', answer: true, exp: 'True. PA policies are assigned under the Transfer of Property Act; endorsement on the policy is stamp-free, while a separate deed attracts stamp duty.' },
+      { id: 'tf4', chapter: '1', topic: 'Ch 1 • Student Safety', statement: 'Under Student Safety Insurance, schools may delete students who leave mid-year and claim a pro-rata refund of premium.', answer: false, exp: 'False. Additional students can be covered mid-term at extra premium, but NO deletions are allowed.' },
+      { id: 'tf5', chapter: '3', topic: 'Ch 3 • Videsh Yatra Mitra', statement: 'Under Videsh Yatra Mitra, if the insured\'s return to India is delayed due to scheduled public transport delay beyond their control, the policy extends automatically for up to 7 days without extra charge.', answer: true, exp: 'True. An automatic free extension up to 7 days applies when necessitated by public transport delay beyond the insured\'s control.' },
+      { id: 'tf6', chapter: '3', topic: 'Ch 3 • Checked Baggage', statement: 'Valuables such as jewellery, watches, and cameras packed inside airline checked-in baggage are covered up to US$ 1,000 under Videsh Yatra Mitra Section C.', answer: false, exp: 'False. Valuables (as defined) are expressly excluded from checked baggage cover and must be carried personally by the insured.' },
+      { id: 'tf7', chapter: '3', topic: 'Ch 3 • Employment & Study', statement: 'In the Employment and Study policy, premiums for corporate executives posted abroad are paid in foreign currency, whereas premiums for students are paid in Indian Rupees.', answer: true, exp: 'True. Corporate executive policies require foreign currency payment, while student policies are paid in INR.' },
+      { id: 'tf8', chapter: '3', topic: 'Ch 3 • Global Health', statement: 'Global Health Insurance differs from standard Overseas Health Insurance because it also covers planned (non-emergency) hospitalisation abroad.', answer: true, exp: 'True. Global Health Insurance (SI ₹20 lakh to ₹6 crore) covers planned overseas hospitalisation in addition to medical emergencies.' },
+      { id: 'tf9', chapter: '4', topic: 'Ch 4 • Cash-in-Safe Key Clause', statement: 'The Cash-in-Safe Key Clause in a Burglary policy can be deleted by paying an additional premium of 25%.', answer: false, exp: 'False. The Key Clause CANNOT be deleted even on payment of extra premium. However, forcing open a locked cupboard to obtain the safe key counts as force against property and is covered.' },
+      { id: 'tf10', chapter: '4', topic: 'Ch 4 • First Loss Policy', statement: 'A Burglary First Loss policy covers damage to the building/premises caused by burglars in addition to stock losses.', answer: false, exp: 'False. Cover in respect of damage to the premises/building is expressly excluded under a First Loss policy.' },
+      { id: 'tf11', chapter: '4', topic: 'Ch 4 • Pro-Rata Average', statement: 'In a Burglary (Business Premises) policy, the Condition of Average applies separately to each and every item specified in the schedule.', answer: true, exp: 'True. Even if total Sum Insured equals total value, under-insurance on an individual scheduled item (e.g., fixtures) triggers pro-rata average on that item.' },
+      { id: 'tf12', chapter: '4', topic: 'Ch 4 • Private Dwellings', statement: 'Unlike Business Premises Burglary policies, a Private Dwellings Burglary policy covers simple theft in addition to burglary and housebreaking.', answer: true, exp: 'True. Private dwellings policies cover simple theft (subject to 1/3rd jewellery cap and 5% single article limit).' },
+      { id: 'tf13', chapter: '5', topic: 'Ch 5 • Under-Insurance', statement: 'If an employee carries ₹80,000 in transit when the Money Insurance Per Carrying Limit is ₹50,000 and suffers a partial loss of ₹20,000, the insurer pays only ₹12,500 due to average.', answer: false, exp: 'False. There is NO Condition of Average or under-insurance in Money Insurance—partial losses are paid in full up to the Per Carrying Limit (₹20,000 here).' },
+      { id: 'tf14', chapter: '5', topic: 'Ch 5 • Disbursement Risk', statement: 'Loss of cash while actively disbursing wages to workers at the insured\'s premises is covered under the standard Money Insurance policy without any extension.', answer: false, exp: 'False. Disbursement risk is NOT covered under the standard policy; it requires the Disbursement Risk Extension at extra premium.' },
+      { id: 'tf15', chapter: '5', topic: 'Ch 5 • Premium Adjustment', statement: 'Under the Premium Adjustment Clause of Money Insurance, the insured must declare actual money in transit within one month of policy expiry.', answer: true, exp: 'True. Section I is rated per mille on estimated annual transit and adjusted against actual transit declared within 1 month of expiry.' },
+      { id: 'tf16', chapter: '5', topic: 'Ch 5 • Money at Counter', statement: 'Cash in a till or on the counter during business hours can be covered at extra premium against the risk of hold-up (theft accompanied by violence by a non-employee).', answer: true, exp: 'True. The "Money at Business Counter" extension covers till/counter cash during business hours against hold-up.' },
+      { id: 'tf17', chapter: '6', topic: 'Ch 6 • Floating Fidelity Policy', statement: 'Under a Floating Fidelity Guarantee policy, the employer can recover a loss without identifying which specific employee committed the default.', answer: false, exp: 'False. Even under a floating policy, the insured has no right of recovery until each defaulting employee is identified by name.' },
+      { id: 'tf18', chapter: '6', topic: 'Ch 6 • Re-engaged Employee', statement: 'If a guaranteed employee leaves the employer\'s service and is later re-engaged, the Fidelity Guarantee policy automatically resumes cover without notifying the insurer.', answer: false, exp: 'False. No liability attaches if a guaranteed employee leaves and is re-engaged unless the insurer\'s consent is obtained.' },
+      { id: 'tf19', chapter: '6', topic: 'Ch 6 • Court Bonds', statement: 'In Court Bonds, a formal demand from the court or appropriate authority for failure to discharge duties is sufficient for payment without proving actual pecuniary loss.', answer: true, exp: 'True. Unlike commercial guarantees where pecuniary loss must be proved, court bonds pay upon demand by the authority.' },
+      { id: 'tf20', chapter: '6', topic: 'Ch 6 • Surety Contracts', statement: 'IRDAI introduced Surety Insurance Contracts in 2022 as tri-partite guarantees for project and contract performance, which are distinct from traditional Fidelity Guarantee.', answer: true, exp: 'True. Performance/solvency risks fall outside Fidelity Guarantee and are written under Surety Insurance Contracts.' },
+      { id: 'tf21', chapter: '7', topic: 'Ch 7 • Bankers Indemnity Excess', statement: 'In Bankers\' Blanket Indemnity, the policy excess does NOT apply to losses arising out of Fire, Riot & Strikes, and Burglary/Housebreaking.', answer: true, exp: 'True. For Sections A–E, the excess (25% of loss or 2% of Basic SI, max ₹50,000) is waived for Fire, RSMD, and Burglary/Housebreaking.' },
+      { id: 'tf22', chapter: '7', topic: 'Ch 7 • Bankers Branch Discount', statement: 'A bank with 650 branches qualifies for the highest branch discount of 20% under Bankers\' Blanket Indemnity.', answer: false, exp: 'False. Branch discount decreases as branches grow because supervision weakens: ≤50 branches gets 20%, whereas >500 branches gets NIL discount.' },
+      { id: 'tf23', chapter: '7', topic: 'Ch 7 • Jewellers Block Eligibility', statement: 'Jewellers Block Insurance is meant for retail and wholesale jewellers, and CANNOT be issued to Angadias, brokers, or pawn-broking establishments.', answer: true, exp: 'True. The policy covers retail/wholesale jewellers and diamontaires, not Angadias, brokers, pure cutters/goldsmiths, or pawnbrokers.' },
+      { id: 'tf24', chapter: '7', topic: 'Ch 7 • Jewellers Exhibitions', statement: 'Jewellery displayed at public exhibitions outside India is automatically covered under Section II of Jewellers Block Insurance.', answer: false, exp: 'False. Domestic exhibitions require prior intimation, extra premium, and endorsement; overseas exhibitions require a separate Special Contingency policy.' },
+      { id: 'tf25', chapter: '8', topic: 'Ch 8 • Plate Glass Occupancy', statement: 'Plate Glass insurance remains in force even if structural alterations are made to the premises or the tenancy/occupancy changes without insurer consent.', answer: false, exp: 'False. Plate Glass cover applies only while the glass is fixed and ceases if alterations are carried out or tenancy/occupancy/business changes.' },
+      { id: 'tf26', chapter: '8', topic: 'Ch 8 • Missing Documents', statement: 'Before issuing a Missing Documents Indemnity for lost share certificates, insurers almost always obtain a counter-indemnity from the applicant.', answer: true, exp: 'True. Due to high moral hazard and long duration (until shares are transferred), insurers insist on a counter-indemnity.' },
+      { id: 'tf27', chapter: '8', topic: 'Ch 8 • Drone Night & BVLOS', statement: 'Under the IRDAI Model Drone Insurance policy, night flying and Beyond Visual Line of Sight (BVLOS) operations are excluded by default unless added by optional endorsement.', answer: true, exp: 'True. Both Night Flying (Option 5) and BVLOS (Option 6) are general exclusions that require specific endorsements.' },
+      { id: 'tf28', chapter: '8', topic: 'Ch 8 • Pet Dog Disability', statement: 'Pet Dog Insurance covers permanent total and partial disability of the dog in addition to death by disease or accident.', answer: false, exp: 'False. Pet Dog Insurance covers death by disease or accident only (total/partial disability is not covered, though show-career loss of value can be added up to 50% SI).' },
+      { id: 'tf29', chapter: '10', topic: 'Ch 10 • Cricket Abandonment', statement: 'Under a Cricket Match Abandonment policy, if the insured cancels the policy before the match, a pro-rata refund of premium is granted.', answer: false, exp: 'False. There is NO refund of premium if the policy is cancelled, and tickets must stipulate no refund once sold.' },
+      { id: 'tf30', chapter: '10', topic: 'Ch 10 • ATM Robbery Cover', statement: 'Money withdrawn from an ATM is covered against robbery only if the loss occurs within a specified time limit after withdrawal.', answer: true, exp: 'True. Individual ATM money policies cover robbery of withdrawn cash within a prescribed time window post-withdrawal.' },
+      { id: 'tf31', chapter: '10', topic: 'Ch 10 • Copyright Registration', statement: 'Under Intellectual Property Insurance rules in IC-78, copyright protection comes into effect only after mandatory government registration.', answer: false, exp: 'False. Copyright takes effect as soon as original creative work is fixed in a tangible form—registration is advisable but NOT legally mandatory.' },
+      { id: 'tf32', chapter: '10', topic: 'Ch 10 • Trade Credit Government Buyers', statement: 'Trade Credit Insurance covers receivables from Government Buyers in India for domestic commercial default.', answer: false, exp: 'False. Government Buyers are excluded from Trade Credit Insurance except for political risks in overseas export transactions.' },
+      { id: 'tf33', chapter: '1', topic: 'Ch 1 • Non-Earning CSI', statement: 'For non-earners such as housewives and students, Personal Accident policies should provide capital benefits only and no weekly TTD compensation.', answer: true, exp: 'True. Because TTD is tied to loss of earned income, non-earners should receive capital benefits only without weekly TTD compensation.' },
+      { id: 'tf34', chapter: '1', topic: 'Ch 1 • Bhagyashree Scholarship', statement: 'Under Bhagyashree Child Welfare Policy, the annual scholarship for a girl child aged 12–17 years is ₹2,400 p.a., compared to ₹1,200 p.a. for ages 0–11 years.', answer: true, exp: 'True. Annual disbursements from the ₹25,000 corpus are ₹1,200 p.a. (ages 0–5 and 6–11 in school) and ₹2,400 p.a. (ages 12–17 in school), with balance at age 18.' },
+      { id: 'tf35', chapter: '3', topic: 'Ch 3 • VYM Pre-Report Threshold', statement: 'Under Videsh Yatra Mitra, any medical service or series of services costing more than US$ 100 requires prior consultation with the Claim Settling Agency.', answer: true, exp: 'True. Medical services costing greater than US$ 100 require consultation with the Claim Settling Agency.' },
+      { id: 'tf36', chapter: '3', topic: 'Ch 3 • Employment & Study Evacuation', statement: 'Under the Employment and Study Policy, emergency reunion travel and accommodation for a relative is subject to a limit of US$ 5,000 in all.', answer: true, exp: 'True. Section I(D) provides emergency reunion expenses up to US$ 5,000 in all (subject to evacuation/illness conditions and max 10-day reunion stay).' },
+      { id: 'tf37', chapter: '4', topic: 'Ch 4 • First Loss Min Percentage', statement: 'A Burglary First Loss policy is usually issued for not less than 25% of the total value of the insured property.', answer: true, exp: 'True. First Loss (partial value) policies are generally not issued for less than 25% of total value.' },
+      { id: 'tf38', chapter: '4', topic: 'Ch 4 • Baggage Dealer Stock', statement: 'A Baggage Insurance policy covers dealer\'s stock-in-trade and traveller\'s samples alongside accompanied personal baggage.', answer: false, exp: 'False. Baggage insurance covers accompanied personal baggage of the insured and family—not dealer\'s stock or traveller\'s samples.' },
+      { id: 'tf39', chapter: '5', topic: 'Ch 5 • Money Employee Fraud', statement: 'Under a standard Money Insurance policy without extensions, losses due to fraud or dishonesty of an employee are covered regardless of when discovered.', answer: false, exp: 'False. Standard money policies exclude employee fraud/dishonesty unless discovered within 48 hours of occurrence (or covered via the Infidelity Extension).' },
+      { id: 'tf40', chapter: '6', topic: 'Ch 6 • Fidelity Prosecution', statement: 'In practice, insurers always insist on criminal prosecution of a defaulting employee even when prosecution reduces the chance of recovering money.', answer: false, exp: 'False. Although insurers may reserve the right to insist on prosecution (e.g., to prove dishonesty vs. bad accountancy), in practice it is often not insisted upon if it harms recovery.' },
+      { id: 'tf41', chapter: '7', topic: 'Ch 7 • Bankers Additional SI Rate', statement: 'In Bankers\' Blanket Indemnity, the rate of premium is higher for the Basic Sum Insured and lower for the Additional Sum Insured under Sections A and B.', answer: true, exp: 'True. Insurers charge a higher rate on the Basic Sum Insured and a lower rate on the Additional Sum Insured for Sections A and B.' },
+      { id: 'tf42', chapter: '8', topic: 'Ch 8 • Horse Vet Certificates', statement: 'In Blood Stock (Horse) Insurance, when the sum insured is large—such as ₹10 lakh or more—certificates from two veterinary doctors are collected.', answer: true, exp: 'True. When the sum insured is large (e.g., ₹10 lakh or more), veterinary certificates from two veterinary doctors are obtained.' }
+    ];
+
+    // =========================================================================
+    // APP STATE & NAVIGATION / CHAPTER FILTER CONTROLS
+    // =========================================================================
+    let currentMode = 'explorer';
+    let selectedChapter = 'all';
+    let fcDeck = [];
+    let fcIndex = 0;
+    let isFlipped = false;
+    let fcFilter = 'all';
+    let markedCardIds = new Set();
+    try {
+      const savedMarks = JSON.parse(localStorage.getItem('ic78_marked_cards') || '[]');
+      if (Array.isArray(savedMarks)) markedCardIds = new Set(savedMarks);
+    } catch (e) {
+      // Fallback to in-memory Set if storage is restricted in sandboxed preview
+    }
+
+    let mcqDeck = [];
+    let mcqIndex = 0;
+    let mcqAnswers = {};
+
+    // Match the Column State
+    let matchActivePairs = [];
+    let matchLeftOrder = [];
+    let matchRightOrder = [];
+    let matchSelectedLeft = null;
+    let matchSelectedRight = null;
+    let matchMatchedIds = new Set();
+    let matchRoundsCleared = 0;
+
+    // True / False State
+    let tfDeck = [];
+    let tfIndex = 0;
+    let tfAnswers = {};
+
+    function initChapterBar() {
+      const bar = document.getElementById('chapterFilterBar');
+      if (!bar) return;
+      bar.innerHTML = CHAPTERS.map(ch => {
+        const isActive = selectedChapter === ch.id;
+        const btnClass = isActive
+          ? 'bg-[#0F766E] text-white shadow-sm border-teal-500'
+          : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700 hover:text-white';
+        return `<button type="button" onclick="selectChapter('${ch.id}')"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap transition flex items-center gap-1.5 ${btnClass}">
+          <span>${ch.icon}</span><span>${ch.label}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function selectChapter(chapterId) {
+      selectedChapter = chapterId;
+      initChapterBar();
+      renderExplorer();
+      rebuildFlashcardDeck();
+      rebuildMcqDeck();
+      rebuildMatchBoard();
+      rebuildTfDeck();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const modes = ['explorer', 'flashcards', 'mcq', 'match', 'tf'];
+      modes.forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        const active = m === mode;
+        const spanClass = m === 'tf' ? 'col-span-2 sm:col-span-1 ' : '';
+        if (tab) {
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.className = active
+            ? `mode-tab ${spanClass}py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all bg-[#0F766E] text-white shadow-sm flex items-center justify-center gap-1.5`
+            : `mode-tab ${spanClass}py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5`;
+        }
+        if (view) {
+          view.classList.toggle('hidden', !active);
+        }
+      });
+    }
+
+    // =========================================================================
+    // MODE 1: POLICY EXPLORER RENDERING
+    // =========================================================================
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      renderExplorer();
+    }
+
+    function renderExplorer() {
+      const input = document.getElementById('searchInput');
+      const query = (input ? input.value : '').trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', query.length === 0);
+      }
+
+      const irdaiOnly = document.getElementById('irdaiOnlyToggle')?.checked || false;
+
+      const chMeta = CHAPTERS.find(c => c.id === selectedChapter) || CHAPTERS[0];
+      const snapshotBox = document.getElementById('chapterSnapshotBox');
+      if (snapshotBox) {
+        snapshotBox.innerHTML = `
+          <div class="bg-gradient-to-r from-teal-50/90 to-slate-50 border border-teal-200/80 rounded-2xl p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-[#0F766E] flex items-center gap-1.5">
+                  <span>${chMeta.icon}</span><span>${chMeta.title}</span>
+                </h2>
+                <p class="text-xs text-slate-600 mt-0.5">${chMeta.subtitle}</p>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white text-[#0F766E] border border-teal-200">
+                Quick Snapshot
+              </span>
+            </div>
+            <ul class="grid-responsive-2 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-700 leading-relaxed mt-2">
+              ${chMeta.bullets.map(b => `
+                <li class="bg-white/80 rounded-xl p-2.5 border border-teal-100 flex items-start gap-2">
+                  <span class="text-[#0F766E] font-bold mt-0.5">•</span>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      const filtered = POLICIES.filter(p => {
+        if (selectedChapter !== 'all' && p.chapter !== selectedChapter) return false;
+        if (irdaiOnly && !p.irdaiCallout) return false;
+        if (!query) return true;
+        const haystack = [
+          p.title,
+          p.chapterTitle,
+          p.tag,
+          p.badges.rating,
+          p.badges.deductible,
+          p.badges.limit,
+          p.badges.timeline,
+          ...p.sections,
+          ...p.rules,
+          p.irdaiCallout || ''
+        ].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+
+      const countEl = document.getElementById('explorerCount');
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Policy' : 'Policies'}`;
+      }
+
+      const listEl = document.getElementById('policyList');
+      if (!listEl) return;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="surface-card bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <p class="text-base font-bold text-slate-700">No Matching Policies Found</p>
+            <p class="text-xs text-slate-500">Try clearing your search keyword or switching to “All (8 Ch.)”.</p>
+            <button type="button" onclick="clearSearch(); document.getElementById('irdaiOnlyToggle').checked=false; renderExplorer();"
+              class="mt-2 px-4 py-2 rounded-xl bg-[#0F766E] text-white text-xs font-semibold">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => `
+        <article class="surface-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300">
+          <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#1E293B] text-white">
+                  ${p.chapterTitle.split(':')[0]}
+                </span>
+                <span class="text-xs font-semibold text-[#0F766E]">${p.tag}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-[#1E293B] mt-1">${p.title}</h3>
+            </div>
+            ${p.irdaiCallout ? `
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">
+                ⚠️ IRDAI Update
+              </span>
+            ` : ''}
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-4">
+            <div class="grid-responsive-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">📊 Rating Basis</div>
+                <div class="text-xs font-semibold text-slate-800 mt-1 leading-snug">${p.badges.rating}</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">🛡️ Deductible / Excess</div>
+                <div class="text-xs font-semibold text-slate-800 mt-1 leading-snug">${p.badges.deductible}</div>
+              </div>
+              <div class="bg-teal-50/70 border border-teal-200/80 rounded-xl p-2.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#0F766E]">💰 Key Limit / SI</div>
+                <div class="text-xs font-bold text-slate-900 mt-1 leading-snug">${p.badges.limit}</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">⏱️ Discovery / Notice</div>
+                <div class="text-xs font-semibold text-slate-800 mt-1 leading-snug">${p.badges.timeline}</div>
+              </div>
+            </div>
+
+            <div class="grid-responsive-2 grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div class="space-y-1.5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#0F766E] border-b border-slate-100 pb-1">
+                  Sections &amp; Perils Covered
+                </h4>
+                <ul class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  ${p.sections.map(s => `<li class="flex items-start gap-2"><span class="text-[#0F766E] font-bold">▪</span><span>${s}</span></li>`).join('')}
+                </ul>
+              </div>
+              <div class="space-y-1.5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#1E293B] border-b border-slate-100 pb-1">
+                  Key Rules, Exclusions &amp; Extensions
+                </h4>
+                <ul class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  ${p.rules.map(r => `<li class="flex items-start gap-2"><span class="text-slate-400 font-bold">▪</span><span>${r}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            ${p.irdaiCallout ? `
+              <div class="bg-amber-50 border-l-4 border-[#B45309] rounded-r-xl p-3 text-xs text-amber-950 leading-relaxed">
+                <span class="font-bold text-[#B45309] block mb-0.5">⚠️ Current IRDAI Regulatory Update:</span>
+                ${p.irdaiCallout}
+              </div>
+            ` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // MODE 2: NUMBERS & LIMITS FLASHCARDS LOGIC
+    // =========================================================================
+    function updateMarkedBadge() {
+      const badge = document.getElementById('markedCountBadge');
+      if (badge) badge.textContent = markedCardIds.size;
+      try {
+        localStorage.setItem('ic78_marked_cards', JSON.stringify([...markedCardIds]));
+      } catch (e) {
+        // Ignore storage errors in sandboxed preview
+      }
+    }
+
+    function setFlashcardFilter(filterMode) {
+      fcFilter = filterMode;
+      const btnAll = document.getElementById('fcFilterAll');
+      const btnMarked = document.getElementById('fcFilterMarked');
+      if (btnAll && btnMarked) {
+        btnAll.className = filterMode === 'all'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E293B] text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        btnMarked.className = filterMode === 'marked'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E293B] text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+      rebuildFlashcardDeck();
+    }
+
+    function rebuildFlashcardDeck() {
+      fcDeck = FLASHCARDS.filter(c => {
+        if (selectedChapter !== 'all' && c.chapter !== selectedChapter) return false;
+        if (fcFilter === 'marked' && !markedCardIds.has(c.id)) return false;
+        return true;
+      });
+      fcIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById('flashcardStage');
+      const emptyState = document.getElementById('fcEmptyState');
+      const progressText = document.getElementById('fcProgressText');
+      const inner = document.getElementById('flipCardInner');
+
+      if (!stage || !emptyState || !progressText || !inner) return;
+
+      if (fcDeck.length === 0) {
+        stage.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        progressText.textContent = '0 Cards';
+        return;
+      }
+
+      stage.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = fcDeck.length - 1;
+
+      const card = fcDeck[fcIndex];
+      inner.classList.toggle('is-flipped', isFlipped);
+
+      const chObj = CHAPTERS.find(c => c.id === card.chapter);
+      const chName = chObj ? chObj.label : `Ch. ${card.chapter}`;
+
+      document.getElementById('fcFrontChapter').textContent = chName;
+      document.getElementById('fcBackChapter').textContent = `${chName} • Answer`;
+      document.getElementById('fcQuestion').textContent = card.q;
+      document.getElementById('fcAnswer').textContent = card.a;
+      document.getElementById('fcDetail').textContent = card.d;
+      progressText.textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+
+      const isMarked = markedCardIds.has(card.id);
+      const starLabel = isMarked ? '★ Marked' : '☆ Mark for Revision';
+      document.getElementById('fcStarBtnFront').textContent = starLabel;
+      document.getElementById('fcStarBtnBack').textContent = starLabel;
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      isFlipped = !isFlipped;
+      const inner = document.getElementById('flipCardInner');
+      if (inner) inner.classList.toggle('is-flipped', isFlipped);
+    }
+
+    function toggleMarkCard() {
+      if (fcDeck.length === 0) return;
+      const card = fcDeck[fcIndex];
+      if (markedCardIds.has(card.id)) {
+        markedCardIds.delete(card.id);
+      } else {
+        markedCardIds.add(card.id);
+      }
+      updateMarkedBadge();
+      if (fcFilter === 'marked') {
+        rebuildFlashcardDeck();
+      } else {
+        renderFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      if (fcDeck.length === 0) return;
+      isFlipped = false;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (fcDeck.length === 0) return;
+      isFlipped = false;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // MODE 3: QUICK MCQ DRILL LOGIC
+    // =========================================================================
+    function rebuildMcqDeck() {
+      mcqDeck = MCQS.filter(q => selectedChapter === 'all' || q.chapter === selectedChapter);
+      mcqIndex = 0;
+      renderMcq();
+    }
+
+    function updateMcqScoreBar() {
+      let attempted = 0;
+      let score = 0;
+      mcqDeck.forEach(item => {
+        if (mcqAnswers[item.id] !== undefined) {
+          attempted++;
+          if (mcqAnswers[item.id] === item.correct) score++;
+        }
+      });
+      document.getElementById('mcqScore').textContent = score;
+      document.getElementById('mcqAttempted').textContent = attempted;
+      document.getElementById('mcqIndexLabel').textContent = mcqDeck.length ? mcqIndex + 1 : 0;
+      document.getElementById('mcqTotalLabel').textContent = mcqDeck.length;
+    }
+
+    function renderMcq() {
+      updateMcqScoreBar();
+      const container = document.getElementById('mcqCardContainer');
+      if (!container || mcqDeck.length === 0) return;
+
+      if (mcqIndex >= mcqDeck.length) mcqIndex = 0;
+      if (mcqIndex < 0) mcqIndex = mcqDeck.length - 1;
+
+      const item = mcqDeck[mcqIndex];
+      const chosen = mcqAnswers[item.id];
+      const answered = chosen !== undefined;
+
+      document.getElementById('mcqChapterTag').textContent = `Chapter ${item.chapter}`;
+      document.getElementById('mcqTopicTag').textContent = item.topic;
+      document.getElementById('mcqQuestionText').textContent = item.q;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsList = document.getElementById('mcqOptionsList');
+      optionsList.innerHTML = item.options.map((opt, idx) => {
+        let btnStyle = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-teal-50/60 hover:border-teal-300';
+        let badgeStyle = 'bg-white border-slate-300 text-slate-700';
+
+        if (answered) {
+          if (idx === item.correct) {
+            btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+            badgeStyle = 'bg-emerald-600 border-emerald-600 text-white';
+          } else if (idx === chosen) {
+            btnStyle = 'bg-rose-50 border-rose-500 text-rose-950';
+            badgeStyle = 'bg-rose-600 border-rose-600 text-white';
+          } else {
+            btnStyle = 'bg-slate-50/60 border-slate-200 text-slate-400';
+          }
+        }
+
+        return `
+          <button type="button" onclick="selectMcqOption(${idx})" ${answered ? 'disabled' : ''}
+            class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${btnStyle}">
+            <span class="w-6 h-6 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+              ${letters[idx]}
+            </span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const feedbackBox = document.getElementById('mcqFeedbackBox');
+      const feedbackTitle = document.getElementById('mcqFeedbackTitle');
+      const feedbackExp = document.getElementById('mcqFeedbackExplanation');
+
+      if (answered) {
+        const isRight = chosen === item.correct;
+        feedbackBox.classList.remove('hidden');
+        feedbackBox.className = isRight
+          ? 'rounded-xl p-4 border text-sm leading-relaxed bg-emerald-50 border-emerald-300 text-emerald-950'
+          : 'rounded-xl p-4 border text-sm leading-relaxed bg-rose-50 border-rose-300 text-rose-950';
+        feedbackTitle.textContent = isRight ? '✓ Correct!' : `✕ Incorrect — Correct Answer: Option ${letters[item.correct]}`;
+        feedbackExp.textContent = item.exp;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+    }
+
+    function selectMcqOption(optionIdx) {
+      if (mcqDeck.length === 0) return;
+      const item = mcqDeck[mcqIndex];
+      if (mcqAnswers[item.id] !== undefined) return;
+      mcqAnswers[item.id] = optionIdx;
+      renderMcq();
+    }
+
+    function nextMcq() {
+      if (mcqDeck.length === 0) return;
+      mcqIndex = (mcqIndex + 1) % mcqDeck.length;
+      renderMcq();
+    }
+
+    function prevMcq() {
+      if (mcqDeck.length === 0) return;
+      mcqIndex = (mcqIndex - 1 + mcqDeck.length) % mcqDeck.length;
+      renderMcq();
+    }
+
+    function shuffleMcqs() {
+      for (let i = mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mcqDeck[i], mcqDeck[j]] = [mcqDeck[j], mcqDeck[i]];
+      }
+      mcqIndex = 0;
+      renderMcq();
+    }
+
+    function resetMcqQuiz() {
+      mcqAnswers = {};
+      mcqIndex = 0;
+      renderMcq();
+    }
+
+    // =========================================================================
+    // MODE 4: MATCH THE COLUMN LOGIC (TAP-TO-PAIR)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function rebuildMatchBoard() {
+      const pool = MATCH_PAIRS.filter(p => selectedChapter === 'all' || p.chapter === selectedChapter);
+      const picked = shuffleArray(pool).slice(0, 5);
+      matchActivePairs = picked;
+      matchLeftOrder = shuffleArray(picked);
+      matchRightOrder = shuffleArray(picked);
+      matchSelectedLeft = null;
+      matchSelectedRight = null;
+      matchMatchedIds = new Set();
+      setMatchBanner('Tap an item in <strong>Column A</strong>, then tap its matching limit, rule, or timeline in <strong>Column B</strong>.', 'neutral');
+      renderMatchBoard();
+    }
+
+    function setMatchBanner(htmlText, tone) {
+      const banner = document.getElementById('matchStatusBanner');
+      if (!banner) return;
+      const styles = {
+        neutral: 'bg-slate-100 border-slate-200 text-slate-700',
+        success: 'bg-emerald-50 border-emerald-300 text-emerald-900',
+        error: 'bg-rose-50 border-rose-300 text-rose-900'
+      };
+      banner.className = `border rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-center transition ${styles[tone] || styles.neutral}`;
+      banner.innerHTML = htmlText;
+    }
+
+    function renderMatchBoard() {
+      document.getElementById('matchSolvedCount').textContent = matchMatchedIds.size;
+      document.getElementById('matchTotalCount').textContent = matchActivePairs.length;
+      document.getElementById('matchRoundsCleared').textContent = matchRoundsCleared;
+
+      const gridRows = document.getElementById('matchGridRows');
+      if (!gridRows) return;
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      gridRows.innerHTML = matchLeftOrder.map((leftItem, idx) => {
+        const rightItem = matchRightOrder[idx];
+
+        const leftMatched = matchMatchedIds.has(leftItem.id);
+        const leftSelected = matchSelectedLeft === leftItem.id;
+        let leftCls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-teal-400 hover:bg-teal-50/40';
+        if (leftMatched) {
+          leftCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 cursor-default';
+        } else if (leftSelected) {
+          leftCls = 'bg-teal-50 border-[#0F766E] text-[#0F766E] ring-2 ring-[#0F766E]/30 font-semibold';
+        }
+
+        const rightMatched = matchMatchedIds.has(rightItem.id);
+        const rightSelected = matchSelectedRight === rightItem.id;
+        let rightCls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-teal-400 hover:bg-teal-50/40';
+        if (rightMatched) {
+          rightCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 cursor-default';
+        } else if (rightSelected) {
+          rightCls = 'bg-teal-50 border-[#0F766E] text-[#0F766E] ring-2 ring-[#0F766E]/30 font-semibold';
+        }
+
+        return `
+          <button type="button" onclick="selectMatchItem('left', '${leftItem.id}')" ${leftMatched ? 'disabled' : ''}
+            class="w-full h-full min-h-[54px] text-left p-2.5 sm:p-3 rounded-xl border-2 text-xs sm:text-[13px] leading-snug transition flex items-center justify-between gap-2 ${leftCls}">
+            <span class="flex items-start gap-1.5">
+              <span class="font-bold text-slate-400 shrink-0">${idx + 1}.</span>
+              <span>${leftItem.left}</span>
+            </span>
+            ${leftMatched ? '<span class="text-emerald-700 font-bold text-xs shrink-0">✓</span>' : ''}
+          </button>
+          <button type="button" onclick="selectMatchItem('right', '${rightItem.id}')" ${rightMatched ? 'disabled' : ''}
+            class="w-full h-full min-h-[54px] text-left p-2.5 sm:p-3 rounded-xl border-2 text-xs sm:text-[13px] leading-snug transition flex items-center justify-between gap-2 ${rightCls}">
+            <span class="flex items-start gap-1.5">
+              <span class="font-bold text-[#0F766E] shrink-0">${letters[idx]}.</span>
+              <span>${rightItem.right}</span>
+            </span>
+            ${rightMatched ? '<span class="text-emerald-700 font-bold text-xs shrink-0">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMatchItem(side, id) {
+      if (matchMatchedIds.has(id)) return;
+      if (side === 'left') {
+        matchSelectedLeft = (matchSelectedLeft === id) ? null : id;
+      } else {
+        matchSelectedRight = (matchSelectedRight === id) ? null : id;
+      }
+
+      if (matchSelectedLeft && matchSelectedRight) {
+        if (matchSelectedLeft === matchSelectedRight) {
+          matchMatchedIds.add(matchSelectedLeft);
+          matchSelectedLeft = null;
+          matchSelectedRight = null;
+
+          const matchedList = matchLeftOrder.filter(item => matchMatchedIds.has(item.id));
+          const unmatchedLeft = matchLeftOrder.filter(item => !matchMatchedIds.has(item.id));
+          const unmatchedRight = matchRightOrder.filter(item => !matchMatchedIds.has(item.id));
+          matchLeftOrder = [...matchedList, ...unmatchedLeft];
+          matchRightOrder = [...matchedList, ...unmatchedRight];
+
+          if (matchMatchedIds.size === matchActivePairs.length) {
+            matchRoundsCleared++;
+            setMatchBanner('🎉 <strong>All 5 pairs matched!</strong> Tap <strong>New Set</strong> for another round.', 'success');
+          } else {
+            setMatchBanner(`✓ <strong>Correct match!</strong> (${matchMatchedIds.size} of ${matchActivePairs.length} paired)`, 'success');
+          }
+        } else {
+          setMatchBanner('✕ <strong>Not a match!</strong> Check the exact figure, timeline, or policy rule and try again.', 'error');
+          matchSelectedLeft = null;
+          matchSelectedRight = null;
+        }
+      } else {
+        setMatchBanner('Now tap the corresponding item in the other column.', 'neutral');
+      }
+      renderMatchBoard();
+    }
+
+    function revealAllMatches() {
+      matchActivePairs.forEach(p => matchMatchedIds.add(p.id));
+      matchRightOrder = [...matchLeftOrder];
+      matchSelectedLeft = null;
+      matchSelectedRight = null;
+      setMatchBanner('All pairs aligned side-by-side for review. Tap <strong>New Set</strong> to practice again.', 'neutral');
+      renderMatchBoard();
+    }
+
+    // =========================================================================
+    // MODE 5: TRUE / FALSE DRILL LOGIC
+    // =========================================================================
+    function rebuildTfDeck() {
+      tfDeck = TF_QUESTIONS.filter(q => selectedChapter === 'all' || q.chapter === selectedChapter);
+      tfIndex = 0;
+      renderTf();
+    }
+
+    function updateTfScoreBar() {
+      let attempted = 0;
+      let score = 0;
+      tfDeck.forEach(item => {
+        if (tfAnswers[item.id] !== undefined) {
+          attempted++;
+          if (tfAnswers[item.id] === item.answer) score++;
+        }
+      });
+      document.getElementById('tfScore').textContent = score;
+      document.getElementById('tfAttempted').textContent = attempted;
+      document.getElementById('tfIndexLabel').textContent = tfDeck.length ? tfIndex + 1 : 0;
+      document.getElementById('tfTotalLabel').textContent = tfDeck.length;
+    }
+
+    function renderTf() {
+      updateTfScoreBar();
+      if (tfDeck.length === 0) return;
+      if (tfIndex >= tfDeck.length) tfIndex = 0;
+      if (tfIndex < 0) tfIndex = tfDeck.length - 1;
+
+      const item = tfDeck[tfIndex];
+      const chosen = tfAnswers[item.id];
+      const answered = chosen !== undefined;
+
+      document.getElementById('tfChapterTag').textContent = `Chapter ${item.chapter}`;
+      document.getElementById('tfTopicTag').textContent = item.topic;
+      document.getElementById('tfStatementText').textContent = item.statement;
+
+      const btnTrue = document.getElementById('tfBtnTrue');
+      const btnFalse = document.getElementById('tfBtnFalse');
+
+      const baseTrue = 'py-3.5 px-4 rounded-xl border-2 text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 ';
+      const baseFalse = 'py-3.5 px-4 rounded-xl border-2 text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 ';
+
+      if (!answered) {
+        btnTrue.disabled = false;
+        btnFalse.disabled = false;
+        btnTrue.className = baseTrue + 'border-slate-300 bg-slate-50 text-slate-800 hover:border-emerald-500 hover:bg-emerald-50/70';
+        btnFalse.className = baseFalse + 'border-slate-300 bg-slate-50 text-slate-800 hover:border-rose-500 hover:bg-rose-50/70';
+      } else {
+        btnTrue.disabled = true;
+        btnFalse.disabled = true;
+        if (item.answer === true) {
+          btnTrue.className = baseTrue + 'border-emerald-600 bg-emerald-600 text-white shadow-sm';
+          btnFalse.className = baseFalse + (chosen === false ? 'border-rose-500 bg-rose-50 text-rose-900' : 'border-slate-200 bg-slate-50 text-slate-400');
+        } else {
+          btnFalse.className = baseFalse + 'border-emerald-600 bg-emerald-600 text-white shadow-sm';
+          btnTrue.className = baseTrue + (chosen === true ? 'border-rose-500 bg-rose-50 text-rose-900' : 'border-slate-200 bg-slate-50 text-slate-400');
+        }
+      }
+
+      const fbBox = document.getElementById('tfFeedbackBox');
+      const fbTitle = document.getElementById('tfFeedbackTitle');
+      const fbExp = document.getElementById('tfFeedbackExplanation');
+
+      if (answered) {
+        const isRight = chosen === item.answer;
+        fbBox.classList.remove('hidden');
+        fbBox.className = isRight
+          ? 'rounded-xl p-4 border text-sm leading-relaxed bg-emerald-50 border-emerald-300 text-emerald-950'
+          : 'rounded-xl p-4 border text-sm leading-relaxed bg-rose-50 border-rose-300 text-rose-950';
+        fbTitle.textContent = isRight
+          ? `✓ Correct! The statement is ${item.answer ? 'TRUE' : 'FALSE'}.`
+          : `✕ Incorrect — The statement is ${item.answer ? 'TRUE' : 'FALSE'}.`;
+        fbExp.textContent = item.exp;
+      } else {
+        fbBox.classList.add('hidden');
+      }
+    }
+
+    function answerTf(val) {
+      if (tfDeck.length === 0) return;
+      const item = tfDeck[tfIndex];
+      if (tfAnswers[item.id] !== undefined) return;
+      tfAnswers[item.id] = val;
+      renderTf();
+    }
+
+    function nextTf() {
+      if (tfDeck.length === 0) return;
+      tfIndex = (tfIndex + 1) % tfDeck.length;
+      renderTf();
+    }
+
+    function prevTf() {
+      if (tfDeck.length === 0) return;
+      tfIndex = (tfIndex - 1 + tfDeck.length) % tfDeck.length;
+      renderTf();
+    }
+
+    function shuffleTf() {
+      tfDeck = shuffleArray(tfDeck);
+      tfIndex = 0;
+      renderTf();
+    }
+
+    function resetTfQuiz() {
+      tfAnswers = {};
+      tfIndex = 0;
+      renderTf();
+    }
+
+    // =========================================================================
+    // BOOTSTRAP ON LOAD
+    // =========================================================================
+    function initApp() {
+      initChapterBar();
+      updateMarkedBadge();
+      renderExplorer();
+      rebuildFlashcardDeck();
+      rebuildMcqDeck();
+      rebuildMatchBoard();
+      rebuildTfDeck();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
