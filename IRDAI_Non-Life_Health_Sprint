@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRDAI Non-Life &amp; Health Sprint: Committees &amp; Timelines</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS — LIGHT & DARK MODE
+     ========================================================================== */
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #4338ca;
+    --accent-hover: #3730a3;
+    --accent-soft: #eef2ff;
+    --accent-text: #ffffff;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --ok-border: #86efac;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --err-border: #fca5a5;
+    --star: #b45309;
+    --star-bg: #fef3c7;
+    --trap: #b91c1c;
+    --trap-bg: #fee2e2;
+    --hook-bg: #eff6ff;
+    --hook-border: #bfdbfe;
+    --hook-text: #1e3a8a;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.09);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #0f172a;
+    --border: #334155;
+    --text: #f8fafc;
+    --text-muted: #cbd5e1;
+    --accent: #818cf8;
+    --accent-hover: #6366f1;
+    --accent-soft: rgba(129, 140, 248, 0.16);
+    --accent-text: #0f172a;
+    --ok: #4ade80;
+    --ok-bg: rgba(34, 197, 94, 0.16);
+    --ok-border: rgba(74, 222, 128, 0.4);
+    --err: #f87171;
+    --err-bg: rgba(239, 68, 68, 0.16);
+    --err-border: rgba(248, 113, 113, 0.4);
+    --star: #fbbf24;
+    --star-bg: rgba(251, 191, 36, 0.16);
+    --trap: #f87171;
+    --trap-bg: rgba(248, 113, 113, 0.16);
+    --hook-bg: rgba(56, 189, 248, 0.12);
+    --hook-border: rgba(56, 189, 248, 0.35);
+    --hook-text: #7dd3fc;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  /* ==========================================================================
+     HEADER & NAVIGATION
+     ========================================================================== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 16px 8px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .brand-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .theme-btn:hover { border-color: var(--accent); }
+  .theme-btn:active { transform: scale(0.96); }
+
+  nav.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .tab-btn {
+    padding: 9px 6px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    background: var(--surface-alt);
+    color: var(--text);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    box-shadow: 0 2px 6px rgba(67, 56, 202, 0.25);
+  }
+
+  /* ==========================================================================
+     MAIN CONTAINER & COMMON UI
+     ========================================================================== */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .chip:hover { border-color: var(--accent); color: var(--text); }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .chip.missed-chip {
+    border-color: var(--err-border);
+    color: var(--err);
+  }
+  .chip.missed-chip.active {
+    background: var(--err-bg);
+    border-color: var(--err);
+  }
+  .chip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Stats Strip */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .stat-val {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .badge-star { background: var(--star-bg); color: var(--star); }
+  .badge-trap { background: var(--trap-bg); color: var(--trap); }
+  .badge-cat { background: var(--accent-soft); color: var(--accent); }
+
+  /* Progress & Timer */
+  .progress-wrap {
+    height: 7px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .timer-pill.urgent {
+    background: var(--err-bg);
+    border-color: var(--err);
+    color: var(--err);
+  }
+
+  /* Quiz Question */
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .q-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .q-num { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 16px 0;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .opt-btn:disabled { cursor: default; }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: var(--text);
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    background: var(--err-bg);
+    border-color: var(--err);
+    color: var(--text);
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--err);
+    border-color: var(--err);
+    color: #fff;
+  }
+
+  /* Feedback & Hook Callout */
+  .feedback-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .feedback-box.show { display: block; animation: fadeIn 0.18s ease; }
+  .feedback-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+  .feedback-box.err { background: var(--err-bg); border-color: var(--err-border); }
+
+  .fb-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin: 0 0 4px 0;
+  }
+  .feedback-box.ok .fb-title { color: var(--ok); }
+  .feedback-box.err .fb-title { color: var(--err); }
+
+  .fb-detail {
+    font-size: 0.86rem;
+    color: var(--text);
+    margin: 0 0 8px 0;
+  }
+
+  .hook-callout {
+    background: var(--hook-bg);
+    border: 1px solid var(--hook-border);
+    color: var(--hook-text);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .action-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .btn-primary {
+    padding: 11px 18px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    padding: 11px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--accent); }
+
+  /* Summary Card */
+  .summary-card {
+    text-align: center;
+    padding: 26px 18px;
+  }
+  .summary-score {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+  .summary-sub {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+  .summary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* ==========================================================================
+     NUMBER CLUB SORTER
+     ========================================================================== */
+  .sorter-prompt {
+    text-align: center;
+    padding: 22px 16px;
+    background: var(--surface-alt);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+  }
+  .sorter-card-text {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 8px 0 0;
+  }
+  .buckets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .bucket-btn {
+    padding: 14px 10px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.14s ease;
+  }
+  .bucket-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+  }
+  .bucket-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+  .bucket-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 2px;
+    display: block;
+  }
+  .sorter-toast {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sorter-toast.show { display: flex; animation: fadeIn 0.15s ease; }
+  .sorter-toast.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+  .sorter-toast.err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+
+  /* ==========================================================================
+     REFERENCE QUICK SHEET
+     ========================================================================== */
+  .search-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  .hooks-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .hook-card {
+    background: var(--hook-bg);
+    border: 1px solid var(--hook-border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .hook-card h4 {
+    margin: 0 0 4px 0;
+    font-size: 0.9rem;
+    color: var(--hook-text);
+  }
+  .hook-card p {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--text);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    margin-bottom: 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  th, td {
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-alt);
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .sec-heading {
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 16px 0 8px;
+    color: var(--text);
+  }
+
+  /* Toggle Switch */
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-label input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  @media (min-width: 640px) {
+    .options-grid { grid-template-columns: 1fr 1fr; }
+    .buckets-grid { grid-template-columns: repeat(3, 1fr); }
+    .hooks-grid { grid-template-columns: 1fr 1fr; }
+    .tab-btn { font-size: 0.86rem; padding: 10px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <h1 class="brand-title">IRDAI Non-Life &amp; Health Sprint</h1>
+        <span class="brand-sub">Committees, Signatories &amp; Timelines (2024–2026)</span>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle Light and Dark Mode">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="committees" role="tab" aria-selected="true">1. Committees</button>
+      <button class="tab-btn" data-tab="timelines" role="tab" aria-selected="false">2. Timelines</button>
+      <button class="tab-btn" data-tab="sorter" role="tab" aria-selected="false">3. Club Sorter</button>
+      <button class="tab-btn" data-tab="reference" role="tab" aria-selected="false">4. Quick Sheet</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ========================================================================
+       TAB 1: COMMITTEE MATCH (QUIZ MODE)
+       ======================================================================== -->
+  <section id="panel-committees" class="panel active" role="tabpanel">
+    <div class="stats-strip">
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-val" id="c-score">0</div></div>
+      <div class="stat-box"><div class="stat-label">Streak</div><div class="stat-val" id="c-streak">0</div></div>
+      <div class="stat-box"><div class="stat-label">Best</div><div class="stat-val" id="c-best">0</div></div>
+      <div class="stat-box"><div class="stat-label">Missed</div><div class="stat-val" id="c-missed-count">0</div></div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="filter-group" id="c-filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="star">★ High-Yield</button>
+        <button class="chip" data-filter="trap">⚠️ Traps</button>
+        <button class="chip missed-chip" data-filter="missed" id="c-drill-btn" disabled>Drill Missed (0)</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-fill" id="c-progress"></div></div>
+    <div id="c-stage"></div>
+  </section>
+
+  <!-- ========================================================================
+       TAB 2: TIMELINE SPRINT (BLITZ QUIZ MODE)
+       ======================================================================== -->
+  <section id="panel-timelines" class="panel" role="tabpanel">
+    <div class="stats-strip">
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-val" id="t-score">0</div></div>
+      <div class="stat-box"><div class="stat-label">Streak</div><div class="stat-val" id="t-streak">0</div></div>
+      <div class="stat-box"><div class="stat-label">Best</div><div class="stat-val" id="t-best">0</div></div>
+      <div class="stat-box"><div class="stat-label">Missed</div><div class="stat-val" id="t-missed-count">0</div></div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="filter-group" id="t-filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="star">★ High-Yield</button>
+        <button class="chip" data-filter="trap">⚠️ Traps</button>
+        <button class="chip missed-chip" data-filter="missed" id="t-drill-btn" disabled>Drill Missed (0)</button>
+      </div>
+      <label class="toggle-label">
+        <input type="checkbox" id="t-timed-toggle" checked>
+        <span>15s Blitz Timer</span>
+      </label>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-fill" id="t-progress"></div></div>
+    <div id="t-stage"></div>
+  </section>
+
+  <!-- ========================================================================
+       TAB 3: NUMBER CLUB SORTER (FAST BUCKET GAME)
+       ======================================================================== -->
+  <section id="panel-sorter" class="panel" role="tabpanel">
+    <div class="stats-strip">
+      <div class="stat-box"><div class="stat-label">Score</div><div class="stat-val" id="s-score">0</div></div>
+      <div class="stat-box"><div class="stat-label">Combo</div><div class="stat-val" id="s-combo">x1</div></div>
+      <div class="stat-box"><div class="stat-label">Accuracy</div><div class="stat-val" id="s-acc">100%</div></div>
+      <div class="stat-box"><div class="stat-label">Best</div><div class="stat-val" id="s-best">0</div></div>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-fill" id="s-progress"></div></div>
+    <div id="s-stage"></div>
+  </section>
+
+  <!-- ========================================================================
+       TAB 4: HOOKS & QUICK SHEET (REFERENCE)
+       ======================================================================== -->
+  <section id="panel-reference" class="panel" role="tabpanel">
+    <input type="search" id="ref-search" class="search-input" placeholder="Search committees, timelines, penalties, hooks (e.g., 14 days, FRB, PMC, Moratorium)...">
+    <div class="controls-bar">
+      <div class="filter-group" id="ref-filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="star">★ High-Yield Only</button>
+        <button class="chip" data-filter="trap">⚠️ Traps Only</button>
+      </div>
+    </div>
+
+    <h3 class="sec-heading">Memory Hooks (Quick-Recall Mnemonics)</h3>
+    <div class="hooks-grid" id="ref-hooks"></div>
+
+    <h3 class="sec-heading">Committees &amp; Clubbed Signatory Panels</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Committee / Panel</th>
+            <th>Composition / Members</th>
+            <th>Core Mandate (Non-Life &amp; Health)</th>
+          </tr>
+        </thead>
+        <tbody id="ref-comm-body"></tbody>
+      </table>
+    </div>
+
+    <h3 class="sec-heading">Non-Life &amp; Health Timelines</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Provision</th>
+            <th>Timeline / TAT</th>
+            <th>Key Conditions / Penalties</th>
+          </tr>
+        </thead>
+        <tbody id="ref-time-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  "use strict";
+
+  /* ==========================================================================
+     PERSISTENT STATE (localStorage)
+     ========================================================================== */
+  const STORAGE_KEY = "irdai_nonlife_sprint_v1";
+  const defaultState = {
+    theme: "light",
+    best: { committees: 0, timelines: 0, sorter: 0 },
+    missed: { committees: [], timelines: [] }
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultState));
+      const parsed = JSON.parse(raw);
+      return {
+        theme: parsed.theme === "dark" ? "dark" : "light",
+        best: Object.assign({}, defaultState.best, parsed.best || {}),
+        missed: {
+          committees: Array.isArray(parsed.missed?.committees) ? parsed.missed.committees : [],
+          timelines: Array.isArray(parsed.missed?.timelines) ? parsed.missed.timelines : []
+        }
+      };
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+  }
+
+  let appState = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+  }
+
+  /* ==========================================================================
+     THEME TOGGLE
+     ========================================================================== */
+  const themeBtn = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const themeLabel = document.getElementById("themeLabel");
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (theme === "dark") {
+      themeIcon.textContent = "☀️";
+      themeLabel.textContent = "Light";
+    } else {
+      themeIcon.textContent = "🌙";
+      themeLabel.textContent = "Dark";
+    }
+    appState.theme = theme;
+    saveState();
+  }
+
+  applyTheme(appState.theme);
+  themeBtn.addEventListener("click", () => {
+    applyTheme(appState.theme === "dark" ? "light" : "dark");
+  });
+
+  /* ==========================================================================
+     DATA — STRICTLY NON-LIFE, HEALTH & NON-LIFE REINSURANCE (2024–2026)
+     ========================================================================== */
+  const MEMORY_HOOKS = [
+    {
+      title: 'Internal Insurer "P-C-A-R-A" Chain',
+      body: "PMC = Products, Pricing, Policies (Use & File + Motor IDV + Health Repudiation) • CRC = Claims Rejection Crew (3 members from PMC) • Ad Committee = All Ads (KMPs + 1 PMC invitee) • RMC = Risks that are Large • Audit Committee = Annual Commission Check."
+    },
+    {
+      title: 'Signatory Hook — "Indian 5 (C2-PMA) vs. Foreign 3"',
+      body: "Indian GI/SAHI/Indian RI = Chairperson + 2 Directors + Principal Officer + MD (if any) + Valuing Actuary (C2-PMA). FRB = Lean 3: CEO + CFO + Certifying Actuary (no local Board!)."
+    },
+    {
+      title: 'The "1–3–24–72" Hour Sprint',
+      body: "1 hr = Cashless pre-auth • 3 hrs = Final discharge (delay paid from shareholder's fund!) • 24 hrs = GI Surveyor allocation • 72 hrs = Health Portability data upload on IIB."
+    },
+    {
+      title: 'The "7-Day Club" (Routine = 7 Days)',
+      body: "Proposal clarifications (one-go) • Proposal decision • Free-look refund • Post-policy service requests • Cancellation notice (Health insured / GI fraud) • GI claim decision after survey • FRB Certifying Actuary appointment/disciplinary notice & Specific-Purpose Actuary cessation (1 week)."
+    },
+    {
+      title: 'The "14 vs. 15" Trap ⚠️',
+      body: "14 days = ONLY Grievance resolution (2 exact weeks). 15 days = Policy doc delivery • Monthly grace period • Health reimbursement claim • GI survey report (₹500/day delay penalty)."
+    },
+    {
+      title: 'The "30 vs. 45" Split',
+      body: "30 days = Health Free-look • Non-monthly grace • Ombudsman award compliance (₹5,000/day penalty) • Ombudsman escalation trigger • Portability min advance notice • Actuary Report filing after Board adoption (or 3 mos). 45 days = Other Judicial/Quasi-Judicial orders (no deadline fixed)."
+    },
+    {
+      title: 'The "3 vs. 5 Year" Mirror (P3–M5) ⚠️',
+      body: "3 yrs (36 mos) = Health PED wait & Specific wait • Migration continuous cover • Products Regs review • PLI 10% penalty hike cycle. 5 yrs (60 mos) = Health Moratorium • Credit-linked health max loan • Certifying Actuary min experience."
+    },
+    {
+      title: 'Unclaimed Money Ladder — "1 – 10 – 25"',
+      body: "1 yr (12 mos) = Turns Unclaimed → 10 yrs = Moves to SCWF → +25 yrs = Escheats to Central Govt."
+    }
+  ];
+
+  const COMMITTEES = [
+    {
+      id: "c1", name: "Product Management Committee (PMC)", star: true, trap: false,
+      members: "Board-constituted committee within the insurer",
+      mandate: "Approves Use & File products, recommends File & Use; approves Motor IDV criteria & depreciation scale; approves health claim repudiation (with CRC); receives Appointed Actuary's annual product review; verifies SOPs/IT/reserves/solvency before launch.",
+      q: "Which Board-constituted committee approves Use & File products, sets Motor IDV criteria, and verifies SOPs/solvency before product launch?",
+      options: [
+        "Product Management Committee (PMC)",
+        "Risk Management Committee (RMC)",
+        "Audit Committee",
+        "Advertisement Committee"
+      ],
+      hook: "P-C-A-R-A: PMC = Products, Pricing, Policies (Use & File + Motor IDV + Health Repudiation)."
+    },
+    {
+      id: "c2", name: "Claims Review Committee (CRC)", star: true, trap: false,
+      members: "3-member sub-group of the PMC",
+      mandate: "Approves repudiation of health insurance claims (no health claim can be repudiated without PMC or CRC approval).",
+      q: "What is the exact composition and mandate of the Claims Review Committee (CRC) under the POPI Master Circular 2024?",
+      options: [
+        "3-member sub-group of the PMC; approves repudiation of health insurance claims",
+        "5-member Board committee; approves all General Insurance claims above ₹1 lakh",
+        "Audit Committee sub-group; audits TPA hospital bills quarterly",
+        "3-member IRDAI panel; hears Insurance Ombudsman appeals"
+      ],
+      hook: "CRC = Claims Rejection Crew — exactly 3 members from the PMC."
+    },
+    {
+      id: "c3", name: "Advertisement Committee", star: true, trap: false,
+      members: "Board-approved committee of selected KMPs + 1 permanent invitee from PMC",
+      mandate: "Approves all advertisements issued by the insurer and its distribution channels within the PMC framework.",
+      q: "Which committee approves all advertisements by an insurer and its distribution channels, and what is its composition?",
+      options: [
+        "Advertisement Committee — selected KMPs + 1 permanent invitee from PMC",
+        "Product Management Committee — CEO + Chief Marketing Officer only",
+        "Audit Committee — Independent Directors + Compliance Officer",
+        "Insurance Advisory Committee — IRDAI officers + distribution heads"
+      ],
+      hook: "Ads need 1 PMC chaperone: Selected KMPs + 1 permanent invitee from PMC."
+    },
+    {
+      id: "c4", name: "Risk Management Committee (RMC)", star: true, trap: false,
+      members: "Insurer's Risk Management Committee",
+      mandate: 'Prior approval mandatory before underwriting any "Large Risk" (single exposure or known accumulation exceeding underwriting capacity) in General Insurance.',
+      q: 'Under Schedule II of the Insurance Products Regulations 2024, whose prior approval is mandatory before underwriting a "Large Risk" in General Insurance?',
+      options: [
+        "Risk Management Committee (RMC)",
+        "Product Management Committee (PMC)",
+        "Audit Committee",
+        "Executive Committee of Management"
+      ],
+      hook: "Large Risk → Ask RMC first! (R in P-C-A-R-A = Risks that are Large)."
+    },
+    {
+      id: "c5", name: "Audit Committee", star: true, trap: false,
+      members: "Insurer's Audit Committee",
+      mandate: "Reviews the Board-approved Commission Structure Policy at least annually (EoM Master Circular 2024).",
+      q: "Under the EoM Master Circular 2024, which committee must review the Board-approved Commission Structure Policy at least annually?",
+      options: [
+        "Audit Committee",
+        "Product Management Committee (PMC)",
+        "Risk Management Committee (RMC)",
+        "Advertisement Committee"
+      ],
+      hook: "Audit = Annual Commission Check (final A in P-C-A-R-A)."
+    },
+    {
+      id: "c6", name: "Executive Committee of Management (FRB)", star: false, trap: false,
+      members: "FRB Management / Directors",
+      mandate: "Receives actuarial advice from the Certifying Actuary on reliability & adequacy of IBNR, IBNER, and PDR reserves (General/Health RI).",
+      q: "For a Foreign Reinsurer's Branch (FRB), which body receives the Certifying Actuary's report on reliability and adequacy of IBNR, IBNER, and PDR reserves?",
+      options: [
+        "Executive Committee of Management (FRB)",
+        "Audit Committee of the Indian Parent",
+        "Claims Review Committee (CRC)",
+        "Committee of Whole-Time Members"
+      ],
+      hook: "FRBs operate via an Executive Committee of Management rather than a local Indian Board."
+    },
+    {
+      id: "c7", name: "Insurance Advisory Committee (IAC)", star: false, trap: false,
+      members: "Statutory consultative body to IRDAI",
+      mandate: "Consulted by IRDAI prior to notifying Insurance Products Regulations 2024 and Actuarial, Finance & Investment (2nd Amendment) Regulations 2026.",
+      q: "Which statutory consultative body is formally consulted by IRDAI prior to notifying the Products Regulations 2024 and Actuarial 2nd Amendment Regulations 2026?",
+      options: [
+        "Insurance Advisory Committee (IAC)",
+        "Committee of Whole-Time Members",
+        "Expert Working Groups",
+        "Product Management Committee"
+      ],
+      hook: "IAC = IRDAI's statutory Advisory sounding board before notifying regulations."
+    },
+    {
+      id: "c8", name: "Committee of Whole-Time Members", star: false, trap: false,
+      members: "Whole-time members of IRDAI (as determined by Chairperson)",
+      mandate: 'Forms part of the statutory definition of "Competent Authority" (alongside Chairperson or designated IRDAI officers).',
+      q: 'Under the Insurance Products Regulations 2024, which body forms part of the definition of "Competent Authority" alongside the Chairperson or designated IRDAI officers?',
+      options: [
+        "Committee of Whole-Time Members",
+        "Insurance Advisory Committee (IAC)",
+        "Expert Working Groups",
+        "Audit Committee"
+      ],
+      hook: "Competent Authority = Chairperson OR Committee of Whole-Time Members OR designated IRDAI officer(s)."
+    },
+    {
+      id: "c9", name: "Expert Working Groups", star: false, trap: false,
+      members: "IRDAI-constituted expert groups",
+      mandate: "Drafted specimen model policy wordings for emerging Non-Life lines: RPAS/Drones, Personal Cyber, and Title Insurance.",
+      q: "Which IRDAI-constituted bodies drafted the specimen model policy wordings for RPAS/Drones, Personal Cyber, and Title Insurance?",
+      options: [
+        "Expert Working Groups",
+        "Insurance Advisory Committee (IAC)",
+        "Product Management Committees",
+        "Claims Review Committees"
+      ],
+      hook: "Emerging Non-Life Model Wordings (Drones, Cyber, Title) → Expert Working Groups."
+    },
+    {
+      id: "c10", name: "Indian GI / SAHI / Indian RI Actuary Report Signatories", star: true, trap: false,
+      members: "Chairperson + 2 Directors + Principal Officer + MD (if any) + Valuing Actuary",
+      mandate: "Signs General/SAHI Financial Condition Report (Actl-15) and Indian Reinsurer General FCR (Actl-15).",
+      q: "Who must sign the Financial Condition Report (Annexure Actl-15) for an Indian General Insurer, Standalone Health Insurer, or Indian Reinsurer?",
+      options: [
+        "Chairperson + 2 Directors + Principal Officer + MD (if any) + Valuing Actuary",
+        "CEO + CFO + Certifying Actuary only",
+        "Chairperson + Audit Committee Head + Statutory Auditor",
+        "Principal Officer + Appointed Actuary only"
+      ],
+      hook: 'Indian 5-Slot Crowd = "C2-PMA" (Chairperson + 2 Directors + Principal Officer + MD + Actuary).'
+    },
+    {
+      id: "c11", name: "FRB Actuary Report Signatories", star: true, trap: true,
+      members: "CEO + CFO + Valuing (Certifying) Actuary",
+      mandate: "Signs FRB General RI Financial Condition Report (Annexure Actl-15A) — leaner than Indian companies because FRBs have no local Board.",
+      q: "⚠️ EXAM TRAP: Who signs the General Reinsurance FCR (Annexure Actl-15A) for a Foreign Reinsurer's Branch (FRB)?",
+      options: [
+        "CEO + CFO + Valuing (Certifying) Actuary",
+        "Chairperson + 2 Directors + Principal Officer + MD + Actuary",
+        "CEO + Principal Officer + Statutory Auditor",
+        "Executive Committee Chair + 2 Directors + Certifying Actuary"
+      ],
+      hook: 'Foreign 3 ("Lean 3"): CEO + CFO + Certifying Actuary — FRBs have no local Indian Board!'
+    },
+    {
+      id: "c12", name: "FDI Resident Leadership Trio", star: true, trap: false,
+      members: "Chairperson, MD, or CEO (at least ONE must be a resident Indian citizen)",
+      mandate: "Required under Foreign Investment Amendment Rules 2025 accompanying 100% FDI under the Sabka Bima Sabki Raksha Act 2025.",
+      q: "With 100% FDI permitted under the Sabka Bima Sabki Raksha Act 2025, which leadership rule applies under the Foreign Investment Amendment Rules 2025?",
+      options: [
+        "At least ONE of Chairperson, MD, or CEO must be a resident Indian citizen",
+        "ALL THREE of Chairperson, MD, and CEO must be resident Indian citizens",
+        "At least TWO Directors and the CFO must be resident Indian citizens",
+        "No Indian residency requirement applies to key management"
+      ],
+      hook: "FDI Trio Rule: At least 1 of Chairperson, MD, or CEO = Resident Indian Citizen."
+    }
+  ];
+
+  const TIMELINES = [
+    {
+      id: "t1", provision: "Proposal clarifications (in one-go, not piecemeal)", ans: "Within 7 days of receipt",
+      cat: "Proposal", star: true, trap: false, bucket: "7d",
+      distractors: ["Within 15 days of receipt", "Within 14 days of receipt", "Within 30 days of receipt"],
+      detail: "Must be called for in one-go, never on a piecemeal basis.",
+      hook: "7-Day Club: Routine proposal clarifications & decisions = 7 days."
+    },
+    {
+      id: "t2", provision: "Decision on proposal (accept / reject with reasons)", ans: "Within 7 days",
+      cat: "Proposal", star: true, trap: false, bucket: "7d",
+      distractors: ["Within 15 days", "Within 14 days", "Within 10 days"],
+      detail: "Counted from receipt of proposal or additional requirements, whichever is later.",
+      hook: "7-Day Club: Both asking for info and deciding = 7 days."
+    },
+    {
+      id: "t3", provision: "Furnishing Policy Document + Proposal Copy + CIS (free)", ans: "Within 15 days of acceptance",
+      cat: "Issuance", star: true, trap: false, bucket: "14_15d",
+      distractors: ["Within 14 days of acceptance", "Within 7 days of acceptance", "Within 30 days of acceptance"],
+      detail: "Provided free of charge; includes Medical Reports for Health.",
+      hook: "14 vs 15 Trap: Policy doc delivery = 15 days (14 is ONLY grievances)."
+    },
+    {
+      id: "t4", provision: "Health Free Look period (policy term ≥ 1 year)", ans: "30 days from receipt",
+      cat: "Health", star: true, trap: false, bucket: "30_45d",
+      distractors: ["15 days from receipt", "14 days from receipt", "45 days from receipt"],
+      detail: "Mandatory acceptance of free-look cancellation regardless of reason.",
+      hook: "30/45 Split: Free-look review window = 30 days (upgraded from old 15 days!)."
+    },
+    {
+      id: "t5", provision: "Health Free Look cancellation refund", ans: "Within 7 days (Delay: Bank Rate + 2%)",
+      cat: "Health", star: true, trap: false, bucket: "7d",
+      distractors: ["Within 15 days (Delay: Bank Rate + 2%)", "Within 14 days (Delay: ₹500/day)", "Within 30 days (Delay: Bank Rate + 2%)"],
+      detail: "Penal interest at Bank Rate + 2% must be paid suo-moto on delay.",
+      hook: "7-Day Club: Free-look refund = 7 days."
+    },
+    {
+      id: "t6", provision: "Health Grace Period (non-single premium)", ans: "15 days (monthly) / 30 days (other modes)",
+      cat: "Health", star: true, trap: false, bucket: "14_15d",
+      distractors: ["14 days (monthly) / 30 days (other modes)", "7 days (monthly) / 15 days (other modes)", "30 days (all modes)"],
+      detail: "Continuity credits (SI, NCB, PED, Moratorium) are protected on renewal within grace.",
+      hook: "15 days monthly, 30 days quarterly/half-yearly/annual."
+    },
+    {
+      id: "t7", provision: "Premium receipt, Service request & Grievance acknowledgement", ans: "Immediately",
+      cat: "Servicing", star: false, trap: false, bucket: null,
+      distractors: ["Within 24 hours", "Within 3 days", "Within 7 days"],
+      detail: "Applies across General and Health insurance.",
+      hook: "All acknowledgements = Immediately."
+    },
+    {
+      id: "t8", provision: "All Post-Policy Service Requests (corrections, address, nomination, duplicate, refund)", ans: "Within 7 days",
+      cat: "Servicing", star: true, trap: false, bucket: "7d",
+      distractors: ["Within 15 days", "Within 14 days", "Within 30 days"],
+      detail: "Standardized across General & Health Citizens' Charters.",
+      hook: "7-Day Club: Every routine post-policy service request = 7 days."
+    },
+    {
+      id: "t9", provision: "Auto Action — Premium Due Intimation by Insurer", ans: "1 month before due date",
+      cat: "Servicing", star: false, trap: false, bucket: null,
+      distractors: ["15 days before due date", "7 days before due date", "45 days before due date"],
+      detail: "Proactive auto-action obligation of the insurer.",
+      hook: "Premium due alert = 1 month prior."
+    },
+    {
+      id: "t10", provision: "Cancellation Notice (Health by insured / Retail GI by insurer for established fraud ONLY)", ans: "7 days' notice",
+      cat: "Cancellation", star: false, trap: true, bucket: "7d",
+      distractors: ["15 days' notice", "30 days' notice", "14 days' notice"],
+      detail: "Statutory Motor TP cannot be cancelled except double insurance or total loss.",
+      hook: "⚠️ 7-Day Club: Cancellation notice = 7 days; GI insurer can cancel ONLY for established fraud."
+    },
+    {
+      id: "t11", provision: "Health Cashless Pre-authorization decision", ans: "Max 1 hour",
+      cat: "Health Claims", star: true, trap: false, bucket: "hrs",
+      distractors: ["Max 3 hours", "Max 2 hours", "Max 24 hours"],
+      detail: "Insurer must decide immediately, not exceeding 1 hour of request.",
+      hook: "1–3–24–72 Hour Sprint: 1 hr = Cashless pre-auth."
+    },
+    {
+      id: "t12", provision: "Health Final Discharge Authorization", ans: "Max 3 hours (Delay paid from shareholder's fund)",
+      cat: "Health Claims", star: true, trap: true, bucket: "hrs",
+      distractors: ["Max 1 hour (Delay: ₹500/day)", "Max 6 hours (Delay: Bank Rate + 2%)", "Max 24 hours (Delay paid from policyholder's fund)"],
+      detail: "If delayed beyond 3 hours, extra hospital charges are borne by insurer from shareholder's fund.",
+      hook: "⚠️ 1–3–24–72 Hour Sprint: 3 hrs = Discharge (else SHAREHOLDER pays!)."
+    },
+    {
+      id: "t13", provision: "Health Death during treatment (claim & mortal remains release)", ans: "Immediately",
+      cat: "Health Claims", star: false, trap: false, bucket: null,
+      distractors: ["Within 1 hour", "Within 3 hours", "Within 24 hours"],
+      detail: "Insurer must immediately process the claim and get mortal remains released from hospital.",
+      hook: "Death in hospital = Immediate processing & body release."
+    },
+    {
+      id: "t14", provision: "Health Reimbursement (non-cashless) Claim settlement", ans: "Within 15 days of submission",
+      cat: "Health Claims", star: true, trap: false, bucket: "14_15d",
+      distractors: ["Within 14 days of submission", "Within 30 days of submission", "Within 7 days of submission"],
+      detail: "Delay attracts Bank Rate + 2% interest paid suo-moto.",
+      hook: "14 vs 15 Trap: Health reimbursement claim = 15 days."
+    },
+    {
+      id: "t15", provision: "Health Portability application window before renewal", ans: "30 to 60 days before renewal",
+      cat: "Portability", star: true, trap: false, bucket: "30_45d",
+      distractors: ["15 to 45 days before renewal", "45 to 60 days before renewal", "7 to 30 days before renewal"],
+      detail: "Insurers may still consider applications within 15 days if there is no break.",
+      hook: "30/45 Split: Portability window = 30 to 60 days before renewal."
+    },
+    {
+      id: "t16", provision: "Health Portability — Existing Insurer data upload on IIB", ans: "Max 72 hours",
+      cat: "Portability", star: true, trap: false, bucket: "hrs",
+      distractors: ["Max 24 hours", "Max 48 hours", "Max 5 days"],
+      detail: "Must be uploaded immediately via IIB portal, capped at 72 hours.",
+      hook: "1–3–24–72 Hour Sprint: 72 hrs = Portability data on IIB."
+    },
+    {
+      id: "t17", provision: "Health Portability — Acquiring Insurer decision", ans: "Max 5 days of receiving info",
+      cat: "Portability", star: true, trap: false, bucket: null,
+      distractors: ["Max 7 days of receiving info", "Max 72 hours of receiving info", "Max 15 days of receiving info"],
+      detail: "No port-in commission or policyholder charges allowed.",
+      hook: "Portability: 72 hrs (Existing) → 5 days (Acquiring)."
+    },
+    {
+      id: "t18", provision: "Retail GI Surveyor Allocation (Motor > ₹50k; Non-Motor > ₹1L)", ans: "Within 24 hours of claim report",
+      cat: "GI Claims", star: true, trap: false, bucket: "hrs",
+      distractors: ["Within 72 hours of claim report", "Within 48 hours of claim report", "Within 7 days of claim report"],
+      detail: "Allocated through tech-based solution; details communicated immediately.",
+      hook: "1–3–24–72 Hour Sprint: 24 hrs = GI Surveyor allocation."
+    },
+    {
+      id: "t19", provision: "Retail GI Surveyor Final Report submission", ans: "Within 15 days (Delay: ₹500/day to claimant)",
+      cat: "GI Claims", star: true, trap: true, bucket: "14_15d",
+      distractors: ["Within 30 days (Delay: ₹5,000/day)", "Within 14 days (Delay: ₹500/day)", "Within 15 days (Delay: ₹5,000/day)"],
+      detail: "Delay beyond 15 days triggers ₹500/day penalty to claimant.",
+      hook: "⚠️ 14 vs 15 Trap: Survey report = 15 days; penalty = ₹500/day (NOT ₹5,000/day!)."
+    },
+    {
+      id: "t20", provision: "Retail GI Insurer Claim Decision (accept/reject)", ans: "Within 7 days of report OR 15 days from allocation (earlier)",
+      cat: "GI Claims", star: true, trap: false, bucket: "7d",
+      distractors: ["Within 15 days of report receipt", "Within 14 days of report receipt", "Within 30 days of claim intimation"],
+      detail: "Excludes property/building policies on reinstatement value basis.",
+      hook: "7-Day Club: GI insurer claim decision = 7 days."
+    },
+    {
+      id: "t21", provision: "Grievance / Complaint Resolution by Insurer", ans: "Within 14 days",
+      cat: "Grievance", star: true, trap: true, bucket: "14_15d",
+      distractors: ["Within 15 days", "Within 7 days", "Within 30 days"],
+      detail: "Must provide resolution + escalation options within 14 days.",
+      hook: "⚠️ 14 vs 15 Trap: 14 days is ONLY for Grievance resolution (2 exact weeks!)."
+    },
+    {
+      id: "t22", provision: "Escalate unresolved complaint to Insurance Ombudsman", ans: "After 30 days (claim up to ₹50 lakhs)",
+      cat: "Grievance", star: true, trap: false, bucket: "30_45d",
+      distractors: ["After 14 days (claim up to ₹30 lakhs)", "After 45 days (claim up to ₹50 lakhs)", "After 15 days (claim up to ₹50 lakhs)"],
+      detail: "Free of charge; online via cioins.co.in, in person, or by post/email.",
+      hook: "30/45 Split: Ombudsman escalation trigger = 30 days (cap ₹50L)."
+    },
+    {
+      id: "t23", provision: "Insurance Ombudsman Award compliance (or appeal)", ans: "Within 30 days (Delay: ₹5,000/day + Bank Rate + 2%)",
+      cat: "Grievance", star: true, trap: true, bucket: "30_45d",
+      distractors: ["Within 45 days (Delay: ₹500/day)", "Within 30 days (Delay: ₹500/day)", "Within 15 days (Delay: ₹5,000/day)"],
+      detail: "Penalty of ₹5,000/day to complainant is in addition to penal interest (not applicable if appealed within 30 days).",
+      hook: "⚠️ Ombudsman = 30 days & ₹5,000/day (Surveyor = 15 days & ₹500/day)."
+    },
+    {
+      id: "t24", provision: "Other Judicial / Quasi-Judicial Awards (no time fixed)", ans: "Within 45 days of receipt",
+      cat: "Grievance", star: true, trap: false, bucket: "30_45d",
+      distractors: ["Within 30 days of receipt", "Within 60 days of receipt", "Within 15 days of receipt"],
+      detail: "Quarterly statement on status of court cases filed with IRDAI.",
+      hook: "30/45 Split: Ombudsman = 30 days; Other Judicial orders (no deadline) = 45 days."
+    },
+    {
+      id: "t25", provision: "Classification as 'Unclaimed Amount'", ans: "Beyond 12 months from due date",
+      cat: "Unclaimed", star: true, trap: false, bucket: "1_10_25",
+      distractors: ["Beyond 6 months from due date", "Beyond 24 months from due date", "Beyond 36 months from due date"],
+      detail: "Includes accrued income remaining unpaid due to non-contactability.",
+      hook: "1–10–25 Unclaimed Ladder: 1 yr (12 mos) = Turns Unclaimed."
+    },
+    {
+      id: "t26", provision: "Transfer of Unclaimed Amount to SCWF", ans: "After 10 years unclaimed",
+      cat: "Unclaimed", star: true, trap: false, bucket: "1_10_25",
+      distractors: ["After 5 years unclaimed", "After 7 years unclaimed", "After 15 years unclaimed"],
+      detail: "Transferred to Senior Citizens' Welfare Fund; searchable on Bima Bharosa.",
+      hook: "1–10–25 Unclaimed Ladder: 10 yrs = Moves to SCWF."
+    },
+    {
+      id: "t27", provision: "Claimable from SCWF before escheat to Central Govt", ans: "Up to 25 years from transfer",
+      cat: "Unclaimed", star: true, trap: false, bucket: "1_10_25",
+      distractors: ["Up to 10 years from transfer", "Up to 15 years from transfer", "Up to 30 years from transfer"],
+      detail: "If unclaimed for 25 years after SCWF transfer, it escheats to Central Government.",
+      hook: "1–10–25 Unclaimed Ladder: +25 yrs = Escheats to Central Govt."
+    },
+    {
+      id: "t28", provision: "FRB notifying Certifying Actuary appointment / disciplinary proceedings", ans: "Within 7 days",
+      cat: "Actuarial 2026", star: true, trap: false, bucket: "7d",
+      distractors: ["Within 15 days", "Within 30 days", "Within 14 days"],
+      detail: "Applies to both appointment notification by FRB and disciplinary proceedings initiated by any entity.",
+      hook: "7-Day Club: FRB Certifying Actuary appointment & disciplinary notice = 7 days."
+    },
+    {
+      id: "t29", provision: "Voluntary cessation notice by Actuary for Specific Purposes (Secs 3B, 22, 64K)", ans: "Within 1 week (7 days)",
+      cat: "Actuarial 2026", star: true, trap: false, bucket: "7d",
+      distractors: ["Within 15 days", "Within 30 days", "Within 14 days"],
+      detail: "Insurer and Actuary must jointly intimate reasons to Competent Authority.",
+      hook: "7-Day Club: Specific-Purpose Actuary cessation = 1 week (7 days)."
+    },
+    {
+      id: "t30", provision: "Certifying Actuary eligibility (Age / Experience / Bankruptcy bar)", ans: "Age ≤ 70 yrs; ≥ 5 yrs exp.; 10 yrs non-bankrupt",
+      cat: "Actuarial 2026", star: true, trap: false, bucket: "3_5y",
+      distractors: ["Age ≤ 65 yrs; ≥ 3 yrs exp.; 5 yrs non-bankrupt", "Age ≤ 70 yrs; ≥ 3 yrs exp.; 7 yrs non-bankrupt", "Age ≤ 75 yrs; ≥ 5 yrs exp.; 10 yrs non-bankrupt"],
+      detail: "Must also hold Fellow membership & valid IAI Certificate of Practice (COP).",
+      hook: "P3–M5 Mirror: Certifying Actuary min experience = 5 yrs (≤70 age, 10 yrs clean)."
+    },
+    {
+      id: "t31", provision: "Filing Actuary Report, FCR (Actl-15/15A) & IBNR (Actl-16)", ans: "Within 3 months of period end OR 30 days of Board adoption (earlier)",
+      cat: "Actuarial 2026", star: true, trap: false, bucket: "30_45d",
+      distractors: ["Within 6 months of period end OR 45 days of Board adoption", "Within 3 months of period end OR 15 days of Board adoption", "Within 45 days of period end"],
+      detail: "Applies to GI, SAHI, Indian RI & FRBs; submitted annually.",
+      hook: "30/45 Split: 30 days from Board adoption (or 3 months from period end, earlier)."
+    },
+    {
+      id: "t32", provision: "Infrastructure SPV Debt cash-flow disclosure to insurer", ans: "Quarterly (max 20% debt, min AA rating)",
+      cat: "Investments 2026", star: true, trap: false, bucket: null,
+      distractors: ["Annually (max 20% debt, min AAA rating)", "Half-yearly (max 15% debt, min AA rating)", "Monthly (max 25% debt, min A rating)"],
+      detail: "Project must have commenced commercial operations & stabilized cash flows.",
+      hook: "Infra SPV: Quarterly cash flows, 20% max, AA min."
+    },
+    {
+      id: "t33", provision: "Private Ltd Co. investee profitability track record", ans: "Net profit in ≥ 2 of last 3 preceding years",
+      cat: "Investments 2026", star: true, trap: false, bucket: "3_5y",
+      distractors: ["Net profit in all 3 preceding years", "Net profit in ≥ 3 of last 5 preceding years", "Net profit in ≥ 1 of last 3 preceding years"],
+      detail: "Min ₹25 Cr net worth; GI cap 5% of Investment Assets (incl. AIFs & VFs).",
+      hook: "Private Ltd: 2 of last 3 years profit + ₹25 Cr net worth + 5% GI cap."
+    },
+    {
+      id: "t34", provision: "Health Pre-Existing Disease (PED) look-back & Max Waiting Period", ans: "Max 36 months (3 years)",
+      cat: "Health Products", star: true, trap: true, bucket: "3_5y",
+      distractors: ["Max 48 months (4 years)", "Max 24 months (2 years)", "Max 60 months (5 years)"],
+      detail: "Cut from old 48 months; excludes Overseas Travel Policies.",
+      hook: "⚠️ P3–M5 Mirror: PED = 3 years (36 months) — NOT the old 48 months!"
+    },
+    {
+      id: "t35", provision: "Health Specific Waiting Period & Migration underwriting exemption", ans: "Up to 36 months (3 years)",
+      cat: "Health Products", star: true, trap: false, bucket: "3_5y",
+      distractors: ["Up to 48 months (4 years)", "Up to 24 months (2 years)", "Up to 60 months (5 years)"],
+      detail: "Insurer may underwrite migration if continuous cover is less than 36 months.",
+      hook: "P3–M5 Mirror: PED, Specific Wait & Migration cover = all 36 months (3 yrs)."
+    },
+    {
+      id: "t36", provision: "Health Moratorium Period (non-contestable except established fraud)", ans: "60 continuous months (5 years)",
+      cat: "Health Products", star: true, trap: true, bucket: "3_5y",
+      distractors: ["96 continuous months (8 years)", "36 continuous months (3 years)", "48 continuous months (4 years)"],
+      detail: "Cut from old 96 months; resets 60 months only on enhanced Sum Insured.",
+      hook: "⚠️ P3–M5 Mirror: Moratorium = 5 years (60 months) — NOT the old 96 months!"
+    },
+    {
+      id: "t37", provision: "Credit-Linked Health Products max loan tenure", ans: "Not exceeding 5 years",
+      cat: "Health Products", star: true, trap: false, bucket: "3_5y",
+      distractors: ["Not exceeding 3 years", "Not exceeding 7 years", "Not exceeding 10 years"],
+      detail: "Schedule III, Clause 3.3 of Insurance Products Regulations 2024.",
+      hook: "P3–M5 Mirror: Credit-linked health max loan = 5 years."
+    },
+    {
+      id: "t38", provision: "Regulatory Review Cycle (Products Regs 2024 vs POPI & GI MCs)", ans: "Every 3 years (Products Regs) / Every year (POPI & GI MCs)",
+      cat: "Governance", star: true, trap: false, bucket: "3_5y",
+      distractors: ["Every 5 years (Products Regs) / Every 3 years (MCs)", "Every year (Products Regs) / Every 3 years (MCs)", "Every 2 years for all"],
+      detail: "Products Regs w.e.f. 1 Apr 2024; Actuarial 2nd Amend w.e.f. 30 Jul 2026.",
+      hook: "Regs = 3-year review; Master Circulars = Annual review."
+    },
+    {
+      id: "t39", provision: "Sabka Bima Sabki Raksha Act 2025 — Assent, Vision & Intermediary Reg", ans: "Assented 20 Dec 2025; Vision 2047; Perpetual / One-Time reg",
+      cat: "2025 Act", star: true, trap: false, bucket: null,
+      distractors: ["Assented 1 Apr 2025; Vision 2035; 3-year renewal", "Assented 20 Dec 2025; Vision 2047; 5-year renewal", "Assented 30 Jul 2026; Vision 2047; Perpetual reg"],
+      detail: "Gazetted 21 Dec 2025; raises FDI to 100% and cuts foreign reinsurer NOF to ₹1,000 Cr.",
+      hook: "20 Dec 2025 Assent → Insurance for All by 2047 → One-Time Intermediary Reg."
+    },
+    {
+      id: "t40", provision: "Senior Citizen Health Premium Annual Hike Cap (30 Jan 2025)", ans: "10% annual cap",
+      cat: "Health", star: true, trap: false, bucket: null,
+      distractors: ["15% annual cap", "5% annual cap", "20% annual cap"],
+      detail: "Modifies the May 2024 Health Insurance Master Circular.",
+      hook: "Jan 2025 Senior Citizen Health Hike Cap = 10% p.a."
+    },
+    {
+      id: "t41", provision: "Saral Suraksha Bima (PA) — PTD/PPD, TTD & Claim Settlement", ans: "PTD/PPD 12 mos; TTD 100 wks; Settle 15 days",
+      cat: "Standard PA", star: true, trap: false, bucket: "14_15d",
+      distractors: ["PTD/PPD 6 mos; TTD 52 wks; Settle 30 days", "PTD/PPD 12 mos; TTD 52 wks; Settle 14 days", "PTD/PPD 24 mos; TTD 100 wks; Settle 7 days"],
+      detail: "Intimate 30 days, submit 1 month; TTD 0.2%/wk; Education grant up to age 25.",
+      hook: "Saral PA: 12 mos disablement, 100 wks TTD (0.2%), 15 days settle."
+    },
+    {
+      id: "t42", provision: "Bharat Yatra Suraksha — Plan E (All-Modes Round Trip)", ans: "Up to 30 days (no age cap, no co-pay)",
+      cat: "Standard Travel", star: false, trap: false, bucket: "30_45d",
+      distractors: ["Up to 60 days (5% co-pay)", "Up to 15 days (max age 65)", "Up to 45 days (no age cap)"],
+      detail: "Room rent 2% SI (max ₹10k/day); ICU 4% SI (max ₹20k/day).",
+      hook: "Bharat Yatra Plan E = 30-day round trip, zero co-pay, zero age cap."
+    },
+    {
+      id: "t43", provision: "Arogya Sanjeevani — Tenure & Pre/Post Hospitalisation", ans: "1-year tenure; 30d pre / 60d post",
+      cat: "Standard Health", star: false, trap: false, bucket: null,
+      distractors: ["1-year tenure; 15d pre / 30d post", "2-year tenure; 30d pre / 60d post", "1-year tenure; 60d pre / 90d post"],
+      detail: "Indemnity policy with 5% mandatory co-pay; cataract cap 25% SI or ₹40,000/eye.",
+      hook: "Arogya Sanjeevani = 30d pre / 60d post (Corona Kavach was 15d / 30d)."
+    },
+    {
+      id: "t44", provision: "Mashak Rakshak (7 Vector-Borne Diseases) — Wait & Hospitalisation", ans: "15d initial wait; 72 hrs hosp.; 30d cooling-off",
+      cat: "Standard Health", star: true, trap: false, bucket: "hrs",
+      distractors: ["30d initial wait; 24 hrs hosp.; 15d cooling-off", "15d initial wait; 48 hrs hosp.; 30d cooling-off", "7d initial wait; 72 hrs hosp.; 60d cooling-off"],
+      detail: "Benefit policy: 100% lump sum on 72 hrs hosp., 2% diagnosis cover, Filaria once in lifetime.",
+      hook: "Mashak Rakshak: 7 diseases, 15d wait, 72 hrs hosp., Filaria once in lifetime."
+    },
+    {
+      id: "t45", provision: "PLI Act 1991 (2023/2024 Amend) — Penalty Hike Cycle & Relief", ans: "10% penalty hike every 3 years; Death ₹5L, Property ₹50L",
+      cat: "Liability", star: true, trap: true, bucket: "3_5y",
+      distractors: ["10% penalty hike every 5 years; Death ₹25k, Property ₹6k", "5% penalty hike every 3 years; Death ₹2L, Property ₹10L", "No automatic hike; Death ₹5L, Property ₹5L"],
+      detail: "Jan Vishwas Act 2023 + PLI Amendment Rules Dec 2024 replaced obsolete 1991 ₹25k/₹6k figures.",
+      hook: "⚠️ PLI 2024: +10% penalty every 3 yrs; Death ₹5L (+₹1.5L med), Property ₹50L."
+    },
+    {
+      id: "t46", provision: "Code on Social Security 2020 (Ch. VII) — Repeal of EC Act 1923", ans: "Effective 21 November 2025",
+      cat: "Liability", star: true, trap: false, bucket: null,
+      distractors: ["Effective 1 April 2024", "Effective 20 December 2025", "Effective 30 July 2026"],
+      detail: "Retains 50% Death / 60% PTD × Relevant Factor, ₹15,000 wage ceiling & ₹15,000 min funeral expenses.",
+      hook: "EC Act 1923 repealed → Code on Social Security w.e.f. 21 Nov 2025."
+    }
+  ];
+
+  const SORTER_BUCKETS = [
+    { id: "hrs", title: "1 / 3 / 24 / 72 Hrs", sub: "Hour Sprint" },
+    { id: "7d", title: "7 Days", sub: "The 7-Day Club" },
+    { id: "14_15d", title: "14 vs 15 Days", sub: "The 14/15 Trap" },
+    { id: "30_45d", title: "30 vs 45 Days", sub: "30/45 Split" },
+    { id: "3_5y", title: "3 vs 5 Years", sub: "P3–M5 Mirror" },
+    { id: "1_10_25", title: "1–10–25 Yrs", sub: "Unclaimed Ladder" }
+  ];
+
+  /* ==========================================================================
+     UTILITIES
+     ========================================================================== */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function badgesHtml(item, extraCat) {
+    let h = "";
+    if (extraCat) h += `<span class="badge badge-cat">${esc(extraCat)}</span>`;
+    if (item.star) h += `<span class="badge badge-star">★ High-Yield</span>`;
+    if (item.trap) h += `<span class="badge badge-trap">⚠️ Exam Trap</span>`;
+    return h;
+  }
+
+  /* ==========================================================================
+     TAB NAVIGATION
+     ========================================================================== */
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = {
+    committees: document.getElementById("panel-committees"),
+    timelines: document.getElementById("panel-timelines"),
+    sorter: document.getElementById("panel-sorter"),
+    reference: document.getElementById("panel-reference")
+  };
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === target));
+      if (target !== "timelines") stopTimer();
+    });
+  });
+
+  /* ==========================================================================
+     QUIZ ENGINE (SHARED BY COMMITTEES & TIMELINES)
+     ========================================================================== */
+  let timerInterval = null;
+  let timeLeft = 15;
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function createQuizController(cfg) {
+    let filter = "all";
+    let queue = [];
+    let idx = 0;
+    let score = 0;
+    let streak = 0;
+    let answered = false;
+
+    const scoreEl = document.getElementById(cfg.prefix + "-score");
+    const streakEl = document.getElementById(cfg.prefix + "-streak");
+    const bestEl = document.getElementById(cfg.prefix + "-best");
+    const missedEl = document.getElementById(cfg.prefix + "-missed-count");
+    const drillBtn = document.getElementById(cfg.prefix + "-drill-btn");
+    const progEl = document.getElementById(cfg.prefix + "-progress");
+    const stageEl = document.getElementById(cfg.prefix + "-stage");
+    const filterWrap = document.getElementById(cfg.prefix + "-filters");
+    const timedToggle = cfg.hasTimer ? document.getElementById("t-timed-toggle") : null;
+
+    function updateStatsUI() {
+      scoreEl.textContent = score;
+      streakEl.textContent = streak;
+      bestEl.textContent = appState.best[cfg.key];
+      const mCount = appState.missed[cfg.key].length;
+      missedEl.textContent = mCount;
+      drillBtn.textContent = `Drill Missed (${mCount})`;
+      drillBtn.disabled = mCount === 0;
+    }
+
+    function getPool() {
+      let pool = cfg.data;
+      if (filter === "star") pool = pool.filter(x => x.star);
+      else if (filter === "trap") pool = pool.filter(x => x.trap);
+      else if (filter === "missed") {
+        const ids = new Set(appState.missed[cfg.key]);
+        pool = pool.filter(x => ids.has(x.id));
+      }
+      return shuffle(pool).slice(0, 10);
+    }
+
+    function startRound() {
+      stopTimer();
+      queue = getPool();
+      idx = 0;
+      score = 0;
+      streak = 0;
+      updateStatsUI();
+      if (queue.length === 0) {
+        stageEl.innerHTML = `<div class="card summary-card"><p class="summary-sub">No questions match this filter right now. Switch to <strong>All</strong> to play!</p></div>`;
+        progEl.style.width = "0%";
+        return;
+      }
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      stopTimer();
+      answered = false;
+      const item = queue[idx];
+      progEl.style.width = `${(idx / queue.length) * 100}%`;
+
+      const opts = cfg.buildOptions(item);
+      const qText = cfg.getQuestion(item);
+      const cat = cfg.getCategory(item);
+      const showTimer = cfg.hasTimer && timedToggle && timedToggle.checked;
+
+      stageEl.innerHTML = `
+        <div class="card">
+          <div class="q-meta">
+            <div class="q-badges">${badgesHtml(item, cat)}</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${showTimer ? `<span class="timer-pill" id="t-timer">⏱ 15s</span>` : ""}
+              <span class="q-num">Q ${idx + 1} / ${queue.length}</span>
+            </div>
+          </div>
+          <p class="q-text">${esc(qText)}</p>
+          <div class="options-grid" id="${cfg.prefix}-opts">
+            ${opts.map((o, i) => `
+              <button class="opt-btn" type="button" data-correct="${o.correct ? "1" : "0"}">
+                <span class="opt-letter">${String.fromCharCode(65 + i)}</span>
+                <span>${esc(o.text)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="${cfg.prefix}-fb"></div>
+          <div class="action-row" id="${cfg.prefix}-actions" style="display:none;">
+            <button class="btn-primary" type="button" id="${cfg.prefix}-next">
+              ${idx + 1 < queue.length ? "Next Question →" : "View Summary →"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const optBtns = stageEl.querySelectorAll(".opt-btn");
+      optBtns.forEach(btn => {
+        btn.addEventListener("click", () => handleAnswer(btn, item, optBtns));
+      });
+
+      const nextBtn = document.getElementById(cfg.prefix + "-next");
+      nextBtn.addEventListener("click", () => {
+        idx++;
+        if (idx < queue.length) renderQuestion();
+        else renderSummary();
+      });
+
+      if (showTimer) {
+        timeLeft = 15;
+        const timerEl = document.getElementById("t-timer");
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          if (timerEl) {
+            timerEl.textContent = `⏱ ${timeLeft}s`;
+            timerEl.classList.toggle("urgent", timeLeft <= 5);
+          }
+          if (timeLeft <= 0) {
+            stopTimer();
+            if (!answered) handleAnswer(null, item, optBtns, true);
+          }
+        }, 1000);
+      }
+    }
+
+    function handleAnswer(clickedBtn, item, optBtns, timedOut) {
+      if (answered) return;
+      answered = true;
+      stopTimer();
+
+      const isCorrect = clickedBtn && clickedBtn.dataset.correct === "1";
+      optBtns.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.correct === "1") b.classList.add("correct");
+        else if (b === clickedBtn) b.classList.add("wrong");
+      });
+
+      const missedList = appState.missed[cfg.key];
+      if (isCorrect) {
+        score += 10;
+        streak++;
+        const pos = missedList.indexOf(item.id);
+        if (pos !== -1) missedList.splice(pos, 1);
+      } else {
+        streak = 0;
+        if (!missedList.includes(item.id)) missedList.push(item.id);
+      }
+
+      if (score > appState.best[cfg.key]) appState.best[cfg.key] = score;
+      saveState();
+      updateStatsUI();
+
+      const fb = document.getElementById(cfg.prefix + "-fb");
+      fb.className = `feedback-box show ${isCorrect ? "ok" : "err"}`;
+      const heading = isCorrect ? "✓ Correct! (+10)" : (timedOut ? "⏱ Time's Up!" : "✕ Not quite");
+      const detail = cfg.getDetail(item);
+      fb.innerHTML = `
+        <p class="fb-title">${heading}</p>
+        <p class="fb-detail">${esc(detail)}</p>
+        <div class="hook-callout">💡 <strong>Memory Hook:</strong> ${esc(item.hook)}</div>
+      `;
+      document.getElementById(cfg.prefix + "-actions").style.display = "flex";
+    }
+
+    function renderSummary() {
+      stopTimer();
+      progEl.style.width = "100%";
+      const maxPts = queue.length * 10;
+      const pct = Math.round((score / maxPts) * 100);
+      const mCount = appState.missed[cfg.key].length;
+
+      stageEl.innerHTML = `
+        <div class="card summary-card">
+          <div class="badge badge-cat">Round Complete</div>
+          <div class="summary-score">${score} / ${maxPts}</div>
+          <p class="summary-sub">${pct}% Accuracy • Personal Best: ${appState.best[cfg.key]}</p>
+          <div class="summary-actions">
+            <button class="btn-primary" type="button" id="${cfg.prefix}-replay">Play Again</button>
+            ${mCount > 0 ? `<button class="btn-secondary" type="button" id="${cfg.prefix}-drill-now">Drill Missed (${mCount})</button>` : ""}
+          </div>
+        </div>
+      `;
+
+      document.getElementById(cfg.prefix + "-replay").addEventListener("click", startRound);
+      const dn = document.getElementById(cfg.prefix + "-drill-now");
+      if (dn) {
+        dn.addEventListener("click", () => {
+          setFilter("missed");
+        });
+      }
+    }
+
+    function setFilter(f) {
+      filter = f;
+      filterWrap.querySelectorAll(".chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.filter === f);
+      });
+      startRound();
+    }
+
+    filterWrap.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        if (chip.disabled) return;
+        setFilter(chip.dataset.filter);
+      });
+    });
+
+    if (timedToggle) {
+      timedToggle.addEventListener("change", () => {
+        if (!answered && queue.length && idx < queue.length) renderQuestion();
+      });
+    }
+
+    startRound();
+  }
+
+  // Init Tab 1: Committees
+  createQuizController({
+    key: "committees",
+    prefix: "c",
+    data: COMMITTEES,
+    hasTimer: false,
+    getQuestion: item => item.q,
+    getCategory: () => "Committee / Panel",
+    buildOptions: item => shuffle(item.options.map((text, i) => ({ text, correct: i === 0 }))),
+    getDetail: item => `${item.name}: ${item.mandate}`
+  });
+
+  // Init Tab 2: Timelines
+  createQuizController({
+    key: "timelines",
+    prefix: "t",
+    data: TIMELINES,
+    hasTimer: true,
+    getQuestion: item => `What is the statutory timeline / TAT for: ${item.provision}?`,
+    getCategory: item => item.cat,
+    buildOptions: item => shuffle([
+      { text: item.ans, correct: true },
+      ...item.distractors.map(d => ({ text: d, correct: false }))
+    ]),
+    getDetail: item => `${item.ans} — ${item.detail}`
+  });
+
+  /* ==========================================================================
+     TAB 3: NUMBER CLUB SORTER (FAST BUCKET GAME)
+     ========================================================================== */
+  (function initSorter() {
+    const pool = TIMELINES.filter(t => t.bucket !== null);
+    let deck = [];
+    let sIdx = 0;
+    let sScore = 0;
+    let sCombo = 0;
+    let sCorrect = 0;
+    let sLocked = false;
+
+    const scoreEl = document.getElementById("s-score");
+    const comboEl = document.getElementById("s-combo");
+    const accEl = document.getElementById("s-acc");
+    const bestEl = document.getElementById("s-best");
+    const progEl = document.getElementById("s-progress");
+    const stageEl = document.getElementById("s-stage");
+
+    function updateSorterStats() {
+      scoreEl.textContent = sScore;
+      const mult = Math.min(4, 1 + Math.floor(sCombo / 3));
+      comboEl.textContent = `x${mult}`;
+      const attempted = sIdx + (sLocked ? 1 : 0);
+      const acc = attempted === 0 ? 100 : Math.round((sCorrect / attempted) * 100);
+      accEl.textContent = `${acc}%`;
+      bestEl.textContent = appState.best.sorter;
+    }
+
+    function startSorter() {
+      deck = shuffle(pool).slice(0, 15);
+      sIdx = 0;
+      sScore = 0;
+      sCombo = 0;
+      sCorrect = 0;
+      sLocked = false;
+      updateSorterStats();
+      renderCard();
+    }
+
+    function renderCard() {
+      sLocked = false;
+      const item = deck[sIdx];
+      progEl.style.width = `${(sIdx / deck.length) * 100}%`;
+
+      stageEl.innerHTML = `
+        <div class="card">
+          <div class="q-meta">
+            <div class="q-badges">${badgesHtml(item, item.cat)}</div>
+            <span class="q-num">Card ${sIdx + 1} / ${deck.length}</span>
+          </div>
+          <div class="sorter-prompt">
+            <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Tap the matching Number Club</div>
+            <p class="sorter-card-text">${esc(item.provision)}</p>
+          </div>
+          <div class="buckets-grid">
+            ${SORTER_BUCKETS.map(b => `
+              <button class="bucket-btn" type="button" data-bucket="${b.id}">
+                <span class="bucket-title">${esc(b.title)}</span>
+                <span class="bucket-sub">${esc(b.sub)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="sorter-toast" id="s-toast"></div>
+        </div>
+      `;
+
+      const btns = stageEl.querySelectorAll(".bucket-btn");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (sLocked) return;
+          sLocked = true;
+          const picked = btn.dataset.bucket;
+          const ok = picked === item.bucket;
+          btns.forEach(b => b.disabled = true);
+
+          if (ok) {
+            sCombo++;
+            sCorrect++;
+            const mult = Math.min(4, 1 + Math.floor((sCombo - 1) / 3));
+            sScore += 10 * mult;
+          } else {
+            sCombo = 0;
+          }
+
+          if (sScore > appState.best.sorter) {
+            appState.best.sorter = sScore;
+            saveState();
+          }
+          updateSorterStats();
+
+          const toast = document.getElementById("s-toast");
+          const bucketObj = SORTER_BUCKETS.find(b => b.id === item.bucket);
+          toast.className = `sorter-toast show ${ok ? "ok" : "err"}`;
+          toast.innerHTML = `
+            <span>${ok ? "✓ Exact Match!" : `✕ Belongs in ${esc(bucketObj.title)}`} — <strong>${esc(item.ans)}</strong></span>
+            <button class="btn-primary" type="button" id="s-next-btn" style="padding:6px 12px;font-size:0.8rem;">Next →</button>
+          `;
+
+          document.getElementById("s-next-btn").addEventListener("click", advanceSorter);
+        });
+      });
+    }
+
+    function advanceSorter() {
+      sIdx++;
+      if (sIdx < deck.length) renderCard();
+      else renderSorterSummary();
+    }
+
+    function renderSorterSummary() {
+      progEl.style.width = "100%";
+      const acc = Math.round((sCorrect / deck.length) * 100);
+      stageEl.innerHTML = `
+        <div class="card summary-card">
+          <div class="badge badge-cat">Number Club Sprint Complete</div>
+          <div class="summary-score">${sScore} pts</div>
+          <p class="summary-sub">${sCorrect}/${deck.length} Sorted (${acc}% Accuracy) • Personal Best: ${appState.best.sorter} pts</p>
+          <div class="summary-actions">
+            <button class="btn-primary" type="button" id="s-replay">Play Again</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("s-replay").addEventListener("click", startSorter);
+    }
+
+    startSorter();
+  })();
+
+  /* ==========================================================================
+     TAB 4: HOOKS & QUICK SHEET (REFERENCE)
+     ========================================================================== */
+  (function initReference() {
+    const searchEl = document.getElementById("ref-search");
+    const filterWrap = document.getElementById("ref-filters");
+    const hooksEl = document.getElementById("ref-hooks");
+    const commBody = document.getElementById("ref-comm-body");
+    const timeBody = document.getElementById("ref-time-body");
+    let refFilter = "all";
+
+    function matchesFilter(item, query) {
+      if (refFilter === "star" && !item.star) return false;
+      if (refFilter === "trap" && !item.trap) return false;
+      if (!query) return true;
+      return JSON.stringify(item).toLowerCase().includes(query);
+    }
+
+    function renderRef() {
+      const q = searchEl.value.trim().toLowerCase();
+
+      // Hooks
+      const fHooks = MEMORY_HOOKS.filter(h => !q || (h.title + " " + h.body).toLowerCase().includes(q));
+      hooksEl.innerHTML = fHooks.length
+        ? fHooks.map(h => `<div class="hook-card"><h4>💡 ${esc(h.title)}</h4><p>${esc(h.body)}</p></div>`).join("")
+        : `<p style="color:var(--text-muted);font-size:0.86rem;">No matching hooks.</p>`;
+
+      // Committees
+      const fComm = COMMITTEES.filter(c => matchesFilter(c, q));
+      commBody.innerHTML = fComm.length
+        ? fComm.map(c => `
+          <tr>
+            <td><strong>${esc(c.name)}</strong><div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${badgesHtml(c)}</div></td>
+            <td>${esc(c.members)}</td>
+            <td>${esc(c.mandate)}</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="3" style="color:var(--text-muted);">No matching committees.</td></tr>`;
+
+      // Timelines
+      const fTime = TIMELINES.filter(t => matchesFilter(t, q));
+      timeBody.innerHTML = fTime.length
+        ? fTime.map(t => `
+          <tr>
+            <td><strong>${esc(t.provision)}</strong><div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${badgesHtml(t, t.cat)}</div></td>
+            <td><strong>${esc(t.ans)}</strong></td>
+            <td>${esc(t.detail)}</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="3" style="color:var(--text-muted);">No matching timelines.</td></tr>`;
+    }
+
+    searchEl.addEventListener("input", renderRef);
+    filterWrap.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        refFilter = chip.dataset.filter;
+        filterWrap.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+        renderRef();
+      });
+    });
+
+    renderRef();
+  })();
+})();
+</script>
+</body>
+</html>
