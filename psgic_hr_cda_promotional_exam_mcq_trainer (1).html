@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSGIC HR &amp; CDA Promotional Exam MCQ Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .flip-perspective { perspective: 1200px; }
+    .flip-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-700 text-white font-black text-xs shrink-0">HR</span>
+          <h1 class="font-extrabold text-sm sm:text-base tracking-tight truncate">PSGIC HR &amp; CDA Exam Trainer</h1>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">
+          Precedence: HTML &gt; Limits PDF &gt; CDA &gt; Digest • 180 Mixed MCQs
+        </p>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800" title="Unique Questions Answered Correctly">
+          <span>&#10003;</span>
+          <span id="hdrMastered">0/180</span>
+        </span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800" title="Answer Streak">
+          <span>&#128293;</span>
+          <span id="hdrStreak">0</span>
+        </span>
+        <button type="button" id="btnTheme" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+          <span id="themeIcon">&#9789;</span>
+        </button>
+        <button type="button" id="btnResetAsk" class="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-xs font-bold" aria-label="Reset Progress" title="Reset Progress">
+          &#8635;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-5 pt-4 pb-24">
+
+    <!-- TAB 1: RANDOMIZED SETS & QUIZ RUNNER -->
+    <section id="view-practice" class="space-y-4">
+      <div id="setsLobby">
+        <div class="rounded-2xl bg-gradient-to-br from-teal-800 via-teal-900 to-slate-900 text-white p-4 sm:p-5 shadow-md mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 tracking-wide">
+              100% RANDOMIZED CROSS-TOPIC SETS
+            </span>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold bg-black/25 px-3 py-1 rounded-full cursor-pointer select-none">
+              <input type="checkbox" id="chkTimer" class="rounded accent-amber-400 w-3.5 h-3.5" checked />
+              <span>5-Min Set Timer</span>
+            </label>
+          </div>
+          <h2 class="text-lg sm:text-xl font-black tracking-tight mb-1">
+            Quick Single-Sitting Sets (10 MCQs Each)
+          </h2>
+          <p class="text-xs sm:text-sm text-teal-100/90 mb-3.5 leading-relaxed">
+            Every set mixes rules, circulars, formulas, and figures across all 4 sources. Conflicts follow:
+            <strong class="text-amber-300">1. HTML</strong> &rarr;
+            <strong class="text-amber-300">2. limits.pdf</strong> &rarr;
+            <strong class="text-amber-300">3. CDA.pdf</strong> &rarr;
+            <strong class="text-amber-300">4. Personnel Digest</strong>.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="btnInstantRandom10" class="w-full py-3 px-4 rounded-xl bg-white text-teal-950 font-extrabold text-sm shadow hover:bg-teal-50 active:scale-[0.99] transition flex items-center justify-center gap-2">
+              <span>&#127922;</span>
+              <span>Instant Random 10 Mix</span>
+            </button>
+            <button type="button" id="btnFiguresOnly10" class="w-full py-3 px-4 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-sm shadow hover:bg-amber-300 active:scale-[0.99] transition flex items-center justify-center gap-2">
+              <span>&#128290;</span>
+              <span>10 Figures &amp; Limits Sprint</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="font-extrabold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+            18 Shuffled 10-Question Sets
+          </h3>
+          <span id="setsCompletedSummary" class="text-xs font-bold text-teal-700 dark:text-teal-400">0 / 18 Completed</span>
+        </div>
+
+        <div id="setsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div id="quizRunner" class="hidden"></div>
+    </section>
+
+    <!-- TAB 2: RAPID FIGURE FLASHCARDS -->
+    <section id="view-flashcards" class="hidden space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold">Rapid Figure &amp; Rule Flashcards</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">36 high-yield numerical &amp; statutory recall cards</p>
+        </div>
+        <span id="fcCounter" class="px-3 py-1 rounded-full text-xs font-extrabold bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300">1 / 36</span>
+      </div>
+
+      <div id="fcCats" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="fcStage"></div>
+    </section>
+
+    <!-- TAB 3: MISSED & WEAK DRILL -->
+    <section id="view-weak" class="hidden space-y-4"></section>
+
+    <!-- TAB 4: CONFLICT-RESOLVED CHEAT SHEET & SCHEDULE A -->
+    <section id="view-cheatsheet" class="hidden space-y-4">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <h2 class="text-base sm:text-lg font-extrabold mb-1">Conflict Resolution &amp; Quick Lookup</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
+          When sources differ, higher precedence wins: <strong class="text-teal-700 dark:text-teal-400">HTML (1st)</strong> &gt;
+          <strong class="text-amber-700 dark:text-amber-400">limits.pdf (2nd)</strong> &gt;
+          <strong class="text-indigo-700 dark:text-indigo-400">CDA.pdf (3rd)</strong> &gt;
+          <strong class="text-slate-700 dark:text-slate-300">Personnel Digest (4th)</strong>.
+        </p>
+        <input type="search" id="csSearch" placeholder="Search overrides, rates, days, rules, Schedule A..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+      </div>
+
+      <div id="csOverridesList" class="space-y-2.5"></div>
+
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h3 class="font-extrabold text-sm">CDA Schedule A Authorities (w.e.f. 22/04/2026 — 1st: HTML)</h3>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300">Rule 24 &amp; Sch A</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs min-w-[520px]">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 uppercase text-[10px]">
+                <th class="py-2 pr-2">Cadre / Category</th>
+                <th class="py-2 px-2">Appointing</th>
+                <th class="py-2 px-2">Disciplinary</th>
+                <th class="py-2 px-2">Appellate</th>
+                <th class="py-2 pl-2">Memorial</th>
+              </tr>
+            </thead>
+            <tbody id="csSchedBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto grid grid-cols-4">
+      <button type="button" data-nav="practice" class="nav-tab py-2.5 flex flex-col items-center gap-0.5 text-[11px] font-extrabold text-teal-700 dark:text-teal-400">
+        <span>&#128221;</span>
+        <span>Random Sets</span>
+      </button>
+      <button type="button" data-nav="flashcards" class="nav-tab py-2.5 flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+        <span>&#127183;</span>
+        <span>Figures Cards</span>
+      </button>
+      <button type="button" data-nav="weak" class="nav-tab py-2.5 flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+        <span>&#127919;</span>
+        <span>Weak Drill (<span id="navWeakCount">0</span>)</span>
+      </button>
+      <button type="button" data-nav="cheatsheet" class="nav-tab py-2.5 flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+        <span>&#128218;</span>
+        <span>Key &amp; Limits</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Custom Reset Confirmation Modal (No browser alert/confirm) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-xl">
+      <h3 class="font-black text-base mb-1.5">Reset All Study Progress?</h3>
+      <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+        This clears your mastered question count, answer streak, completed set scores, and saved missed questions.
+      </p>
+      <div class="flex gap-2.5 justify-end">
+        <button type="button" id="btnResetCancel" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+        <button type="button" id="btnResetConfirm" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-950 text-xs font-extrabold shadow-lg"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      const STORAGE_KEY = "psgic_hr_cda_trainer_v4_state";
+      const DEFAULT_STATE = {
+        dark: false,
+        streak: 0,
+        masteredIds: [],
+        missedIds: [],
+        setScores: {}
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return Object.assign({}, DEFAULT_STATE, { masteredIds: [], missedIds: [], setScores: {} });
+          const parsed = JSON.parse(raw);
+          return {
+            dark: Boolean(parsed.dark),
+            streak: Number(parsed.streak) || 0,
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            missedIds: Array.isArray(parsed.missedIds) ? parsed.missedIds : [],
+            setScores: parsed.setScores && typeof parsed.setScores === "object" ? parsed.setScores : {}
+          };
+        } catch (_err) {
+          return Object.assign({}, DEFAULT_STATE, { masteredIds: [], missedIds: [], setScores: {} });
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // Ignore storage quota / privacy mode restrictions
+        }
+        updateHeader();
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2000);
+      }
+
+      function applyTheme() {
+        document.documentElement.classList.toggle("dark", state.dark);
+        document.getElementById("themeIcon").innerHTML = state.dark ? "&#9728;" : "&#9789;";
+      }
+
+      // =========================================================================
+      // 180 DISTINCT MCQS ACROSS ALL 4 SOURCES (STRICT HIERARCHY ENFORCED)
+      // =========================================================================
+      const QUESTIONS = [
+        // --- 1st Precedence: CDA Rules HTML Trainer ---
+        { id: 1, tag: "1st: HTML", isFig: false, q: "From which exact date do the NIACL (Conduct, Discipline & Appeal) Rules, 2014 apply, and transferees from which 5 entities are expressly covered?", opts: ["1/4/2014; covers transferees from NICL, OICL, UIICL, GIC of India & AICL (plus 1995 Pension Scheme persons)", "1/1/2014; covers transferees from NICL, OICL & UIICL only", "1/4/2014; covers only direct recruits of NIACL", "14/3/2014; covers all GIPSA & LIC employees"], ans: 0, hook: "1st HTML (Rule 1): Effective 1/4/2014; covers NICL, OICL, UIICL, GIC & AICL transferees + 1995 Pension Scheme." },
+        { id: 2, tag: "1st: HTML", isFig: false, q: "Under Rule 2(2), which 3 categories of staff are excluded from the definition of 'Employee'?", opts: ["Casual, work-charged, and contingent staff", "Probationers, trainees, and part-time sweepers", "Development Officers, contract officers, and deputationists", "Retired officers, suspended staff, and apprentices"], ans: 0, hook: "1st HTML (Rule 2): C-W-C (Casual, Work-charged, Contingent) are excluded from 'Employee'." },
+        { id: 3, tag: "1st: HTML", isFig: false, q: "Under updated Rule 2(5), 'Public Servant' is defined with reference to which statute and section?", opts: ["Section 2 of Bharatiya Nyaya Sanhita (BNS), 2023", "Section 21 of Indian Penal Code, 1860", "Section 2(c) of Prevention of Corruption Act, 1988", "Section 114A of Insurance Act, 1938"], ans: 0, hook: "1st HTML (Rule 2(5)): Overrides legacy IPC Sec 21 with Section 2 of BNS, 2023." },
+        { id: 4, tag: "1st: HTML", isFig: false, q: "Under Rule 3(3), what must an employee do when acting under a superior's direction to do something otherwise than in their best judgment?", opts: ["Obtain direction in writing wherever practicable; if not practicable, obtain written confirmation as soon thereafter as possible", "Refuse outright in all cases without seeking confirmation", "Obtain oral confirmation recorded in the branch dispatch register", "Seek post-facto approval from the Board within 30 days"], ans: 0, hook: "1st HTML (Rule 3(3)): Written direction where practicable, else written confirmation as soon as possible." },
+        { id: 5, tag: "1st: HTML", isFig: false, q: "Which Supreme Court ruling is cited in the CDA notes regarding 'Misconduct', and is Rule 4 exhaustive?", opts: ["Baldev Singh Gandhi vs. State of Punjab; Rule 4's 24 clauses are indicative, NOT exhaustive", "State of Punjab vs. Ram Singh; Rule 4 is an exhaustive statutory definition", "Union of India vs. K.K. Dhawan; Rule 4 applies only to Class I officers", "Bharatiya Nyaya Sanhita; Rule 4 lists all criminal offences"], ans: 0, hook: "1st HTML (Rule 4): 'Misconduct' is undefined in CDA Rules; Rule 4's 24 clauses are indicative, not exhaustive." },
+        { id: 6, tag: "1st: HTML", isFig: false, q: "Under Rule 4(24), where does the prohibition on possession, consumption, or being under the influence of narcotics/drugs apply?", opts: ["Both inside Company premises AND outside Company premises", "Only inside Company premises during working hours", "Only during official tours and transfers", "Only inside Regional and Head Offices"], ans: 0, hook: "1st HTML (Rule 4(24)): Narcotics/drugs are barred IN premises OR OUTSIDE premises (unlike smoking/gambling)." },
+        { id: 7, tag: "1st: HTML", isFig: false, q: "Does the obligation to maintain secrecy under Rule 8 continue after an employee retires, resigns, or is discharged?", opts: ["Yes — applies both while in service AND after retirement, resignation, or discharge", "No — ceases automatically on the last working day", "Only for officers of Scale V and above", "Only for 2 years after retirement"], ans: 0, hook: "1st HTML (Rule 8): Secrecy applies in service and after retirement, resignation, or discharge." },
+        { id: 8, tag: "1st: HTML", isFig: false, q: "Under Rule 12 (Press/Radio/TV), statements by registered trade union office bearers on a trade dispute are exempt subject to which overriding rule?", opts: ["CDA Rule 8 (Obligation to maintain secrecy)", "CDA Rule 10 (Politics and elections)", "CDA Rule 19 (Absence from station)", "CDA Rule 41 (Canvassing outside influence)"], ans: 0, hook: "1st HTML (Rule 12): Literary/artistic/scientific items & union trade-dispute statements are exempt, subject to Rule 8." },
+        { id: 9, tag: "1st: HTML", isFig: true, q: "Under Rule 13 (Acceptance of Gifts), what are the monetary gift thresholds on special occasions for near relatives vs. personal friends (no official dealings) vs. other cases?", opts: ["Rs. 10,000 (relatives) | Rs. 7,000 (personal friends) | Rs. 5,000 (others; >Rs. 5,000 in 12m from same person/firm reported)", "Rs. 5,000 (relatives) | Rs. 2,500 (friends) | Rs. 1,000 (others)", "Rs. 25,000 (relatives) | Rs. 15,000 (friends) | Rs. 10,000 (others)", "Rs. 10,000 (relatives) | Rs. 10,000 (friends) | Rs. 5,000 (others)"], ans: 0, hook: "1st HTML (Rule 13): Rs. 10,000 relatives, Rs. 7,000 personal friends, Rs. 5,000 others (>Rs. 5,000 in 12m reported)." },
+        { id: 10, tag: "1st: HTML", isFig: false, q: "Under amended Rule 14(1) (Board decision 9/8/2019; HO circular 19/8/2019), who is included in 'relatives' barred from acting as insurance agents?", opts: ["Spouse, dependent children, or dependent step-children, whether residing with the employee or not", "All blood relatives and in-laws regardless of dependency", "Only children residing in the same household", "Only spouse and parents"], ans: 0, hook: "1st HTML (Rule 14(1)): Amended Aug 2019 — spouse, dependent children, or dependent step-children (residing or not)." },
+        { id: 11, tag: "1st: HTML", isFig: false, q: "Under Rule 14, who grants previous sanction to engage in private trade, business, or profession, and what constitutes 'speculation' under Rule 15?", opts: ["Sanction by 'the Company' (Rule 14); frequent purchase and sale of stocks/shares = deemed speculation (Rule 15)", "Sanction by 'Competent Authority' (Rule 14); holding shares >1 year = speculation (Rule 15)", "Sanction by 'CMD' (Rule 14); buying mutual funds = speculation (Rule 15)", "Sanction by 'Regional Incharge' (Rule 14); IPO bidding = speculation (Rule 15)"], ans: 0, hook: "1st HTML (Rules 14 & 15): Private trade sanction = the Company; frequent buy & sell = deemed speculation." },
+        { id: 12, tag: "1st: HTML", isFig: true, q: "Under Rule 16A (Property Returns), what is the annual filing date, the movable property reporting threshold & deadline, and the immovable property rule?", opts: ["30th April annual return; movable >2 months' basic reported within 30 days; immovable = prior knowledge (prior permission if official dealings)", "31st March annual return; movable >1 month basic within 15 days; immovable = prior permission always", "30th June annual return; movable >3 months' basic within 60 days; immovable = post-facto intimation", "30th April annual return; movable >5 months' basic within 30 days; immovable = CMD approval"], ans: 0, hook: "1st HTML (Rule 16A): 30th April annual; >2m basic movable within 30d; immovable = prior knowledge (permission if official dealings)." },
+        { id: 13, tag: "1st: HTML", isFig: false, q: "Under Rule 19, what is prohibited without prior sanction of the Competent Authority?", opts: ["Absenting oneself from one's station overnight", "Taking half-day casual leave", "Applying for earned leave 15 days in advance", "Attending a training programme at an ATC"], ans: 0, hook: "1st HTML (Rule 19): No overnight absence from station without Competent Authority prior sanction." },
+        { id: 14, tag: "1st: HTML", isFig: true, q: "Under Rule 20, when police detention exceeds 48 hours, from what date does deemed suspension take effect, and how often is suspension reviewed by the Competent Authority?", opts: ["Retrospectively from the date of detention; reviewed at least once in 3 months", "From the expiry of 48 hours; reviewed once every 6 months", "From the date of charge-sheet; reviewed once a year", "From the date of bail; reviewed once every 3 months"], ans: 0, hook: "1st HTML (Rule 20): >48 hrs detention -> retrospective from detention date; reviewed at least once in 3 months." },
+        { id: 15, tag: "1st: HTML", isFig: true, q: "Under Rule 21, what are the subsistence allowance rates initially, after >6 months (not employee's fault vs. employee's fault), and when arrested without bail?", opts: ["50% gross initially; >6m: up to 75% (NOT a right) if not employee's fault or 25% if employee's fault; 0% while in custody without bail", "75% gross initially; 50% after 6m; 25% without bail", "50% basic initially; 75% (statutory right) after 6m; 0% without bail", "40% gross initially; 60% after 6m; 20% without bail"], ans: 0, hook: "1st HTML (Rule 21): 50% gross default; >6m 75% (not a right) or 25%; 0% in police custody without bail." },
+        { id: 16, tag: "1st: HTML", isFig: false, q: "Under Rule 22, whose decision is FINAL on pay and treatment of the suspension period upon reinstatement, and what is payable on honorable acquittal?", opts: ["Competent Authority's decision is FINAL; honorable acquittal -> full pay & allowances less subsistence allowance", "CMD's decision is FINAL; honorable acquittal -> 75% pay less subsistence", "Appellate Authority's decision is FINAL; honorable acquittal -> full pay without deduction", "Disciplinary Authority's decision is FINAL; honorable acquittal -> half pay"], ans: 0, hook: "1st HTML (Rule 22): Competent Authority decision is FINAL; honorable acquittal = full pay less subsistence." },
+        { id: 17, tag: "1st: HTML", isFig: true, q: "When is 'reduction to a lower stage in time-scale' a Minor Penalty under Rule 23(d) rather than a Major Penalty under Rule 23(f)?", opts: ["For a period NOT exceeding 3 years AND WITHOUT cumulative effect", "For a period up to 5 years with or without cumulative effect", "For any period up to 2 years regardless of cumulative effect", "Only for Clerical and Sub-Staff cadres"], ans: 0, hook: "1st HTML (Rule 23(d)): <= 3 years AND without cumulative effect = Minor Penalty." },
+        { id: 18, tag: "1st: HTML", isFig: true, q: "Under the Rigor Effect rules in the HTML trainer, what is the Rigor duration for Censure, Token/Financial Recovery & other Minor penalties, and Major penalties (from date of penalty order)?", opts: ["Censure: No Rigor (sealed cover NOT opened) | Token recovery & other Minor: 1 Year | Major: 2 Years", "Censure: 6 months | Minor: 1 Year | Major: 3 Years", "Censure: No Rigor (sealed cover opened) | Minor: 2 Years | Major: 5 Years", "Censure: 1 Year | Minor: 1 Year | Major: 2 Years"], ans: 0, hook: "1st HTML (Rule 23 Rigor): 0 (sealed cover stays closed) / 1 yr (incl. token recovery) / 2 yrs (Major) from order date." },
+        { id: 19, tag: "1st: HTML", isFig: false, q: "How do Removal from service [Rule 23(h)] and Dismissal [Rule 23(i)] differ regarding future employment?", opts: ["Removal shall NOT be a disqualification for future employment; Dismissal shall ordinarily be a disqualification", "Dismissal shall NOT be a disqualification; Removal is always a disqualification", "Both are absolute permanent bars across all PSUs and government", "Neither carries any future employment restriction"], ans: 0, hook: "1st HTML (Rule 23(h)-(i)): Removal = NOT a disqualification; Dismissal = ordinarily a disqualification." },
+        { id: 20, tag: "1st: HTML", isFig: true, q: "In a Rule 25 Major Penalty inquiry, what is the reply window to charges, the written brief window, and the Inquiry Report deadline (New Sub-Rule 20)?", opts: ["Reply: 15 days (extendable up to 45 days) | Written briefs: 15 days | Inquiry Report: 6 months", "Reply: 7 days (extendable to 15 days) | Written briefs: 10 days | Inquiry Report: 3 months", "Reply: 30 days (no extension) | Written briefs: 21 days | Inquiry Report: 12 months", "Reply: 15 days (extendable to 30 days) | Written briefs: 30 days | Inquiry Report: 9 months"], ans: 0, hook: "1st HTML (Rule 25): 15d reply (max 45d); 15d written briefs; 6 months for Inquiry Report (Sub-Rule 20)." },
+        { id: 21, tag: "1st: HTML", isFig: false, q: "Under Rule 25, what is the limit on inquiries handled by a Defense Assistant, where must they be posted, and what is the consequence of breaching the location rule?", opts: ["Max 2 inquiries at a time; same RO or different RO in same city; breach disentitles Defense Assistant from TA/DA", "Max 3 inquiries; anywhere in India; breach voids the inquiry", "Max 1 inquiry; same branch only; breach suspends the Defense Assistant", "Max 2 inquiries; same zone; breach forfeits CO's defence"], ans: 0, hook: "1st HTML (Rule 25): Max 2 inquiries, same RO or same city; breach disentitles Defense Assistant from TA/DA." },
+        { id: 22, tag: "1st: HTML", isFig: true, q: "Under Rule 29 and Rule 30, who orders Common Proceedings for 2+ employees, and how many continuous days of absence without written intimation constitute abandonment of post?", opts: ["Highest Cadre Disciplinary Authority (Rule 29); 90 continuous days without written intimation (Rule 30(4))", "CMD (Rule 29); 45 continuous days (Rule 30(4))", "Lowest Cadre DA (Rule 29); 60 continuous days (Rule 30(4))", "Board (Rule 29); 30 continuous days (Rule 30(4))"], ans: 0, hook: "1st HTML (Rules 29 & 30): Highest Cadre DA orders common proceedings; 90 continuous days = abandonment." },
+        { id: 23, tag: "1st: HTML", isFig: true, q: "Under Rules 32, 34, 35, 37, and 40, what are the appeal limitation, physical submission rule, withheld-appeal resubmission window, appeal disposal cap, and memorial window?", opts: ["File appeal: 3m (R32); submit to order-maker + adv copy to AA (R34); resubmit withheld: 1m (R35); decide appeal: <=6m (R37); Memorial: 6m of AA order (R40)", "File appeal: 6m; submit to AA only; resubmit: 15d; decide: 3m; Memorial: 3m", "File appeal: 3m; submit to CMD; resubmit: 3m; decide: 6m; Memorial: 12m", "File appeal: 45d; submit to order-maker; resubmit: 1m; decide: 3m; Memorial: 6m"], ans: 0, hook: "1st HTML (Rules 32-40): 3m appeal -> to order-maker (R34) -> 1m resubmit (R35) -> <=6m decide (R37) -> 6m Memorial (R40)." },
+        { id: 24, tag: "1st: HTML", isFig: false, q: "How are governance powers divided across Rules 39, 42, 43, and 44?", opts: ["Board interprets (R42) & amends (R43) CDA Rules; CMD issues Administrative Instructions (R44); Company & CMD hold Review power (R39)", "CMD interprets & amends CDA Rules; Board issues Administrative Instructions", "Board Sub-Committee (HR) amends rules; CMD interprets rules", "Board holds sole Review power; CMD has no review power"], ans: 0, hook: "1st HTML (Rules 39, 42-44): Board = Interpret (42) & Amend (43); CMD = Admin Instructions (44); Company & CMD = Review (39)." },
+        { id: 25, tag: "1st: HTML", isFig: false, q: "In CDA Schedule A (w.e.f. 22/04/2026), what are the Appointing, Disciplinary, Appellate, and Memorial Authorities for Officers in Scale-V?", opts: ["Appointing: ED | Disciplinary: ED | Appellate: CMD | Memorial: Board Sub-Committee (HR)", "Appointing: Scale-VII | Disciplinary: Scale-VII | Appellate: CMD | Memorial: Board", "Appointing: ED | Disciplinary: CMD | Appellate: Board Sub-Committee (HR) | Memorial: Board", "Appointing: CMD | Disciplinary: ED | Appellate: CMD | Memorial: CMD"], ans: 0, hook: "1st HTML (Schedule A, 22/04/2026): Scale-V -> App: ED, DA: ED, Appellate: CMD, Memorial: Board Sub-Committee (HR)." },
+        { id: 26, tag: "1st: HTML", isFig: false, q: "In CDA Schedule A (w.e.f. 22/04/2026), what are the Appellate and Memorial Authorities for Officers in Scale-VI & VII?", opts: ["Appellate: Board Sub-Committee (HR) | Memorial: Board (with Appointing & Disciplinary = CMD)", "Appellate: CMD | Memorial: Board Sub-Committee (HR)", "Appellate: Board | Memorial: Central Government", "Appellate: CMD | Memorial: Board"], ans: 0, hook: "1st HTML (Schedule A, 22/04/2026): Scale-VI & VII -> App/DA: CMD, Appellate: Board Sub-Committee (HR), Memorial: Board." },
+        { id: 27, tag: "1st: HTML", isFig: false, q: "In CDA Schedule A (w.e.f. 22/04/2026), what is the Memorial Authority for Non-Officers (Sub-Staff, Record Clerk/Asst, Sr. Asst/Supdt/DO) vs. Scale-I to Scale-IV Officers?", opts: ["Non-Officers: ED | Scale-I to Scale-IV Officers: CMD", "Non-Officers: CMD | Scale-I to Scale-IV Officers: Board Sub-Committee (HR)", "Non-Officers: Scale-VII | Scale-I to Scale-IV Officers: ED", "Both Non-Officers and Scale-I to IV: ED"], ans: 0, hook: "1st HTML (Schedule A, 22/04/2026): Non-Officers Memorial = ED; Scale-I to IV Memorial = CMD." },
+        { id: 28, tag: "1st: HTML", isFig: false, q: "In CDA Schedule A (w.e.f. 22/04/2026), how do Scale-I & II Officers compare with Scale-III Officers for Appointing and Disciplinary Authorities?", opts: ["Scale-I & II: Appointing = Scale-VI, Disciplinary = Scale-V | Scale-III: Appointing = Scale-VI, Disciplinary = Scale-VI", "Both have Appointing = Scale-V and Disciplinary = Scale-IV", "Scale-I & II: Appointing = Scale-V, Disciplinary = Scale-V | Scale-III: Appointing = Scale-VII, Disciplinary = Scale-VI", "Both have Appointing = Scale-VII and Disciplinary = Scale-VI"], ans: 0, hook: "1st HTML (Schedule A, 22/04/2026): Sc I-II -> App VI, DA V; Sc III -> App VI, DA VI (Appellate = Scale-VII, Memorial = CMD for both)." },
+        { id: 29, tag: "1st: HTML", isFig: false, q: "Under Rule 41 (Canvassing Non-Official or Outside Influence), what is strictly prohibited?", opts: ["Political/outside influence, and addressing any appeal, petition, or memorial to Company members BY NAME or outside authorities", "Submitting a representation through proper channel to one's superior", "Filing an appeal within 3 months with respectful arguments", "Seeking clarification from the Competent Authority"], ans: 0, hook: "1st HTML (Rule 41): No outside/political lobbying; never address appeals/petitions/memorials by name." },
+        { id: 30, tag: "1st: HTML", isFig: false, q: "Under Rule 28 (Communication of Order), which circular is specifically noted alongside delivery of orders?", opts: ["SOP circular dated 14/3/2014", "Board circular dated 9/8/2019", "Schedule A circular dated 22/4/2026", "BPE circular dated 1/4/2014"], ans: 0, hook: "1st HTML (Rule 28): SOP circular dated 14/3/2014 governs communication of orders." },
+
+        // --- 2nd Precedence: limits.pdf (Figures & Overrides) ---
+        { id: 31, tag: "2nd: Limits PDF", isFig: true, q: "Applying the 2nd Precedence (limits.pdf over Personnel Digest), what is the interest rate on Housing Supplementary Loan vs. Housing Scheme Loan?", opts: ["Scheme Loan: 5% p.a. | Supplementary Loan: 6.25% p.a.", "Scheme Loan: 5% p.a. | Supplementary Loan: 7.5% p.a.", "Scheme Loan: 4.5% p.a. | Supplementary Loan: 7.5% p.a.", "Scheme Loan: 6% p.a. | Supplementary Loan: 8% p.a."], ans: 0, hook: "2nd Limits PDF overrides 4th Digest (7.5%): Scheme Loan = 5%, Supplementary Loan = 6.25%." },
+        { id: 32, tag: "2nd: Limits PDF", isFig: true, q: "What are the total Housing Loan ceilings (Scheme + Supplementary, in lakhs) for Scale VI & above, Scale IV & V, Scale III, and Scale I/II?", opts: ["Scale VI+: Rs. 100.00L (43+57) | Scale IV-V: Rs. 87.50L (41.25+46.25) | Scale III: Rs. 78.75L (36+42.75) | Scale I/II: Rs. 75.00L (35+40)", "Scale VI+: Rs. 90L | Scale IV-V: Rs. 80L | Scale III: Rs. 70L | Scale I/II: Rs. 60L", "Scale VI+: Rs. 120L | Scale IV-V: Rs. 100L | Scale III: Rs. 85L | Scale I/II: Rs. 75L", "Scale VI+: Rs. 80L | Scale IV-V: Rs. 70L | Scale III: Rs. 60L | Scale I/II: Rs. 50L"], ans: 0, hook: "2nd Limits PDF HLS Totals: Sc VI+ Rs. 100L, Sc IV-V Rs. 87.50L, Sc III Rs. 78.75L, Sc I/II Rs. 75L (DO-I Rs. 62.50L, DO-II/SrAsst/Asst Rs. 56.25L, RC Rs. 47.50L, SS Rs. 37.50L)." },
+        { id: 33, tag: "2nd: Limits PDF", isFig: true, q: "Under Conveyance Scheme 2011 (Revised 15.12.2025), what are the Ex-Showroom (incl. GST & Cess) Petrol/CNG/Hybrid caps for Scale I-III, Scale IV-V, Scale V [CRM], and Scale VI-VII?", opts: ["Sc I-III: Rs. 10,35,000 | Sc IV-V: Rs. 11,65,000 | Sc V [CRM]: Rs. 13,25,000 | Sc VI-VII: Rs. 17,35,000 (EV +Rs. 2L)", "Sc I-III: Rs. 8,50,000 | Sc IV-V: Rs. 10,00,000 | Sc V [CRM]: Rs. 11,50,000 | Sc VI-VII: Rs. 15,00,000", "Sc I-III: Rs. 11,00,000 | Sc IV-V: Rs. 12,50,000 | Sc V [CRM]: Rs. 14,00,000 | Sc VI-VII: Rs. 18,00,000", "Sc I-III: Rs. 9,50,000 | Sc IV-V: Rs. 11,00,000 | Sc V [CRM]: Rs. 12,50,000 | Sc VI-VII: Rs. 16,00,000"], ans: 0, hook: "2nd Limits PDF (15.12.2025): Petrol/CNG/Hybrid caps 10.35L / 11.65L / 13.25L / 17.35L; EV +Rs. 2 lakhs." },
+        { id: 34, tag: "2nd: Limits PDF", isFig: true, q: "Under Conveyance Scheme 2011 (15.12.2025), what are the Quarterly Petrol running limits for Scale VII, Scale VI & CRM, and Scale V?", opts: ["Scale VII: 400 Ltrs | Scale VI & CRM: 325 Ltrs | Scale V: 275 Ltrs", "Scale VII: 375 Ltrs | Scale VI & CRM: 300 Ltrs | Scale V: 250 Ltrs", "Scale VII: 450 Ltrs | Scale VI & CRM: 350 Ltrs | Scale V: 300 Ltrs", "Scale VII: 350 Ltrs | Scale VI & CRM: 275 Ltrs | Scale V: 225 Ltrs"], ans: 0, hook: "2nd Limits PDF (15.12.2025): Quarterly Petrol = 400L (Sc VII), 325L (Sc VI/CRM), 275L (Sc V); BO I/c & Mktg = 275/250/205/175L." },
+        { id: 35, tag: "2nd: Limits PDF", isFig: true, q: "Under Conveyance Scheme 2011 (15.12.2025), what is the monthly vehicle cleaning reimbursement, pollution check rule, and cumulative 5-year+ repair cap for Scale VI & VII?", opts: ["Cleaning: Rs. 1,000/month | Pollution check: actual fees | Scale VI & VII 5-yr+ cumulative repair cap: Rs. 1,30,000 (+Rs. 5,000/yr service charges)", "Cleaning: Rs. 500/month | Pollution check: Rs. 200 cap | Scale VI & VII repair cap: Rs. 1,00,000", "Cleaning: Rs. 1,500/month | Pollution check: actuals | Scale VI & VII repair cap: Rs. 1,50,000", "Cleaning: Rs. 750/month | Pollution check: Rs. 500 cap | Scale VI & VII repair cap: Rs. 1,20,000"], ans: 0, hook: "2nd Limits PDF: Cleaning Rs. 1,000/m, pollution actuals; cumulative repairs = Rs. 1.05L (Sc I-III), Rs. 1.20L (Sc IV-V), Rs. 1.30L (Sc VI-VII)." },
+        { id: 36, tag: "2nd: Limits PDF", isFig: true, q: "Under GPA (2026-27, w.e.f. 01.04.2026), what are the Total Sum Insured (Table I + Table II) and monthly premium deduction for CMD, Manager, Asst. / Sr. Asst., and RC/Sub-Staff/Driver/PTS?", opts: ["CMD: Rs. 250L (prem Rs. 30) | Manager: Rs. 160L (prem Rs. 25) | Asst/SrAsst: Rs. 100L (prem Rs. 15) | RC/SS/Driver/PTS: Rs. 75L (prem Rs. 10)", "CMD: Rs. 200L (prem Rs. 25) | Manager: Rs. 150L (prem Rs. 20) | Asst/SrAsst: Rs. 80L (prem Rs. 10) | RC/SS: Rs. 50L (prem Rs. 5)", "CMD: Rs. 300L (prem Rs. 40) | Manager: Rs. 180L (prem Rs. 30) | Asst/SrAsst: Rs. 120L (prem Rs. 20) | RC/SS: Rs. 90L (prem Rs. 15)", "CMD: Rs. 240L (prem Rs. 30) | Manager: Rs. 140L (prem Rs. 20) | Asst/SrAsst: Rs. 100L (prem Rs. 15) | RC/SS: Rs. 75L (prem Rs. 10)"], ans: 0, hook: "2nd Limits PDF GPA (01.04.26-31.03.27): CMD 250L (Rs. 30), ED/GM 240L (Rs. 30), DGM 210L (Rs. 30), CM 190L (Rs. 30), Mgr 160L (Rs. 25), DyMgr 150L (Rs. 25), AO/AM/DO 120L (Rs. 20-25), Asst/SrAsst 100L (Rs. 15), RC/SS/Driver/PTS 75L (Rs. 10)." },
+        { id: 37, tag: "2nd: Limits PDF", isFig: true, q: "Under GPA ancillary benefits in limits.pdf, what are the maximum limits for Road Ambulance, Purchase of Blood, Prosthetic Devices, and Funeral/Body Transportation?", opts: ["Road Ambulance: Rs. 20,000 max | Blood: Rs. 10,000 max | Prosthetic devices: Rs. 1,00,000 | Funeral/Body transport: up to 2% of CSI or Rs. 30,000 (whichever less)", "Road Ambulance: Rs. 10,000 | Blood: Rs. 5,000 | Prosthetic: Rs. 50,000 | Funeral: Rs. 15,000", "Road Ambulance: Rs. 25,000 | Blood: Rs. 15,000 | Prosthetic: Rs. 1,50,000 | Funeral: Rs. 50,000", "Road Ambulance: Rs. 15,000 | Blood: Rs. 10,000 | Prosthetic: Rs. 75,000 | Funeral: Rs. 20,000"], ans: 0, hook: "2nd Limits PDF GPA extras: Ambulance Rs. 20k, Blood Rs. 10k, Prosthetics Rs. 1,00,000, Funeral/transport <=2% CSI or Rs. 30,000; Education grant 10% of Base SI." },
+        { id: 38, tag: "2nd: Limits PDF", isFig: true, q: "Under GTIS (w.e.f. 01.12.2025 to 30.11.2026 in limits.pdf), what is the Sum Insured and monthly premium (excl. GST) for Class I (>Rs. 2,37,616 basic) and Class VI (up to Rs. 35,130 basic)?", opts: ["Class I: SI Rs. 75.00L, prem Rs. 2,050/m | Class VI: SI Rs. 50.00L, prem Rs. 1,367/m (18% GST)", "Class I: SI Rs. 60.00L, prem Rs. 1,500/m | Class VI: SI Rs. 30.00L, prem Rs. 900/m", "Class I: SI Rs. 75.00L, prem Rs. 1,800/m | Class VI: SI Rs. 40.00L, prem Rs. 1,200/m", "Class I: SI Rs. 50.00L, prem Rs. 1,367/m | Class VI: SI Rs. 25.00L, prem Rs. 800/m"], ans: 0, hook: "2nd Limits PDF GTIS (01.12.2025-30.11.2026): SI 75L (Rs. 2,050), 70L (Rs. 1,914), 65L (Rs. 1,777), 60L (Rs. 1,640), 55L (Rs. 1,504), 50L (Rs. 1,367) + 18% GST." },
+        { id: 39, tag: "2nd: Limits PDF", isFig: true, q: "Under EDLI Scheme (Circular dt. 23.07.2021), what was the Sum Insured enhanced to, and within how many months of demise must documents be submitted to LIC?", opts: ["Enhanced from Rs. 6.02 lakhs to Rs. 7.02 lakhs; documents submitted within 3 months of demise", "Enhanced from Rs. 5.00 lakhs to Rs. 6.02 lakhs; documents submitted within 6 months", "Enhanced from Rs. 6.02 lakhs to Rs. 10.00 lakhs; documents submitted within 1 month", "Enhanced from Rs. 4.00 lakhs to Rs. 7.02 lakhs; documents submitted within 2 months"], ans: 0, hook: "2nd Limits PDF EDLI (23.07.2021): Sum Insured enhanced to Rs. 7.02 lakhs; submit documents within 3 months of demise." },
+        { id: 40, tag: "2nd: Limits PDF", isFig: true, q: "Under Festival Advance in limits.pdf, what are the limits for Class I, Class II/III/IV, and Regular PTS?", opts: ["Class I: Rs. 50,000 | Class II/III/IV: Rs. 40,000 (or 1m gross, less) | Regular PTS: Rs. 20,000 (or 1m Basic+DA pro-rata, less)", "Class I: Rs. 30,000 | Class II/III/IV: Rs. 25,000 | Regular PTS: Rs. 10,000", "Class I: Rs. 60,000 | Class II/III/IV: Rs. 50,000 | Regular PTS: Rs. 25,000", "Class I: Rs. 40,000 | Class II/III/IV: Rs. 30,000 | Regular PTS: Rs. 15,000"], ans: 0, hook: "2nd Limits PDF: Festival Advance = Rs. 50k (Class I), Rs. 40k (Class II/III/IV), Rs. 20k (Regular PTS); Drought/Flood Advance = Rs. 50k @ Rs. 2,000 pm in 25 EMIs." },
+        { id: 41, tag: "2nd: Limits PDF", isFig: true, q: "Under Education Loan in limits.pdf, what is the maximum amount per child (for up to 2 children) and the interest rates for Boy vs. Girl students?", opts: ["Maximum Rs. 10 lakhs each for 2 children; Interest: 8% for Boy student, 7.8% for Girl student", "Maximum Rs. 5 lakhs each for 2 children; Interest: 7.5% for Boy, 7% for Girl", "Maximum Rs. 15 lakhs total; Interest: 8.5% for Boy, 8% for Girl", "Maximum Rs. 10 lakhs total across both children; Interest: 8% flat"], ans: 0, hook: "2nd Limits PDF Education Loan: Max Rs. 10 lakhs each for 2 children (5 yrs service; 3 yrs Ex-Servicemen); 8% Boy / 7.8% Girl." },
+        { id: 42, tag: "2nd: Limits PDF", isFig: true, q: "Under Lease Rent Limits (limits.pdf), what are the monthly ceilings in Mumbai vs. Other 7 Metros vs. A / B / C cities for Scale I & II and Scale III & IV?", opts: ["Sc I-II: Mumbai Rs. 40k, 7 Metros Rs. 30k, A Rs. 20k, B Rs. 14k, C Rs. 13k | Sc III-IV: Mumbai Rs. 50k, 7 Metros Rs. 35k, A Rs. 28k, B Rs. 20k, C Rs. 17k", "Sc I-II: Mumbai Rs. 30k, A Rs. 25k, B Rs. 15k, C Rs. 10k | Sc III-IV: Mumbai Rs. 40k, A Rs. 30k, B Rs. 20k, C Rs. 15k", "Sc I-II: Mumbai Rs. 50k, 7 Metros Rs. 35k, A Rs. 25k, B Rs. 18k, C Rs. 15k | Sc III-IV: Mumbai Rs. 60k, A Rs. 40k, B Rs. 28k, C Rs. 22k", "Sc I-II: flat Rs. 25k everywhere | Sc III-IV: flat Rs. 35k everywhere"], ans: 0, hook: "2nd Limits PDF Lease Rent: Sc I-II 40k/30k/20k/14k/13k; Sc III-IV 50k/35k/28k/20k/17k; Sc V 55k/40k/31k/22k/20k; Sc V [CRM/ROIC] 65k/46k/36k/26k/23k." },
+        { id: 43, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the DHA rates in Metro / A / B / C cities for Sub-Staff, DO Gr.II/Asst/RC, and DO Gr.I/Sr.Asst/Steno?", opts: ["Sub-Staff: 500/500/400/250 | DO-II/Asst/RC: 600/600/520/340 | DO-I/SrAsst/Steno: 700/700/600/450", "Sub-Staff: 400/400/300/200 | DO-II/Asst/RC: 500/500/400/300 | DO-I/SrAsst/Steno: 600/600/500/400", "Sub-Staff: 600/600/500/350 | DO-II/Asst/RC: 700/700/600/450 | DO-I/SrAsst/Steno: 800/800/700/550", "Sub-Staff: 500/400/300/250 | DO-II/Asst/RC: 600/500/400/340 | DO-I/SrAsst/Steno: 700/600/500/450"], ans: 0, hook: "2nd Limits PDF DHA: SS 500/500/400/250; DO-II/Asst/RC 600/600/520/340; DO-I/SrAsst/Steno 700/700/600/450; Sc I-III 1300/1100/950/800; Sc IV-V 1500/1300/1100/950; Sc VI-VII 1800/1300/1100/950." },
+        { id: 44, tag: "2nd: Limits PDF", isFig: true, q: "In limits.pdf, how much is deducted per day from DHA in case of a Hotel Stay, and what is the Class III night-journey 2 AC rail entitlement threshold?", opts: ["Rs. 10/- per day deducted from DHA on hotel stay; Class III up to Basic Rs. 36,440/- entitled to 2 AC in trains other than Rajdhani Express", "Rs. 50/- per day deducted; Class III up to Basic Rs. 45,000/- entitled to 2 AC", "Rs. 25/- per day deducted; Class III up to Basic Rs. 30,000/- entitled to 2 AC", "No DHA deduction for hotel stay; 2 AC only for Scale I+"], ans: 0, hook: "2nd Limits PDF: Hotel stay deducts Rs. 10/day from DHA; Class III up to Basic Rs. 36,440 gets 2 AC on non-Rajdhani night journeys." },
+        { id: 45, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the Briefcase/Bag reimbursement limits (inclusive of GST, once in 3 years) for Scale I, Scale III, Scale V, Scale VI, and Scale VII?", opts: ["Scale I: Rs. 3,000 | Scale III: Rs. 4,500 | Scale V: Rs. 7,000 | Scale VI: Rs. 9,500 | Scale VII: Rs. 13,700", "Scale I: Rs. 2,500 | Scale III: Rs. 4,000 | Scale V: Rs. 6,000 | Scale VI: Rs. 8,000 | Scale VII: Rs. 10,000", "Scale I: Rs. 4,000 | Scale III: Rs. 5,500 | Scale V: Rs. 8,000 | Scale VI: Rs. 10,500 | Scale VII: Rs. 15,000", "Scale I: Rs. 3,000 | Scale III: Rs. 5,000 | Scale V: Rs. 7,500 | Scale VI: Rs. 9,000 | Scale VII: Rs. 12,000"], ans: 0, hook: "2nd Limits PDF (01.02.2026): Briefcase/bags (Sc I Rs. 3k, Sc II Rs. 4k, Sc III Rs. 4.5k, Sc V Rs. 7k, Sc VI Rs. 9.5k, Sc VII Rs. 13.7k) incl. GST, once in 3 yrs." },
+        { id: 46, tag: "2nd: Limits PDF", isFig: true, q: "Under Staff Mediclaim (w.e.f. 01.04.2025 in limits.pdf), what are the three Basic + FPA slabs and corresponding Sum Insured amounts (75% Co. : 25% Employee)?", opts: ["< Rs. 1,08,965 -> Rs. 8,00,000 | Rs. 1,08,965 to Rs. 1,39,185 -> Rs. 10,00,000 | > Rs. 1,39,185 -> Rs. 15,00,000", "< Rs. 1,00,000 -> Rs. 5,00,000 | Rs. 1,00,000 to Rs. 1,50,000 -> Rs. 8,00,000 | > Rs. 1,50,000 -> Rs. 12,00,000", "< Rs. 82,485 -> Rs. 6,00,000 | Rs. 82,485 to Rs. 1,25,000 -> Rs. 10,00,000 | > Rs. 1,25,000 -> Rs. 15,00,000", "Flat Rs. 10,00,000 SI for all cadres"], ans: 0, hook: "2nd Limits PDF GMC (01.04.2025): <1,08,965 -> Rs. 8L; 1,08,965-1,39,185 -> Rs. 10L; >1,39,185 -> Rs. 15L (75:25 for self, spouse & 2 children)." },
+        { id: 47, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the Functional Allowance monthly rates for Key Holding & Cash Carrying, Audit/Vigilance Assistant, Cashier, and Audit/Vigilance Officer?", opts: ["Key Holding & Cash Carrying: Rs. 1,650 | Audit/Vigilance Asst: Rs. 2,515 | Cashier: Rs. 3,450 | Audit/Vigilance Officer: Rs. 3,300", "Key Holding: Rs. 1,200 | Audit Asst: Rs. 2,000 | Cashier: Rs. 2,800 | Audit Officer: Rs. 2,500", "Key Holding: Rs. 2,000 | Audit Asst: Rs. 3,000 | Cashier: Rs. 4,000 | Audit Officer: Rs. 3,800", "Key Holding: Rs. 1,650 | Audit Asst: Rs. 2,200 | Cashier: Rs. 3,000 | Audit Officer: Rs. 3,300"], ans: 0, hook: "2nd Limits PDF Functional Allowances: Key/Cash Rs. 1,650; Audit/Vig Asst Rs. 2,515; Cashier Rs. 3,450; Audit/Vig Officer Rs. 3,300; Washing Rs. 590; Paradeep Port Rs. 440." },
+        { id: 48, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the LTS one-way 3,000 km rail fares (inclusive of reservation, superfast & 5% service charge) for AC I, AC II, Sleeper Class, and Second Class?", opts: ["AC I: Rs. 6,350 | AC II: Rs. 3,761 | Sleeper: Rs. 1,055 | Second Class: Rs. 688", "AC I: Rs. 5,913 | AC II: Rs. 3,487 | Sleeper: Rs. 1,005 | Second Class: Rs. 658", "AC I: Rs. 12,700 | AC II: Rs. 7,522 | Sleeper: Rs. 2,110 | Second Class: Rs. 1,376", "AC I: Rs. 7,000 | AC II: Rs. 4,200 | Sleeper: Rs. 1,200 | Second Class: Rs. 800"], ans: 0, hook: "2nd Limits PDF LTS (29.01.2026): One-way 3,000 km totals = Rs. 6,350 (AC I), Rs. 3,761 (AC II), Rs. 1,055 (Sleeper), Rs. 688 (2nd Class); both-ways (6,000 km) = 2x." },
+        { id: 49, tag: "2nd: Limits PDF", isFig: false, q: "Under GIPSA Officer Redesignation (Circular dt. 12.12.2025 in limits.pdf), what are the designations for Scale VII, Scale VI, Scale V, and Scale IV?", opts: ["Scale VII: General Manager | Scale VI: Dy. General Manager | Scale V: Asst. General Manager | Scale IV: Chief Manager", "Scale VII: Executive Director | Scale VI: General Manager | Scale V: Dy. General Manager | Scale IV: Asst. General Manager", "Scale VII: CMD | Scale VI: General Manager | Scale V: Chief Manager | Scale IV: Senior Manager", "Scale VII: General Manager | Scale VI: Asst. General Manager | Scale V: Chief Manager | Scale IV: Manager"], ans: 0, hook: "2nd Limits PDF (12.12.2025): Sc VII General Manager, Sc VI Dy. General Manager, Sc V Asst. General Manager, Sc IV Chief Manager, Sc III Senior Manager, Sc II Manager, Sc I Asst. Manager." },
+        { id: 50, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the Transport Allowance and Business Office Incharge Entertainment Allowance rates, and the post-retirement commercial employment restriction for Scale IV+?", opts: ["Transport Allow: Cl III/IV Rs. 1,200, Cl II (Admn) Rs. 1,550 | BO Incharge Ent. Allow: Rs. 3,300 (or Rs. 3,450) | Post-retirement commercial employment (Scale IV+): 1 year", "Transport Allow: Rs. 2,000 flat | BO Incharge Ent. Allow: Rs. 2,500 | Post-retirement bar: 2 years", "Transport Allow: Rs. 1,000 | BO Incharge Ent. Allow: Rs. 4,000 | Post-retirement bar: 6 months", "Transport Allow: Rs. 1,550 all cadres | BO Incharge Ent. Allow: Rs. 3,000 | Post-retirement bar: 3 years"], ans: 0, hook: "2nd Limits PDF: Transport Allow Cl III/IV Rs. 1,200, Cl II Admn Rs. 1,550; BO I/c Ent. Rs. 3,300/3,450; Scale IV+ post-retirement commercial employment sanction = 1 year (20.10.2023)." },
+        { id: 51, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what is the Gratuity Act formula and maximum ceiling, and what is the tax-free limit on Leave Encashment at retirement/VRS (w.e.f. 01.04.2023)?", opts: ["Gratuity Act: (Basic + FPA + DA) x 15/26 x completed yrs, max Rs. 20 lakhs | EL Encashment (up to 240d): first Rs. 25 lakhs tax-free", "Gratuity Act: Basic x 15/30 x yrs, max Rs. 15 lakhs | EL Encashment: first Rs. 10 lakhs tax-free", "Gratuity Act: (Basic + DA) x 15/26 x yrs, max Rs. 25 lakhs | EL Encashment: first Rs. 20 lakhs tax-free", "Gratuity Act: Basic x 1/2 x yrs, max Rs. 20 lakhs | EL Encashment: fully taxable"], ans: 0, hook: "2nd Limits PDF: Gratuity Act max Rs. 20 lakhs (w.e.f. 29.03.2018); Leave Encashment up to 240d has first Rs. 25 lakhs tax-free (w.e.f. 01.04.2023)." },
+        { id: 52, tag: "2nd: Limits PDF", isFig: true, q: "Under MBS Benefits in limits.pdf, what are the amounts for Passing Insurance Exams (Licentiate / Associate / Fellowship), Marriage Grant, and Funeral Expenses?", opts: ["Exams: Licentiate Rs. 1,000, Associate Rs. 1,500, Fellowship Rs. 2,000 | Marriage Grant (1 son/daughter): Rs. 5,000 | Funeral Expenses: Rs. 5,000", "Exams: Rs. 500 / Rs. 1,000 / Rs. 1,500 | Marriage Grant: Rs. 10,000 | Funeral: Rs. 3,000", "Exams: Rs. 2,000 / Rs. 3,000 / Rs. 5,000 | Marriage Grant: Rs. 5,000 | Funeral: Rs. 10,000", "Exams: Rs. 1,000 / Rs. 2,000 / Rs. 3,000 | Marriage Grant: Rs. 2,500 | Funeral: Rs. 5,000"], ans: 0, hook: "2nd Limits PDF MBS: Exams 1000/1500/2000; Textbooks (1st-10th) Rs. 1,000; Marriage Grant Rs. 5,000; Retirement Memento Rs. 3,000; Funeral Rs. 5,000; Service Memento (25 yrs) Rs. 5,000." },
+        { id: 53, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the yearly Telephone, Broadband, Mobile, and Newspaper limits for Scale V [Excl. CRM] and Scale VI & CRM?", opts: ["Scale V [Excl. CRM]: Tel Rs. 6,892, Broadband Rs. 3,000, Mobile Rs. 1,200 | Scale VI & CRM: Tel Actuals, Broadband Rs. 3,000, Mobile Actuals", "Scale V: Tel Rs. 5,760, Mobile Rs. 6,000 | Scale VI: Tel Rs. 10,000, Mobile Rs. 10,000", "Scale V: Tel Rs. 8,000, Mobile Rs. 2,400 | Scale VI: Tel Actuals, Mobile Rs. 5,000", "Scale V: Tel Rs. 6,000, Broadband Rs. 2,000 | Scale VI: All actuals"], ans: 0, hook: "2nd Limits PDF: Sc I-II Dev/BM/DM/SDM Tel Rs. 5,760, BB Rs. 3,000, Mob Rs. 6,000/7,200; Sc V Tel Rs. 6,892, BB Rs. 3,000, Mob Rs. 1,200; Sc VI/CRM Tel & Mob Actuals, BB Rs. 3,000." },
+        { id: 54, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the Lodging Charges limits (per day) for Scale VII & above, Scale VI, Scale IV & V, and Scale I-III in Major Cities?", opts: ["Sc VII+: Rs. 18,000 | Sc VI: Rs. 16,400 | Sc IV-V: Rs. 9,600 | Sc I-III: Rs. 5,800 (Cl II Rs. 3,600, Cl III Rs. 3,200, Cl IV Rs. 2,800)", "Sc VII+: Rs. 15,000 | Sc VI: Rs. 12,000 | Sc IV-V: Rs. 8,000 | Sc I-III: Rs. 5,000", "Sc VII+: Rs. 20,000 | Sc VI: Rs. 18,000 | Sc IV-V: Rs. 10,000 | Sc I-III: Rs. 6,500", "Sc VII+: Rs. 12,000 | Sc VI: Rs. 10,000 | Sc IV-V: Rs. 7,500 | Sc I-III: Rs. 4,500"], ans: 0, hook: "2nd Limits PDF Lodging (Major Cities): Sc VII+ 18,000, Sc VI 16,400, Sc IV-V 9,600, Sc I-III 5,800, Cl II 3,600, Cl III 3,200, Cl IV 2,800." },
+        { id: 55, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the HRA rates and maximum monthly caps for A Class (13 Metro/NCR cities), B Class (>12L & Goa), and C Class (all other places)?", opts: ["A Class: 10% (max Rs. 13,000) | B Class: 8% (max Rs. 11,000) | C Class: 7% (max Rs. 10,500)", "A Class: 10% (no cap) | B Class: 8% (no cap) | C Class: 7% (no cap)", "A Class: 12% (max Rs. 15,000) | B Class: 9% (max Rs. 10,000) | C Class: 7% (max Rs. 8,000)", "A Class: 8% (max Rs. 12,000) | B Class: 7% (max Rs. 10,000) | C Class: 6% (max Rs. 9,000)"], ans: 0, hook: "2nd Limits PDF HRA: A Class 10% (max Rs. 13,000), B Class 8% (max Rs. 11,000), C Class 7% (max Rs. 10,500)." },
+        { id: 56, tag: "2nd: Limits PDF", isFig: true, q: "Under Compassionate Ground Appointment Scheme (reopened w.e.f. 01.11.2017 in limits.pdf), what are the appointment cadres, minimum age, time limit for application, and missing-employee rule?", opts: ["Cadres: Clerical/SSF only | Min age: 18 yrs (upper age relaxable, not min) | Application time limit: up to 5 yrs | Missing employee: lapse of >=2 yrs (>=2 yrs service required)", "Cadres: All cadres up to Scale I | Min age: 21 yrs | Time limit: 3 yrs | Missing: 1 yr", "Cadres: Clerical/SSF | Min age: 18 yrs | Time limit: 2 yrs | Missing: 7 yrs", "Cadres: Sub-Staff only | Min age: 18 yrs | Time limit: 5 yrs | Missing: 3 yrs"], ans: 0, hook: "2nd Limits PDF Compassionate Appointment (01.11.2017): Clerical/SSF only; min 18 yrs; up to 5 yrs; missing >=2 yrs (min 2 yrs service)." },
+        { id: 57, tag: "2nd: Limits PDF", isFig: false, q: "Under Lok Adalat honorarium in limits.pdf (w.e.f. 01.05.2025), what are the daily rates within vs. outside municipal bounds of the city?", opts: ["Rs. 2,000 per day within municipal bounds | Rs. 1,000 per day outside municipal bounds (plus TE & DHA as per rules)", "Rs. 1,500 within municipal bounds | Rs. 1,000 outside", "Rs. 2,500 within municipal bounds | Rs. 1,500 outside", "Rs. 1,000 flat per day anywhere"], ans: 0, hook: "2nd Limits PDF (01.05.2025): Lok Adalat = Rs. 2,000/day inside municipal bounds, Rs. 1,000/day outside + TE & DHA." },
+        { id: 58, tag: "2nd: Limits PDF", isFig: true, q: "Under Dr. B.R. Ambedkar Welfare Trust (limits.pdf), what are the scholarship/grant amounts for Class IV SC/ST/OBC higher education (MBBS/MBA/Engg/LLB/PhD) and Class IV SC/ST daughter's wedding?", opts: ["Higher education: Rs. 25,000 each child (max 2 children) | Class IV SC/ST daughter's wedding grant: Rs. 11,000", "Higher education: Rs. 15,000 | Wedding grant: Rs. 10,000", "Higher education: Rs. 50,000 | Wedding grant: Rs. 21,000", "Higher education: Rs. 20,000 | Wedding grant: Rs. 5,000"], ans: 0, hook: "2nd Limits PDF Ambedkar Trust: Higher ed Rs. 25,000 x 2; State merit 10th/12th 1st laptop/Rs. 25,000 (less); Class IV daughter wedding Rs. 11,000." },
+        { id: 59, tag: "2nd: Limits PDF", isFig: true, q: "Under Transfer Transportation Charges in limits.pdf, what is the road transportation rate per Ton/Km up to 2,000 km vs. above 2,000 km?", opts: ["Up to 2,000 km: Rs. 1.40 per Ton/Km | Above 2,000 km: Rs. 1.10 per Ton/Km", "Up to 2,000 km: Rs. 2.00 per Ton/Km | Above 2,000 km: Rs. 1.50 per Ton/Km", "Up to 1,500 km: Rs. 1.40 per Ton/Km | Above 1,500 km: Rs. 1.00 per Ton/Km", "Flat Rs. 1.25 per Ton/Km for all distances"], ans: 0, hook: "2nd Limits PDF Transfer Road Rate: <=2,000 km = Rs. 1.40/Ton/Km; >2,000 km = Rs. 1.10/Ton/Km." },
+        { id: 60, tag: "2nd: Limits PDF", isFig: true, q: "Under PF Committee rules in limits.pdf, on which dates of each month does the PF Committee meet, and what is the non-refundable withdrawal cap within 1 year of retirement without Vigilance/IDD clearance?", opts: ["Meets on 1st, 11th & 21st of every month | Up to 90% withdrawal allowed within 1 yr of retirement without Vigilance/IDD clearance", "Meets on 1st & 15th | Up to 75% withdrawal within 6 months", "Meets on 5th, 15th & 25th | Up to 90% after Vigilance clearance only", "Meets weekly | Up to 80% within 1 year"], ans: 0, hook: "2nd Limits PDF PF: Committee meets 1st, 11th & 21st; 90% non-refundable withdrawal within 1 yr of retirement without Vigilance/IDD clearance." },
+
+        // --- 3rd Precedence: CDA.pdf (Departmental Proceedings & Circulars) ---
+        { id: 61, tag: "3rd: CDA PDF", isFig: true, q: "Under CVC Guidelines on Time Frame in Departmental Proceedings (CDA.pdf), what are the time limits for: (a) Issuance of Charge Sheet after CVO advice, (b) CO Reply, (c) Forwarding comments to CVO, and (d) Appointment of EO/PO?", opts: ["Charge sheet: 15 days | CO reply: 15 days (from delivery) | Comments to CVO: 10 days | Appointment of EO/PO: 10 days", "Charge sheet: 30 days | CO reply: 15 days | Comments: 15 days | Appointment: 15 days", "Charge sheet: 15 days | CO reply: 30 days | Comments: 10 days | Appointment: 7 days", "Charge sheet: 7 days | CO reply: 15 days | Comments: 15 days | Appointment: 10 days"], ans: 0, hook: "3rd CDA PDF CVC Timelines: CS 15d -> Reply 15d -> Comments 10d -> EO/PO 10d -> IR 6m -> CO reply on ER 15d -> View to CVO 15d -> Final Order 15d." },
+        { id: 62, tag: "3rd: CDA PDF", isFig: true, q: "Under CR 7004 (01.06.2015), what is the honorarium for a serving Inquiry Officer / Presenting Officer for 1 accused vs. >1 accused (maximum cap), and the annual/concurrent case ceiling?", opts: ["1 accused: Rs. 5,000 | >1 accused: Rs. 5,000 + Rs. 1,000 per extra co-accused (max Rs. 10,000) | Limit: max 10 cases/yr, <=2 at a time", "1 accused: Rs. 10,000 | >1: Rs. 15,000 max | Limit: 5 cases/yr, 1 at a time", "1 accused: Rs. 5,000 | >1: Rs. 20,000 max | Limit: 15 cases/yr, 3 at a time", "1 accused: Rs. 3,000 | >1: Rs. 8,000 max | Limit: 10 cases/yr, 2 at a time"], ans: 0, hook: "3rd CDA PDF (CR 7004): Serving EO/PO = Rs. 5,000 + Rs. 1,000/additional (max Rs. 10,000); max 10 cases/yr & 2 at a time." },
+        { id: 63, tag: "3rd: CDA PDF", isFig: true, q: "Under CR 7004 & CR 7063, what is the honorarium cap for a Retired Inquiry Officer (1 accused, 2-5 accused, >5 accused), Secretarial Allowance max, Local Conveyance max, and delay reduction?", opts: ["Retired EO: Rs. 15,000 (1), up to Rs. 35,000 (2-5), up to Rs. 75,000 (>5) | Secretarial max Rs. 30,000 | Local conveyance max Rs. 5,000 (Rs. 1,000/day) | 50% cut if delayed by EO (>6m)", "Retired EO: Rs. 10,000 flat | Secretarial max Rs. 10,000 | Local conveyance max Rs. 2,000 | 25% cut if delayed", "Retired EO: Rs. 25,000 (1), Rs. 50,000 max | Secretarial max Rs. 20,000 | Local conveyance max Rs. 10,000 | 50% cut if delayed", "Retired EO: Rs. 15,000 (1), Rs. 35,000 max | Secretarial max Rs. 15,000 | Local conveyance max Rs. 5,000 | No cut"], ans: 0, hook: "3rd CDA PDF (CR 7004 & 7063): Retired EO 15k (1), +5k/extra up to 35k (<=5), +3k/extra up to 75k (>5); Sec max 30k; Local max 5k (1k/d); 50% cut on EO delay." },
+        { id: 64, tag: "3rd: CDA PDF", isFig: false, q: "Under CR 7004, how many disciplinary inquiries may be allotted in a year and at a time to a retired public servant empanelled as Inquiry Officer?", opts: ["Up to 20 cases in a year and not more than 4 cases at a time", "Up to 10 cases in a year and not more than 2 cases at a time", "Up to 30 cases in a year and not more than 6 cases at a time", "Up to 15 cases in a year and not more than 3 cases at a time"], ans: 0, hook: "3rd CDA PDF (CR 7004): Retired public servant EO = max 20 cases/year and <=4 cases at a time (Serving = 10/yr and <=2 at a time)." },
+        { id: 65, tag: "3rd: CDA PDF", isFig: false, q: "Under CR 7055 (02.02.2016) on Recovery of Financial Losses, how is recovery of financial loss treated in relation to disciplinary proceedings?", opts: ["Recovery of financial loss is an immediate Administrative action, separate from Vigilance/Disciplinary action under CDA Rules", "Recovery must wait until criminal trial or disciplinary inquiry concludes", "Recovery is handled exclusively by the Vigilance Department", "Financial loss due to gross negligence cannot be recovered"], ans: 0, hook: "3rd CDA PDF (CR 7055): Recover financial loss immediately as an administrative action (from employee/beneficiary) separate from CDA proceedings." },
+        { id: 66, tag: "3rd: CDA PDF", isFig: false, q: "Under CR 8049 (09.03.2017) on Vigilance Clearance, which loan still requires Vigilance Clearance in addition to the 12 listed administrative/service items?", opts: ["Education Loan to employees (alongside items 1-12 such as promotions, confirmation, NOC for passport/foreign visit, final dues, retirement)", "Housing Loan and Festival Advance", "Vehicle Loan and Natural Calamity Advance", "PF Refundable Loan only"], ans: 0, hook: "3rd CDA PDF (CR 8049): Vigilance clearance retained for the 12 listed service/exit items plus Education Loan; CDA clearance continues as applicable." },
+        { id: 67, tag: "3rd: CDA PDF", isFig: false, q: "Under CR 8053 (20.03.2017), how should employees address grievances of an HR or administrative nature (not involving vigilance)?", opts: ["To their immediate reporting officer, Head of office, or competent organizational authority — NOT directly to Vigilance Deptt./CVO", "Directly to the Chief Vigilance Officer (CVO) with a copy to PMO", "Directly to the Ministry of Finance", "Directly to the Board of Directors by name"], ans: 0, hook: "3rd CDA PDF (CR 8053): HR/administrative grievances go through proper channel to immediate superior/Head/competent authority, not Vigilance/CVO." },
+        { id: 68, tag: "3rd: CDA PDF", isFig: false, q: "Under CR 8209 (04.01.2019, Scheme for Legal & Financial Support), which separated categories of employees/officers/directors are EXCLUDED from the Scheme?", opts: ["Those who have been removed, dismissed, or compulsorily retired from Company service (and their family members)", "Those who superannuated, took VRS, or resigned bona fide", "Those on deputation or serving officers", "Family members (parents, spouse, children) of eligible officers"], ans: 0, hook: "3rd CDA PDF (CR 8209): Excludes removed, dismissed, or compulsorily retired staff/directors (and their families); covers bona fide duty cases." },
+        { id: 69, tag: "3rd: CDA PDF", isFig: false, q: "Under CR 8209 Clause 4(I), in which category of cases is extending legal and financial support considered ONLY on acquittal of the officer/employee/director by a Court of Law?", opts: ["Prosecution by CBI/CVC/Police on a complaint filed by the Company, or where mala fides were discernible in prior Company examination, or where Company permitted prosecution", "Cases earlier categorized as Non-Vigilance with no mala fides", "Cases where Company denied permission for prosecution during service", "Contempt proceedings against an officer acting in good faith"], ans: 0, hook: "3rd CDA PDF (CR 8209): Support considered only on acquittal in Company-complaint prosecution, mala fide cases, or permitted prosecution; immediate in non-vigilance/no-mala-fide cases." },
+        { id: 70, tag: "3rd: CDA PDF", isFig: false, q: "Under CR 8209 Clause 6(i), who is the Competent Authority to grant legal/financial support when the CMD is involved?", opts: ["A Committee of 2 Whole-Time Directors, GM (P), and an advocate of repute", "The Board of Directors alone", "The Chairman of GIPSA", "The CVO"], ans: 0, hook: "3rd CDA PDF (CR 8209): CMD cases -> Committee of 2 Whole-Time Directors + GM(P) + advocate of repute (Sc VI-VII -> CMD; Sc IV-V -> GM(P); Sc I-III -> RM(P)/DGM(P))." },
+        { id: 71, tag: "3rd: CDA PDF", isFig: false, q: "Under CR 8289 (04.09.2019), what does the circular state about associations formed by employees/spouses/dependents obtaining donations, sponsorships, or ads from contractors/vendors/customers?", opts: ["Strictly prohibited/unethical; violations face disciplinary action under CDA Rules 2014 for bribery under Prevention of Corruption Act, 1988", "Permitted up to Rs. 25,000 per year with branch manager approval", "Permitted for annual sports day only", "Permitted if approved by the local trade union"], ans: 0, hook: "3rd CDA PDF (CR 8289): No donations/sponsorships/ads from contractors/vendors/customers by employee/family associations; serious CDA & PC Act 1988 breach." },
+        { id: 72, tag: "3rd: CDA PDF", isFig: false, q: "Under CR 8293 (09.10.2019) and Rules 32, 33 & 40, how must Appeals/Memorials where authority lies at Head Office be routed?", opts: ["Through proper channel only with complete records from RO — no advance copy entertained", "Directly by email or post to the CMD's personal secretary", "Directly to the Ministry of Finance", "By submitting two separate appeals simultaneously"], ans: 0, hook: "3rd CDA PDF (CR 8293): HO-level appeals/memorials routed through proper channel with complete RO records; no advance copy entertained." },
+        { id: 73, tag: "3rd: CDA PDF", isFig: false, q: "In CDA.pdf brief on Departmental Proceedings, what is the standard of proof required to find misconduct proved in a departmental inquiry?", opts: ["Preponderance of probability (not proof beyond reasonable doubt as in criminal trials)", "Proof beyond reasonable doubt", "100% documentary confession by CO", "Unanimous vote of three Inquiry Officers"], ans: 0, hook: "3rd CDA PDF: Standard of proof in departmental proceedings is preponderance of probability; IO is an impartial quasi-judicial judge, not a prosecutor." },
+        { id: 74, tag: "3rd: CDA PDF", isFig: false, q: "Under CDA.pdf brief on Departmental Proceedings, when an employee faces a Major Penalty charge sheet, what is the standard time allowed to submit a written defence statement, and how can IO/PO rank differ?", opts: ["15 days allowance; IO is preferably senior to CO, whereas PO can even be junior to CO", "7 days allowance; PO must always be senior to IO", "30 days allowance; neither IO nor PO can be a Company employee", "10 days allowance; IO must be a retired judge"], ans: 0, hook: "3rd CDA PDF: 15 days for Major Penalty reply (7 days for Minor in brief); IO preferably senior to CO, PO may even be junior to CO." },
+        { id: 75, tag: "3rd: CDA PDF", isFig: false, q: "Under CDA.pdf brief on Preliminary Hearing (PH), if all parties are at the same station vs. outstations, what notice periods are indicated, and are witnesses examined at PH?", opts: ["Same station: ~8 days notice | Outstations: ~15 days notice | NO witnesses examined on PH day", "Same station: 3 days | Outstations: 7 days | Witnesses examined on PH day", "Same station: 15 days | Outstations: 30 days | Only defence witnesses examined at PH", "Same station: 1 day | Outstations: 5 days | Cross-examination done at PH"], ans: 0, hook: "3rd CDA PDF PH: ~8 days notice (same station), ~15 days (outstations); no witnesses examined at PH (focuses on documents & fixing Regular Hearing)." },
+        { id: 76, tag: "3rd: CDA PDF", isFig: false, q: "Under CDA.pdf brief on Ex-Parte Proceedings and Admission of Charges, does non-participation by CO or admission of charges automatically end proof/inquiry?", opts: ["Non-participation does NOT automatically prove charge (PO must still prove & notices sent); even on admission, it is advisable to let PO prove charges to avoid later coercion pleas", "Non-participation automatically convicts CO on all charges", "Admission of charges bars CO from ever appealing", "Ex-parte proceedings require no notices to CO"], ans: 0, hook: "3rd CDA PDF: Ex-parte != automatic guilt (PO must prove); even if charges are admitted, advisable to conduct proceedings to prevent later coercion pleas." },
+        { id: 77, tag: "3rd: CDA PDF", isFig: false, q: "Under CDA.pdf brief on Part-Heard Enquiries & Allegation of Bias, what happens if CO alleges bias against the Inquiry Officer (EO)?", opts: ["Desirable to stay inquiry and refer to DA for a reasoned order on whether bias allegations are substantiated", "EO immediately dismisses the charge sheet", "Case automatically transfers to CBI", "EO ignores written bias representation until final report"], ans: 0, hook: "3rd CDA PDF: Bias allegation -> stay inquiry & refer to DA for reasoned order; part-heard change of EO continues from predecessor unless bias-related." },
+        { id: 78, tag: "3rd: CDA PDF", isFig: false, q: "Under CDA.pdf Second Stage Advice & Penalty, if DA disagrees with EO's findings or before imposing penalty after no reply to Inquiry Report, what must happen?", opts: ["Communicate points of disagreement to CO for defence; if no reply to ER after stipulated period, confirm with posting office that no reply was received before imposing penalty", "Impose penalty silently without telling CO of disagreement", "Treat non-reply to ER as automatic dismissal without checking posting office", "Send ER only to CVO and not to CO"], ans: 0, hook: "3rd CDA PDF: Disagreement points must go to CO; check with posting office before penalizing when ER reply is unreceived." },
+        { id: 79, tag: "3rd: CDA PDF", isFig: false, q: "Under Rule 25(3) proviso on disciplinary inquiry pending on date of retirement/superannuation, how does the inquiry proceed and what is the post-retirement conclusion timeframe?", opts: ["Inquiry continues as if employee is in service (no automatic extension of service age); to be concluded within 3 months of retirement (not ipso-facto concluded on expiry of 3m)", "Automatically terminated on date of superannuation", "Service age automatically extends until inquiry finishes", "Ipso-facto dropped after 3 months of retirement"], ans: 0, hook: "3rd CDA PDF Rule 25(3): Inquiry continues post-retirement; conclude within 3 months (not ipso-facto dropped at 3m; no service extension)." },
+        { id: 80, tag: "3rd: CDA PDF", isFig: false, q: "Under Rule 28, if a communication or order cannot be served personally or by registered post, how is valid service effected?", opts: ["By affixing copies on the notice board of the office where the employee is employed (deemed properly served)", "By publishing a public notice in a national newspaper only", "By handing it to any neighbour or security guard", "Service is held in abeyance until employee visits office"], ans: 0, hook: "3rd CDA PDF Rule 28: Personal -> Registered Post -> Notice board affixation at employee's office = deemed properly served." },
+
+        // --- 4th Precedence: Personnel Digest HR Provisions Summary (Ch. 4-17 & 19) ---
+        { id: 81, tag: "4th: Digest", isFig: false, q: "Under General Rules Governing Pay (Ch. 4.1), who governs pay/allowances for regular Class I, II & SCS staff vs. Part-Time Sweepers (PTS)?", opts: ["Class I, II & SCS: Rationalisation Schemes & Gazette Notifications (Ministry of Finance) | PTS: Board Approval only", "All cadres including PTS: Ministry of Finance Gazette only", "All cadres: GIPSA circulars only", "PTS: governed by Shops & Establishments Act wages"], ans: 0, hook: "4th Digest Ch. 4.1: Regular staff governed by Ministry of Finance Rationalisation Schemes/Gazette; PTS governed strictly by Board approval." },
+        { id: 82, tag: "4th: Digest", isFig: false, q: "Under Annual Grade Increment (AGI) & LOP rules (Ch. 4.1), how does Loss of Pay (LOP) affect AGI in the 1st year of service vs. subsequent years?", opts: ["1st year: shifts by exact LOP days (granted 1st of month completing 12m actual duty) | Subsequent years: postponed only if LOP exceeds 1 month", "1st year: no shift | Subsequent years: shifts day-for-day for any LOP", "1st year: postponed 6 months | Subsequent years: postponed if LOP >15 days", "LOP never affects AGI in any year"], ans: 0, hook: "4th Digest Ch. 4.1: 1st year AGI shifts by exact LOP days; subsequent years postponed only if LOP > 1 month." },
+        { id: 83, tag: "4th: Digest", isFig: false, q: "Using the Digest Memory Hook 'F-O Fast, T-G Fix' (Ch. 4.2), when do Functional/Officiating Allowances stop vs. Technical Qualification/Graduation Allowances on promotion?", opts: ["Functional & Officiating stop immediately on promotion | Technical Qualification (to Class I) & Graduation (Asst to Sr.Asst) stop on salary fixation date", "All four stop immediately on taking charge", "All four stop only after confirmation in promoted cadre", "Tech Qual & Graduation stop immediately; Functional & Officiating stop on fixation"], ans: 0, hook: "4th Digest Ch. 4.2 ('F-O Fast, T-G Fix'): Functional/Officiating cease immediately on promotion; Tech Qual/Graduation cease on fixation date." },
+        { id: 84, tag: "4th: Digest", isFig: false, q: "Under Pay Fixation & CCA Loss (Ch. 4.2), if selected for more than one cadre in the same promotional exercise, or if CCA is lost on promotion/rural transfer, what applies?", opts: ["Multi-cadre same exercise: fixation in higher cadre ignores intermediate lower promotion | Loss of CCA is NEVER recouped via Personal Allowance", "Multi-cadre: fixed step-by-step through every intermediate scale | CCA loss recouped as Personal Pay", "Multi-cadre: lower scale fixation applies first | CCA protected for 2 years", "CCA loss recouped only on transfer to rural area"], ans: 0, hook: "4th Digest Ch. 4.2: Higher cadre fixation ignores intermediate lower promotion in same exercise; CCA loss is never recouped via Personal Allowance." },
+        { id: 85, tag: "4th: Digest", isFig: true, q: "Under Functional Allowances (Ch. 4.3), what are the minimum consecutive days required for proportionate payment for cash duties vs. other eligible duties, and are Full-Time Sweepers allowed cash-carrying?", opts: ["Cash duties: >=3 consecutive days | Other duties: >=15 consecutive days | Full-Time Sweepers are BARRED from cash-carrying", "Cash duties: >=7 days | Other duties: >=30 days | Sweepers allowed with branch approval", "Cash duties: >=1 day | Other duties: >=7 days | Sweepers allowed", "Cash duties: >=15 days | Other duties: >=15 days | Sweepers barred"], ans: 0, hook: "4th Digest Ch. 4.3: >=3 consecutive days for cash duties, >=15 consecutive days for others; Full-Time Sweepers barred from cash-carrying." },
+        { id: 86, tag: "4th: Digest", isFig: false, q: "Under Functional Allowances (Ch. 4.3), when can a Senior Assistant perform cash-handling Assistant duties, and are Assistants on the Sr. Assistant promotion ranking list eligible?", opts: ["Sr. Assistant only if NO Assistant is available | Assistants on Sr. Assistant promotion ranking list are BARRED", "Sr. Assistant freely eligible anytime | Ranking list Assistants eligible", "Only Record Clerks can handle cash if Assistant absent", "No restrictions on Sr. Assistant or ranking list Assistants"], ans: 0, hook: "4th Digest Ch. 4.3: Sr. Asst only if no Assistant available; Assistants on Sr. Asst promotion ranking list are barred." },
+        { id: 87, tag: "4th: Digest", isFig: true, q: "Under Overtime Allowance for SCS Staff (Ch. 4.3), what triggers OT, what is the annual cap (and who approves relaxation), and which allowances are EXCLUDED from the hourly wage base?", opts: ["Trigger: >30 min past normal daily hours | Cap: 90 hrs/calendar year (relaxable by CMD; excludes Drivers) | Excludes HRA, Conveyance & Audit Staff Functional Allowance", "Trigger: >15 min | Cap: 120 hrs/yr | Excludes DA & CCA", "Trigger: >60 min | Cap: 90 hrs/yr (no relaxation) | Excludes Basic & FPA", "Trigger: >30 min | Cap: 100 hrs/yr | Includes all allowances"], ans: 0, hook: "4th Digest Ch. 4.3 OT: >30m trigger, 90 hrs/yr cap (CMD can relax; excludes Drivers); hourly base divides gross (excl. HRA, Conveyance, Audit FA) by normal monthly hours." },
+        { id: 88, tag: "4th: Digest", isFig: true, q: "Under SCS Overtime Slabs (Ch. 4.3), when does the 2x hourly wage slab apply for Supervisory & Clerical Staff, General Subordinate Staff, and Drivers/Building Staff?", opts: ["Supv/Clerical: weekly hours (normal+OT) >42 hrs | Gen Sub-staff: >45 hrs | Drivers/Building: >7 OT hours in the week", "Supv/Clerical: >40 hrs | Gen Sub-staff: >48 hrs | Drivers/Building: >10 OT hours", "Supv/Clerical: >36.5 hrs | Gen Sub-staff: >39.5 hrs | Drivers/Building: >5 OT hours", "All SCS categories get 2x after 8 OT hours/week"], ans: 0, hook: "4th Digest Ch. 4.3 Slabs: 1.5x up to 42h (Supv/Clerical) or 45h (Gen Sub-staff) or first 7 OT hrs (Drivers/Building); 2x beyond." },
+        { id: 89, tag: "4th: Digest", isFig: false, q: "Under Technical Qualification Allowance (Ch. 4.3), which qualifications are EXCLUDED, and what is the probation exception?", opts: ["Excluded: CS and PG Degree/Diploma in Personnel Management & IR / Social Service | Exception: Class III staff already drawing it keep it during Class II probation", "Excluded: III/CII and Actuaries | No probation exception", "Excluded: ICAI/ICWA and MBA | Payable on initial recruitment probation", "Excluded: MBA only | Payable to all probationers from Day 1"], ans: 0, hook: "4th Digest Ch. 4.3: Excludes CS & PM/IR/Social Service PG; Class III staff already drawing it retain it during Class II probation." },
+        { id: 90, tag: "4th: Digest", isFig: false, q: "Under Fixed Personal Allowance (FPA) (Ch. 4.3), when is it granted, does it change on promotion, and for which items does revised FPA count as Basic Pay?", opts: ["Granted 1 yr after reaching scale ceiling (legacy computer-increment recipients); never changes on promotion; counts as Basic for HRA, PF, Pension, Gratuity & EL Encashment", "Granted on promotion; increases with every scale | Counts only for PF", "Granted immediately on reaching ceiling | Excluded from Pension & Gratuity", "Granted after 2 yrs at ceiling | Counts only for HRA"], ans: 0, hook: "4th Digest Ch. 4.3 FPA: 1 yr after ceiling, tied to cadre (never changes on promotion), counts as Basic for HRA, PF, Pension, Gratuity & EL Encashment." },
+        { id: 91, tag: "4th: Digest", isFig: true, q: "Under Deputation & Specialist Medical Officers (Ch. 4.3), what is the deputation allowance for GIPSA/HITPAI, and what is the Non-Practising Allowance (NPA) rate for Scale I Specialist MOs?", opts: ["Deputation to GIPSA/HITPAI: 20% of Basic Pay (DA excluded; Class I & III) | Scale I Specialist MO NPA: 25% of Basic Pay (Basic + NPA <= ultimate Scale IV Basic)", "Deputation: 15% of Basic | NPA: 20% of Basic", "Deputation: 25% of Basic | NPA: 30% of Basic", "Deputation: 10% of Gross | NPA: 25% of Gross"], ans: 0, hook: "4th Digest Ch. 4.3: GIPSA/HITPAI deputation = 20% Basic (no DA; Cl I & III); Scale I Specialist MO NPA = 25% Basic (capped at Scale IV max Basic)." },
+        { id: 92, tag: "4th: Digest", isFig: false, q: "Using the Digest Memory Hook 'S-C / P-P' (Ch. 4.3), from which date does penalty rigor start for Stagnation Increment vs. Promotion?", opts: ["Stagnation Increment rigor: Date of Charge-sheet | Promotion rigor: Date of Penalty", "Stagnation Increment rigor: Date of Penalty | Promotion rigor: Date of Charge-sheet", "Both start from Date of Charge-sheet", "Both start from Date of Inquiry Report"], ans: 0, hook: "4th Digest Ch. 4.3 ('S-C / P-P'): Stagnation rigor = Charge-sheet date; Promotion rigor = Penalty date." },
+        { id: 93, tag: "4th: Digest", isFig: false, q: "Under RO Incharge delegation for Stagnation Increment (Ch. 4.3), what are the 4 checks required?", opts: ["(1) 3-yr satisfactory work record, (2) CDA & Vigilance clearance, (3) no unauthorized LOP (LOP extends grant date), (4) 3 yrs Property Returns submitted", "(1) 5-yr record, (2) Audit clearance, (3) no EL, (4) 1-yr Property Return", "(1) 2-yr record, (2) Police verification, (3) no CL, (4) 5-yr Property Return", "(1) 3-yr record, (2) Censure barred, (3) no ML, (4) no loans"], ans: 0, hook: "4th Digest Ch. 4.3: RO Incharge stagnation checks = 3-yr work record, CDA/Vigilance clearance, no unauthorized LOP, 3-yr Property Returns." },
+        { id: 94, tag: "4th: Digest", isFig: true, q: "Under PF vs. NPS coverage (Ch. 5.1), what is the cutoff date separating PF / Pension Scheme 1995 from NPS, and what are the contribution rates?", opts: ["Cutoff 01.04.2010 (shifted from 01.01.2004): <01.04.2010 -> PF/Pension 1995 (10% of Basic+PP+FPA); >=01.04.2010 -> NPS (10% of Basic+DA, matched equally by Company)", "Cutoff 01.01.2004: <01.01.2004 -> Pension 1995; >=01.01.2004 -> NPS", "Cutoff 01.04.2010: NPS is 12% of Basic only", "Cutoff 01.01.2014: <2014 -> Pension 1995; >=2014 -> NPS"], ans: 0, hook: "4th Digest Ch. 5.1: Cutoff 01.04.2010 (shifted from 01.01.2004); <01.04.2010 PF/Pension 1995 (10% Basic+PP+FPA); >=01.04.2010 NPS (10% Basic+DA equal match)." },
+        { id: 95, tag: "4th: Digest", isFig: true, q: "Under Stagnation Increments & ACPS (Ch. 5.1), what are the stagnation counts/intervals for Scale I, II, III, Sr. Asst/Steno, and Assistant, and how does ACPS affect stagnation?", opts: ["Sc I: 3 (3y), Sc II: 5 (3y), Sc III: 2 (3y); SrAsst/Steno: 6 (3y), Asst: 7 (2y) | ACPS placement in Asst scale without promotion does NOT grant Asst stagnation increments", "Sc I: 5, Sc II: 3, Sc III: 3; Asst: 5 (3y) | ACPS grants full Asst stagnation", "Sc I: 3 (2y), Sc II: 4 (2y), Sc III: 2 (2y); Asst: 6 (2y)", "Sc I: 4, Sc II: 4, Sc III: 4; Asst: 8 (1y)"], ans: 0, hook: "4th Digest Ch. 5.1: Sc I (3/3y), Sc II (5/3y), Sc III (2/3y); SrAsst/Steno (6/3y), Asst (7/2y); ACPS without promotion != Asst stagnation." },
+        { id: 96, tag: "4th: Digest", isFig: true, q: "Under Development Officer Cost Ratios & SPI-linked Car Loans (Ch. 6), what are the stipulated cost ratios (and +2% relaxation for age >=55 & >=15 yrs service), and tyre/battery replacement norms?", opts: ["Cost ratios: >25L pop 8% (10% relaxed), 10-25L 9% (11%), others 11% (13%) | Up to 4 car loans (>=1y balance service for 4th); tyres 40,000 km (30,000 difficult), battery 24m then every 18m", "Cost ratios: 10%/12%/14%; max 2 car loans; tyres 25,000 km", "Cost ratios: 7%/8%/10%; max 3 car loans; tyres 50,000 km", "Cost ratios: 8%/9%/11% with no relaxation; max 5 car loans"], ans: 0, hook: "4th Digest Ch. 6 DOs: Cost ratios 8%/9%/11% (+2% if age >=55 & service >=15y); <=4 car loans; tyres 40k km (30k tough), battery 24m then 18m." },
+        { id: 97, tag: "4th: Digest", isFig: true, q: "Under SCS Transfer & Mobility Policy (Ch. 7) and Graduation Allowance (Ch. 7), what is the ordinary distance cap, return eligibility, and graduation cut-off date?", opts: ["Ordinarily within 150 km; eligible to return after 3 years; Graduation Allowance/Increments restricted to Assistants/RCs who graduated before 01.08.2007", "Ordinarily within 100 km; return after 2 years; graduation before 01.01.2010", "Ordinarily within 200 km; return after 5 years; graduation before 01.04.2005", "No distance limit; return after 1 year; open to all graduates"], ans: 0, hook: "4th Digest Ch. 7: SCS transfer <=150 km, return after 3 yrs (>150 km needs CMD/authorized Scale VII); graduation cut-off 01.08.2007." },
+        { id: 98, tag: "4th: Digest", isFig: true, q: "Under Weekly Working Hours (excl. 30-min lunch in Ch. 8.1), what are the weekly hours for 5-Day Week (SCS/Class I & Peons) and 6-Day Week (Drivers, Liftmen, Cleaners, FTS, Watchmen, Building staff)?", opts: ["5-Day Week: 36.5 hrs (SCS/Class I) & 39.5 hrs (Peons) | 6-Day Week: 48 hrs (Drivers, Liftmen, Cleaners, FTS, Watchmen, Building staff)", "5-Day Week: 40 hrs all | 6-Day Week: 45 hrs", "5-Day Week: 35 hrs (Class I) & 37.5 hrs (SCS) | 6-Day Week: 48 hrs", "5-Day Week: 36.5 hrs all | 6-Day Week: 42 hrs"], ans: 0, hook: "4th Digest Ch. 8.1: 5-day week = 36.5h (SCS/Class I), 39.5h (Peons); 6-day week = 48h; DOs sign daily roll without fixed hours." },
+        { id: 99, tag: "4th: Digest", isFig: true, q: "Under Punctuality, Emergency CL & Intervening Holidays (Ch. 8.1), how many late/early occasions are condoned per month, when is prior leave sanction waived, and when do intervening holidays NOT count as leave?", opts: ["Max 3 occasions/month (early departure <=30m allowed); 1 day CL in unforeseen emergency without prior sanction; intervening holidays excluded between two CLs or after a strike day", "Max 2 occasions/month; no emergency waiver ever; intervening holidays never count as leave", "Max 5 occasions/month; 2 days emergency CL; intervening holidays excluded only on Sundays", "Max 3 occasions/month; 3 days emergency CL; intervening holidays excluded before EL"], ans: 0, hook: "4th Digest Ch. 8.1: <=3 late/early occasions/month; 1d emergency CL; intervening holidays excluded between two CLs or after a strike day." },
+        { id: 100, tag: "4th: Digest", isFig: true, q: "Using the Digest Memory Hook '12-270-240' & 'CL is Shy, Paternity is Friendly' (Ch. 8.2-8.3), recall CL, EL, SL, and leave-combination rules:", opts: ["12 CL/yr (ACL abolished, max 5 at a stretch, half-day 6x); EL 1d/11 duty days (max 270d accumulation, 240d encashment); SL 30d half-pay/yr (max 240d); CL combines only with Exam/QL/LOP", "15 CL/yr; EL max 300d; SL max 180d; CL combines with EL", "12 CL/yr; EL max 240d; SL max 300d; CL combines with everything", "10 CL/yr; EL max 270d; SL max 240d; Paternity barred with EL"], ans: 0, hook: "4th Digest Ch. 8.2-8.3: 12 CL, 270d EL cap (240d encashment), 240d SL cap; CL combines only with Exam/QL/LOP; Paternity combines with all except CL." },
+        { id: 101, tag: "4th: Digest", isFig: true, q: "Under Maternity, Adoption & Paternity Leave (Ch. 8.2), what are the entitlements and key eligibility conditions?", opts: ["ML: 180d/confinement (12m career cap, <3 living children; miscarriage 12-26w = 6w) | Adoption: max 2m (child <1y, childless female, once) | Paternity: 15d x 2 (<2 surviving children, 15d before to 6m after)", "ML: 90d; Adoption: 3m; Paternity: 10d x 2", "ML: 180d (no career cap); Adoption: 6m; Paternity: 30d once", "ML: 180d; Adoption: 1m; Paternity: 15d once"], ans: 0, hook: "4th Digest Ch. 8.2: ML 180d (12m career, <3 living children; 6w miscarriage 12-26w); Adoption <=2m (<1y child, childless female, once); Paternity 15d x 2 (<2 surviving children)." },
+        { id: 102, tag: "4th: Digest", isFig: true, q: "Under Special Sick Leave, Advance Sick Leave & EOL/LOP (Ch. 8.2), what are the limits and sanctioning authorities?", opts: ["Special SL: max 6m half-pay (9 major diseases, zero SL, HO) | Advance SL: max 180d half-pay (50% half-pay + 50% LOP, once/service or 2nd for major accident, HO) | EOL/LOP: max 3m/time, 6m career (RO I/c <=90d, HO >90d)", "Special SL: 3m; Advance SL: 90d; EOL: max 12m", "Special SL: 6m; Advance SL: 120d; EOL: max 6m/time (HO only)", "Special SL: 12m; Advance SL: 180d; EOL: max 2 yrs"], ans: 0, hook: "4th Digest Ch. 8.2: Special SL <=6m (9 diseases, HO); Advance SL <=180d half-pay (50:50 split, once/2nd major accident, HO); EOL <=3m/time, 6m career (RO <=90d, HO >90d)." },
+        { id: 103, tag: "4th: Digest", isFig: true, q: "Using Memory Hook '6-14-1' (Ch. 8.3) and PTS Leave rules, recall Family Planning days and Part-Time Sweeper (PTS) leave entitlements:", opts: ["Family Planning: Vasectomy/Salpingectomy 6d, Puerperal sterilization 14d, IUCD 1d | PTS: EL 1d/month (max 30d), CL 8d/yr, SL 10d half-pay/yr (max 160d career)", "Family Planning: 14d / 6d / 2d | PTS: EL 15d/yr, CL 12d, SL 20d", "Family Planning: 6d / 21d / 1d | PTS: EL 1d/month (max 60d), CL 6d, SL 15d", "Family Planning: 5d / 14d / 1d | PTS: no paid leave"], ans: 0, hook: "4th Digest Ch. 8.3: Family Planning 6-14-1; PTS EL 1d/m (max 30d), CL 8d/yr, SL 10d half-pay/yr (max 160d)." },
+        { id: 104, tag: "4th: Digest", isFig: false, q: "Under Study Leave (Ch. 8.3), who is eligible, who grants it, what is the duration/extension, and what accrues during Study Leave?", opts: ["Officers ONLY (min 5 yrs service); granted by CMD for max 1 yr (+1 yr ext), without pay; NO PF, Gratuity, AGI, or seniority accrual", "All cadres (min 3 yrs); granted by RO I/c for 2 yrs with full pay", "Officers & SCS (min 5 yrs); granted by Board for 1 yr with 50% pay", "Officers ONLY (min 10 yrs); granted by CMD for 6 months with full PF & AGI"], ans: 0, hook: "4th Digest Ch. 8.3 Study Leave: Officers only (>=5 yrs service), CMD grants <=1 yr (+1 yr ext), unpaid, no PF/Gratuity/AGI/seniority accrual." },
+        { id: 105, tag: "4th: Digest", isFig: true, q: "Under General Tour Regulations (Ch. 9.1), within how many days are TE Bills & excess advance refunds due, and within how many days are separate family/luggage transfer claims due?", opts: ["TE Bills & excess advance refund: within 7 days (default = CDA for temporary misappropriation; >1m recovered from salary) | Separate family/luggage transfer claims: 15 days", "TE Bills: 15 days | Transfer claims: 30 days", "TE Bills: 30 days | Transfer claims: 60 days", "TE Bills: 3 days | Transfer claims: 7 days"], ans: 0, hook: "4th Digest Ch. 9.1: TE bills/advance refund within 7 days (>1m salary recovery); separate family/luggage transfer claims within 15 days." },
+        { id: 106, tag: "4th: Digest", isFig: false, q: "Under Tour Regulations (Ch. 9.1), what happens if an employee takes leave on tour other than CL, and what does Travelers' Baggage Insurance exclude?", opts: ["Any leave on tour other than CL ends tour immediately (own return fare), except sickness (return fare paid, no DHA) | Baggage insurance excludes jewellery, watches, cash", "All leaves on tour allow full DHA and return fare", "CL on tour carries full DHA; SL ends tour with full DHA", "Baggage insurance covers cash and jewellery up to Rs. 50,000"], ans: 0, hook: "4th Digest Ch. 9.1: CL allowed on tour (no DHA); other leave ends tour (own return fare; sickness = return fare paid, no DHA); excludes jewellery, watches, cash." },
+        { id: 107, tag: "4th: Digest", isFig: true, q: "Using Memory Hooks '30-50-100' & '75-50-25' (Ch. 9.2), recall Tour DHA hours/percentages, free facility deductions, and max tour days:", opts: ["Hours: <=6h 30%, 6-12h 50%, >12h 100% | Free: lodging 75%, boarding/package hotel 50%, both/HQ residential trg 25% | Max 180d full (then 50% Cl I-II, nil Cl III-IV; DR Scale I at OSTC = nil)", "Hours: <=4h 25%, 4-8h 50%, >8h 100% | Free: lodging 50%, boarding 25%", "Hours: <=6h 50%, 6-12h 75%, >12h 100% | Max 90d full", "Hours: <=8h 30%, >8h 100% | Max 365d full"], ans: 0, hook: "4th Digest Ch. 9.2: DHA beyond 8 km -> <=6h 30%, 6-12h 50%, >12h 100%; free lodging 75%, boarding 50%, both 25%; 180d full cap." },
+        { id: 108, tag: "4th: Digest", isFig: true, q: "Using Memory Hook '12-15-5' (Ch. 9.2), recall road mileage rates (>8 km) and combined incidentals for Class II/SCS:", opts: ["Mileage (% of fuel price/L per km): Petrol Car 12%, Diesel Car 15%, Two-Wheeler 5% | Class II/SCS incidentals: combined 100% C-Class DHA per completed journey (>=12h or night/hotel/different day; multiple same-day journeys = 1; nil on transfer)", "Mileage: Petrol 10%, Diesel 12%, 2W 4% | Incidentals: 50% Metro DHA", "Mileage: Petrol 15%, Diesel 12%, 2W 5% | Incidentals: 200% C-Class DHA", "Mileage: Petrol 12%, Diesel 15%, 2W 8% | Multiple same-day journeys count separately"], ans: 0, hook: "4th Digest Ch. 9.2: Mileage 12% Petrol / 15% Diesel / 5% 2W; Class II/SCS incidentals = 100% C-Class DHA per completed journey (same-day multiple = 1)." },
+        { id: 109, tag: "4th: Digest", isFig: true, q: "Under Transfer Benefits (Ch. 9.3), what is the Non-Accommodation DHA cap for Class I, what is the Transfer Grant for Class I/SCS promoted to another station, and what is the local shifting cap?", opts: ["Class I Non-Accommodation DHA: max 30 days (nil if own occupiable house unless tenanted) | Transfer Grant (promoted to another station): 1 month Basic | Local shifting (<=60 km): cadre cap (same compound = 25%)", "Non-Accommodation DHA: 60 days | Transfer Grant: 15 days Basic | Same compound: 50%", "Non-Accommodation DHA: 15 days | Transfer Grant: 2 months Basic | Same compound: nil", "Non-Accommodation DHA: 30 days even if owning occupiable house | Transfer Grant: 1 month Gross"], ans: 0, hook: "4th Digest Ch. 9.3: Non-Acc DHA (Class I) <=30d; Transfer Grant on outstation promotion = 1m Basic; local shifting (<=60 km) = cadre cap (same compound = 25%)." },
+        { id: 110, tag: "4th: Digest", isFig: true, q: "Under Leave Travel Subsidy (LTS) (Ch. 10), what are the 2-year calendar blocks for Class I vs. Class II & SCS, and what is the holiday distance entitlement?", opts: ["Class I: Odd-to-Even years | Class II & SCS: Even-to-Odd years (by outward journey year) | Holiday distance: 3,000 km each way (6,000 km round trip) by shortest rail route", "Class I: Even-to-Odd | Class II & SCS: Odd-to-Even | Holiday: 2,000 km each way", "Both Class I & SCS: Calendar years 2024-25, 2026-27 | Holiday: 5,000 km each way", "Class I: 3-year blocks | Class II & SCS: 2-year blocks | Holiday: 3,000 km total"], ans: 0, hook: "4th Digest Ch. 10 LTS: Class I = Odd-to-Even; Class II & SCS = Even-to-Odd; Holiday = 3,000 km each way (6,000 km round trip); carry forward to immediately next block only." },
+        { id: 111, tag: "4th: Digest", isFig: true, q: "Under LTS Rules (Ch. 10), what is the advance percentage & window, the return-journey / bill submission deadline, and the Foreign LTS entitlement?", opts: ["Advance: 90% up to 60 days prior (refund if journey not started in 2m) | Bill (with PNR): within 15 days of return | Foreign LTS: open to all confirmed staff at 2x entitled 3,000 km fare (1 trip only; IT by employee; passport/visa excluded)", "Advance: 80% up to 30 days prior | Bill: 30 days | Foreign LTS: Scale V+ only", "Advance: 100% up to 90 days prior | Bill: 7 days | Foreign LTS: 3x fare", "Advance: 75% up to 45 days prior | Bill: 15 days | Foreign LTS: 1x fare"], ans: 0, hook: "4th Digest Ch. 10 LTS: 90% advance up to 60d prior (refund if not started in 2m); bill with PNR within 15d; Foreign LTS = 2x 3,000 km fare (1 trip, IT by staff, no passport/visa)." },
+        { id: 112, tag: "4th: Digest", isFig: true, q: "Under LTS Mode & Booking (Ch. 10), how does LTS differ from Tour for Scale II-III, what is the Scale IV+ air cap, and whose car is permitted?", opts: ["Scale II-III remain AC-II Rail (no >1000 km air rule on LTS) | Scale IV+ air cap = 2x Air India Economy (Delhi-Trivandrum) | Own or spouse's car allowed (friend's car barred)", "Scale II-III get air travel >1000 km on LTS | Scale IV+ air cap = actuals", "Friend's car permitted on LTS | No air cap for Scale IV+", "Scale II-III get AC-I on LTS | No booking portal restrictions"], ans: 0, hook: "4th Digest Ch. 10 LTS: Scale II-III stay AC-II Rail; Scale IV+ air cap = 2x Air India Economy (Delhi-Trivandrum); own/spouse car allowed (no friend's car)." },
+        { id: 113, tag: "4th: Digest", isFig: true, q: "Using Memory Hook '30-60-90-105' (Ch. 11 Staff Mediclaim), recall the hospitalization windows, newborn premium rule, and claim intimation/submission deadlines:", opts: ["30d Pre / 60d Post-hospitalization (and 60d enrollment window) | Newborn: Day 1 cover (first 2 children), premium from 1st of month after 90 days | Relapse within 105d = Any One Illness | Notice: 48 hrs; papers: 7 days", "15d Pre / 30d Post | Newborn: premium after 30 days | Relapse: 60 days | Notice: 24 hrs; papers: 15 days", "30d Pre / 60d Post | Newborn: covered only after 90 days | Relapse: 90 days | Notice: 72 hrs; papers: 30 days", "45d Pre / 90d Post | Newborn: free for 1 year | Relapse: 120 days | Notice: 48 hrs; papers: 10 days"], ans: 0, hook: "4th Digest Ch. 11 GMC ('30-60-90-105'): 30d pre, 60d post (60d enrollment), 90d newborn free cover, 105d relapse; 48h notice, 7d papers." },
+        { id: 114, tag: "4th: Digest", isFig: true, q: "Under Staff Mediclaim (Ch. 11), what are the child age/dependency rules, room rent & domiciliary sub-limits, and free check-up trigger?", opts: ["Male <=21 (<=26 regular dependent student; ceases if >18 & employed); Female until unmarried/employed; disabled child of retiree covered for life (75% subsidy) | Room rent: Class A 1% SI, Others 0.75% SI, ICU 2x | Domiciliary (>3d, 12 diseases excl.): 20% SI (Oral Chemo & Peritoneal Dialysis = 50% SI) | Free check-up after 4 claim-free yrs (1% SI, capped)", "Male <=25; Female up to age 25 regardless of marriage | Domiciliary: 10% SI | Check-up after 2 yrs", "Male <=18; Female until age 21 | Domiciliary: 50% SI | Check-up every year", "Male <=21 (<=24 student); Domiciliary: 25% SI | Check-up after 5 yrs"], ans: 0, hook: "4th Digest Ch. 11 GMC: Male <=21 (<=26 student; stops if >18 & employed); Female unmarried/unemployed; Domiciliary 20% SI (50% oral chemo/peritoneal dialysis); check-up after 4 claim-free yrs (1% SI)." },
+        { id: 115, tag: "4th: Digest", isFig: false, q: "Under Staff Mediclaim (Ch. 11), what are the anti-selection rules for parents, and when does family cover end on Primary Insured's exit?", opts: ["Cannot enroll only one parent if both alive; cannot exclude parents once enrolled (except death) | On Primary exit, family cover ceases at next renewal or 2 calendar months (whichever later) with Portability", "Can enroll single parent anytime; can drop parents at any renewal", "Parents covered under 75% Company subsidy", "Cover stops immediately on the day of exit with no portability"], ans: 0, hook: "4th Digest Ch. 11 GMC: Parents 100% employee-paid; no one-parent pick when both alive; no dropping parents except death; exit cover = next renewal or 2m (later) + Portability." },
+        { id: 116, tag: "4th: Digest", isFig: true, q: "Under New Conveyance Scheme 9A(V) (Ch. 12.1), what are the career quotas, tyre/battery replacement norms, and fuel-on-leave rules for Scale V+/DO I/c/HO-RO Mktg?", opts: ["Quota: <=Scale IV 4 cars, Scale V+ 3 cars from Scale V entry | Tyres: 32,000 km or 40m (+16,000 km if retreaded); Battery: every 18m (premature >1y) | Leave (Sc V+/DO I/c/HO-RO Mktg): no cut <=30d, no fuel 31-120d, nil >120d", "Quota: 2 cars all cadres | Tyres: 40,000 km or 36m | No fuel cut during leave", "Quota: <=Scale IV 3 cars, Scale V+ 4 cars | Tyres: 25,000 km | Fuel stops from Day 1 of leave", "Quota: 5 cars total | Tyres: 30,000 km | No cut up to 90d"], ans: 0, hook: "4th Digest Ch. 12.1 9A(V): <=Sc IV 4 cars, Sc V+ 3 cars; tyres 32,000 km or 40m (+16k retreaded), battery 18m; Sc V+ leave: no cut <=30d, no fuel 31-120d, nil >120d." },
+        { id: 117, tag: "4th: Digest", isFig: false, q: "Using Memory Hook 'Voluntary = Harsh (RBM), Natural = Kind (SLM)' (Ch. 12.2 9A(V) Car Exit), how do VRS/Resignation vs. Superannuation/Death differ?", opts: ["VRS/Resignation: 100% (<1 yr) or 20% RBM WDV (1 to <5 yrs, completed yrs only; officer pays RTO) | Superannuation/Death (<5 yrs): 20% SLM Net Value (actual months; Co. pays RTO; only RBM-SLM gap taxed as perquisite)", "Both use SLM for all exit types", "VRS/Resignation uses SLM; Superannuation uses RBM", "No recovery on resignation after 2 years"], ans: 0, hook: "4th Digest Ch. 12.2: Voluntary exit (VRS/Resignation) -> 100% (<1y) or RBM WDV (1-<5y, completed yrs); Natural exit (Superannuation/Death <5y) -> SLM Net Value (actual months)." },
+        { id: 118, tag: "4th: Digest", isFig: true, q: "Under Legacy 80:20 Four-Wheeler Scheme (Ch. 12.3), how many EMIs is the interest-free loan, what is the cost split, and what is the monthly Depreciation Allowance?", opts: ["Interest-free loan in 96 EMIs; 80% Co. : 20% Officer split for running, tyres, battery & garage; monthly Depreciation Allowance = 80% of EMI", "120 EMIs; 50:50 split; Depreciation = 50% of EMI", "96 EMIs; 75:25 split; Depreciation = 100% of EMI", "84 EMIs; 80:20 split; Depreciation = 20% of EMI"], ans: 0, hook: "4th Digest Ch. 12.3 80:20 Scheme: 96 EMIs interest-free, 80:20 split, monthly Depreciation Allowance = 80% of EMI." },
+        { id: 119, tag: "4th: Digest", isFig: false, q: "Under Housing Loan Scheme (Ch. 13.1), what are the eligibility service, deduction cap, construction disbursement stages, and second-loan rule?", opts: ["Confirmed staff with >=3 yrs continuous service (FTS from PTS pro-rata); aggregate ALSC <=45% of annual income; 4 stages (25%/30%/30%/15%); 2nd loan max twice (barred if 1st foreclosed after sale)", "Min 5 yrs service; ALSC <=50%; 3 stages; no 2nd loan permitted", "Min 1 yr service; ALSC <=40%; single lump-sum; 2nd loan after 3 yrs", "Min 3 yrs service; ALSC <=60%; 5 stages; 2nd loan once only"], ans: 0, hook: "4th Digest Ch. 13.1 HLS: >=3 yrs service; ALSC <=45% annual income; 4 stages 25/30/30/15%; 2nd loan max twice (barred if 1st foreclosed after sale); transfer property after 6-7 yrs." },
+        { id: 120, tag: "4th: Digest", isFig: false, q: "Under Housing Loan Scheme (Ch. 13.1), when does penal interest (10% p.a. on both loans; +3% default) apply, and what is the spouse-property rule?", opts: ["Penal interest on unauthorized letting out, occupying Co. quarters/lease at posting (Scale V+ exempt if not leased), or exit/VRS | Construction on spouse's plot allowed (with affidavit), NEVER buying flat allotted in spouse's name", "No penal interest on occupying Company leased flat", "Buying flat in spouse's name is freely allowed", "Penal interest is 15% p.a. on Scheme loan only"], ans: 0, hook: "4th Digest Ch. 13.1 HLS: Penal 10% p.a. (+3% default); spouse plot construction allowed with affidavit, never flat allotted in spouse's name." },
+        { id: 121, tag: "4th: Digest", isFig: true, q: "Under Natural Calamity Advance (Ch. 13.2), what is the application window, interest rate, and repayment schedule?", opts: ["Apply within 3 months (Govt-notified + Councillor/Tehsildar/BDO cert); interest-free; 25 EMIs starting from 4th month", "Apply within 1 month; 5% interest; 12 EMIs from 1st month", "Apply within 6 months; interest-free; 36 EMIs from 6th month", "Apply within 15 days; 4% interest; 20 EMIs"], ans: 0, hook: "4th Digest Ch. 13.2 Natural Calamity Advance: Apply in 3 months, interest-free, 25 EMIs from 4th month (RO I/c / CM(P) HO)." },
+        { id: 122, tag: "4th: Digest", isFig: false, q: "Under Residential Accommodation (Ch. 14), what are the 1st Priority (Entitled) and 2nd Priority cadres for Company-owned quarters?", opts: ["1st Priority: Scale V+ (eligible even if owning HLS house at station) | 2nd Priority: Non-entitled transferred Scale I-IV, DRs outside hometown, Class II/III promoted to Class I & retained (only if not owning HLS house at station)", "1st Priority: All Class I officers | 2nd Priority: Clerical staff", "1st Priority: Scale VI+ only | 2nd Priority: Scale I-V", "No one is eligible if owning an HLS house at the station"], ans: 0, hook: "4th Digest Ch. 14: 1st Priority = Scale V+ (even with HLS house); 2nd Priority = transferred Sc I-IV, out-of-hometown DRs, promoted Class I retained (if no HLS house at station)." },
+        { id: 123, tag: "4th: Digest", isFig: true, q: "Under Lease Rules (Ch. 14), what are the security deposit cap, brokerage cap, and standalone Society Maintenance withdrawal date?", opts: ["Security deposit <=3 months; brokerage <=1 month (HO/RO centres only, direct cheque); standalone Society Maintenance withdrawn w.e.f. 01.06.2018", "Security deposit <=6 months; brokerage <=2 months; Society Maintenance paid in full", "Security deposit <=2 months; brokerage <=0.5 month; withdrawn 01.04.2016", "Security deposit <=1 month; brokerage <=1 month; paid by employee"], ans: 0, hook: "4th Digest Ch. 14: Deposit <=3m, brokerage <=1m (HO/RO direct cheque); standalone Society Maintenance withdrawn w.e.f. 01.06.2018; Licence Fee = 0.75% of scale min." },
+        { id: 124, tag: "4th: Digest", isFig: true, q: "Under Company Flat Retention on Transfer (Ch. 14, CR-8146/2018), what are the recoveries for <=3 months, 3-6 months (or academic yr end), and >6 months?", opts: ["<=3m: No HRA + Normal LF | 3-6m: No HRA + 3x LF | >6m: No HRA + 5x LF (max 3m, barred if waitlist exists; if vacant vacation notice)", "<=3m: Normal LF only | 3-6m: 2x LF | >6m: 4x LF", "<=3m: No HRA + 2x LF | 3-6m: 4x LF | >6m: Market rent", "<=6m: Normal LF | >6m: 3x LF"], ans: 0, hook: "4th Digest Ch. 14 Transfer Flat Retention: <=3m No HRA + 1x LF; 3-6m No HRA + 3x LF; >6m No HRA + 5x LF (max 3m, no waitlist)." },
+        { id: 125, tag: "4th: Digest", isFig: true, q: "Under Encashment of Earned Leave (Ch. 15 & limits.pdf), what is the in-service limit, formula, and emoluments for Service/Death vs. Retirement?", opts: ["In-service: once per 2-yr block, max 15 days; Formula: (Salary x Days)/30 | Service (15d) & Death (240d) = Basic+DA+FPA+HRA+CCA | Retirement (240d) = Basic+DA+FPA (excludes HRA & CCA)", "In-service: max 30 days/yr; Retirement excludes FPA", "In-service: max 15 days/yr; Retirement includes HRA & CCA", "In-service: max 10 days/block; divided by 26"], ans: 0, hook: "4th Digest Ch. 15: In-service <=15d per 2-yr block, (Salary x Days)/30; Service/Death includes HRA+CCA, Retirement = Basic+DA+FPA only." },
+        { id: 126, tag: "4th: Digest", isFig: true, q: "Under Ex-Gratia Medical Relief (Ch. 15), how many specified diseases are covered, who is covered, and what is the reimbursement formula?", opts: ["Once in service for 28 specified diseases (30d pre/60d post); Employee, NON-EARNING spouse & dependent children ONLY (parents/earning spouse excluded); 90% of 1st slab + 80% of excess (HO)", "20 diseases; includes parents; 100% reimbursement", "28 diseases; includes parents; 75% reimbursement", "15 diseases; self & spouse only; 80% reimbursement"], ans: 0, hook: "4th Digest Ch. 15 Ex-Gratia Medical Relief: once in service for 28 diseases; self, non-earning spouse & dependent children only; 90% 1st slab + 80% excess (HO)." },
+        { id: 127, tag: "4th: Digest", isFig: true, q: "Under Diagnostic Check-up (Scale IV+ only) and Parking reimbursement (Ch. 15), what are the entitlements?", opts: ["Diagnostic Check-up (Scale IV+): 5 in career (1 before age 50, 2 in 50-55, 2 in 56-60) | Parking (employee/spouse vehicle): lower of monthly pass or daily x 22 days (daily only during long leave)", "Check-up: 3 in career; Parking: actuals up to Rs. 5,000/m", "Check-up: annual for all officers; Parking: 30 days daily", "Check-up: 5 in career (all after 50); Parking: lower of monthly pass or daily x 20 days"], ans: 0, hook: "4th Digest Ch. 15: Scale IV+ check-ups = 5 total (1 <50, 2 in 50-55, 2 in 56-60); Parking = lower of monthly pass or daily x 22d." },
+        { id: 128, tag: "4th: Digest", isFig: false, q: "Under GTIS (1997) and GSLI (1988-LIC) in Ch. 16.1, what does GTIS cover, and what is the GSLI Life : Savings split and renewal date?", opts: ["GTIS (100% employee-paid, 1m advance, renews Oct): covers pension commutation loss on death in service ONLY (no survival benefit; no deduction in retirement month) | GSLI (renews 20 Nov): 25% Life : 75% Savings", "GTIS covers survival benefit at age 60 | GSLI: 50% Life : 50% Savings, renews 1 Apr", "GTIS is 100% Company-paid | GSLI: 75% Life : 25% Savings, renews 20 Nov", "GTIS covers retirement commutation | GSLI: 100% savings"], ans: 0, hook: "4th Digest Ch. 16.1: GTIS covers death-in-service pension commutation loss only (renews Oct, no deduction in retirement month); GSLI = 25:75 Life:Savings (renews 20 Nov)." },
+        { id: 129, tag: "4th: Digest", isFig: false, q: "Under Accident on Duty (Ch. 16.1), what is covered, what is the Special Leave authority limit, and which accidents are EXCLUDED?", opts: ["Balance medical after GMC/MBS + Special Leave (not debited to SL/EL; RO I/c <=6m, HO >6m) | Excludes negligence, commuting, and lunch-hour accidents", "Covers commuting and lunch-hour accidents; debited to SL", "Covers negligence; RO I/c approves up to 12m", "Applies to confirmed staff only (probationers excluded)"], ans: 0, hook: "4th Digest Ch. 16.1 Duty Accident: Confirmed & probationers; balance medical + Special Leave (RO <=6m, HO >6m); excludes negligence, commuting & lunch-hour." },
+        { id: 130, tag: "4th: Digest", isFig: true, q: "Under Promotion of Hindi (Ch. 16.2), what is the 12-month Personal Pay incentive for Hindi Typists/Stenographers passing Hindi typing/steno?", opts: ["12-month Personal Pay equal to 1 increment (2 increments for non-Hindi mother-tongue stenos); no PF/DA/HRA/CCA", "6-month Personal Pay equal to 1 increment", "12-month Personal Pay equal to 2 increments for all", "Lump-sum of Rs. 2,000 only with no personal pay"], ans: 0, hook: "4th Digest Ch. 16.2 Hindi: 12-month Personal Pay = 1 increment (2 increments for non-Hindi mother-tongue stenos); no PF/DA/HRA/CCA." },
+        { id: 131, tag: "4th: Digest", isFig: true, q: "Under NOCs for Passport and Outside Employment (Ch. 16.2), what are the authorities, max outside-employment NOCs/year, and conditions?", opts: ["Passport: RO I/c <=Scale V (with vigilance clearance), HO for RO I/cs (Sec 6(2)(a)-(i) Passport Act 1967 undertaking) | Outside employment: max 4x/yr; RO I/c <=Scale III, HO Scale IV+; publicly advertised + higher pay required", "Passport: CMD for all | Outside employment: max 2x/yr", "Passport: HO for all officers | Outside employment: max 6x/yr", "Outside employment: no limit if part-time"], ans: 0, hook: "4th Digest Ch. 16.2 NOCs: Passport -> RO I/c <=Sc V, HO for RO I/cs; Outside employment -> max 4x/yr, RO I/c <=Sc III, HO Sc IV+ (public ad + higher pay)." },
+        { id: 132, tag: "4th: Digest", isFig: true, q: "Under Management Courses (Ch. 16.2), Asset Insurance & Staff Discount, and Credit Cards / DRs at OSTC (Ch. 16.2), recall the key rules:", opts: ["Mgmt courses: 75% tuition fee only (min 1-yr, no correspondence) + 3-yr bond + collateral/bank guarantee | Staff discount: 33-1/3% (excludes Motor & GMC unless retiree >75 yrs buying individual policy) | Credit card: Scale V & Scale IV (Mktg)", "Mgmt courses: 100% all expenses including correspondence; Staff discount includes Motor", "Mgmt courses: 50% tuition; Staff discount 25%", "Credit card: Scale I+ all officers"], ans: 0, hook: "4th Digest Ch. 16.2: Mgmt course 75% tuition + 3-yr bond + collateral/BG; Staff discount 33-1/3% (no Motor/GMC except >75y retiree individual); Credit card Sc V & Sc IV (Mktg)." },
+        { id: 133, tag: "4th: Digest", isFig: true, q: "Under Part-Time Sweepers (PTS) Remuneration & Exclusions (Ch. 17), what are the pay percentages by daily hours, retirement age, and excluded benefits?", opts: ["2 hrs = 20%, 3 hrs = 30%, 4 hrs = 40% of min Sub-staff gross | Retirement age: 60 years | Excluded from: Transfer Benefits, LTS, and OIEWS", "2 hrs = 25%, 3 hrs = 35%, 4 hrs = 50% | Retirement age: 58 years", "2 hrs = 20%, 3 hrs = 30%, 4 hrs = 40% | Eligible for LTS and Transfer benefits", "2 hrs = 15%, 3 hrs = 25%, 4 hrs = 35% | Retirement age: 60 years"], ans: 0, hook: "4th Digest Ch. 17 PTS: 2h=20%, 3h=30%, 4h=40% of min Sub-staff gross; retirement age 60; excluded from Transfer Benefits, LTS & OIEWS." },
+        { id: 134, tag: "4th: Digest", isFig: false, q: "Using Memory Hook 'SUSPENSION SURVIVORS' (Ch. 19), which 3 items keep moving during suspension while Leave, LTS, PF, Conveyance & Phone freeze/stop?", opts: ["(1) Subsistence Allowance (50% -> 75%/25% after 6m), (2) Vehicle Loan EMI recovery (from subsistence), and (3) Staff Mediclaim (GMC)", "(1) Subsistence Allowance, (2) Earned Leave accrual, and (3) PF contribution", "(1) Subsistence Allowance, (2) Conveyance petrol, and (3) LTS block", "(1) Vehicle Loan EMI, (2) PF deduction, and (3) Mobile reimbursement"], ans: 0, hook: "4th Digest Ch. 19: Only Subsistence Allowance, Vehicle Loan EMI recovery, and Staff Mediclaim (GMC) continue during suspension." },
+        { id: 135, tag: "4th: Digest", isFig: false, q: "Under Suspension (Ch. 19), how are Conveyance Facility, Provident Fund (PF), and Telephone Facility treated during suspension?", opts: ["Conveyance stopped from Day 1 (treated as PL >120d; proportionate road tax & insurance recovered; petrol/washing disallowed); PF contribution & deduction kept in abeyance; Company phone disconnected immediately (own line stops next bimonthly cycle; post-suspension STD disallowed immediately)", "All three continue normally during suspension", "PF continues with 100% Company match; Conveyance continues for 30 days", "Phone stops only after 3 months of suspension"], ans: 0, hook: "4th Digest Ch. 19: Conveyance stops Day 1 (as PL >120d); PF in abeyance; Co. phone cut immediately, own line stops next bimonthly cycle, STD barred immediately." },
+        { id: 136, tag: "4th: Digest", isFig: false, q: "Under Direct Recruits at OSTC (Ch. 16.2 & Ch. 9.2), what leave and allowances apply?", opts: ["Pro-rata CL only; No DHA, No HRA, No 30d DHA, No transfer benefits, No joining time; Lease eligible outside hometown", "Full CL & EL; full DHA and HRA from Day 1", "Pro-rata CL & EL; 30 days Non-Accommodation DHA", "No leave; full transfer and joining time benefits"], ans: 0, hook: "4th Digest Ch. 16.2 & 9.2: DRs at OSTC get pro-rata CL only; no DHA/HRA/30d DHA/transfer/joining time; lease eligible outside hometown." },
+        { id: 137, tag: "4th: Digest", isFig: false, q: "Under Officiating Allowance for Class I Officers (Ch. 5.2), what are the duration slabs and percentage rates?", opts: ["Requires written order + min 15 days: 15-60 days = 10% | >60 days = 15% (capped)", "Min 7 days: 5% | >30 days = 10%", "Min 15 days: 15% | >60 days = 20%", "Min 30 days: 10% flat"], ans: 0, hook: "4th Digest Ch. 5.2 Officiating Allowance: written order + >=15d -> 15-60d = 10%, >60d = 15% (capped)." },
+        { id: 138, tag: "4th: Digest", isFig: false, q: "Under Mid-Academic & NER Educational Allowance (Ch. 5.2), when do they run, and who is excluded from NER Allowance?", opts: ["Mid-Academic runs until academic year-end if children stay behind; NER runs for entire NER posting if children study outside NER (excludes DRs on 1st posting, request transfers & intra-NER transfers; cannot draw both)", "Both can be drawn simultaneously for the same children", "NER Allowance includes DRs on 1st posting", "Mid-Academic runs for 6 months from transfer date"], ans: 0, hook: "4th Digest Ch. 5.2: Mid-Academic till academic year-end; NER for entire NER posting (excludes 1st-posting DRs, request & intra-NER transfers; cannot draw both)." },
+        { id: 139, tag: "4th: Digest", isFig: false, q: "Under SPI-Linked Perks for Development Officers (Ch. 6), what are the Laptop/iPad/Tablet loan limits and medical benefit rule on promotion to Class I?", opts: ["Laptop/iPad/Tablet loans: max 3, 5-yr repayment, NO Desktops | Pro-rata differential medical benefit from 1st of month after promotion to Class I", "Max 2 loans including Desktops, 3-yr repayment", "Max 4 loans, 7-yr repayment; medical benefit from date of promotion order", "Max 3 loans, 4-yr repayment; no differential medical benefit"], ans: 0, hook: "4th Digest Ch. 6 DO Perks: Laptop/iPad/Tablet max 3, 5-yr repayment (NO Desktops); differential medical pro-rata from 1st of month after Class I promotion." },
+        { id: 140, tag: "4th: Digest", isFig: false, q: "Under General Tour Timing & Higher Class rules (Ch. 9.1), how are delayed departure vs. delayed arrival timed, and is higher-than-entitled class ever allowed post-facto or for training?", opts: ["Delayed departure = scheduled time | Delayed arrival = actual time | Higher class needs prior CMD approval — NEVER post-facto and NEVER for training", "Both use actual time; post-facto CMD approval allowed", "Delayed departure = actual time | Delayed arrival = scheduled time", "Higher class allowed for training with RO I/c approval"], ans: 0, hook: "4th Digest Ch. 9.1: Delayed departure = scheduled time; delayed arrival = actual time; higher class = prior CMD only (never post-facto or for training)." },
+
+        // --- Additional High-Yield Questions (141-180) Across All 4 Sources ---
+        { id: 141, tag: "2nd: Limits PDF", isFig: true, q: "Under GSLI (1988-LIC, renews 20 Nov), what are the Total Sum Insured, Life Cover, Savings, and monthly premium for Category I and Category VI?", opts: ["Cat I: Rs. 10.50L (280 Life / 595 Savings, prem Rs. 875) | Cat VI: Rs. 1.70L (45 Life / 97 Savings, prem Rs. 142); GST on Life Cover only", "Cat I: Rs. 12.00L (300 Life / 900 Savings) | Cat VI: Rs. 2.00L", "Cat I: Rs. 10.50L (50% Life : 50% Savings) | Cat VI: Rs. 1.70L", "Cat I: Rs. 8.40L | Cat VI: Rs. 2.50L"], ans: 0, hook: "2nd Limits PDF GSLI: Cat I Rs. 10.50L (280/595, prem Rs. 875), II Rs. 8.40L, III Rs. 6.30L, IV Rs. 4.20L, V Rs. 3.00L, VI Rs. 1.70L (prem Rs. 142)." },
+        { id: 142, tag: "2nd: Limits PDF", isFig: true, q: "Under the DA Calculation Formula in limits.pdf (Base 1960=100, 2016 Index factors 2.88 x 4.93 x 4.63), what is the Base Index and slab rate?", opts: ["Over Base Index 8456, per 4-point slab @ 0.06% of Basic Salary (and Pension DA over 6352 per 4-point slab @ 0.08% w.e.f. 01.09.2025)", "Over Base Index 7500, per 4-point slab @ 0.10% of Basic Salary", "Over Base Index 8456, per 2-point slab @ 0.05% of Basic Salary", "Over Base Index 6352, per 4-point slab @ 0.10% of Basic Salary"], ans: 0, hook: "2nd Limits PDF DA: (2016 Avg x 2.88 x 4.93 x 4.63 - 8456)/4 x 0.06% of Basic; Pension DA: (-6352)/4 x 0.08% (w.e.f. 01.09.2025)." },
+        { id: 143, tag: "2nd: Limits PDF", isFig: true, q: "Under Family Pension rules in limits.pdf, what is the enhanced rate for max 7 years or up to age 65 vs. the normal rate thereafter?", opts: ["Up to 7 yrs or age 65: [Basic + FPA] x 15% x 2 + DA | Thereafter: [Basic + FPA] x 15% x 1 + DA", "Up to 7 yrs or age 65: 50% of Basic + FPA | Thereafter: 30% of Basic + FPA", "Up to 10 yrs or age 67: 40% of Basic + FPA | Thereafter: 20% of Basic + FPA", "Up to 5 yrs or age 60: 30% of Basic + DA | Thereafter: 15% of Basic + DA"], ans: 0, hook: "2nd Limits PDF Family Pension: Max 7 yrs or age 65 = (Basic + FPA) x 15% x 2; thereafter = (Basic + FPA) x 15% x 1 (+ DA @ slabs x 0.08%)." },
+        { id: 144, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the Technical Qualification Allowance monthly rates for Institute of Actuaries (per subject), IC/ICWA Inter, Final 1 Group, and Final Both Groups?", opts: ["Actuaries: Rs. 915/subject | IC/ICWA Inter: Rs. 1,780 | Final 1 Group: Rs. 3,045 | Final Both Groups: Rs. 4,245", "Actuaries: Rs. 800/subject | IC/ICWA Inter: Rs. 1,500 | Final 1 Group: Rs. 2,845 | Final Both Groups: Rs. 4,245", "Actuaries: Rs. 1,000/subject | IC/ICWA Inter: Rs. 2,000 | Final 1 Group: Rs. 3,000 | Final Both Groups: Rs. 4,500", "Actuaries: Rs. 915/subject | IC/ICWA Inter: Rs. 1,780 | Final 1 Group: Rs. 2,845 | Final Both Groups: Rs. 6,300"], ans: 0, hook: "2nd Limits PDF Tech Qual: Actuaries Rs. 915/sub; IC/ICWA Inter Rs. 1,780, Final 1 Group Rs. 3,045, Final Both Groups Rs. 4,245." },
+        { id: 145, tag: "2nd: Limits PDF", isFig: true, q: "What are the Graduation Allowance monthly rates for Assistants after reaching maximum of scale (1st yr vs. 2nd yr), and Mid-Academic Year Allowance for Class I?", opts: ["Asst 1st yr after max: Rs. 1,370 | Asst 2nd yr after max: Rs. 2,680 | Mid-Academic Year Allowance (Class I): Rs. 2,715 pm", "Asst 1st yr after max: Rs. 1,200 | Asst 2nd yr after max: Rs. 2,400 | Mid-Academic Allowance: Rs. 2,500 pm", "Asst 1st yr after max: Rs. 1,500 | Asst 2nd yr after max: Rs. 3,000 | Mid-Academic Allowance: Rs. 2,715 pm", "Asst 1st yr after max: Rs. 1,370 | Asst 2nd yr after max: Rs. 2,500 | Mid-Academic Allowance: Rs. 3,000 pm"], ans: 0, hook: "2nd Limits PDF (28.11.2025 & 18.02.2026): Asst max-scale Grad Allow Rs. 1,370 (1st yr) & Rs. 2,680 (2nd yr); Mid-Academic Class I Rs. 2,715 pm." },
+        { id: 146, tag: "2nd: Limits PDF", isFig: true, q: "Under limits.pdf, what are the Kit Allowance amounts for Class I vs. Class III & IV, and Disturbance Allowance for Class III (<=150 km vs. >150 km)?", opts: ["Kit: Class I Rs. 14,800, Class III & IV Rs. 3,700 | Disturbance (Cl III): <=150 km Rs. 500, >150 km Rs. 1,000", "Kit: Class I Rs. 12,000, Class III & IV Rs. 3,000 | Disturbance (Cl III): <=150 km Rs. 750, >150 km Rs. 1,500", "Kit: Class I Rs. 15,000, Class III & IV Rs. 4,000 | Disturbance (Cl III): <=150 km Rs. 500, >150 km Rs. 1,000", "Kit: Class I Rs. 14,800, Class III & IV Rs. 4,500 | Disturbance (Cl III): <=150 km Rs. 600, >150 km Rs. 1,200"], ans: 0, hook: "2nd Limits PDF: Kit Allowance Cl I Rs. 14,800, Cl III/IV Rs. 3,700; Class III Disturbance Allowance Rs. 500 (<=150 km) / Rs. 1,000 (>150 km)." },
+        { id: 147, tag: "2nd: Limits PDF", isFig: true, q: "Under Dr. B.R. Ambedkar Welfare Trust (limits.pdf), what are the insurance exam awards for SC/ST/OBC employees and Chaitya Bhoomi association assistance?", opts: ["Licentiate: Rs. 500 (Cl III/IV) | Associate: Rs. 1,000 (Cl I-IV) | Fellowship: Rs. 2,000 (Cl I-IV) | Chaitya Bhoomi: Rs. 50,000/assoc (max Rs. 2L budget)", "Licentiate: Rs. 1,000 | Associate: Rs. 1,500 | Fellowship: Rs. 2,000 | Assoc. Grant: Rs. 25,000", "Licentiate: Rs. 750 | Associate: Rs. 1,500 | Fellowship: Rs. 2,500 | Assoc. Grant: Rs. 50,000", "Licentiate: Rs. 500 | Associate: Rs. 1,000 | Fellowship: Rs. 3,000 | Assoc. Grant: Rs. 1,00,000"], ans: 0, hook: "2nd Limits PDF Ambedkar Trust: Exam awards Rs. 500 (Cl III/IV Licentiate), Rs. 1,000 (Associate), Rs. 2,000 (Fellowship); Chaitya Bhoomi Rs. 50,000/assoc." },
+        { id: 148, tag: "2nd: Limits PDF", isFig: true, q: "What are the starting Basic Pay figures in limits.pdf for Sub-Staff, Assistant, Sr. Assistant, AO (Scale I), AM (Scale II), CM (Scale IV), DGM (Scale VI), and GM (Scale VII)?", opts: ["SS Rs. 29,320 | Asst Rs. 36,290 | SrAsst Rs. 50,815 | AO Rs. 82,485 | AM Rs. 1,10,835 | CM Rs. 1,65,525 | DGM Rs. 2,24,105 | GM Rs. 2,51,125", "SS Rs. 25,000 | Asst Rs. 32,000 | SrAsst Rs. 45,000 | AO Rs. 75,000 | AM Rs. 1,00,000 | CM Rs. 1,50,000 | DGM Rs. 2,00,000 | GM Rs. 2,30,000", "SS Rs. 29,320 | Asst Rs. 38,405 | SrAsst Rs. 54,455 | AO Rs. 86,535 | AM Rs. 1,14,885 | CM Rs. 1,71,310 | DGM Rs. 2,30,860 | GM Rs. 2,57,880", "SS Rs. 33,670 | Asst Rs. 36,290 | SrAsst Rs. 50,815 | AO Rs. 82,485 | AM Rs. 1,10,835 | CM Rs. 1,65,525 | DGM Rs. 2,24,105 | GM Rs. 2,51,125"], ans: 0, hook: "2nd Limits PDF Pay Scales: SS 29,320; Driver/RC 33,670; Asst 36,290; DO-II 39,385; SrAsst 50,815; DO-I 58,010; AO 82,485; AM 1,10,835; DyMgr 1,35,135; Mgr 1,65,525; CRM 2,00,235; DGM 2,24,105; GM 2,51,125." },
+        { id: 149, tag: "2nd: Limits PDF", isFig: true, q: "What is the Direct Recruit Assistant Lease Rent ceiling (from 2013 batches onwards) in Mumbai vs. Other 7 Metros / A / B / C cities (limits.pdf)?", opts: ["Mumbai: Rs. 15,000 | Other 7 Metros, A, B & C Class Cities: Rs. 11,000", "Mumbai: Rs. 20,000 | Other 7 Metros: Rs. 15,000 | A/B/C: Rs. 11,000", "Mumbai: Rs. 22,000 | Other 7 Metros: Rs. 16,000 | A/B/C: Rs. 12,000", "Mumbai: Rs. 18,000 | Other 7 Metros: Rs. 12,000 | A/B/C: Rs. 10,000"], ans: 0, hook: "2nd Limits PDF Lease Rent: DR Assistants (2013+) = Rs. 15,000 (Mumbai) & Rs. 11,000 (Other 7 Metros, A, B, C)." },
+        { id: 150, tag: "2nd: Limits PDF", isFig: true, q: "What is the Monthly Contribution for Retired Employees' Benefit Scheme (RBS) revised w.e.f. 01.04.2018, and the MBS Special Award for >=90% (10th/12th) or >=75% (Grad/PG)?", opts: ["RBS contribution: Rs. 5/month (revised from Rs. 2) | MBS Special Award: Rs. 1,500", "RBS contribution: Rs. 10/month (revised from Rs. 5) | MBS Special Award: Rs. 2,500", "RBS contribution: Rs. 5/month | MBS Special Award: Rs. 3,000", "RBS contribution: Rs. 20/month | MBS Special Award: Rs. 1,500"], ans: 0, hook: "2nd Limits PDF (HO/MBS/2018/01): RBS contribution revised from Rs. 2 to Rs. 5/month w.e.f. 01.04.2018; MBS Special Award = Rs. 1,500." },
+        { id: 151, tag: "3rd: CDA PDF", isFig: true, q: "Under Rule 17 (Employees in Debt), when is an employee deemed 'in debt', when unable to liquidate debts within a reasonable time, and on which half-yearly dates must debt statements be filed?", opts: ["Unsecured/non-Co-op Society liabilities > 6 months' salary | Unable to liquidate within 3 years | Half-yearly on 31st March & 30th September", "Liabilities > 3 months' salary | Within 2 years | 30th June & 31st December", "Liabilities > 12 months' salary | Within 5 years | Annually 30th April", "Liabilities > 6 months' basic | Within 3 years | Quarterly"], ans: 0, hook: "3rd CDA PDF Rule 17: Debt > 6 months' salary (excl. fully secured & Co-op Credit Society); liquidation within 3 yrs; statement 31st March & 30th September." },
+        { id: 152, tag: "3rd: CDA PDF", isFig: false, q: "Under Rule 35(3), what must an authority that withholds an appeal furnish to the Appellate Authority?", opts: ["At the commencement of each quarter, a list of appeals withheld during the previous quarter together with reasons for withholding", "A weekly report of all pending appeals", "Prior written sanction from CMD before withholding", "A copy of the appeal to the Vigilance Department"], ans: 0, hook: "3rd CDA PDF Rule 35(3): Quarterly list of withheld appeals + reasons sent to Appellate Authority at start of each quarter." },
+        { id: 153, tag: "3rd: CDA PDF", isFig: false, q: "Under Rule 25(19) Explanation, if inquiry proceedings establish a charge DIFFERENT from the original charge, when can findings be recorded on that different charge?", opts: ["Only if employee has admitted the facts on which it is based OR had a reasonable opportunity of defending himself against it", "Never — a new charge sheet must always be issued", "Whenever PO asks for it in written brief", "Automatically in any ex-parte proceeding"], ans: 0, hook: "3rd CDA PDF Rule 25(19) Explanation: Different charge findings require admission of facts or reasonable opportunity to defend." },
+        { id: 154, tag: "3rd: CDA PDF", isFig: false, q: "Under Rule 23 Explanation, which of the following does NOT constitute a 'Penalty' under the CDA Rules?", opts: ["Stoppage at efficiency bar for unfitness, non-promotion after consideration, reversion during/after probation, and termination per contract terms", "Censure and recovery of pecuniary loss from pay", "Withholding of one increment for 6 months", "Reduction to a lower stage in time-scale for 1 year"], ans: 0, hook: "3rd CDA PDF Rule 23 Explanation: Non-penalties include unsatisfactory-work increment withholding, efficiency bar stoppage, non-promotion, officiating/probation reversion, and contractual/probation/establishment termination." },
+        { id: 155, tag: "3rd: CDA PDF", isFig: false, q: "Under Rule 31, against an order of suspension passed under Rule 20, to which authority does an appeal lie?", opts: ["To the authority to which the authority which made (or is deemed to have made) the order of suspension is immediately subordinate", "Directly to the Board of Directors", "To the Inquiring Officer", "No appeal lies against suspension"], ans: 0, hook: "3rd CDA PDF Rule 31: Appeal against suspension order lies to the authority immediately subordinate/superior to the suspending authority." },
+        { id: 156, tag: "3rd: CDA PDF", isFig: false, q: "Under Rule 25(5), what rank relationship must exist between the Inquiring Authority (IO) and Presenting Officer (PO) in CDA Rules 2014?", opts: ["Inquiring Authority should always be one step higher than Presenting Officer (and neither can have pending disciplinary proceedings)", "Both IO and PO must be of identical scale", "PO must be one step higher than IO", "Any Class III staff can be IO for a Class I officer"], ans: 0, hook: "3rd CDA PDF Rule 25(5): IO always one step higher than PO; officers with pending disciplinary proceedings barred as IO/PO." },
+        { id: 157, tag: "4th: Digest", isFig: false, q: "Under Pay Fixation on Promotion (Ch. 4.2), what applies if lower Basic matches an exact stage in the higher scale, or if higher-scale minimum already gives >=1 grade increment?", opts: ["Exact stage match -> fixed at next stage above | Minimum already yields >=1 increment -> fixed at minimum of higher scale", "Always fixed two stages above lower Basic", "Always fixed at minimum of higher scale regardless of gap", "Deferred until completion of probation"], ans: 0, hook: "4th Digest Ch. 4.2: Normal = 1 stage above stage next above lower Basic; exact match = next stage above; minimum giving >=1 increment = fixed at minimum." },
+        { id: 158, tag: "4th: Digest", isFig: true, q: "For Security Staff Overtime (Ch. 4.3), what is the shift week, which 3 National Holidays earn OT, and within how many minutes is a late reliever reported?", opts: ["6-day shift week | National Holidays: 26 Jan, 15 Aug, 2 Oct | Inform officer if reliever is >15 min late", "5-day shift week | National Holidays: 26 Jan, 15 Aug, 2 Oct, 25 Dec | >30 min late", "6-day shift week | All NI Act holidays earn OT | >10 min late", "7-day shift week | Only 26 Jan & 15 Aug earn OT | No reporting rule"], ans: 0, hook: "4th Digest Ch. 4.3 Security: 6-day week; OT on 26 Jan, 15 Aug, 2 Oct, >30m shift overrun, or off-day (>4h also comp-off); NI Act holiday = comp-off only; reliever >15m late -> inform officer." },
+        { id: 159, tag: "4th: Digest", isFig: true, q: "Under PF Refundable & Non-Refundable Loans (Ch. 13.2 & limits.pdf), what is the minimum PF membership, gap between loans, and limits for Marriage/Studies/Sickness vs. Non-Refundable Housing?", opts: ["Min 7 yrs membership | 12m gap | Ref Marriage/Studies/Sickness: 6x (48 EMIs) | Non-Ref Housing: 36x / 90% own contribution (once)", "Min 5 yrs membership | 6m gap | Ref Marriage: 3x (24 EMIs) | Non-Ref Housing: 24x", "Min 10 yrs membership | 12m gap | Ref Marriage: 12x (60 EMIs) | Non-Ref Housing: 50% own contribution", "Min 3 yrs membership | No gap | Ref Marriage: 6x (36 EMIs) | Non-Ref Housing: 36x"], ans: 0, hook: "4th Digest Ch. 13.2 & limits.pdf: 7 yrs membership, 12m gap; Ref Marriage/Studies/Sickness 6x (48 EMIs), Religious 3x (24 EMIs); Non-Ref Housing 36x / 90% own contrib (once), Renovation >=5y 12x, Critical Illness 3x." },
+        { id: 160, tag: "4th: Digest", isFig: true, q: "Under Residential Accommodation Retention on Retirement or Death (Ch. 14), what are the recoveries for <=3m, 3-6m, and >6m?", opts: ["<=3m: Normal LF + maint/tax | 3-6m: Last HRA + 5x LF + maint/tax | >6m (special cases): Market Rent + maint/tax (withhold Commuted Pension/EL/Co. PF)", "<=3m: Free | 3-6m: Normal LF | >6m: 3x LF", "<=6m: Normal LF | 6-12m: 5x LF | >12m: Market Rent", "<=3m: 2x LF | 3-6m: 5x LF | >6m: 10x LF"], ans: 0, hook: "4th Digest Ch. 14 Retirement/Death Flat: <=3m Normal LF; 3-6m Last HRA + 5x LF; >6m Market Rent (+ maint/tax; withhold terminal dues till vacation)." },
+        { id: 161, tag: "4th: Digest", isFig: true, q: "Under Transfer Rules (Ch. 9.3), what is the Joining Time admissible, when is Second Trip allowed, and what is the minimum stay for Class I request transfer benefits?", opts: ["Joining Time: 6 days + journey (splittable; 1d if no residence change; nil for DRs) | 2nd Trip: <=6m or next academic session | Class I request transfer: >=3 yrs", "Joining Time: 10 days + journey | 2nd Trip: <=12m | >=2 yrs", "Joining Time: 7 days flat | 2nd Trip: <=3m | >=5 yrs", "Joining Time: 5 days + journey | 2nd Trip: <=6m | >=1 yr"], ans: 0, hook: "4th Digest Ch. 9.3: Joining time 6d + journey (1d no residence change; nil DRs); 2nd trip <=6m/academic session; Class I request transfer >=3 yrs (Revolving Plan after 3y is not request transfer)." },
+        { id: 162, tag: "4th: Digest", isFig: true, q: "Under Staff Group Mediclaim (Ch. 11), what is the 4-company coinsurance split, room rent beyond-tier rule, and Maternity cover rule for independent children?", opts: ["OIC insured with NIC under 34% (Leader) : 33% : 33% coinsurance | Room rent +0.5% beyond tier (capped) | Independent child/family needs 3-yr continuous cover for Maternity", "25% : 25% : 25% : 25% coinsurance | +1% beyond tier | 1-yr cover", "50% : 50% coinsurance | No beyond-tier | 2-yr cover", "34% : 33% : 33% coinsurance | +0.5% beyond tier | 4-yr cover"], ans: 0, hook: "4th Digest Ch. 11 GMC: 34%:33%:33% coinsurance; Room rent 1% (Cl A) / 0.75% (Others) + 0.5% beyond tier; Maternity max 2 children (3-yr cover for independent child)." },
+        { id: 163, tag: "4th: Digest", isFig: false, q: "Under Insurance Agency NOC rules (CDA Rule 14(1) & Ch. 16.2), when is a child 'not wholly dependent', and what are the three absolute bans?", opts: ["Not wholly dependent if married OR >=26 yrs OR income >threshold AND not under GMC/LTS | Absolute bans: NEVER to Spouse, NEVER at posting station, NEVER for other subsidiaries", "Not wholly dependent if >=21 yrs | NEVER to Spouse or Parents", "Not wholly dependent if >=25 yrs | NEVER in same state", "Not wholly dependent if married only | NEVER to Spouse"], ans: 0, hook: "4th Digest Ch. 16.2: Child independent if married OR >=26 yrs OR income >threshold & off GMC/LTS; NEVER to Spouse, posting station, or other subsidiaries." },
+        { id: 164, tag: "4th: Digest", isFig: true, q: "Under Uniforms (Ch. 16.2) and Washing Allowance (Ch. 7), what are the uniform replacement cycles and the continuous-absence rule for Washing Allowance?", opts: ["Summer: yearly | Winter: once in 2 yrs | Overcoat (Drivers/Guards): once in 5 yrs | Washing Allowance reduces proportionately on 7 days continuous absence", "Summer: once in 2 yrs | Winter: once in 3 yrs | Overcoat: once in 5 yrs | >=15 days absence", "Summer: yearly | Winter: yearly | Overcoat: once in 3 yrs | >=10 days absence", "Summer: yearly | Winter: once in 2 yrs | Overcoat: once in 4 yrs | >=30 days absence"], ans: 0, hook: "4th Digest Ch. 16.2 & Ch. 7: Uniforms Summer 1y, Winter 2y, Overcoat 5y; Washing Allowance reduces proportionately on 7 days continuous absence." },
+        { id: 165, tag: "4th: Digest", isFig: true, q: "Under Group Personal Accident (GPA) & Duty Accidents (Ch. 16.1 & limits.pdf), what is the salary-linked SI cap and accidental medical cap?", opts: ["GPA SI limited to 108 times monthly salary or Table SI (less) | Accidental medical: lower of 25% of claim / 10% of SI / actuals", "GPA SI limited to 100 times monthly salary | Accidental medical: 50% of claim", "GPA SI limited to 120 times monthly salary | Accidental medical: 20% of SI", "No salary-multiple cap | Accidental medical: 100% actuals"], ans: 0, hook: "2nd Limits PDF & 4th Digest Ch. 16.1: GPA SI <= 108x monthly salary or SI (less); accidental medical = lower of 25% claim / 10% SI / actuals." },
+        { id: 166, tag: "4th: Digest", isFig: true, q: "Under Conveyance Scheme 9A(V) (Ch. 12.1), what is the BO/DO Incharge waiting period, standard tenure & auto-extension, and car-shifting window on transfer?", opts: ["6-month waiting period from taking charge | Standard tenure 5 yrs auto-extending to 8th yr | Shift car within 30 days (retain up to 120d with approval; no fuel after 30d)", "3-month waiting period | Standard tenure 6 yrs | Shift within 60 days", "12-month waiting period | Standard tenure 5 yrs (no extension) | Shift within 15 days", "No waiting period | Standard tenure 7 yrs | Shift within 90 days"], ans: 0, hook: "4th Digest Ch. 12.1 9A(V): BO/DO I/c 6m wait from taking charge; 5-yr tenure auto-extending to 8th yr; shift on transfer in 30d (retain <=120d, no fuel >30d)." },
+        { id: 167, tag: "4th: Digest", isFig: true, q: "Under Field Two-Wheeler Scheme (Ch. 12.3), what is the loan cap/interval, and what happens when field duties are withdrawn?", opts: ["Max 3 loans, once in 7 years | On withdrawal of field duties: Allowance stops immediately, while Company-paid insurance & taxes continue until loan is repaid", "Max 2 loans, once in 10 years | Both allowance and insurance stop immediately", "Max 3 loans, once in 5 years | Allowance continues for 6 months", "Max 4 loans, once in 7 years | Immediate loan repayment required"], ans: 0, hook: "4th Digest Ch. 12.3 Field 2W: Interest-free, max 3 loans, once in 7 yrs; on field duty withdrawal, allowance stops immediately but insurance & taxes continue till loan repaid." },
+        { id: 168, tag: "4th: Digest", isFig: true, q: "Under Authorized Absence (On Duty) in Ch. 8.3, what are the annual day limits for Home Guards, Territorial Army, III Invigilation, CSC Sports, and Republic Day Parade?", opts: ["Home Guards 15d/yr | Territorial Army 14d | III Invigilation 3d/exam (7d/yr) | Sports: National/Intl 30d/yr, Local 10d/yr (combined 30d) | Republic Day 25d/yr", "Home Guards 30d/yr | Territorial Army 15d | III Invigilation 5d/exam | Sports: 45d/yr | Republic Day 30d/yr", "Home Guards 10d/yr | Territorial Army 10d | III Invigilation 2d/exam (6d/yr) | Sports: 20d/yr | Republic Day 15d/yr", "Home Guards 15d/yr | Territorial Army 21d | III Invigilation 3d/exam (10d/yr) | Sports: 30d/yr | Republic Day 20d/yr"], ans: 0, hook: "4th Digest Ch. 8.3 On Duty: Home Guards 15d, Territorial Army 14d, III Invigilation 3d/exam (7d/yr), Sports 30d Natl/10d Local (30d combined), Republic Day 25d (HO)." },
+        { id: 169, tag: "4th: Digest", isFig: true, q: "Under Special Leave (Ch. 8.3), what are the day limits for Hindi Parishad and Voluntary Unpaid Blood Donation, and how is Election Duty past midnight treated?", opts: ["Hindi Parishad: 5 days | Voluntary Blood Donation: 1 day/time, max 10 days/yr | Election Duty past midnight: Compensatory Off (no OT)", "Hindi Parishad: 7 days | Voluntary Blood Donation: 2 days/time, max 12 days/yr | Election Duty: Double OT", "Hindi Parishad: 3 days | Voluntary Blood Donation: 1 day/time, max 5 days/yr | Election Duty: 1 day EL credit", "Hindi Parishad: 10 days | Voluntary Blood Donation: 1 day/time, max 6 days/yr | Election Duty: Special Allowance"], ans: 0, hook: "4th Digest Ch. 8.3 Special Leave: Hindi Parishad 5d; Blood donation 1d/time (max 10d/yr); Election duty = polling + journey (comp-off if past midnight, no OT)." },
+        { id: 170, tag: "4th: Digest", isFig: false, q: "Under Probation, VRS/Resignation Notice & Foreign Visits (Ch. 8.1), what rules govern probation extension, notice-period leave, and foreign visit approval?", opts: ["ML or SL/EL-in-lieu-of-SL extends probation (max 6 months; LOP day-for-day) | VRS/Resignation notice: ONLY Quarantine Leave & proportionate CL | Foreign visit: RO I/c approval (no extension)", "CL & EL extend probation (max 12 months) | VRS notice: any leave at credit | Foreign visit: CMD approval only", "No leave extends probation | VRS notice: EL + CL allowed | Foreign visit: HR Manager approval", "Only LOP extends probation | VRS notice: SL + CL allowed | Foreign visit: GM(P) approval"], ans: 0, hook: "4th Digest Ch. 8.1: ML/SL extends probation (max 6m), LOP day-for-day; VRS/Resignation notice = only QL & proportionate CL; Foreign visit = RO I/c (no extension)." },
+        { id: 171, tag: "4th: Digest", isFig: true, q: "Under Quarantine Leave (Ch. 8.2), which FIVE infectious diseases in the employee's household (not self) qualify for full-pay Quarantine Leave?", opts: ["Cholera, Smallpox, Plague, Diphtheria, and Cerebrospinal Meningitis", "Tuberculosis, Typhoid, Cholera, Dengue, and Malaria", "Cancer, Leprosy, TB, Paralysis, and AIDS", "Plague, Measles, Chickenpox, Cholera, and Hepatitis"], ans: 0, hook: "4th Digest Ch. 8.2: 5 Quarantine diseases (household, not self, HO sanctions) = Cholera, Smallpox, Plague, Diphtheria, Cerebrospinal Meningitis." },
+        { id: 172, tag: "4th: Digest", isFig: false, q: "Under Scale I Seniority rules (Ch. 16.2), what is the exact seniority precedence order among Departmental, Competitive, Development, and Direct Recruit officers?", opts: ["Promotion letter date: Departmental > Competitive > Development (inter-se by previous cadre entry); Direct Recruits by reporting date (inter-se by Merit List)", "Direct Recruits > Departmental > Competitive > Development", "Competitive > Departmental > Direct Recruits > Development", "All four channels merged strictly by age"], ans: 0, hook: "4th Digest Ch. 16.2 Scale I Seniority: Departmental > Competitive > Development (by promotion letter date); DRs by reporting date (inter-se Merit List)." },
+        { id: 173, tag: "4th: Digest", isFig: false, q: "Under Transfer Benefits (Ch. 9.3), is a Class I officer's transfer under the Revolving Plan after 3 years a request transfer, and what applies when both spouses transfer within 3 months?", opts: ["Revolving Plan after 3 yrs is NOT a request transfer (full benefits) | Both spouses transferred within 3 months = 1 unit (higher Basic spouse claims)", "Revolving Plan is treated as a request transfer (nil benefits) | Both spouses claim separately", "Revolving Plan applies only after 5 yrs | Both spouses get 1.5x Transfer Grant", "Revolving Plan gives 50% benefits | Lower Basic spouse claims"], ans: 0, hook: "4th Digest Ch. 9.3: Class I request transfer <3y = nil, >=3y = full (Revolving Plan after 3y is NOT request transfer); Spouses within 3m = 1 unit (higher Basic claims)." },
+        { id: 174, tag: "4th: Digest", isFig: true, q: "Under Housing Loan Scheme (Ch. 13.1), what is the land-only cap & construction start deadline, penal interest rate, and barred fire insurer?", opts: ["Land-only capped at 25% (start construction in 6 months) | Penal interest: 10% p.a. on both (+3% default) | Fire insurance NEVER with Oriental (must be another PSGIC)", "Land-only capped at 40% (start in 12 months) | Penal interest: 12% p.a. | Fire insurance must be with Oriental", "Land-only capped at 25% (start in 12 months) | Penal interest: 8% p.a. | Any private insurer allowed", "Land-only not permitted | Penal interest: 10% p.a. | Fire insurance with LIC"], ans: 0, hook: "4th Digest Ch. 13.1 HLS: Land-only 25% (start in 6m); Penal 10% p.a. (+3% default); Fire insurance from another PSGIC (NEVER Oriental)." },
+        { id: 175, tag: "4th: Digest", isFig: false, q: "Under Residential Accommodation (Ch. 14), what happens to a Chief Manager's (Scale V) temporary single occupancy in an RO Bachelor's/Sharing flat when another eligible officer applies?", opts: ["Temporary single occupancy converts to double occupancy (and NO HRA recovery applies to any cadre in Bachelor's/Sharing accommodation)", "Scale V retains permanent single occupancy", "Scale V must vacate within 7 days", "Full HRA is recovered from both officers"], ans: 0, hook: "4th Digest Ch. 14 Sharing/Bachelor's Acc.: RO centres only, NO HRA recovery for any cadre; CM (Scale V) single occupancy converts to double when another applies." },
+        { id: 176, tag: "4th: Digest", isFig: true, q: "Under Ex-Gratia in Lieu of Bonus (Ch. 15), how is the payment calculated when Basic + DA + FPA is within the prescribed monthly ceiling?", opts: ["Paid at 15% of the prescribed calculation ceiling", "Paid at 8.33% of annual Basic + DA", "Paid at 20% of monthly Gross Salary", "Paid at 10% of Basic + FPA"], ans: 0, hook: "4th Digest Ch. 15: Ex-Gratia in lieu of Bonus = 15% of calculation ceiling when Basic + DA + FPA <= prescribed monthly ceiling." },
+        { id: 177, tag: "4th: Digest", isFig: true, q: "Under Faculty Allowance (Ch. 5.2), what percentage of Basic Pay is payable to Regular OSTC Faculty (Scale I-IV) vs. RTC Incharge & Regular Faculty?", opts: ["Regular OSTC Faculty (Scale I-IV): 10% of Basic Pay | RTC I/c & Regular Faculty: 5% of Basic Pay (no guest honorarium)", "Regular OSTC Faculty: 15% of Basic Pay | RTC Faculty: 10% of Basic Pay", "Both OSTC and RTC Faculty receive 10% of Basic Pay", "Regular OSTC Faculty: 5% of Basic Pay | RTC Faculty: 2.5% of Basic Pay"], ans: 0, hook: "4th Digest Ch. 5.2 Faculty Allowance: OSTC (Sc I-IV) = 10% Basic; RTC I/c & faculty = 5% Basic (no guest honorarium)." },
+        { id: 178, tag: "4th: Digest", isFig: true, q: "Under Entertainment Allowance (Ch. 5.2), what applies during continuous leave <=30d vs. >30d, and for officiating Incharges?", opts: ["Leave <=30 days: paid | Leave >30 days: nil for entire leave | Officiating I/c: pro-rata ONLY if officiating >30 days", "Leave <=15 days: paid | Leave >15 days: 50% | Officiating I/c: from Day 1", "Paid during all leaves except EOL | Officiating I/c: after 15 days", "Suspended during any leave >7 days | Officiating I/c: after 60 days"], ans: 0, hook: "4th Digest Ch. 5.2 Entertainment Allowance (BO/DO I/cs; OSTC/DTC excluded): <=30d leave paid, >30d nil for entire leave; officiating >30d gets pro-rata." },
+        { id: 179, tag: "4th: Digest", isFig: true, q: "Under Kit Allowance on Hill Station transfer (Ch. 5.1), how often can Class I Officers draw it vs. SCS Staff on a hill-to-hill transfer?", opts: ["Class I: once in entire service (including request transfer) | SCS: not payable on hill-to-hill transfer if drawn in the preceding 3 years", "Class I: once every 5 years | SCS: once every 2 years", "Both Class I and SCS can draw Kit Allowance on every hill transfer", "Class I: twice in career | SCS: once in entire service"], ans: 0, hook: "4th Digest Ch. 5.1 Kit Allowance: Class I = once in entire service (incl. request transfer); SCS = barred on hill-to-hill transfer if drawn in preceding 3 yrs." },
+        { id: 180, tag: "4th: Digest", isFig: false, q: "Under Suspension (Ch. 19 & CDA Rule 22), from which moment does a suspension order take effect, and how is honorable acquittal treated?", opts: ["Effective from the time the order is RECEIVED by the employee (except >48h detention retrospective) | Honorable acquittal: full pay (less subsistence) + counts as duty & Pension qualifying service", "Effective from the date signed by the Disciplinary Authority | Honorable acquittal: 75% pay + does not count as duty", "Effective from the date of dispatch by registered post | Both cases count as duty", "Effective from the next working day | Honorable acquittal: full pay without deducting subsistence"], ans: 0, hook: "4th Digest Ch. 19 & CDA Rule 22: Suspension takes effect when received by employee (except >48h detention retrospective); Honorable acquittal = full pay less subsistence + counts as duty." }
+      ];
+
+      function shuffleArr(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      // Deterministic shuffle across all 180 questions so every set of 10 mixes all 4 sources
+      function buildRandomizedSets(questions) {
+        const n = questions.length;
+        const order = Array.from({ length: n }, function (_v, i) { return i; });
+        let seed = 20260422;
+        for (let i = n - 1; i > 0; i--) {
+          seed = (seed * 1664525 + 1013904223) % 4294967296;
+          const j = seed % (i + 1);
+          const tmp = order[i];
+          order[i] = order[j];
+          order[j] = tmp;
+        }
+        const sets = [];
+        for (let s = 0; s < 18; s++) {
+          const slice = order.slice(s * 10, (s + 1) * 10).map(function (idx) { return questions[idx]; });
+          sets.push({ setNum: s + 1, questions: slice });
+        }
+        return sets;
+      }
+
+      const RANDOM_SETS = buildRandomizedSets(QUESTIONS);
+
+      // =========================================================================
+      // 36 RAPID FIGURE FLASHCARDS
+      // =========================================================================
+      const FLASHCARDS = [
+        { id: "f1", cat: "DaysMonths", q: "Police Custody Deemed Suspension & Review Clocks?", a: "> 48 hours custody -> retrospective from detention date (Rule 20). Reviewed at least once in 3 months.", tag: "1st: HTML" },
+        { id: "f2", cat: "DaysMonths", q: "Absence / Overstay: Rule 4(7) Misconduct vs. Rule 30 Abandonment?", a: "Rule 4(7): > 4 consecutive days without sufficient grounds. Rule 30(4): 90 continuous days without written intimation.", tag: "1st: HTML" },
+        { id: "f3", cat: "DaysMonths", q: "Rule 25 Major Inquiry Timelines: Reply, Written Briefs & Inquiry Report?", a: "Charge-sheet reply: 15 days (extendable to 45 days). Written briefs: 15 days. Inquiry Report: 6 months (Sub-Rule 20).", tag: "1st: HTML" },
+        { id: "f4", cat: "DaysMonths", q: "Appeal & Memorial Clocks (Rules 32, 35, 37 & 40)?", a: "File appeal: 3 months (R32). Resubmit withheld appeal: 1 month (R35). Decide appeal: <= 6 months (R37). Memorial: 6 months from AA order (R40).", tag: "1st: HTML" },
+        { id: "f5", cat: "DaysMonths", q: "Rule 16A Property Return Dates & Thresholds?", a: "Annual return: 30th April. Movable property > 2 months' basic salary: report within 30 days. Immovable: prior knowledge (permission if official dealings).", tag: "1st: HTML" },
+        { id: "f6", cat: "Rupees", q: "Rule 13 Gift Ceilings & 12-Month Reporting Trigger?", a: "Relatives (special occasions): Rs. 10,000. Personal friends (no official dealings): Rs. 7,000. Others: Rs. 5,000 (>Rs. 5,000 in 12m from same person/firm reported).", tag: "1st: HTML" },
+        { id: "f7", cat: "PercentScales", q: "Rule 21 Subsistence Allowance Percentages?", a: "Default: 50% gross monthly salary. > 6 months: up to 75% (NOT a right) if not employee's fault; 25% if employee's fault. Arrested without bail: 0% in custody.", tag: "1st: HTML" },
+        { id: "f8", cat: "PercentScales", q: "Rule 23(d) Minor Stage Cut Cap & Rigor Effect Durations?", a: "Minor stage reduction: <= 3 years AND without cumulative effect. Rigor: Censure = 0 (sealed cover stays closed); Token recovery & other Minor = 1 yr; Major = 2 yrs.", tag: "1st: HTML" },
+        { id: "f9", cat: "Rupees", q: "Housing Loan Interest Rates & Ceilings (limits.pdf Override)?", a: "Scheme Loan: 5% p.a. | Supplementary Loan: 6.25% p.a. (overrides 7.5% Digest). Totals: Sc VI+ Rs. 100L, Sc IV-V Rs. 87.50L, Sc III Rs. 78.75L, Sc I/II Rs. 75L.", tag: "2nd: Limits PDF" },
+        { id: "f10", cat: "Rupees", q: "Conveyance Scheme 2011 (15.12.2025) Petrol Caps & Fuel Slabs?", a: "Petrol/CNG/Hybrid: Sc I-III Rs. 10.35L, Sc IV-V Rs. 11.65L, Sc V [CRM] Rs. 13.25L, Sc VI-VII Rs. 17.35L (EV +Rs. 2L). Quarterly fuel: Sc VII 400L, Sc VI/CRM 325L, Sc V 275L.", tag: "2nd: Limits PDF" },
+        { id: "f11", cat: "Rupees", q: "GPA (2026-27) Total Sum Insured & Premium Deductions?", a: "CMD Rs. 250L (Rs. 30), ED/GM Rs. 240L (Rs. 30), DGM Rs. 210L (Rs. 30), CM Rs. 190L (Rs. 30), Mgr Rs. 160L (Rs. 25), Asst/SrAsst Rs. 100L (Rs. 15), RC/SS/Driver/PTS Rs. 75L (Rs. 10).", tag: "2nd: Limits PDF" },
+        { id: 12, cat: "Rupees", q: "GTIS (01.12.2025-30.11.2026) & EDLI Sum Insured?", a: "GTIS: Rs. 75L (Rs. 2,050/m) down to Rs. 50L (Rs. 1,367/m) + 18% GST. EDLI (23.07.2021): enhanced from Rs. 6.02L to Rs. 7.02L (submit docs within 3 months).", tag: "2nd: Limits PDF" },
+        { id: 13, cat: "Rupees", q: "Festival Advance & Education Loan Limits (limits.pdf)?", a: "Festival Advance: Cl I Rs. 50k, Cl II-IV Rs. 40k, Regular PTS Rs. 20k. Education Loan: max Rs. 10L each for 2 children; 8% Boy / 7.8% Girl.", tag: "2nd: Limits PDF" },
+        { id: 14, cat: "Rupees", q: "Briefcase / Bag Limits (01.02.2026) & Staff Mediclaim (01.04.2025)?", a: "Briefcase (incl. GST, 3 yrs): Sc I Rs. 3k, Sc II Rs. 4k, Sc III Rs. 4.5k, Sc V Rs. 7k, Sc VI Rs. 9.5k, Sc VII Rs. 13.7k. GMC SI: Rs. 8L / Rs. 10L / Rs. 15L.", tag: "2nd: Limits PDF" },
+        { id: 15, cat: "Rupees", q: "DHA Rates (Metro / A / B / C) & Hotel Stay Deduction?", a: "SS 500/500/400/250; DO-II/Asst/RC 600/600/520/340; DO-I/SrAsst/Steno 700/700/600/450; Sc I-III 1300/1100/950/800; Sc IV-V 1500/1300/1100/950; Sc VI-VII 1800/1300/1100/950. Hotel deducts Rs. 10/day.", tag: "2nd: Limits PDF" },
+        { id: 16, cat: "Rupees", q: "LTS One-Way 3,000 km Rail Fares (29.01.2026)?", a: "AC I: Rs. 6,350 | AC II: Rs. 3,761 | Sleeper: Rs. 1,055 | Second Class: Rs. 688 (inclusive of reservation, superfast & 5% service charge; 2x for 6,000 km round trip).", tag: "2nd: Limits PDF" },
+        { id: 17, cat: "Rupees", q: "CVC / CR 7004 & 7063 EO/PO Honorarium & Case Caps?", a: "Serving EO/PO: Rs. 5,000 + Rs. 1,000/extra (max Rs. 10k; 10/yr, <=2 at a time). Retired EO: Rs. 15k (1), up to Rs. 35k (<=5), up to Rs. 75k (>5) + Sec max Rs. 30k + Local max Rs. 5k (Rs. 1k/d); 50% cut if delayed.", tag: "3rd: CDA PDF" },
+        { id: 18, cat: "DaysMonths", q: "CVC Departmental Inquiry 8-Stage Time-Frames?", a: "CS 15d -> Reply 15d -> Comments to CVO 10d -> EO/PO Appoint 10d -> Inquiry Report 6m -> CO Reply on ER 15d -> View to CVO 15d -> Final Orders 15d.", tag: "3rd: CDA PDF" },
+        { id: 19, cat: "DaysMonths", q: "Rule 17 Debt Threshold, Liquidation Period & Filing Dates?", a: "Unsecured/non-Co-op Society liabilities > 6 months' salary; reasonable liquidation = 3 years; signed statement half-yearly on 31st March & 30th September.", tag: "3rd: CDA PDF" },
+        { id: 20, cat: "PercentScales", q: "HRA & CCA Percentages and Caps (limits.pdf)?", a: "HRA: A Class 10% (max Rs. 13,000), B Class 8% (max Rs. 11,000), C Class 7% (max Rs. 10,500). CCA: Metro 3%, A 2.5%, B 2%, C Nil.", tag: "2nd: Limits PDF" },
+        { id: 21, cat: "PercentScales", q: "PF vs. NPS Cutoff Date & Contribution Rates?", a: "Cutoff 01.04.2010 (from 01.01.2004): <01.04.2010 -> PF/Pension 1995 (10% Basic+PP+FPA); >=01.04.2010 -> NPS (10% Basic+DA equal Company match).", tag: "4th: Digest" },
+        { id: 22, cat: "PercentScales", q: "Schedule A (22/04/2026) Officer Traps: Sc I-II, III, V, VI-VII?", a: "Sc I-II: App VI, DA V, AA VII, Mem CMD | Sc III: App VI, DA VI, AA VII, Mem CMD | Sc V: App/DA ED, AA CMD, Mem BSC(HR) | Sc VI-VII: App/DA CMD, AA BSC(HR), Mem Board.", tag: "1st: HTML" },
+        { id: 23, cat: "PercentScales", q: "Tour DHA Duration Slabs, Free Facility Cuts & Road Mileage %?", a: "Duration: <=6h 30%, 6-12h 50%, >12h 100% | Free: lodging 75%, boarding 50%, both 25% | Mileage: Petrol 12%, Diesel 15%, 2-Wheeler 5%.", tag: "4th: Digest" },
+        { id: 24, cat: "PercentScales", q: "Governance Split (Rules 39, 42, 43, 44): Board vs. CMD?", a: "Board: Interpret Rules (R42) & Amend Rules (R43) | CMD: Review with Company (R39) & Issue Administrative Instructions (R44).", tag: "1st: HTML" },
+        { id: 25, cat: "Rupees", q: "GSLI (1988-LIC) Category I & VI Total SI, Life, Savings & Premium?", a: "Cat I: Rs. 10.50L (280 Life / 595 Savings / Rs. 875 pm) | Cat VI: Rs. 1.70L (45 Life / 97 Savings / Rs. 142 pm); GST on Life Cover only.", tag: "2nd: Limits PDF" },
+        { id: 26, cat: "Rupees", q: "Fixed Personal Allowance (FPA) Rates Across All Cadres?", a: "SS/Driver Rs. 1,880 | RC Rs. 2,560 | DO-II Rs. 2,960 | Asst/SrAsst/DO-I Rs. 4,050 | Sc I-II Rs. 4,390 | Sc III-IV Rs. 5,785 | Sc V Rs. 6,515 | Sc VI Rs. 6,755 | Sc VII Rs. 8,215.", tag: "2nd: Limits PDF" },
+        { id: 27, cat: "Rupees", q: "Vehicle Loan Admin Caps & Interest (w.e.f. 11.04.2025)?", a: "4W: Sc III/IV Rs. 9L (5%), Sc I/II Rs. 6L (Rs. 2.5L @ 5%, bal 7.5%), 120 EMIs, 2x/10y | 2W: Officers Rs. 2L, Cl III/IV/II(A) Rs. 1.25L (5%), 60 EMIs, 3x/7y (1% off EV & PwBD).", tag: "2nd: Limits PDF" },
+        { id: 28, cat: "Rupees", q: "CVC / CR 7004 & 7063 Honorarium Summary?", a: "Serving: Rs. 5,000 + Rs. 1,000/extra (max Rs. 10k; 10/yr, 2 concurrent) | Retired EO: Rs. 15k (1), up to Rs. 35k (2-5), up to Rs. 75k (>5) + Sec max Rs. 30k + Local max Rs. 5k (50% cut if delayed).", tag: "3rd: CDA PDF" },
+        { id: 29, cat: "Rupees", q: "Annual Domiciliary Medical Lump-Sum & Scale IV+ Check-ups?", a: "Domiciliary: Cl I (>147965) Rs. 48,500, (<=147965) Rs. 32,400; Cl II (>117290) Rs. 32,400, (<=114290) Rs. 20,300; Cl III/IV Rs. 16,200 | Scale IV+ Check-ups: 5 in career (1 <50, 2 in 50-55, 2 in 56-60).", tag: "2nd: Limits PDF" },
+        { id: 30, cat: "Rupees", q: "Mobile Handset Caps (DGM, Scale VI/CRM, Scale V) & Buyback %?", a: "Limits: DGM Rs. 50,000, Scale VI/CRM Rs. 40,000, Scale V Rs. 35,000 (2-yr cycle) | Buyback: <6m 60%, 6m-1y 30%, 1-2y 10%, >=2y 5%.", tag: "2nd: Limits PDF" },
+        { id: 31, cat: "DaysMonths", q: "Leave Caps & Accruals: CL, EL, SL, ML, Adoption, Paternity & PTS?", a: "CL 12d (max 5, half-day 6x); EL 1/11d (max 270d, encash 240d); SL 30d half-pay/yr (max 240d); ML 180d; Adoption 2m; Paternity 15d x 2; PTS: EL 1d/m (30d), CL 8d, SL 10d (160d).", tag: "4th: Digest" },
+        { id: 32, cat: "DaysMonths", q: "CR 8209 Legal Support & Rule 25(3) Post-Retirement Inquiry?", a: "CR 8209 excludes removed/dismissed/compulsorily retired staff; CMD cases -> 2 Whole-Time Directors + GM(P) + advocate. Rule 25(3): post-retirement inquiry concluded within 3m (not ipso-facto dropped).", tag: "3rd: CDA PDF" },
+        { id: 33, cat: "PercentScales", q: "Gratuity Act vs. Scheme Formulas & Tax-Free EL Encashment?", a: "Act: (Basic+FPA+DA) x 15/26 x yrs (max Rs. 20L) | Vesting: 5-11y 50%, 12y 60%, 13y 70%, 14y 80%, 15y+ 100% | EL Encashment: 240d max, first Rs. 25 lakhs tax-free (01.04.2023).", tag: "2nd: Limits PDF" },
+        { id: 34, cat: "PercentScales", q: "GIPSA Officer Redesignations (12.12.2025) & Stagnation Counts?", a: "Sc I AM (3 stag), II Mgr (5), III Sr Mgr (2), IV CM (0), V AGM (0), VI DGM (0), VII GM (0) | Asst 7 (2y), SrAsst 6 (3y), DO-I 4, DO-II 3.", tag: "2nd: Limits PDF" },
+        { id: 35, cat: "PercentScales", q: "DA Formula (1960=100) & Basic Pension Formula (01.09.2025)?", a: "Salary DA: (2016 Avg x 2.88 x 4.93 x 4.63 - 8456)/4 x 0.06% | Pension DA: (-6352)/4 x 0.08% | Basic Pension: [50% Avg 10m (Basic+FPA)/33] x Yrs.", tag: "2nd: Limits PDF" },
+        { id: 36, cat: "DaysMonths", q: "Accommodation Retention Licence Fee Multipliers (Transfer & Exit)?", a: "Transfer GH: Sc I-IV <=3m, Sc V+ <=6+6m | Co. Flat: <=3m 1x LF, 3-6m 3x LF, >6m 5x LF | Retirement/Death: <=3m 1x LF, 3-6m Last HRA + 5x LF, >6m Market Rent.", tag: "4th: Digest" }
+      ];
+
+      // =========================================================================
+      // CONFLICT RESOLUTION OVERRIDES & SCHEDULE A DATA
+      // =========================================================================
+      const OVERRIDES = [
+        { winner: "1st: HTML", loser: "4th: Digest / CDA", topic: "Public Servant Definition (Rule 2(5))", detail: "HTML updates Public Servant to Section 2 of Bharatiya Nyaya Sanhita (BNS), 2023 rather than IPC Sec 21." },
+        { winner: "1st: HTML", loser: "4th: Digest", topic: "Schedule A Authorities (w.e.f. 22/04/2026)", detail: "Non-Officers Memorial = ED; Scale I-IV Memorial = CMD; Scale V Appellate = CMD & Memorial = Board Sub-Committee (HR); Scale VI-VII Appellate = Board Sub-Committee (HR) & Memorial = Board; Scale I & II App VI / DA V vs. Scale III App VI / DA VI." },
+        { winner: "1st: HTML", loser: "4th: Digest", topic: "Censure, Token Recovery & Rigor Clocks", detail: "Censure has 0 Rigor but sealed cover stays closed (not exoneration); token/financial recovery carries 1-Yr Rigor; Major carries 2-Yr Rigor from penalty order date." },
+        { winner: "2nd: Limits PDF", loser: "4th: Digest", topic: "Housing Supplementary Loan Interest Rate", detail: "limits.pdf specifies Supplementary Loan interest at 6.25% p.a. (Scheme Loan 5% p.a.), overriding the 7.5% figure in Personnel Digest Ch. 13.1." },
+        { winner: "2nd: Limits PDF", loser: "4th: Digest", topic: "Conveyance Caps, Fuel Slabs & Briefcase Limits", detail: "limits.pdf provides updated 2025/2026 ceilings: Petrol car caps (Rs. 10.35L to Rs. 17.35L; EV +Rs. 2L), quarterly petrol (400L / 325L / 275L for Sc VII / Sc VI-CRM / Sc V), and briefcase limits (Rs. 3,000 to Rs. 13,700)." },
+        { winner: "2nd: Limits PDF", loser: "4th: Digest", topic: "DA Slab Rate & Pension DA Formula", detail: "limits.pdf details the 2016 series conversion (2.88 x 4.93 x 4.63) over 8456 at 0.06% per 4-point slab for salary DA, and over 6352 at 0.08% per slab for pension DA (w.e.f. 01.09.2025)." },
+        { winner: "3rd: CDA PDF", loser: "4th: Digest", topic: "CVC Timelines, EO/PO Honorarium & Circulars", detail: "CDA.pdf provides detailed CVC 8-step timelines, CR 7004/7063 EO/PO fee slabs & 50% delay cut, CR 8049 vigilance clearance (including Education Loan), CR 7055 loss recovery, CR 8209 legal support, and CR 8293 appeal routing." }
+      ];
+
+      const SCHEDULE_A_ROWS = [
+        { cadre: "Sub-Staff / Driver & Equiv. Cadres", app: "Scale-IV", da: "Scale-II", aa: "Scale-V", mem: "ED" },
+        { cadre: "Record Clerk / Assistant & Equiv. Cadres", app: "Scale-IV", da: "Scale-III", aa: "Scale-V", mem: "ED" },
+        { cadre: "Sr. Assistant & Equiv. / Supdt. / DO", app: "Scale-V", da: "Scale-IV", aa: "Scale-VI", mem: "ED" },
+        { cadre: "Officers in Scale-I & Scale-II", app: "Scale-VI", da: "Scale-V", aa: "Scale-VII", mem: "CMD" },
+        { cadre: "Officers in Scale-III", app: "Scale-VI", da: "Scale-VI", aa: "Scale-VII", mem: "CMD" },
+        { cadre: "Officers in Scale-IV", app: "Scale-VII", da: "Scale-VII", aa: "ED", mem: "CMD" },
+        { cadre: "Officers in Scale-V", app: "ED", da: "ED", aa: "CMD", mem: "Board Sub-Committee (HR)" },
+        { cadre: "Officers in Scale-VI & VII", app: "CMD", da: "CMD", aa: "Board Sub-Committee (HR)", mem: "Board" }
+      ];
+
+      // =========================================================================
+      // QUIZ RUNNER STATE
+      // =========================================================================
+      let activeQuiz = null;
+      let quizTimerId = null;
+
+      function clearQuizTimer() {
+        if (quizTimerId) {
+          clearInterval(quizTimerId);
+          quizTimerId = null;
+        }
+      }
+
+      function updateHeader() {
+        document.getElementById("hdrMastered").textContent = state.masteredIds.length + "/" + QUESTIONS.length;
+        document.getElementById("hdrStreak").textContent = String(state.streak);
+        document.getElementById("navWeakCount").textContent = String(state.missedIds.length);
+      }
+
+      function renderSetsLobby() {
+        clearQuizTimer();
+        activeQuiz = null;
+        document.getElementById("quizRunner").classList.add("hidden");
+        document.getElementById("setsLobby").classList.remove("hidden");
+
+        const completed = Object.keys(state.setScores).length;
+        document.getElementById("setsCompletedSummary").textContent = completed + " / " + RANDOM_SETS.length + " Completed";
+
+        const grid = document.getElementById("setsGrid");
+        grid.innerHTML = RANDOM_SETS.map(function (s) {
+          const rec = state.setScores[s.setNum];
+          const badgeHtml = rec
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">' + rec.score + "/" + rec.total + "</span>"
+            : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">10 Qs</span>';
+
+          return (
+            '<button type="button" data-set-num="' + s.setNum + '" class="set-card text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-600 dark:hover:border-teal-400 shadow-xs transition active:scale-[0.98]">' +
+              '<div class="flex items-center justify-between gap-1 mb-1">' +
+                '<span class="font-black text-sm text-teal-800 dark:text-teal-300">Random Set ' + s.setNum + '</span>' +
+                badgeHtml +
+              '</div>' +
+              '<div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Mixed 4-Source Sprint</div>' +
+            '</button>'
+          );
+        }).join("");
+
+        grid.querySelectorAll(".set-card").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const num = Number(btn.getAttribute("data-set-num"));
+            const found = RANDOM_SETS.find(function (x) { return x.setNum === num; });
+            if (found) {
+              startQuiz("Random Set " + num + " (10 Mixed)", found.questions, num, "practice");
+            }
+          });
+        });
+      }
+
+      function startQuiz(title, items, setNum, returnTab) {
+        clearQuizTimer();
+        const timed = document.getElementById("chkTimer").checked;
+        activeQuiz = {
+          title: title,
+          items: items,
+          setNum: setNum || null,
+          returnTab: returnTab || "practice",
+          idx: 0,
+          answers: {},
+          score: 0,
+          timed: timed,
+          secondsLeft: items.length * 30,
+          elapsed: 0
+        };
+
+        document.getElementById("setsLobby").classList.add("hidden");
+        document.getElementById("quizRunner").classList.remove("hidden");
+        renderQuizStep();
+
+        quizTimerId = setInterval(function () {
+          if (!activeQuiz) return;
+          activeQuiz.elapsed += 1;
+          if (activeQuiz.timed) {
+            activeQuiz.secondsLeft -= 1;
+            const tEl = document.getElementById("qTimerDisplay");
+            if (tEl) tEl.textContent = formatSec(Math.max(0, activeQuiz.secondsLeft));
+            if (activeQuiz.secondsLeft <= 0) {
+              renderQuizSummary(true);
+            }
+          }
+        }, 1000);
+      }
+
+      function formatSec(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function renderQuizStep() {
+        if (!activeQuiz) return;
+        const qObj = activeQuiz.items[activeQuiz.idx];
+        const chosen = activeQuiz.answers[qObj.id];
+        const answered = chosen !== undefined;
+        const letters = ["A", "B", "C", "D"];
+
+        const timerPill = activeQuiz.timed
+          ? '<span id="qTimerDisplay" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">' + formatSec(activeQuiz.secondsLeft) + '</span>'
+          : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Untimed</span>';
+
+        const optsHtml = qObj.opts.map(function (optText, idx) {
+          let cls = "w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-start gap-2.5 ";
+          if (!answered) {
+            cls += "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-400 active:scale-[0.99]";
+          } else if (idx === qObj.ans) {
+            cls += "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-950 dark:text-emerald-200";
+          } else if (idx === chosen) {
+            cls += "bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-950 dark:text-rose-200";
+          } else {
+            cls += "bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 opacity-65";
+          }
+
+          return (
+            '<button type="button" data-opt="' + idx + '" ' + (answered ? "disabled" : "") + ' class="' + cls + '">' +
+              '<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 font-black text-xs shrink-0">' + letters[idx] + '</span>' +
+              '<span class="leading-snug">' + esc(optText) + '</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        const feedbackHtml = answered
+          ? (
+            '<div class="mt-4 p-3.5 rounded-xl border ' +
+              (chosen === qObj.ans
+                ? "bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800"
+                : "bg-rose-50/90 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800") +
+            '">' +
+              '<div class="font-extrabold text-xs sm:text-sm mb-1 ' +
+                (chosen === qObj.ans ? "text-emerald-800 dark:text-emerald-300" : "text-rose-800 dark:text-rose-300") +
+              '">' +
+                (chosen === qObj.ans ? "&#10003; Correct!" : "&#10007; Incorrect — Answer: " + letters[qObj.ans]) +
+              '</div>' +
+              '<p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">' + esc(qObj.hook) + '</p>' +
+            '</div>'
+          )
+          : "";
+
+        const isLast = activeQuiz.idx === activeQuiz.items.length - 1;
+
+        document.getElementById("quizRunner").innerHTML =
+          '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">' +
+            '<div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">' +
+              '<button type="button" id="btnExitQuiz" class="text-xs font-extrabold text-slate-500 hover:text-slate-900 dark:hover:text-white">&larr; Sets</button>' +
+              '<span class="text-xs font-extrabold text-teal-800 dark:text-teal-300 truncate">' + esc(activeQuiz.title) + '</span>' +
+              timerPill +
+            '</div>' +
+
+            '<div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mb-3">' +
+              '<span>Question ' + (activeQuiz.idx + 1) + ' of ' + activeQuiz.items.length + '</span>' +
+              '<span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300">' + esc(qObj.tag) + '</span>' +
+            '</div>' +
+
+            '<h3 class="text-sm sm:text-base font-extrabold leading-snug mb-3.5">' + esc(qObj.q) + '</h3>' +
+            '<div class="space-y-2">' + optsHtml + '</div>' +
+            feedbackHtml +
+
+            '<div class="mt-4 flex items-center justify-between gap-2">' +
+              '<button type="button" id="btnPrevQ" ' + (activeQuiz.idx === 0 ? "disabled" : "") + ' class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 disabled:opacity-40 text-xs font-extrabold">&larr; Prev</button>' +
+              '<button type="button" id="btnNextQ" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold">' +
+                (isLast ? "Finish Set &rarr;" : "Next &rarr;") +
+              '</button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById("btnExitQuiz").addEventListener("click", function () {
+          if (activeQuiz.returnTab === "weak") {
+            clearQuizTimer();
+            activeQuiz = null;
+            document.getElementById("quizRunner").classList.add("hidden");
+            renderWeakTab();
+          } else {
+            renderSetsLobby();
+          }
+        });
+
+        document.querySelectorAll("#quizRunner [data-opt]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const pick = Number(btn.getAttribute("data-opt"));
+            activeQuiz.answers[qObj.id] = pick;
+            const isCorrect = pick === qObj.ans;
+
+            if (isCorrect) {
+              activeQuiz.score += 1;
+              state.streak += 1;
+              if (state.masteredIds.indexOf(qObj.id) === -1) {
+                state.masteredIds.push(qObj.id);
+              }
+              state.missedIds = state.missedIds.filter(function (id) { return id !== qObj.id; });
+            } else {
+              state.streak = 0;
+              if (state.missedIds.indexOf(qObj.id) === -1) {
+                state.missedIds.push(qObj.id);
+              }
+            }
+            saveState();
+            renderQuizStep();
+          });
+        });
+
+        document.getElementById("btnPrevQ").addEventListener("click", function () {
+          if (activeQuiz.idx > 0) {
+            activeQuiz.idx -= 1;
+            renderQuizStep();
+          }
+        });
+
+        document.getElementById("btnNextQ").addEventListener("click", function () {
+          if (activeQuiz.idx < activeQuiz.items.length - 1) {
+            activeQuiz.idx += 1;
+            renderQuizStep();
+          } else {
+            renderQuizSummary(false);
+          }
+        });
+      }
+
+      function renderQuizSummary(timeExpired) {
+        clearQuizTimer();
+        if (!activeQuiz) return;
+
+        let exactCorrect = 0;
+        activeQuiz.items.forEach(function (item) {
+          if (activeQuiz.answers[item.id] === item.ans) exactCorrect += 1;
+        });
+
+        if (activeQuiz.setNum) {
+          state.setScores[activeQuiz.setNum] = { score: exactCorrect, total: activeQuiz.items.length };
+          saveState();
+        }
+
+        const total = activeQuiz.items.length;
+        const pct = Math.round((exactCorrect / total) * 100);
+
+        const reviewHtml = activeQuiz.items.map(function (item, i) {
+          const picked = activeQuiz.answers[item.id];
+          const ok = picked === item.ans;
+          return (
+            '<div class="p-3 rounded-xl border ' +
+              (ok ? "border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/20" : "border-rose-200 dark:border-rose-900 bg-rose-50/40 dark:bg-rose-950/20") +
+            '">' +
+              '<div class="flex items-center justify-between gap-2 text-[11px] font-bold mb-1">' +
+                '<span class="text-slate-500">Q' + (i + 1) + ' • ' + esc(item.tag) + '</span>' +
+                '<span class="' + (ok ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400") + '">' + (ok ? "Correct" : "Missed") + '</span>' +
+              '</div>' +
+              '<div class="text-xs font-bold mb-1">' + esc(item.q) + '</div>' +
+              '<div class="text-xs text-teal-800 dark:text-teal-300 font-semibold mb-1">Ans: ' + esc(item.opts[item.ans]) + '</div>' +
+              '<div class="text-[11px] text-slate-600 dark:text-slate-400">' + esc(item.hook) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        document.getElementById("quizRunner").innerHTML =
+          '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">' +
+            '<div class="text-center py-2">' +
+              (timeExpired ? '<div class="text-xs font-extrabold text-amber-600 mb-1">TIME UP</div>' : "") +
+              '<div class="text-3xl font-black text-teal-700 dark:text-teal-400">' + exactCorrect + ' / ' + total + ' (' + pct + '%)</div>' +
+              '<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">' + esc(activeQuiz.title) + ' • Time: ' + formatSec(activeQuiz.elapsed) + '</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+              '<button type="button" id="btnAnotherMix" class="py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold">Next Random 10 Mix</button>' +
+              '<button type="button" id="btnBackLobby" class="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">Back to All 18 Sets</button>' +
+            '</div>' +
+            '<div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">' + reviewHtml + '</div>' +
+          '</div>';
+
+        document.getElementById("btnAnotherMix").addEventListener("click", function () {
+          startQuiz("Instant Random 10 Mix", shuffleArr(QUESTIONS).slice(0, 10), null, "practice");
+        });
+        document.getElementById("btnBackLobby").addEventListener("click", function () {
+          if (activeQuiz && activeQuiz.returnTab === "weak") {
+            activeQuiz = null;
+            document.getElementById("quizRunner").classList.add("hidden");
+            renderWeakTab();
+          } else {
+            renderSetsLobby();
+          }
+        });
+      }
+
+      // =========================================================================
+      // FLASHCARDS LOGIC
+      // =========================================================================
+      let fcCat = "All";
+      let fcIdx = 0;
+      let fcFlipped = false;
+
+      const FC_CAT_LABELS = {
+        All: "All (36)",
+        Rupees: "Rupees & Caps",
+        DaysMonths: "Days, Months & Dates",
+        PercentScales: "% & Scales"
+      };
+
+      function getFilteredCards() {
+        if (fcCat === "All") return FLASHCARDS;
+        return FLASHCARDS.filter(function (c) { return c.cat === fcCat; });
+      }
+
+      function renderFlashcards() {
+        const catBar = document.getElementById("fcCats");
+        catBar.innerHTML = Object.keys(FC_CAT_LABELS).map(function (key) {
+          const active = key === fcCat;
+          return (
+            '<button type="button" data-fccat="' + key + '" class="px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition ' +
+              (active ? "bg-teal-700 text-white" : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300") +
+            '">' + esc(FC_CAT_LABELS[key]) + '</button>'
+          );
+        }).join("");
+
+        catBar.querySelectorAll("[data-fccat]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            fcCat = btn.getAttribute("data-fccat");
+            fcIdx = 0;
+            fcFlipped = false;
+            renderFlashcards();
+          });
+        });
+
+        const list = getFilteredCards();
+        if (fcIdx >= list.length) fcIdx = 0;
+        const card = list[fcIdx];
+        document.getElementById("fcCounter").textContent = (fcIdx + 1) + " / " + list.length;
+
+        document.getElementById("fcStage").innerHTML =
+          '<div class="flip-perspective">' +
+            '<div id="fcFlipInner" class="flip-inner ' + (fcFlipped ? "is-flipped" : "") + '">' +
+              '<div id="fcFront" class="flip-face rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 min-h-[210px] flex flex-col justify-between shadow-sm cursor-pointer select-none">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300">' + esc(card.tag) + '</span>' +
+                  '<span class="text-[11px] font-bold text-slate-400">Tap card to flip</span>' +
+                '</div>' +
+                '<h3 class="text-base sm:text-lg font-extrabold text-center my-4 leading-snug">' + esc(card.q) + '</h3>' +
+                '<div class="text-center text-[11px] text-teal-700 dark:text-teal-400 font-bold">Reveal Exact Figure / Rule &rarr;</div>' +
+              '</div>' +
+              '<div id="fcBack" class="flip-face flip-back absolute inset-0 rounded-2xl bg-teal-900 text-white p-6 min-h-[210px] flex flex-col justify-between shadow-md cursor-pointer select-none">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/15">' + esc(card.tag) + '</span>' +
+                  '<span class="text-[11px] font-bold text-teal-200">Tap to flip back</span>' +
+                '</div>' +
+                '<p class="text-sm sm:text-base font-bold leading-relaxed my-3">' + esc(card.a) + '</p>' +
+                '<div class="text-[11px] text-amber-300 font-semibold">Enforced by 4-Source Precedence</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="mt-4 flex items-center justify-between gap-2">' +
+            '<button type="button" id="fcPrev" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-extrabold">&larr; Prev</button>' +
+            '<button type="button" id="fcFlipBtn" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">Flip Card</button>' +
+            '<button type="button" id="fcNext" class="px-4 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-extrabold">Next &rarr;</button>' +
+          '</div>';
+
+        const toggleFlip = function () {
+          fcFlipped = !fcFlipped;
+          document.getElementById("fcFlipInner").classList.toggle("is-flipped", fcFlipped);
+        };
+        document.getElementById("fcFront").addEventListener("click", toggleFlip);
+        document.getElementById("fcBack").addEventListener("click", toggleFlip);
+        document.getElementById("fcFlipBtn").addEventListener("click", toggleFlip);
+        document.getElementById("fcPrev").addEventListener("click", function () {
+          fcFlipped = false;
+          fcIdx = (fcIdx - 1 + list.length) % list.length;
+          renderFlashcards();
+        });
+        document.getElementById("fcNext").addEventListener("click", function () {
+          fcFlipped = false;
+          fcIdx = (fcIdx + 1) % list.length;
+          renderFlashcards();
+        });
+      }
+
+      // =========================================================================
+      // WEAK & MISSED DRILL TAB
+      // =========================================================================
+      function renderWeakTab() {
+        const container = document.getElementById("view-weak");
+        const missedObjs = QUESTIONS.filter(function (q) { return state.missedIds.indexOf(q.id) !== -1; });
+
+        if (!missedObjs.length) {
+          container.innerHTML =
+            '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-center shadow-sm">' +
+              '<div class="text-2xl mb-2">&#127942;</div>' +
+              '<h2 class="text-base font-extrabold mb-1">No Missed Questions Queued</h2>' +
+              '<p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Any question you miss in a random set automatically lands here for targeted re-drilling.</p>' +
+              '<button type="button" id="btnGoRandomFromWeak" class="px-4 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-extrabold">Start Random 10 Mix</button>' +
+            '</div>';
+          document.getElementById("btnGoRandomFromWeak").addEventListener("click", function () {
+            switchTab("practice");
+            startQuiz("Instant Random 10 Mix", shuffleArr(QUESTIONS).slice(0, 10), null, "practice");
+          });
+          return;
+        }
+
+        container.innerHTML =
+          '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">' +
+            '<div class="flex items-center justify-between gap-2 mb-2">' +
+              '<div>' +
+                '<h2 class="text-base font-extrabold">Missed &amp; Weak Questions (' + missedObjs.length + ')</h2>' +
+                '<p class="text-xs text-slate-500 dark:text-slate-400">Cleared automatically once answered correctly</p>' +
+              '</div>' +
+              '<button type="button" id="btnDrillMissed" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">Drill Missed (' + Math.min(10, missedObjs.length) + ')</button>' +
+            '</div>' +
+            '<div class="space-y-2 mt-3">' +
+              missedObjs.map(function (m) {
+                return (
+                  '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">' +
+                    '<div class="text-[11px] font-bold text-rose-700 dark:text-rose-400 mb-0.5">' + esc(m.tag) + '</div>' +
+                    '<div class="text-xs font-bold mb-1">' + esc(m.q) + '</div>' +
+                    '<div class="text-xs text-teal-800 dark:text-teal-300 font-semibold">' + esc(m.opts[m.ans]) + '</div>' +
+                  '</div>'
+                );
+              }).join("") +
+            '</div>' +
+          '</div>';
+
+        document.getElementById("btnDrillMissed").addEventListener("click", function () {
+          switchTab("practice");
+          startQuiz("Missed Questions Drill", shuffleArr(missedObjs).slice(0, 10), null, "weak");
+        });
+      }
+
+      // =========================================================================
+      // CHEAT SHEET & SCHEDULE A TABLE
+      // =========================================================================
+      function renderCheatSheet() {
+        const q = (document.getElementById("csSearch").value || "").trim().toLowerCase();
+        const filtered = OVERRIDES.filter(function (o) {
+          if (!q) return true;
+          return (o.topic + " " + o.winner + " " + o.loser + " " + o.detail).toLowerCase().indexOf(q) !== -1;
+        });
+
+        document.getElementById("csOverridesList").innerHTML = filtered.map(function (o) {
+          return (
+            '<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 shadow-xs">' +
+              '<div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">' +
+                '<span class="font-extrabold text-xs sm:text-sm">' + esc(o.topic) + '</span>' +
+                '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300">Winner: ' + esc(o.winner) + '</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">' + esc(o.detail) + '</p>' +
+            '</div>'
+          );
+        }).join("") || '<div class="text-xs text-slate-500 p-4 text-center">No matching conflict entries.</div>';
+
+        const tbody = document.getElementById("csSchedBody");
+        const tableRows = SCHEDULE_A_ROWS.filter(function (r) {
+          if (!q) return true;
+          return (r.cadre + " " + r.app + " " + r.da + " " + r.aa + " " + r.mem).toLowerCase().indexOf(q) !== -1;
+        });
+
+        tbody.innerHTML = tableRows.map(function (r) {
+          return (
+            '<tr>' +
+              '<td class="py-2 pr-2 font-bold">' + esc(r.cadre) + '</td>' +
+              '<td class="py-2 px-2">' + esc(r.app) + '</td>' +
+              '<td class="py-2 px-2">' + esc(r.da) + '</td>' +
+              '<td class="py-2 px-2">' + esc(r.aa) + '</td>' +
+              '<td class="py-2 pl-2 font-semibold text-teal-800 dark:text-teal-300">' + esc(r.mem) + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      // =========================================================================
+      // NAVIGATION & INITIALIZATION
+      // =========================================================================
+      function switchTab(tabName) {
+        ["practice", "flashcards", "weak", "cheatsheet"].forEach(function (t) {
+          document.getElementById("view-" + t).classList.toggle("hidden", t !== tabName);
+        });
+        document.querySelectorAll(".nav-tab").forEach(function (btn) {
+          const active = btn.getAttribute("data-nav") === tabName;
+          btn.classList.toggle("text-teal-700", active);
+          btn.classList.toggle("dark:text-teal-400", active);
+          btn.classList.toggle("font-extrabold", active);
+          btn.classList.toggle("text-slate-500", !active);
+          btn.classList.toggle("dark:text-slate-400", !active);
+          btn.classList.toggle("font-bold", !active);
+        });
+
+        if (tabName === "practice") renderSetsLobby();
+        if (tabName === "flashcards") renderFlashcards();
+        if (tabName === "weak") renderWeakTab();
+        if (tabName === "cheatsheet") renderCheatSheet();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        applyTheme();
+        updateHeader();
+        renderSetsLobby();
+        renderFlashcards();
+        renderWeakTab();
+        renderCheatSheet();
+
+        document.querySelectorAll(".nav-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchTab(btn.getAttribute("data-nav"));
+          });
+        });
+
+        document.getElementById("btnInstantRandom10").addEventListener("click", function () {
+          startQuiz("Instant Random 10 Mix", shuffleArr(QUESTIONS).slice(0, 10), null, "practice");
+        });
+
+        document.getElementById("btnFiguresOnly10").addEventListener("click", function () {
+          const figPool = QUESTIONS.filter(function (q) { return q.isFig; });
+          startQuiz("10 Figures & Limits Sprint", shuffleArr(figPool).slice(0, 10), null, "practice");
+        });
+
+        document.getElementById("btnTheme").addEventListener("click", function () {
+          state.dark = !state.dark;
+          applyTheme();
+          saveState();
+        });
+
+        const modal = document.getElementById("resetModal");
+        document.getElementById("btnResetAsk").addEventListener("click", function () {
+          modal.classList.remove("hidden");
+        });
+        document.getElementById("btnResetCancel").addEventListener("click", function () {
+          modal.classList.add("hidden");
+        });
+        document.getElementById("btnResetConfirm").addEventListener("click", function () {
+          const keepDark = state.dark;
+          state = { dark: keepDark, streak: 0, masteredIds: [], missedIds: [], setScores: {} };
+          saveState();
+          modal.classList.add("hidden");
+          renderSetsLobby();
+          renderWeakTab();
+          showToast("Progress reset");
+        });
+
+        document.getElementById("csSearch").addEventListener("input", renderCheatSheet);
+      });
+    })();
+  </script>
+</body>
+</html>
