@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRDA Accounting Ratios Mastery Trainer</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --ink: #16201a;
+      --muted: #526058;
+      --accent: #1f5c43;
+      --accent-soft: #e8f2ee;
+      --warn: #9a3412;
+      --warn-soft: #ffedd5;
+      --blue: #1e40af;
+      --blue-soft: #dbeafe;
+      --line: #d8e0db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 20px 16px 64px;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      color: var(--ink);
+    }
+    .sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .card p { margin: 0 0 10px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Visual Rupee Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .pipe-step {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .pipe-step strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .pipe-step .eq {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 4px 6px;
+      border-radius: 6px;
+      margin: 6px 0;
+      color: #0f172a;
+    }
+    .pipe-step small {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .pill.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    /* Filter bar & Ratio Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ratio-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .ratio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .ratio-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .badge.times {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .badge.pct {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .formula-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      margin: 8px 0;
+      color: #0f172a;
+    }
+    .hook {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .meaning-box {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: #1e3a2f;
+      background: #f4f8f6;
+      padding: 6px 10px;
+      border-radius: 7px;
+    }
+
+    /* Spot the Trap Game */
+    .trap-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .trap-prompt {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    .trap-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    /* Flashcards */
+    .fc-container {
+      perspective: 1000px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .fc-card {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 28px 24px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .fc-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .fc-main {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .fc-sub {
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+    .fc-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn.secondary {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .res-tile {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .res-tile strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .res-tile span {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .res-tile small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">&larr; Back to Exam Revision Trainers</a>
+      <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">Intuitive Framework &bull; 17 Ratios</span>
+    </div>
+    <h1>IRDA Accounting Ratios Mastery Trainer</h1>
+    <p class="sub">Follow the Journey of a Rupee, spot commission &amp; denominator traps, and practice worked numericals.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('hooks', this)">1. Journey of a Rupee</button>
+      <button class="tab-btn" onclick="switchTab('traps', this)">2. Spot the Trap Drill</button>
+      <button class="tab-btn" onclick="switchTab('explorer', this)">3. All 17 Ratios Grid</button>
+      <button class="tab-btn" onclick="switchTab('flashcards', this)">4. Flashcards</button>
+      <button class="tab-btn" onclick="switchTab('calc', this)">5. Worked Numerical Sandbox</button>
+      <button class="tab-btn" onclick="switchTab('quiz', this)">6. Exam Drill (15 MCQs)</button>
+    </div>
+
+    <!-- TAB 1: JOURNEY OF A RUPEE -->
+    <div id="tab-hooks" class="panel active">
+      <div class="card">
+        <h2>The Story of One Rupee of Premium (Denominator Decoder)</h2>
+        <p>Instead of memorizing 17 random denominators, trace how money moves through an insurer's books in 4 steps:</p>
+        <div class="pipeline">
+          <div class="pipe-step">
+            <strong>Step 1: GDPI</strong>
+            <div class="eq">Direct Counter Sales</div>
+            <small>Used in: <b>#1</b> Growth, <b>#2</b> GDPI/Net Worth, <b>#6</b> EoM/GDPI.</small>
+          </div>
+          <div class="pipe-step">
+            <strong>Step 2: Gross Intake</strong>
+            <div class="eq">GDPI + RI Accepted</div>
+            <small>Used <b>ONLY in #4</b> Net Retention (kept out of total intake).</small>
+          </div>
+          <div class="pipe-step">
+            <strong>Step 3: NWP (NWPI)</strong>
+            <div class="eq">GDPI + RI Acc &minus; RI Ceded</div>
+            <small>Used in: <b>#5</b> Net Comm, <b>#7</b> EoM/NWP, <b>#10</b> Reserves, <b>#14</b> PAT/NWP.</small>
+          </div>
+          <div class="pipe-step">
+            <strong>Step 4: NEP</strong>
+            <div class="eq">NWP + Open URR &minus; Close URR</div>
+            <small>Used in: <b>#8</b> Claims, <b>#11</b> UW Balance, <b>#12</b> Operating Profit.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>The "4 Times" Rule (Units Without Guessing)</h2>
+        <p>Only <strong>4 ratios out of 17</strong> are measured in <strong>Times</strong>—whenever a <strong>Balance Sheet Buffer / Stock</strong> covers a flow or obligation:</p>
+        <div class="pill-row">
+          <span class="pill warn">#2 GDPI to Net Worth (Times)</span>
+          <span class="pill warn">#10 Technical Reserves to Net Premium (Times)</span>
+          <span class="pill warn">#13 Liquid Assets to Liabilities (Times)</span>
+          <span class="pill warn">#16 ASM to RSM (Times)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>The Two Commission Traps (#6/#7 vs. #9)</h2>
+        <p>&bull; <strong>Ratios #6 &amp; #7 (Expenses of Management):</strong> Numerator adds <strong>Direct Commission</strong> to Expenses of Management.</p>
+        <p>&bull; <strong>Ratio #9 (Combined Ratio):</strong> Adds <code>Claims / NEP</code> + <code>[Expenses of Management (including Net Commission) / NWP]</code>. It switches to <strong>Net Commission</strong> and combines two different denominators!</p>
+      </div>
+
+      <div class="card">
+        <h2>Only 3 Ratios Require the 13-Segment Breakup</h2>
+        <p>Fire, Marine Cargo, Marine Hull, Motor OD, Motor TP, Engineering, WC, Public Liability, PA, Health, Aviation, Rural, Misc. Others:</p>
+        <div class="pill-row">
+          <span class="pill">#1 GDPI Growth Rate</span>
+          <span class="pill">#4 Net Retention Ratio</span>
+          <span class="pill">#5 Net Commission Ratio</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SPOT THE TRAP DRILL -->
+    <div id="tab-traps" class="panel">
+      <div class="card">
+        <h2>Rapid-Fire Exam Trap Trainer</h2>
+        <p>Exams test subtle distinctions between look-alike ratios. Pick the exact right component for each trap below:</p>
+        <div id="trap-container" style="margin-top:14px;"></div>
+        <div style="margin-top:10px; text-align:right;">
+          <button class="btn secondary" onclick="renderTraps()">Reset All Traps</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXPLORER -->
+    <div id="tab-explorer" class="panel">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterRatios('all', this)">All 17 Ratios</button>
+        <button class="filter-btn" onclick="filterRatios('A', this)">Cluster A: Growth (1–3)</button>
+        <button class="filter-btn" onclick="filterRatios('B', this)">Cluster B: Retention &amp; Cost (4–7)</button>
+        <button class="filter-btn" onclick="filterRatios('C', this)">Cluster C: Underwriting (8–11)</button>
+        <button class="filter-btn" onclick="filterRatios('D', this)">Cluster D &amp; E: Profit &amp; Solvency (12–17)</button>
+        <button class="filter-btn" onclick="filterRatios('Times', this)">Only "Times" (4)</button>
+        <button class="filter-btn" onclick="filterRatios('seg', this)">13-Segment (3)</button>
+      </div>
+      <div id="ratio-list"></div>
+    </div>
+
+    <!-- TAB 4: FLASHCARDS -->
+    <div id="tab-flashcards" class="panel">
+      <div class="fc-container">
+        <div class="fc-card" onclick="flipCard()">
+          <div class="fc-tag" id="fc-tag">Ratio #1 of 17 &bull; Click card to reveal formula</div>
+          <div class="fc-main" id="fc-main">Gross Direct Premium Growth Rate</div>
+          <div class="fc-sub" id="fc-sub">Tap to flip</div>
+        </div>
+        <div class="fc-controls">
+          <button class="btn secondary" onclick="prevCard()">&larr; Previous</button>
+          <button class="btn" onclick="flipCard()">Flip Card</button>
+          <button class="btn secondary" onclick="nextCard()">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SANDBOX CALCULATOR -->
+    <div id="tab-calc" class="panel">
+      <div class="card">
+        <h2>Worked Numerical Sandbox (&#8377; in Crores)</h2>
+        <p>Pre-loaded with a clean exam-style dataset (GDPI = 1,000, NWP = 800, NEP = 750). Edit any number or click presets to see how Combined Ratio and Operating Profit react.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button class="btn secondary" onclick="loadPreset('profit')">Preset 1: Profitable Underwriter (Combined 95%)</button>
+          <button class="btn secondary" onclick="loadPreset('loss')">Preset 2: UW Loss Saved by Investment (Combined 106%)</button>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label>Gross Direct Premium (GDPI)</label><input type="number" id="c-gdpi" value="1000" oninput="recalc()"></div>
+          <div class="field"><label>Reinsurance Accepted</label><input type="number" id="c-ria" value="100" oninput="recalc()"></div>
+          <div class="field"><label>Reinsurance Ceded</label><input type="number" id="c-ric" value="300" oninput="recalc()"></div>
+          <div class="field"><label>Opening URR</label><input type="number" id="c-ourr" value="350" oninput="recalc()"></div>
+          <div class="field"><label>Closing URR</label><input type="number" id="c-curr" value="400" oninput="recalc()"></div>
+          <div class="field"><label>Net Incurred Claims</label><input type="number" id="c-nic" value="525" oninput="recalc()"></div>
+          <div class="field"><label>Expenses of Management (EoM)</label><input type="number" id="c-eom" value="160" oninput="recalc()"></div>
+          <div class="field"><label>Direct Commission Paid</label><input type="number" id="c-dcomm" value="80" oninput="recalc()"></div>
+          <div class="field"><label>Net Commission (after RI)</label><input type="number" id="c-ncomm" value="40" oninput="recalc()"></div>
+          <div class="field"><label>Policyholders' Investment Income</label><input type="number" id="c-inv" value="90" oninput="recalc()"></div>
+          <div class="field"><label>Net Worth (Shareholders)</label><input type="number" id="c-nw" value="500" oninput="recalc()"></div>
+          <div class="field"><label>Profit After Tax (PAT)</label><input type="number" id="c-pat" value="85" oninput="recalc()"></div>
+        </div>
+        <div class="results-grid" id="calc-results"></div>
+      </div>
+    </div>
+
+    <!-- TAB 6: QUIZ -->
+    <div id="tab-quiz" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.88rem; color:var(--muted); font-weight:600;">
+          <span id="q-progress">Question 1 of 15</span>
+          <span id="q-score">Score: 0</span>
+        </div>
+        <div class="quiz-q" id="q-text"></div>
+        <div id="q-options"></div>
+        <div class="feedback" id="q-feedback" style="display:none;"></div>
+        <div style="margin-top:14px; text-align:right;">
+          <button class="btn" id="q-next" onclick="nextQuestion()" style="display:none;">Next Question &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RATIOS = [
+      { no: 1, cluster: "A", name: "Gross Direct Premium Growth Rate", unit: "%", seg: true,
+        formula: "[GDPI (CY) - GDPI (PY)] / GDPI (PY)",
+        hook: "Year-on-year top-line direct sales growth across all 13 lines of business.",
+        meaning: "Shows whether the insurer is expanding or shrinking its direct market share." },
+      { no: 2, cluster: "A", name: "Gross Direct Premium to Net Worth Ratio", unit: "Times", seg: false,
+        formula: "GDPI / Net Worth",
+        hook: "Buffer Check #1 (Times): Measures underwriting leverage against shareholders' net worth.",
+        meaning: "Higher times = aggressive business volume relative to capital base." },
+      { no: 3, cluster: "A", name: "Growth Rate of Net Worth", unit: "%", seg: false,
+        formula: "[Net Worth (CY) - Net Worth (PY)] / Net Worth (PY)",
+        hook: "Year-on-year percentage expansion in shareholders' capital & reserves.",
+        meaning: "Tracks internal capital generation from retained profits or fresh equity infusion." },
+      { no: 4, cluster: "B", name: "Net Retention Ratio", unit: "%", seg: true,
+        formula: "Net Premium / (GDPI + Reinsurance Accepted)",
+        hook: "Proportion of total gross risk intake (Direct + RI Accepted) retained by the insurer.",
+        meaning: "High % means keeping most risk on own books; low % means heavy reliance on reinsurance." },
+      { no: 5, cluster: "B", name: "Net Commission Ratio", unit: "%", seg: true,
+        formula: "Net Commission / Net Written Premium",
+        hook: "Net acquisition commission cost relative to Net Written Premium (13 segments).",
+        meaning: "Can even be negative if reinsurance commission earned on ceded business exceeds commission paid." },
+      { no: 6, cluster: "B", name: "Expenses of Management to Gross Direct Premium Ratio", unit: "%", seg: false,
+        formula: "(Expenses of Management + Direct Commission) / GDPI",
+        hook: "Pairs GDPI denominator with Direct Commission (before reinsurance commission adjustments).",
+        meaning: "Measures gross administrative + direct distribution cost per rupee sold." },
+      { no: 7, cluster: "B", name: "Expenses of Management to Net Written Premium Ratio", unit: "%", seg: false,
+        formula: "(Expenses of Management + Direct Commission) / NWPI",
+        hook: "Same numerator as Ratio #6, divided by Net Written Premium Income (NWPI).",
+        meaning: "Shows expense burden carried by the net retained portfolio." },
+      { no: 8, cluster: "C", name: "Net Incurred Claims to Net Earned Premium", unit: "%", seg: false,
+        formula: "Net Incurred Claims / Net Earned Premium",
+        hook: "Loss / Claims Ratio: Matches incurred claims against risk-expired Net Earned Premium.",
+        meaning: "Core technical pricing test: how much of each earned rupee goes to paying claims." },
+      { no: 9, cluster: "C", name: "Combined Ratio", unit: "%", seg: false,
+        formula: "[Net Incurred Claims / NEP] + [Expenses of Mgmt (incl. Net Commission) / NWP]",
+        hook: "Hybrid denominator! Claims over NEP + Expenses (with Net Comm.) over NWP.",
+        meaning: "Below 100% = pure underwriting profit; above 100% = underwriting loss before investment income." },
+      { no: 10, cluster: "C", name: "Technical Reserves to Net Premium Ratio", unit: "Times", seg: false,
+        formula: "(URR + Reserve for Premium Deficiency + Reserve for O/S Claims incl. IBNR & IBNER) / Net Premium",
+        hook: "Buffer Check #2 (Times): All three policyholder technical reserves divided by Net Premium.",
+        meaning: "Measures strength of claim and unexpired risk provisions relative to annual net premium." },
+      { no: 11, cluster: "C", name: "Underwriting Balance Ratio", unit: "Ratio", seg: false,
+        formula: "Underwriting Profit or Loss / Net Earned Premium",
+        hook: "Pure underwriting profit or loss margin before adding investment income.",
+        meaning: "Positive value indicates standalone underwriting profitability." },
+      { no: 12, cluster: "D", name: "Operating Profit Ratio", unit: "%", seg: false,
+        formula: "(Underwriting Profit or Loss + Investment Income) / Net Earned Premium",
+        hook: "Underwriting profit/loss PLUS Policyholders' Investment Income, over NEP.",
+        meaning: "Shows how investment income on float rescues or boosts underwriting performance." },
+      { no: 13, cluster: "D", name: "Liquid Assets to Liabilities Ratio", unit: "Times", seg: false,
+        formula: "Liquid Assets / Policyholders' Liabilities",
+        hook: "Buffer Check #3 (Times): Short-term liquidity cushion covering policyholders' liabilities.",
+        meaning: "Ensures cash and near-cash assets can settle immediate claims without forced asset sales." },
+      { no: 14, cluster: "D", name: "Net Earnings Ratio", unit: "%", seg: false,
+        formula: "Profit After Tax / Net Premium",
+        hook: "Bottom-line PAT expressed as a percentage of Net Written Premium (not NEP).",
+        meaning: "Overall post-tax profit margin generated per rupee of retained business." },
+      { no: 15, cluster: "D", name: "Return on Net Worth Ratio", unit: "%", seg: false,
+        formula: "Profit After Tax / Net Worth",
+        hook: "Return on Equity (ROE): Final shareholder return on net worth.",
+        meaning: "Measures how effectively shareholders' capital is generating net profit." },
+      { no: 16, cluster: "D", name: "Available Solvency Margin (ASM) to Required Solvency Margin (RSM)", unit: "Times", seg: false,
+        formula: "ASM / RSM",
+        hook: "Buffer Check #4 (Times): Statutory solvency cushion; IRDA minimum is 1.50 times.",
+        meaning: "Below 1.50x triggers regulatory intervention, capital infusion, or underwriting curbs." },
+      { no: 17, cluster: "D", name: "NPA Ratio (Gross NPA & Net NPA)", unit: "%", seg: false,
+        formula: "Gross NPA Ratio & Net NPA Ratio",
+        hook: "Asset quality indicator tracking non-performing loans and debt investments.",
+        meaning: "Lower % indicates cleaner fixed-income and loan portfolio quality." }
+    ];
+
+    const TRAPS = [
+      {
+        prompt: "Trap 1: You are calculating Combined Ratio (#9). Which commission figure goes into Expenses of Management?",
+        choices: ["Direct Commission", "Net Commission (Paid + RI Accepted - RI Ceded)"],
+        correct: 1,
+        why: "Combined Ratio (#9) uses Expenses of Management INCLUDING Net Commission (divided by NWP), whereas Ratios #6 and #7 add Direct Commission."
+      },
+      {
+        prompt: "Trap 2: You are calculating Net Retention Ratio (#4). What is the exact denominator?",
+        choices: ["GDPI + Reinsurance Accepted", "Net Earned Premium (NEP)"],
+        correct: 0,
+        why: "Net Retention measures how much you kept out of TOTAL gross risk taken on: Net Premium / (GDPI + Reinsurance Accepted)."
+      },
+      {
+        prompt: "Trap 3: Which of these two ratios is expressed in 'Times' instead of Percentage (%)?",
+        choices: ["Technical Reserves to Net Premium (#10)", "Net Earnings Ratio (#14)"],
+        correct: 0,
+        why: "#10 compares a Balance Sheet Reserve Stock against Net Premium, so it is expressed in Times. #14 (PAT / Net Premium) is in %."
+      },
+      {
+        prompt: "Trap 4: In Operating Profit Ratio (#12), what is the denominator?",
+        choices: ["Net Written Premium (NWP)", "Net Earned Premium (NEP)"],
+        correct: 1,
+        why: "Both Underwriting Balance (#11) and Operating Profit (#12) divide by Net Earned Premium (NEP)."
+      },
+      {
+        prompt: "Trap 5: Which ratio requires a 13-segment line-of-business breakdown?",
+        choices: ["Net Commission Ratio (#5)", "Combined Ratio (#9)"],
+        correct: 0,
+        why: "Only Ratios #1 (GDPI Growth), #4 (Net Retention), and #5 (Net Commission) require the 13-segment breakup."
+      }
+    ];
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderTraps() {
+      const box = document.getElementById('trap-container');
+      box.innerHTML = TRAPS.map((t, ti) => `
+        <div class="trap-box" id="trap-${ti}">
+          <div class="trap-prompt">${t.prompt}</div>
+          <div class="trap-choices">
+            ${t.choices.map((c, ci) => `<button class="opt-btn" onclick="checkTrap(${ti}, ${ci}, this)">${c}</button>`).join('')}
+          </div>
+          <div class="feedback" id="trap-fb-${ti}" style="display:none;"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkTrap(ti, ci, btn) {
+      const wrap = document.getElementById('trap-' + ti);
+      if (wrap.dataset.done) return;
+      wrap.dataset.done = "1";
+      const t = TRAPS[ti];
+      const btns = wrap.querySelectorAll('.opt-btn');
+      if (ci === t.correct) {
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        btns[t.correct].classList.add('correct');
+      }
+      const fb = document.getElementById('trap-fb-' + ti);
+      fb.textContent = t.why;
+      fb.style.display = 'block';
+    }
+
+    function renderRatios(filter) {
+      const container = document.getElementById('ratio-list');
+      const filtered = RATIOS.filter(r => {
+        if (filter === 'all') return true;
+        if (filter === 'Times') return r.unit === 'Times';
+        if (filter === 'seg') return r.seg;
+        return r.cluster === filter;
+      });
+      container.innerHTML = filtered.map(r => `
+        <div class="ratio-item">
+          <div class="ratio-head">
+            <div class="ratio-title">#${r.no}. ${r.name} ${r.seg ? '<span style="font-size:0.78rem; color:#1f5c43;">[13 Segments]</span>' : ''}</div>
+            <span class="badge ${r.unit === 'Times' ? 'times' : 'pct'}">${r.unit}</span>
+          </div>
+          <div class="formula-box">${r.formula}</div>
+          <div class="hook">${r.hook}</div>
+          <div class="meaning-box"><strong>What it tells you:</strong> ${r.meaning}</div>
+        </div>
+      `).join('');
+    }
+
+    function filterRatios(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderRatios(type);
+    }
+
+    // Flashcards
+    let fcIndex = 0;
+    let fcFlipped = false;
+    function updateCard() {
+      const r = RATIOS[fcIndex];
+      const tag = document.getElementById('fc-tag');
+      const main = document.getElementById('fc-main');
+      const sub = document.getElementById('fc-sub');
+      if (!fcFlipped) {
+        tag.textContent = `Ratio #${r.no} of 17 \u2022 Unit: ${r.unit} \u2022 Tap to flip`;
+        main.textContent = r.name;
+        sub.textContent = r.seg ? "Required across all 13 lines of business" : "Company-level prescribed ratio";
+      } else {
+        tag.textContent = `Formula & Interpretation (#${r.no})`;
+        main.textContent = r.formula;
+        sub.textContent = r.meaning;
+      }
+    }
+    function flipCard() { fcFlipped = !fcFlipped; updateCard(); }
+    function nextCard() { fcIndex = (fcIndex + 1) % RATIOS.length; fcFlipped = false; updateCard(); }
+    function prevCard() { fcIndex = (fcIndex - 1 + RATIOS.length) % RATIOS.length; fcFlipped = false; updateCard(); }
+
+    // Calculator & Presets
+    function loadPreset(type) {
+      if (type === 'profit') {
+        document.getElementById('c-nic').value = 525;
+        document.getElementById('c-inv').value = 90;
+        document.getElementById('c-pat').value = 85;
+      } else {
+        document.getElementById('c-nic').value = 607.5;
+        document.getElementById('c-inv').value = 110;
+        document.getElementById('c-pat').value = 48;
+      }
+      recalc();
+    }
+
+    function recalc() {
+      const gdpi = +document.getElementById('c-gdpi').value || 0;
+      const ria = +document.getElementById('c-ria').value || 0;
+      const ric = +document.getElementById('c-ric').value || 0;
+      const ourr = +document.getElementById('c-ourr').value || 0;
+      const curr = +document.getElementById('c-curr').value || 0;
+      const nic = +document.getElementById('c-nic').value || 0;
+      const eom = +document.getElementById('c-eom').value || 0;
+      const dcomm = +document.getElementById('c-dcomm').value || 0;
+      const ncomm = +document.getElementById('c-ncomm').value || 0;
+      const inv = +document.getElementById('c-inv').value || 0;
+      const nw = +document.getElementById('c-nw').value || 1;
+      const pat = +document.getElementById('c-pat').value || 0;
+
+      const nwp = gdpi + ria - ric;
+      const nep = nwp + ourr - curr;
+      const uwProfit = nep - nic - eom - ncomm;
+      const comb = ((nic / (nep || 1)) + ((eom + ncomm) / (nwp || 1))) * 100;
+
+      const items = [
+        ["Step 3: Net Written Premium (NWP)", `\u20B9 ${nwp.toFixed(1)} Cr`, "GDPI + RI Acc - RI Ceded"],
+        ["Step 4: Net Earned Premium (NEP)", `\u20B9 ${nep.toFixed(1)} Cr`, "NWP + Open URR - Close URR"],
+        ["#2 GDPI to Net Worth", `${(gdpi / nw).toFixed(2)} Times`, "Capital leverage ratio"],
+        ["#4 Net Retention Ratio", `${((nwp / (gdpi + ria || 1)) * 100).toFixed(1)}%`, "NWP / (GDPI + RI Acc)"],
+        ["#5 Net Commission Ratio", `${((ncomm / (nwp || 1)) * 100).toFixed(1)}%`, "Net Comm / NWP"],
+        ["#6 EoM to GDPI Ratio", `${(((eom + dcomm) / (gdpi || 1)) * 100).toFixed(1)}%`, "(EoM + Direct Comm) / GDPI"],
+        ["#7 EoM to NWP Ratio", `${(((eom + dcomm) / (nwp || 1)) * 100).toFixed(1)}%`, "(EoM + Direct Comm) / NWP"],
+        ["#8 Claims Ratio (NIC/NEP)", `${((nic / (nep || 1)) * 100).toFixed(1)}%`, "Loss ratio on earned risk"],
+        ["#9 Combined Ratio", `${comb.toFixed(1)}%`, comb < 100 ? "Under 100% = UW Profit" : "Over 100% = UW Loss"],
+        ["#11 Underwriting Balance", `${(uwProfit / (nep || 1)).toFixed(3)}`, `UW Result: \u20B9 ${uwProfit.toFixed(1)} Cr`],
+        ["#12 Operating Profit Ratio", `${(((uwProfit + inv) / (nep || 1)) * 100).toFixed(1)}%`, "(UW Result + Inv Inc) / NEP"],
+        ["#14 Net Earnings (PAT/NWP)", `${((pat / (nwp || 1)) * 100).toFixed(1)}%`, "Post-tax margin on NWP"],
+        ["#15 Return on Net Worth", `${((pat / nw) * 100).toFixed(1)}%`, "Shareholder ROE"]
+      ];
+
+      document.getElementById('calc-results').innerHTML = items.map(([k, v, d]) => `
+        <div class="res-tile"><strong>${k}</strong><span>${v}</span><small>${d}</small></div>
+      `).join('');
+    }
+
+    // Quiz
+    const MCQS = [
+      { q: "Which of the following IRDA prescribed ratios is expressed in 'Times' rather than Percentage (%)?",
+        opts: ["Net Retention Ratio", "Combined Ratio", "Technical Reserves to Net Premium Ratio", "Operating Profit Ratio"],
+        ans: 2, exp: "Only 4 ratios are in Times: #2 GDPI to Net Worth, #10 Technical Reserves to Net Premium, #13 Liquid Assets to Liabilities, and #16 ASM to RSM." },
+      { q: "What is the denominator for the Net Retention Ratio (#4)?",
+        opts: ["Net Earned Premium", "Gross Direct Premium Income (GDPI) only", "GDPI + Reinsurance Accepted", "Net Written Premium"],
+        ans: 2, exp: "Net Retention Ratio = Net Premium / (Gross Direct Premium Income + Reinsurance Accepted)." },
+      { q: "In the Combined Ratio (#9), what are the two denominators added together?",
+        opts: ["NEP for Claims + NWP for Expenses", "GDPI for Claims + NWP for Expenses", "NEP for both Claims and Expenses", "NWP for both Claims and Expenses"],
+        ans: 0, exp: "Combined Ratio = [Net Incurred Claims / Net Earned Premium] + [Expenses of Management (including Net Commission) / Net Written Premium]." },
+      { q: "Which commission figure is added to Expenses of Management in Ratios #6 and #7?",
+        opts: ["Net Commission", "Direct Commission", "Reinsurance Commission Ceded", "Zero commission"],
+        ans: 1, exp: "Ratios #6 and #7 use (Expenses of Management + Direct Commission) divided by GDPI and NWPI respectively." },
+      { q: "If an insurer's Combined Ratio (#9) is 104%, what does it indicate?",
+        opts: ["A 4% pure underwriting profit", "A 4% pure underwriting loss before investment income", "Solvency ratio is below 1.50", "Net retention is 104%"],
+        ans: 1, exp: "A Combined Ratio above 100% means claims and operating expenses exceed premiums, resulting in an underwriting loss before investment income." },
+      { q: "How is Operating Profit Ratio (#12) different from Underwriting Balance Ratio (#11)?",
+        opts: ["It changes the denominator from NEP to NWP", "It adds Investment Income to Underwriting Profit/Loss in the numerator", "It deducts Income Tax (PAT)", "It is expressed in Times"],
+        ans: 1, exp: "Ratio #11 is UW Profit/Loss / NEP, whereas Ratio #12 is (UW Profit/Loss + Investment Income) / NEP." },
+      { q: "What is the denominator of the Net Earnings Ratio (#14: Profit After Tax / ?)?",
+        opts: ["Net Earned Premium", "Net Worth", "Net Premium (NWP)", "Gross Direct Premium Income"],
+        ans: 2, exp: "Net Earnings Ratio = Profit After Tax / Net Premium, whereas Return on Net Worth (#15) = Profit After Tax / Net Worth." },
+      { q: "Which set of ratios must be calculated segment-wise across all 13 lines of business?",
+        opts: ["Ratios #1, #4, and #5", "Ratios #8, #9, and #11", "Ratios #2, #13, and #16", "All 17 ratios"],
+        ans: 0, exp: "Only #1 (GDPI Growth Rate), #4 (Net Retention Ratio), and #5 (Net Commission Ratio) require the 13-segment breakdown." },
+      { q: "What is the minimum Solvency Margin Ratio (#16: ASM / RSM) prescribed by IRDA for general insurers?",
+        opts: ["1.00", "1.25", "1.50", "2.00"],
+        ans: 2, exp: "The minimum statutory Solvency Ratio to be maintained by general insurance companies is 1.50." },
+      { q: "If NWP = 800 Cr, Opening URR = 350 Cr, and Closing URR = 400 Cr, what is Net Earned Premium (NEP)?",
+        opts: ["850 Cr", "750 Cr", "800 Cr", "450 Cr"],
+        ans: 1, exp: "NEP = NWP (800) + Opening URR (350) - Closing URR (400) = 750 Cr." },
+      { q: "In Liquid Assets to Liabilities Ratio (#13), what is the denominator?",
+        opts: ["Total Assets", "Shareholders' Net Worth", "Policyholders' Liabilities", "Current Liabilities only"],
+        ans: 2, exp: "Liquid Assets to Liabilities Ratio (Times) = Liquid Assets / Policyholders' Liabilities." },
+      { q: "What is the denominator of the Net Commission Ratio (#5)?",
+        opts: ["Gross Direct Premium Income", "Net Written Premium", "Net Earned Premium", "GDPI + RI Accepted"],
+        ans: 1, exp: "Net Commission Ratio (%) = Net Commission / Net Written Premium." },
+      { q: "Which three reserves are summed in the numerator of the Technical Reserves to Net Premium Ratio (#10)?",
+        opts: ["URR + General Reserve + Catastrophe Reserve", "URR + Reserve for Premium Deficiency + O/S Claims (incl. IBNR & IBNER)", "IBNR + IBNER + Solvency Margin", "URR + Capital Reserve + Fair Value Change A/c"],
+        ans: 1, exp: "Ratio #10 sums URR + Reserve for Premium Deficiency + Reserve for Outstanding Claims (including IBNR and IBNER), divided by Net Premium." },
+      { q: "Under Section 64V, what is the minimum mandatory Reserve for Unexpired Risk (URR) for Marine Hull vs. other classes?",
+        opts: ["50% Marine Hull; 100% others", "100% Marine Hull; 50% others", "100% for all classes", "50% for all classes"],
+        ans: 1, exp: "URR is 100% of net premium for Marine Hull business and 50% for other classes." },
+      { q: "Gross Direct Premium to Net Worth Ratio (#2) is expressed in:",
+        opts: ["Percentage (%)", "Times", "Basis points", "Rupees in Lakhs"],
+        ans: 1, exp: "GDPI / Net Worth is expressed in Times." }
+    ];
+
+    let qIdx = 0, score = 0, answered = false;
+    function renderQuestion() {
+      answered = false;
+      const item = MCQS[qIdx];
+      document.getElementById('q-progress').textContent = `Question ${qIdx + 1} of ${MCQS.length}`;
+      document.getElementById('q-score').textContent = `Score: ${score}`;
+      document.getElementById('q-text').textContent = item.q;
+      document.getElementById('q-feedback').style.display = 'none';
+      document.getElementById('q-next').style.display = 'none';
+      document.getElementById('q-options').innerHTML = item.opts.map((o, i) => `
+        <button class="opt-btn" onclick="checkAns(${i}, this)">${o}</button>
+      `).join('');
+    }
+    function checkAns(idx, btn) {
+      if (answered) return;
+      answered = true;
+      const item = MCQS[qIdx];
+      const btns = document.querySelectorAll('.opt-btn');
+      if (idx === item.ans) {
+        btn.classList.add('correct');
+        score++;
+        document.getElementById('q-score').textContent = `Score: ${score}`;
+      } else {
+        btn.classList.add('wrong');
+        btns[item.ans].classList.add('correct');
+      }
+      const fb = document.getElementById('q-feedback');
+      fb.textContent = item.exp;
+      fb.style.display = 'block';
+      const nxt = document.getElementById('q-next');
+      nxt.style.display = 'inline-block';
+      nxt.textContent = qIdx === MCQS.length - 1 ? "Restart Drill" : "Next Question \u2192";
+    }
+    function nextQuestion() {
+      if (qIdx === MCQS.length - 1) { qIdx = 0; score = 0; }
+      else { qIdx++; }
+      renderQuestion();
+    }
+
+    renderTraps();
+    renderRatios('all');
+    updateCard();
+    recalc();
+    renderQuestion();
+  </script>
+</body>
+</html>
