@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IC-74 Case Law Arcade</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS — COURTROOM ARCADE (LIGHT & DARK MODE)
+     ========================================================================== */
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface-alt: #f0ece4;
+    --border: #ddd6c7;
+    --text: #1c1917;
+    --text-muted: #57534e;
+    --accent: #1e3a5f;
+    --accent-hover: #152b47;
+    --accent-soft: #e8eef5;
+    --accent-text: #ffffff;
+    --gold: #b45309;
+    --gold-bg: #fef3c7;
+    --gold-border: #fcd34d;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --ok-border: #86efac;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --err-border: #fca5a5;
+    --hook-bg: #eff6ff;
+    --hook-border: #bfdbfe;
+    --hook-text: #1e3a8a;
+    --shadow: 0 2px 8px rgba(28, 25, 23, 0.07);
+    --shadow-lg: 0 10px 26px rgba(28, 25, 23, 0.11);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #131c31;
+    --border: #334155;
+    --text: #f8fafc;
+    --text-muted: #cbd5e1;
+    --accent: #d97706;
+    --accent-hover: #b45309;
+    --accent-soft: rgba(217, 119, 6, 0.18);
+    --accent-text: #ffffff;
+    --gold: #fbbf24;
+    --gold-bg: rgba(251, 191, 36, 0.16);
+    --gold-border: rgba(251, 191, 36, 0.4);
+    --ok: #4ade80;
+    --ok-bg: rgba(34, 197, 94, 0.16);
+    --ok-border: rgba(74, 222, 128, 0.45);
+    --err: #f87171;
+    --err-bg: rgba(239, 68, 68, 0.16);
+    --err-border: rgba(248, 113, 113, 0.45);
+    --hook-bg: rgba(56, 189, 248, 0.12);
+    --hook-border: rgba(56, 189, 248, 0.35);
+    --hook-text: #7dd3fc;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.48);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.48;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  button { font-family: inherit; }
+
+  /* ==========================================================================
+     ANIMATIONS
+     ========================================================================== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.16); }
+    100% { transform: scale(1); }
+  }
+  .anim-shake { animation: shake 0.34s ease; }
+  .anim-pop { animation: pop 0.28s ease; }
+
+  /* ==========================================================================
+     HEADER
+     ========================================================================== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 14px 10px;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .hud-pill.streak {
+    background: var(--gold-bg);
+    border-color: var(--gold-border);
+    color: var(--gold);
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  /* Mastery Bar */
+  .mastery-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .mastery-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .mastery-track {
+    flex: 1;
+    height: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .mastery-fill {
+    height: 100%;
+    background: var(--ok);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Mode Tabs */
+  nav.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .tab-btn {
+    min-height: 44px;
+    padding: 8px 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    box-shadow: 0 2px 6px rgba(30, 58, 95, 0.25);
+  }
+
+  /* ==========================================================================
+     MAIN LAYOUT & FILTER BAR
+     ========================================================================== */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    min-height: 36px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .chip:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .chip.missed-chip { border-color: var(--err-border); color: var(--err); }
+  .chip.missed-chip.active { background: var(--err-bg); border-color: var(--err); }
+  .chip:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .sub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .seg-group {
+    display: inline-flex;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 3px;
+  }
+  .seg-btn {
+    min-height: 36px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-label input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  .badge-cat { background: var(--accent-soft); color: var(--accent); }
+  .badge-ok { background: var(--ok-bg); color: var(--ok); }
+  .badge-err { background: var(--err-bg); color: var(--err); }
+  .badge-gold { background: var(--gold-bg); color: var(--gold); }
+
+  /* Countdown Bar */
+  .timer-bar-wrap {
+    height: 6px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .timer-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 100%;
+    transition: width 1s linear, background 0.2s ease;
+  }
+  .timer-bar-fill.urgent { background: var(--err); }
+
+  /* ==========================================================================
+     MCQ SPRINT & GAVEL VERDICT
+     ========================================================================== */
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .q-num { font-size: 0.78rem; font-weight: 800; color: var(--text-muted); }
+  .q-text {
+    font-size: 1.04rem;
+    font-weight: 800;
+    margin: 0 0 14px 0;
+    color: var(--text);
+  }
+  .q-prompt-sub {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin: -8px 0 14px 0;
+    font-weight: 600;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .opt-btn.correct .opt-letter { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); }
+  .opt-btn.wrong .opt-letter { background: var(--err); border-color: var(--err); color: #fff; }
+
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .verdict-btn {
+    min-height: 58px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .verdict-btn.yes:hover:not(:disabled) { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .verdict-btn.no:hover:not(:disabled) { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+  .verdict-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .verdict-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+
+  .feedback-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .feedback-box.show { display: block; animation: fadeIn 0.18s ease; }
+  .feedback-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+  .feedback-box.err { background: var(--err-bg); border-color: var(--err-border); }
+  .fb-title { font-size: 0.92rem; font-weight: 800; margin: 0 0 4px; }
+  .feedback-box.ok .fb-title { color: var(--ok); }
+  .feedback-box.err .fb-title { color: var(--err); }
+  .fb-detail { font-size: 0.86rem; margin: 0 0 8px; color: var(--text); }
+  .hook-banner {
+    background: var(--hook-bg);
+    border: 1px solid var(--hook-border);
+    color: var(--hook-text);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.83rem;
+    font-weight: 700;
+  }
+
+  .action-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .btn-primary {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--accent); }
+
+  /* ==========================================================================
+     HOOK MATCH (RAPID PAIR-UP)
+     ========================================================================== */
+  .match-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .match-col-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .match-tile {
+    min-height: 64px;
+    padding: 10px 10px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: flex;
+    align-items: center;
+  }
+  .match-tile:hover:not(:disabled) { border-color: var(--accent); }
+  .match-tile.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .match-tile.matched {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+    cursor: default;
+  }
+  .match-tile.wrong {
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: var(--err);
+  }
+
+  /* ==========================================================================
+     VAULT & 3D FLASHCARDS
+     ========================================================================== */
+  .fc-scene {
+    perspective: 1000px;
+    margin: 0 auto 14px;
+    max-width: 600px;
+  }
+  .fc-card {
+    position: relative;
+    width: 100%;
+    min-height: 270px;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .fc-back { transform: rotateY(180deg); }
+  .fc-case-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--text);
+    text-align: center;
+    margin: auto 0;
+    line-height: 1.3;
+  }
+  .fc-tap-hint {
+    text-align: center;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .fc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .btn-ok {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-warn {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--err);
+    background: var(--err-bg);
+    color: var(--err);
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Vault Search List */
+  .search-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+  .vault-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .vault-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .vault-item-title { font-size: 0.96rem; font-weight: 800; color: var(--text); }
+  .vault-item-facts { font-size: 0.86rem; color: var(--text-muted); margin: 0 0 8px; }
+
+  /* Summary Card */
+  .summary-card { text-align: center; padding: 24px 16px; }
+  .summary-score { font-size: 2.4rem; font-weight: 900; color: var(--accent); margin: 6px 0; }
+  .summary-sub { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 16px; }
+
+  /* Footer & Inline Reset Confirmation */
+  footer {
+    max-width: 960px;
+    margin: 8px auto 28px;
+    padding: 0 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .reset-confirm {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: var(--err-bg);
+    border: 1px solid var(--err-border);
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--err);
+    font-weight: 700;
+  }
+  .reset-confirm.show { display: inline-flex; }
+
+  @media (min-width: 640px) {
+    .options-grid { grid-template-columns: 1fr 1fr; }
+    .tab-btn { flex-direction: row; gap: 6px; font-size: 0.85rem; }
+    .match-tile { font-size: 0.88rem; padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 7h4l-2-7z"/><path d="M19 7l-2 7h4l-2-7z"/><path d="M8 21h8"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">IC-74 Case Law Arcade</h1>
+          <div class="brand-sub">32 Liability Precedents &amp; Landmark Disasters</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="hud-pill streak" id="hud-streak" title="Current Streak">🔥 0</span>
+        <span class="hud-pill" id="hud-best" title="Best Score">🏆 0</span>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle Light and Dark Mode">
+          <span id="themeIcon">🌙</span><span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mastery-row">
+      <span class="mastery-label" id="mastery-text">0 / 32 Mastered</span>
+      <div class="mastery-track"><div class="mastery-fill" id="mastery-fill"></div></div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="mcq" role="tab" aria-selected="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>MCQ Sprint</span>
+      </button>
+      <button class="tab-btn" data-tab="match" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="13" width="7" height="7" rx="1"/><rect x="14" y="13" width="7" height="7" rx="1"/></svg>
+        <span>Hook Match</span>
+      </button>
+      <button class="tab-btn" data-tab="verdict" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 4l6 6"/><path d="M4 14l6 6"/><path d="M10 10l4 4"/><path d="M2 22l7-7"/><path d="M15 9l4-4"/></svg>
+        <span>Gavel Verdict</span>
+      </button>
+      <button class="tab-btn" data-tab="vault" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Vault &amp; Cards</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- GLOBAL CATEGORY FILTERS -->
+  <div class="filter-bar" id="global-filters">
+    <button class="chip active" data-cat="all">All (32)</button>
+    <button class="chip" data-cat="torts">Torts &amp; Strict/Abs (13)</button>
+    <button class="chip" data-cat="wc">WC Act (6)</button>
+    <button class="chip" data-cat="pi">Prof. Indemnity (9)</button>
+    <button class="chip" data-cat="disasters">Disasters (4)</button>
+    <button class="chip missed-chip" data-cat="missed" id="missed-filter-btn" disabled>Missed Only (0)</button>
+  </div>
+
+  <!-- TAB 1: MCQ SPRINT -->
+  <section id="panel-mcq" class="panel active" role="tabpanel">
+    <div class="sub-controls">
+      <div class="seg-group" id="mcq-style-group">
+        <button class="seg-btn active" data-style="mixed" type="button">Mixed</button>
+        <button class="seg-btn" data-style="facts2case" type="button">Facts → Case</button>
+        <button class="seg-btn" data-style="case2prin" type="button">Case → Principle</button>
+      </div>
+      <label class="toggle-label">
+        <input type="checkbox" id="mcq-timer-toggle">
+        <span>15s Blitz Timer</span>
+      </label>
+    </div>
+    <div id="mcq-stage"></div>
+  </section>
+
+  <!-- TAB 2: HOOK MATCH -->
+  <section id="panel-match" class="panel" role="tabpanel">
+    <div class="match-stats">
+      <span id="match-cleared">Pairs Cleared: 0</span>
+      <span id="match-timer">⏱ 0s</span>
+      <button class="btn-secondary" id="match-new-round" type="button" style="min-height:36px;padding:6px 12px;font-size:0.78rem;">New 4 Pairs ↻</button>
+    </div>
+    <div id="match-stage"></div>
+  </section>
+
+  <!-- TAB 3: GAVEL VERDICT -->
+  <section id="panel-verdict" class="panel" role="tabpanel">
+    <div id="verdict-stage"></div>
+  </section>
+
+  <!-- TAB 4: VAULT & FLASHCARDS -->
+  <section id="panel-vault" class="panel" role="tabpanel">
+    <div class="sub-controls">
+      <div class="seg-group" id="vault-view-group">
+        <button class="seg-btn active" data-view="cards" type="button">3D Flashcards</button>
+        <button class="seg-btn" data-view="list" type="button">Searchable Vault</button>
+      </div>
+      <button class="btn-secondary" id="fc-shuffle-btn" type="button" style="min-height:36px;padding:6px 12px;font-size:0.78rem;">Shuffle Deck 🔀</button>
+    </div>
+    <div id="vault-stage"></div>
+  </section>
+</main>
+
+<footer>
+  <span>IC-74 Liability Insurance • 100% Offline Revision Arcade</span>
+  <div>
+    <button class="btn-secondary" id="reset-trigger" type="button" style="min-height:36px;padding:6px 12px;font-size:0.78rem;">Reset Progress</button>
+    <div class="reset-confirm" id="reset-confirm">
+      <span>Clear all progress?</span>
+      <button class="btn-warn" id="reset-yes" type="button" style="min-height:32px;padding:4px 10px;font-size:0.76rem;">Yes, Reset</button>
+      <button class="btn-secondary" id="reset-no" type="button" style="min-height:32px;padding:4px 10px;font-size:0.76rem;">Cancel</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  /* ==========================================================================
+     COMPLETE DATASET — ALL 32 IC-74 CASE LAWS & LANDMARK DISASTERS (VERBATIM)
+     ========================================================================== */
+  const CAT_LABELS = {
+    torts: "Torts & Strict/Abs (Ch. 2 & 6)",
+    wc: "WC Act, 1923 (Ch. 4)",
+    pi: "Prof. Indemnity (Ch. 7)",
+    disasters: "Disasters (Appendix 7)"
+  };
+
+  const CASES = [
+    // Category 1: Torts & Strict/Absolute Liability (13)
+    { id: 1, cat: "torts", name: "Blyth v. Birmingham Waterworks Co. (1856)", facts: "Classic definition of Negligence: omission to do what a reasonable man would do, or doing what a prudent man would not do.", hook: "Blyth = Basic definition of Negligence (Reasonable Man test).", tag: "Definition of Negligence" },
+    { id: 2, cat: "torts", name: "Donoghue v. Stevenson (1932)", facts: "Snail in opaque ginger beer bottle. Established Duty of Care & Lord Atkin's Neighbour Principle. Boosted Products Liability Insurance (duty to ultimate consumer without contract).", hook: "Donoghue = Drink + Snail -> Duty of Care, Neighbour Principle & Product Liability.", tag: "Duty of Care & Neighbour Principle" },
+    { id: 3, cat: "torts", name: "Devendrakumar Patni v. Nirmalabai (1945)", facts: "Cinema exit had a 1ft-step + negligently parked car; patron broke leg. Cinema proprietor held liable for negligence.", hook: "Patni = Patron at Cinema -> Occupier's negligence for unsafe exit.", tag: "Unsafe Cinema Exit (Occupier Negligence)" },
+    { id: 4, cat: "torts", name: "Breton v. Stone (1951)", facts: "Cricket ball flew 100 yds over 17ft-fence and hit passer-by. Held no negligence: guard against reasonable probabilities, not fantastic possibilities.", hook: "Stone = Cricket Ball -> Fantastic possibility = No negligence.", tag: "Cricket Ball — No Negligence" },
+    { id: 5, cat: "torts", name: "Veeran v. Krishnamurthy (1966)", facts: "Established that duty of care towards children must be of a higher standard than towards adults (relevant to schools).", hook: "Krishna = Child -> Higher duty of care for children.", tag: "Higher Duty of Care to Children" },
+    { id: 6, cat: "torts", name: "Wagon Mound Case (1961) (Overseas Tank-ship v. Morts Dock)", facts: "Oil spilled in Sydney harbour caught fire from welding spark. Replaced \"direct consequence\" test with Test of Reasonable Foreseeability.", hook: "Wagon Mound = Water on Fire -> Reasonable Foreseeability test.", tag: "Test of Reasonable Foreseeability" },
+    { id: 7, cat: "torts", name: "The Heron II (1967)", facts: "Reiterated foreseeability test: defendant liable for reasonably foreseeable damage unless risk is so small a reasonable man would neglect it.", hook: "Heron II = Foreseeability Part 2 (House of Lords).", tag: "Foreseeability Reiterated (House of Lords)" },
+    { id: 8, cat: "torts", name: "Mulchand Nemichand v. Basdeo Ramsarup (1926)", facts: "Cotton bales stored unattended for months caught fire. Applied Res Ipsa Loquitur (\"the thing speaks for itself\") - liable without proof of negligence.", hook: "Mulchand = Unattended Cotton -> Res Ipsa Loquitur.", tag: "Res Ipsa Loquitur (Cotton Bales)" },
+    { id: 9, cat: "torts", name: "Hirji Veerji Transport v. Smt. Saroja Narayan Shetty (1971)", facts: "Gujarat HC case illustrating General Damages calculation (net monthly dependency x years + pain/suffering - company award - 10% lump-sum deduction).", hook: "Hirji = How to calculate General Damages (with 10% lump-sum cut).", tag: "General Damages (10% Lump-Sum Cut)" },
+    { id: 10, cat: "torts", name: "Nance's Case (Viscount Simon K.C.)", facts: "Nance's Method of general damages: annual dependency x expected useful life, then discounted for lump sum & uncertainties. (Compare: Lord Wright = Multiplier Method.)", hook: "Nance = Discounting; Wright = Multiplier.", tag: "Discounting vs. Lord Wright Multiplier" },
+    { id: 11, cat: "torts", name: "Rylands v. Fletcher (1868)", facts: "Reservoir burst and flooded neighbour's mines. Laid down Law of Strict Liability (non-natural use of land + escape of harmful thing).", hook: "Rylands = Reservoir -> Strict Liability (Escape + Non-natural use).", tag: "Law of Strict Liability" },
+    { id: 12, cat: "torts", name: "Mukesh Textile Mills v. H.R. Subramanya Sastry (1987)", facts: "Rats burrowed into molasses tank; molasses escaped and ruined crops. Karnataka HC applied both negligence and Rylands v. Fletcher.", hook: "Mukesh = Molasses -> Indian Rylands v. Fletcher case.", tag: "Molasses Tank — Indian Rylands Case" },
+    { id: 13, cat: "torts", name: "M.C. Mehta v. Union of India (1986) (Shriram Foods & Fertilisers)", facts: "Oleum/chlorine gas leak. SC evolved Law of Absolute Liability (no exceptions; deterrent compensation based on enterprise size) & D&O Personal Liability.", hook: "M.C. Mehta = Maximum (Absolute) Liability + Birth of D&O Policy.", tag: "Absolute Liability & Birth of D&O" },
+
+    // Category 2: Workmen's Compensation Act, 1923 (6)
+    { id: 14, cat: "wc", name: "Laxmibai Atmaram v. Bombay Port Trust (1954)", facts: "Workman with pre-existing heart ailment died due to excessive work strain. Held accident arose \"out of employment\".", hook: "Port Trust = Pressure on Heart -> Out of employment (Payable).", tag: "Heart Strain — Out of Employment (Payable)" },
+    { id: 15, cat: "wc", name: "N.L. Malhari v. Post Master General, Bangalore", facts: "Mazdoor fetching water to clean insulators killed by train. Held in course of employment; workman's negligence is irrelevant in death cases.", hook: "Malhari = Mazdoor + Water -> Death = Negligence irrelevant.", tag: "Death Case — Workman Negligence Irrelevant" },
+    { id: 16, cat: "wc", name: "DPO, Southern Railway v. Karthiayani (1987)", facts: "Workman died of gastro-enteritis from contaminated drinking water on railway premises. Held arose out of & in course of employment.", hook: "Railway = Bad Water on Premises -> Payable.", tag: "Contaminated Water on Premises (Payable)" },
+    { id: 17, cat: "wc", name: "Koduri Alchayamma v. Palangi Alchamma", facts: "Quarry workman fell from lorry while trying to hit a wild rabbit. Held NOT payable — act was foreign to employment (no causal nexus).", hook: "Koduri = Killing Rabbit -> Foreign to duty (Not payable).", tag: "Hitting Wild Rabbit — Not Payable" },
+    { id: 18, cat: "wc", name: "A.C. Roy & Co. v. Taslim & Saurashtra Salt Mfg. Co. v. Bai Valu Raja", facts: "Dock worker hit by taxi on public road 100 yds from gate. Held NOT in course of employment. Established Theory of Notional Extension.", hook: "Salt & Taslim = Street outside gate -> Notional Extension stops at workplace.", tag: "Theory of Notional Extension (Not Payable)" },
+    { id: 19, cat: "wc", name: "Ved Prakash Gang v. Premi Devi", facts: "SC held insurers are liable to pay WC compensation + interest, but NOT penalty imposed on employer for unjustified delay.", hook: "Ved Prakash = Interest YES, Penalty NO.", tag: "WC Insurer Pays Interest YES, Penalty NO" },
+
+    // Category 3: Professional Indemnity (9)
+    { id: 20, cat: "pi", name: "Lanphier v. Phipos (1838)", facts: "Standard of care for Doctors: must bring fair, reasonable, competent skill (not highest possible skill, nor guarantee a cure).", hook: "Phipos = Physician (Reasonable skill, no cure guarantee).", tag: "Doctors — Reasonable Skill, No Cure Guarantee" },
+    { id: 21, cat: "pi", name: "L.B. Joshi v. T.R. Godbole (1968)", facts: "SC of India on Doctors' 3 duties of care: deciding whether to undertake case, deciding treatment, and administering treatment.", hook: "Joshi = Indian SC Doctor's 3 Duties.", tag: "Indian SC — Doctors' 3 Duties of Care" },
+    { id: 22, cat: "pi", name: "Chapman v. Walton (1833)", facts: "Standard of care for Insurance Brokers: judged by what a majority of skilful, experienced brokers (e.g., 9 out of 10) would do.", hook: "Chapman = Broker (9 out of 10 brokers test).", tag: "Insurance Brokers — 9 Out of 10 Test" },
+    { id: 23, cat: "pi", name: "Badgley v. Dickson (1886)", facts: "Standard of care for Architects: ordinary and reasonable degree of care and skill in preparing plans and specifications.", hook: "Badgley = Building (Architect).", tag: "Architects — Ordinary Care in Plans" },
+    { id: 24, cat: "pi", name: "Candler v. Crane, Christmas & Co. (1951)", facts: "Accountants prepared negligent accounts; investor lost money. Held no duty of care without contract (Privity of Contract).", hook: "Candler = Contract required (Accountants not liable to non-client).", tag: "Accountants — Privity of Contract Required" },
+    { id: 25, cat: "pi", name: "Hedley Byrne & Co. v. Hellers & Partners (1963)", facts: "Bank gave negligent credit opinion \"without responsibility\". Action failed due to disclaimer, but established liability to non-clients in reliance/fiduciary relationships.", hook: "Hedley Byrne = Beyond Clients (Duty of care without contract).", tag: "Duty to Non-Clients (Reliance / Disclaimer)" },
+    { id: 26, cat: "pi", name: "Dodds & Dodds v. Millmann (1964)", facts: "Estate agent liable to buyer for inaccurate revenue/expense statement despite no contract (applied Hedley Byrne).", hook: "Dodds = Deals (Estate Agent) -> Hedley Byrne applied.", tag: "Estate Agent — Hedley Byrne Applied" },
+    { id: 27, cat: "pi", name: "Yianni v. Edwin Evands & Sons (1981)", facts: "Valuers for building society held liable to mortgage applicant for negligent valuation (proximity/neighbourhood, applied Hedley Byrne).", hook: "Yianni = Valuer -> Liable to home-buyer.", tag: "Valuer Liable to Home-Buyer" },
+    { id: 28, cat: "pi", name: "Clay v. A.J. Crump & Sons Ltd. (1964)", facts: "Architect failed to inspect wall during demolition; wall collapsed injuring workman. Held jointly liable (professional negligence causing bodily injury).", hook: "Clay = Crumbled Wall -> Architect liable for bodily injury.", tag: "Architect — Bodily Injury (Crumbled Wall)" },
+
+    // Category 4: Landmark Disasters (4)
+    { id: 29, cat: "disasters", name: "Union of India v. Union Carbide (1984)", facts: "Bhopal MIC gas leak; US$ 470M (Rs. 713 cr) settlement; PL cover was only Rs. 2.5 cr (sparked PLI Act 1991).", hook: "Bhopal MIC = $470M / Rs. 713 cr settlement, Rs. 2.5 cr PL cover -> Sparked PLI Act 1991.", tag: "Bhopal Gas Leak ($470M / PLI Act 1991)" },
+    { id: 30, cat: "disasters", name: "Uphaar Cinema", facts: "Basement transformer fire killed 59; Delhi HC awarded Rs. 17 cr.", hook: "Uphaar = Basement Transformer Fire (59 deaths, Rs. 17 cr Delhi HC award).", tag: "Basement Transformer Fire (59 Deaths, Rs. 17 cr)" },
+    { id: 31, cat: "disasters", name: "Thalidomide (1957)", facts: "Sleeping drug caused birth deformities (catastrophic product liability).", hook: "Thalidomide = Sleeping Drug -> Birth Deformities (Catastrophic Product Liability).", tag: "Sleeping Drug — Birth Deformities" },
+    { id: 32, cat: "disasters", name: "Goodyear Tire (Mark Donohue, 1975)", facts: "Defective race-car tyre; $19M award under strict product liability.", hook: "Goodyear (Donohue) = Defective Race-Car Tyre -> $19M Strict Product Liability.", tag: "Defective Race-Car Tyre ($19M)" }
+  ];
+
+  /* ==========================================================================
+     CURATED 18 GAVEL VERDICT SCENARIOS (TRUE / FALSE)
+     ========================================================================== */
+  const VERDICTS = [
+    { id: 4, cat: "torts", title: "Breton v. Stone (1951)", stmt: "A cricket ball flew 100 yds over a 17ft fence and hit a passer-by. Was the defendant held negligent?", ans: false, exp: "NO / FALSE — Guard against reasonable probabilities, not fantastic possibilities. Held NO negligence.", hook: "Stone = Cricket Ball -> Fantastic possibility = No negligence." },
+    { id: 14, cat: "wc", title: "Laxmibai Atmaram v. Bombay Port Trust (1954)", stmt: "A workman with a pre-existing heart ailment died due to excessive work strain. Is compensation payable under the WC Act?", ans: true, exp: "YES / TRUE — The accident was held to have arisen 'out of employment', so it is payable.", hook: "Port Trust = Pressure on Heart -> Out of employment (Payable)." },
+    { id: 15, cat: "wc", title: "N.L. Malhari v. Post Master General, Bangalore", stmt: "A mazdoor fetching water to clean insulators was killed by a train. Does the workman's own negligence bar the death claim?", ans: false, exp: "NO / FALSE — Held in course of employment; a workman's negligence is irrelevant in death cases.", hook: "Malhari = Mazdoor + Water -> Death = Negligence irrelevant." },
+    { id: 17, cat: "wc", title: "Koduri Alchayamma v. Palangi Alchamma", stmt: "A quarry workman fell from a lorry while trying to hit a wild rabbit. Is compensation payable under the WC Act?", ans: false, exp: "NO / FALSE — The act was foreign to employment with no causal nexus, so NOT payable.", hook: "Koduri = Killing Rabbit -> Foreign to duty (Not payable)." },
+    { id: 18, cat: "wc", title: "A.C. Roy & Co. v. Taslim & Saurashtra Salt Mfg. Co.", stmt: "A dock worker was hit by a taxi on a public road 100 yds outside the gate. Is he covered under the Theory of Notional Extension?", ans: false, exp: "NO / FALSE — Held NOT in course of employment; Notional Extension stops at the workplace premises.", hook: "Salt & Taslim = Street outside gate -> Notional Extension stops at workplace." },
+    { id: 19, cat: "wc", title: "Ved Prakash Gang v. Premi Devi", stmt: "Under the WC Act, is the insurer liable to pay the penalty imposed on the employer for unjustified delay?", ans: false, exp: "NO / FALSE — Supreme Court held insurers must pay WC compensation + interest, but NOT the employer's delay penalty.", hook: "Ved Prakash = Interest YES, Penalty NO." },
+    { id: 24, cat: "pi", title: "Candler v. Crane, Christmas & Co. (1951)", stmt: "Accountants prepared negligent accounts and a third-party investor lost money. Were the accountants held liable without a contract?", ans: false, exp: "NO / FALSE — Held no duty of care without a contract (Privity of Contract required).", hook: "Candler = Contract required (Accountants not liable to non-client)." },
+    { id: 25, cat: "pi", title: "Hedley Byrne & Co. v. Hellers & Partners (1963)", stmt: "A bank gave a negligent credit opinion 'without responsibility'. Did the bank have to pay damages to the claimant?", ans: false, exp: "NO / FALSE — The action failed because of the 'without responsibility' disclaimer, even though it established duty of care to non-clients!", hook: "Hedley Byrne = Beyond Clients (Duty of care without contract; disclaimer saved bank)." },
+    { id: 26, cat: "pi", title: "Dodds & Dodds v. Millmann (1964)", stmt: "An estate agent gave an inaccurate revenue/expense statement to a buyer with no contract between them. Was the agent held liable?", ans: true, exp: "YES / TRUE — Applying Hedley Byrne, the estate agent was held liable to the buyer despite no contract.", hook: "Dodds = Deals (Estate Agent) -> Hedley Byrne applied." },
+    { id: 27, cat: "pi", title: "Yianni v. Edwin Evands & Sons (1981)", stmt: "Valuers hired by a building society gave a negligent valuation. Were they held liable to the home-buyer (mortgage applicant)?", ans: true, exp: "YES / TRUE — Applying Hedley Byrne (proximity/neighbourhood), the valuers were held liable to the home-buyer.", hook: "Yianni = Valuer -> Liable to home-buyer." },
+    { id: 28, cat: "pi", title: "Clay v. A.J. Crump & Sons Ltd. (1964)", stmt: "An architect failed to inspect a wall during demolition and it collapsed on a workman. Was the architect held liable for bodily injury?", ans: true, exp: "YES / TRUE — Held jointly liable for professional negligence causing bodily injury.", hook: "Clay = Crumbled Wall -> Architect liable for bodily injury." },
+    { id: 20, cat: "pi", title: "Lanphier v. Phipos (1838)", stmt: "Under the standard of care for doctors, must a physician bring the highest possible skill and guarantee a cure?", ans: false, exp: "NO / FALSE — A doctor must bring fair, reasonable, competent skill — not the highest possible skill, nor guarantee a cure.", hook: "Phipos = Physician (Reasonable skill, no cure guarantee)." },
+    { id: 13, cat: "torts", title: "M.C. Mehta v. Union of India (1986)", stmt: "Do traditional Strict Liability exceptions (like Act of God) apply to the Law of Absolute Liability?", ans: false, exp: "NO / FALSE — Absolute Liability allows NO exceptions and imposes deterrent compensation based on enterprise size.", hook: "M.C. Mehta = Maximum (Absolute) Liability + Birth of D&O Policy." },
+    { id: 6, cat: "torts", title: "Wagon Mound Case (1961)", stmt: "Did the Wagon Mound Case replace the 'Test of Reasonable Foreseeability' with the 'Direct Consequence' test?", ans: false, exp: "NO / FALSE — Opposite! It replaced the 'direct consequence' test with the Test of Reasonable Foreseeability.", hook: "Wagon Mound = Water on Fire -> Reasonable Foreseeability test." },
+    { id: 8, cat: "torts", title: "Mulchand Nemichand v. Basdeo Ramsarup (1926)", stmt: "Unattended cotton bales caught fire after months. Did the claimant have to prove specific negligence?", ans: false, exp: "NO / FALSE — Applied Res Ipsa Loquitur ('the thing speaks for itself') — liable without proof of negligence.", hook: "Mulchand = Unattended Cotton -> Res Ipsa Loquitur." },
+    { id: 10, cat: "torts", title: "Nance's Case (Viscount Simon K.C.)", stmt: "Does Nance's Case use Lord Wright's Multiplier Method to calculate general damages?", ans: false, exp: "NO / FALSE — Nance's Method uses discounting (annual dependency × useful life, discounted); Lord Wright's is the Multiplier Method.", hook: "Nance = Discounting; Wright = Multiplier." },
+    { id: 29, cat: "disasters", title: "Union of India v. Union Carbide (1984)", stmt: "In the Bhopal MIC gas leak disaster, was Union Carbide's Public Liability insurance cover Rs. 713 crore?", ans: false, exp: "NO / FALSE — The settlement was US$ 470M (Rs. 713 cr); the PL insurance cover was only Rs. 2.5 cr (sparking PLI Act 1991).", hook: "Bhopal MIC = $470M / Rs. 713 cr settlement, Rs. 2.5 cr PL cover -> Sparked PLI Act 1991." },
+    { id: 16, cat: "wc", title: "DPO, Southern Railway v. Karthiayani (1987)", stmt: "A workman died of gastro-enteritis from contaminated drinking water on railway premises. Is WC compensation payable?", ans: true, exp: "YES / TRUE — Held that the death arose out of and in the course of employment.", hook: "Railway = Bad Water on Premises -> Payable." }
+  ];
+
+  /* ==========================================================================
+     STATE & STORAGE
+     ========================================================================== */
+  const STORE_KEY = "ic74_case_law_arcade_v1";
+  const DEFAULT_STATE = { theme: "light", mastered: [], missed: [], best: 0 };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const p = JSON.parse(raw);
+      return {
+        theme: p.theme === "dark" ? "dark" : "light",
+        mastered: Array.isArray(p.mastered) ? p.mastered : [],
+        missed: Array.isArray(p.missed) ? p.missed : [],
+        best: typeof p.best === "number" ? p.best : 0
+      };
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+  }
+
+  let state = loadState();
+  let currentStreak = 0;
+  let sessionScore = 0;
+  let activeCat = "all";
+  let activeTab = "mcq";
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ==========================================================================
+     HUD & THEME
+     ========================================================================== */
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const themeLabel = document.getElementById("themeLabel");
+  const hudStreak = document.getElementById("hud-streak");
+  const hudBest = document.getElementById("hud-best");
+  const masteryText = document.getElementById("mastery-text");
+  const masteryFill = document.getElementById("mastery-fill");
+  const missedFilterBtn = document.getElementById("missed-filter-btn");
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    themeIcon.textContent = t === "dark" ? "☀️" : "🌙";
+    themeLabel.textContent = t === "dark" ? "Light" : "Dark";
+    state.theme = t;
+    saveState();
+  }
+  applyTheme(state.theme);
+  themeToggle.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+
+  function updateHUD(popStreak) {
+    hudStreak.textContent = `🔥 ${currentStreak}`;
+    if (popStreak) {
+      hudStreak.classList.remove("anim-pop");
+      void hudStreak.offsetWidth;
+      hudStreak.classList.add("anim-pop");
+    }
+    hudBest.textContent = `🏆 ${state.best}`;
+    const mCount = state.mastered.length;
+    masteryText.textContent = `${mCount} / ${CASES.length} Mastered`;
+    masteryFill.style.width = `${(mCount / CASES.length) * 100}%`;
+    const missCount = state.missed.length;
+    missedFilterBtn.textContent = `Missed Only (${missCount})`;
+    missedFilterBtn.disabled = missCount === 0;
+    if (activeCat === "missed" && missCount === 0) setCategory("all");
+  }
+
+  function recordOutcome(caseId, isCorrect, pts) {
+    if (isCorrect) {
+      currentStreak++;
+      sessionScore += (pts || 10);
+      if (sessionScore > state.best) state.best = sessionScore;
+      if (!state.mastered.includes(caseId)) state.mastered.push(caseId);
+      const mi = state.missed.indexOf(caseId);
+      if (mi !== -1) state.missed.splice(mi, 1);
+      saveState();
+      updateHUD(true);
+    } else {
+      currentStreak = 0;
+      if (!state.missed.includes(caseId)) state.missed.push(caseId);
+      saveState();
+      updateHUD(false);
+    }
+  }
+
+  /* ==========================================================================
+     UTILS
+     ========================================================================== */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function getFilteredCases() {
+    if (activeCat === "all") return CASES.slice();
+    if (activeCat === "missed") return CASES.filter(c => state.missed.includes(c.id));
+    return CASES.filter(c => c.cat === activeCat);
+  }
+
+  /* ==========================================================================
+     TABS & GLOBAL CATEGORY FILTER
+     ========================================================================== */
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = {
+    mcq: document.getElementById("panel-mcq"),
+    match: document.getElementById("panel-match"),
+    verdict: document.getElementById("panel-verdict"),
+    vault: document.getElementById("panel-vault")
+  };
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      tabBtns.forEach(b => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      Object.keys(panels).forEach(k => panels[k].classList.toggle("active", k === activeTab));
+      stopMcqTimer();
+      if (activeTab !== "match") stopMatchTimer();
+      refreshActiveMode();
+    });
+  });
+
+  const filterWrap = document.getElementById("global-filters");
+  function setCategory(cat) {
+    activeCat = cat;
+    filterWrap.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
+    refreshActiveMode();
+  }
+  filterWrap.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      if (!chip.disabled) setCategory(chip.dataset.cat);
+    });
+  });
+
+  function refreshActiveMode() {
+    if (activeTab === "mcq") startMcqRound();
+    else if (activeTab === "match") startMatchRound();
+    else if (activeTab === "verdict") startVerdictRound();
+    else if (activeTab === "vault") renderVault();
+  }
+
+  /* ==========================================================================
+     MODE 1: MCQ SPRINT
+     ========================================================================== */
+  let mcqStyle = "mixed";
+  let mcqQueue = [];
+  let mcqIdx = 0;
+  let mcqRoundScore = 0;
+  let mcqAnswered = false;
+  let mcqTimer = null;
+  let mcqTimeLeft = 15;
+
+  const mcqStage = document.getElementById("mcq-stage");
+  const mcqTimerToggle = document.getElementById("mcq-timer-toggle");
+
+  function stopMcqTimer() {
+    if (mcqTimer) { clearInterval(mcqTimer); mcqTimer = null; }
+  }
+
+  document.getElementById("mcq-style-group").querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      mcqStyle = btn.dataset.style;
+      document.getElementById("mcq-style-group").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      startMcqRound();
+    });
+  });
+
+  mcqTimerToggle.addEventListener("change", () => {
+    if (activeTab === "mcq" && !mcqAnswered && mcqQueue.length && mcqIdx < mcqQueue.length) renderMcqQuestion();
+  });
+
+  function buildSmartDistractors(target, count) {
+    const sameCat = shuffle(CASES.filter(c => c.cat === target.cat && c.id !== target.id));
+    const otherCat = shuffle(CASES.filter(c => c.cat !== target.cat && c.id !== target.id));
+    return sameCat.concat(otherCat).slice(0, count);
+  }
+
+  function startMcqRound() {
+    stopMcqTimer();
+    const pool = getFilteredCases();
+    mcqQueue = shuffle(pool).slice(0, 10);
+    mcqIdx = 0;
+    mcqRoundScore = 0;
+    if (!mcqQueue.length) {
+      mcqStage.innerHTML = `<div class="card summary-card"><p class="summary-sub">No cases in this filter. Switch to <strong>All (32)</strong>!</p></div>`;
+      return;
+    }
+    renderMcqQuestion();
+  }
+
+  function renderMcqQuestion() {
+    stopMcqTimer();
+    mcqAnswered = false;
+    const item = mcqQueue[mcqIdx];
+    const mode = mcqStyle === "mixed" ? (Math.random() < 0.5 ? "facts2case" : "case2prin") : mcqStyle;
+    const distractors = buildSmartDistractors(item, 3);
+
+    const isFacts2Case = mode === "facts2case";
+    const promptLabel = isFacts2Case ? "Identify the Case Law from the Facts & Principle:" : "Identify the Legal Principle / Holding for this Case:";
+    const qText = isFacts2Case ? item.facts : item.name;
+    const options = shuffle([
+      { text: isFacts2Case ? item.name : item.tag, correct: true },
+      ...distractors.map(d => ({ text: isFacts2Case ? d.name : d.tag, correct: false }))
+    ]);
+
+    const useTimer = mcqTimerToggle.checked;
+
+    mcqStage.innerHTML = `
+      <div class="card">
+        ${useTimer ? `<div class="timer-bar-wrap"><div class="timer-bar-fill" id="mcq-tbar"></div></div>` : ""}
+        <div class="q-meta">
+          <span class="badge badge-cat">${esc(CAT_LABELS[item.cat])}</span>
+          <span class="q-num">${useTimer ? `<span id="mcq-tsec">⏱ 15s</span> • ` : ""}Q ${mcqIdx + 1} / ${mcqQueue.length}</span>
+        </div>
+        <p class="q-prompt-sub" style="margin-top:0;margin-bottom:6px;">${promptLabel}</p>
+        <p class="q-text">${esc(qText)}</p>
+        <div class="options-grid">
+          ${options.map((o, i) => `
+            <button class="opt-btn" type="button" data-ok="${o.correct ? "1" : "0"}">
+              <span class="opt-letter">${String.fromCharCode(65 + i)}</span>
+              <span>${esc(o.text)}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="feedback-box" id="mcq-fb"></div>
+        <div class="action-row" id="mcq-act" style="display:none;">
+          <button class="btn-primary" type="button" id="mcq-next">${mcqIdx + 1 < mcqQueue.length ? "Next Case →" : "Round Summary →"}</button>
+        </div>
+      </div>
+    `;
+
+    const btns = mcqStage.querySelectorAll(".opt-btn");
+    btns.forEach(b => b.addEventListener("click", () => handleMcqAnswer(b, item, btns, false)));
+    document.getElementById("mcq-next").addEventListener("click", () => {
+      mcqIdx++;
+      if (mcqIdx < mcqQueue.length) renderMcqQuestion();
+      else renderMcqSummary();
+    });
+
+    if (useTimer) {
+      mcqTimeLeft = 15;
+      const tbar = document.getElementById("mcq-tbar");
+      const tsec = document.getElementById("mcq-tsec");
+      mcqTimer = setInterval(() => {
+        mcqTimeLeft--;
+        if (tsec) tsec.textContent = `⏱ ${mcqTimeLeft}s`;
+        if (tbar) {
+          tbar.style.width = `${(mcqTimeLeft / 15) * 100}%`;
+          tbar.classList.toggle("urgent", mcqTimeLeft <= 5);
+        }
+        if (mcqTimeLeft <= 0) {
+          stopMcqTimer();
+          if (!mcqAnswered) handleMcqAnswer(null, item, btns, true);
+        }
+      }, 1000);
+    }
+  }
+
+  function handleMcqAnswer(clicked, item, btns, timedOut) {
+    if (mcqAnswered) return;
+    mcqAnswered = true;
+    stopMcqTimer();
+
+    const ok = clicked && clicked.dataset.ok === "1";
+    btns.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.ok === "1") b.classList.add("correct");
+      else if (b === clicked) { b.classList.add("wrong", "anim-shake"); }
+    });
+
+    if (ok) mcqRoundScore += 10;
+    recordOutcome(item.id, ok, 10);
+
+    const fb = document.getElementById("mcq-fb");
+    fb.className = `feedback-box show ${ok ? "ok" : "err"}`;
+    fb.innerHTML = `
+      <p class="fb-title">${ok ? "✓ Sustained! (+10)" : (timedOut ? "⏱ Time's Up!" : "✕ Overruled!")}</p>
+      <p class="fb-detail"><strong>${esc(item.name)}:</strong> ${esc(item.facts)}</p>
+      <div class="hook-banner">💡 Hook: ${esc(item.hook)}</div>
+    `;
+    document.getElementById("mcq-act").style.display = "flex";
+  }
+
+  function renderMcqSummary() {
+    stopMcqTimer();
+    const maxPts = mcqQueue.length * 10;
+    const pct = Math.round((mcqRoundScore / maxPts) * 100);
+    mcqStage.innerHTML = `
+      <div class="card summary-card">
+        <span class="badge badge-gold">MCQ Sprint Complete</span>
+        <div class="summary-score">${mcqRoundScore} / ${maxPts}</div>
+        <p class="summary-sub">${pct}% Accuracy • Mastery: ${state.mastered.length}/${CASES.length}</p>
+        <button class="btn-primary" type="button" id="mcq-again">Play Another Round</button>
+      </div>
+    `;
+    document.getElementById("mcq-again").addEventListener("click", startMcqRound);
+  }
+
+  /* ==========================================================================
+     MODE 2: HOOK MATCH (RAPID 4-PAIR MATCHING)
+     ========================================================================== */
+  let matchPairsCleared = 0;
+  let matchSeconds = 0;
+  let matchInterval = null;
+  let matchSelLeft = null;
+  let matchSelRight = null;
+  let matchLocked = false;
+  let matchMatchedInRound = 0;
+  let matchRoundSize = 0;
+
+  const matchStage = document.getElementById("match-stage");
+  const matchClearedEl = document.getElementById("match-cleared");
+  const matchTimerEl = document.getElementById("match-timer");
+
+  function stopMatchTimer() {
+    if (matchInterval) { clearInterval(matchInterval); matchInterval = null; }
+  }
+
+  document.getElementById("match-new-round").addEventListener("click", startMatchRound);
+
+  function startMatchRound() {
+    stopMatchTimer();
+    matchSelLeft = null;
+    matchSelRight = null;
+    matchLocked = false;
+    matchMatchedInRound = 0;
+
+    let pool = getFilteredCases();
+    if (pool.length < 2) pool = CASES.slice();
+    const roundItems = shuffle(pool).slice(0, Math.min(4, pool.length));
+    matchRoundSize = roundItems.length;
+
+    const leftItems = shuffle(roundItems);
+    const rightItems = shuffle(roundItems);
+
+    matchSeconds = 0;
+    matchTimerEl.textContent = "⏱ 0s";
+    matchInterval = setInterval(() => {
+      matchSeconds++;
+      matchTimerEl.textContent = `⏱ ${matchSeconds}s`;
+    }, 1000);
+
+    matchStage.innerHTML = `
+      <div class="card">
+        <div class="match-grid">
+          <div class="match-col">
+            <div class="match-col-title">Case Law</div>
+            ${leftItems.map(c => `<button class="match-tile" type="button" data-side="left" data-id="${c.id}">${esc(c.name)}</button>`).join("")}
+          </div>
+          <div class="match-col">
+            <div class="match-col-title">Memory Hook / Principle</div>
+            ${rightItems.map(c => `<button class="match-tile" type="button" data-side="right" data-id="${c.id}">${esc(c.tag)}</button>`).join("")}
+          </div>
+        </div>
+        <div id="match-banner" style="margin-top:12px;"></div>
+      </div>
+    `;
+
+    matchStage.querySelectorAll(".match-tile").forEach(tile => {
+      tile.addEventListener("click", () => onTileClick(tile));
+    });
+  }
+
+  function onTileClick(tile) {
+    if (matchLocked || tile.classList.contains("matched")) return;
+    const side = tile.dataset.side;
+    if (side === "left") {
+      if (matchSelLeft) matchSelLeft.classList.remove("selected");
+      matchSelLeft = tile;
+      tile.classList.add("selected");
+    } else {
+      if (matchSelRight) matchSelRight.classList.remove("selected");
+      matchSelRight = tile;
+      tile.classList.add("selected");
+    }
+
+    if (matchSelLeft && matchSelRight) {
+      matchLocked = true;
+      const l = matchSelLeft, r = matchSelRight;
+      const ok = l.dataset.id === r.dataset.id;
+      const id = Number(l.dataset.id);
+
+      if (ok) {
+        l.classList.remove("selected"); r.classList.remove("selected");
+        l.classList.add("matched", "anim-pop"); r.classList.add("matched", "anim-pop");
+        l.disabled = true; r.disabled = true;
+        matchPairsCleared++;
+        matchMatchedInRound++;
+        matchClearedEl.textContent = `Pairs Cleared: ${matchPairsCleared}`;
+        recordOutcome(id, true, 10);
+        matchSelLeft = null; matchSelRight = null; matchLocked = false;
+
+        if (matchMatchedInRound >= matchRoundSize) {
+          stopMatchTimer();
+          document.getElementById("match-banner").innerHTML = `
+            <div class="feedback-box show ok" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <span>✓ Round cleared in ${matchSeconds}s!</span>
+              <button class="btn-primary" type="button" id="match-next-round" style="min-height:38px;padding:6px 14px;font-size:0.84rem;">Next 4 Pairs →</button>
+            </div>
+          `;
+          document.getElementById("match-next-round").addEventListener("click", startMatchRound);
+        }
+      } else {
+        l.classList.add("wrong", "anim-shake");
+        r.classList.add("wrong", "anim-shake");
+        recordOutcome(id, false, 0);
+        setTimeout(() => {
+          l.classList.remove("selected", "wrong", "anim-shake");
+          r.classList.remove("selected", "wrong", "anim-shake");
+          matchSelLeft = null; matchSelRight = null; matchLocked = false;
+        }, 420);
+      }
+    }
+  }
+
+  /* ==========================================================================
+     MODE 3: GAVEL VERDICT (TRUE / FALSE COURTROOM RAPID FIRE)
+     ========================================================================== */
+  let vQueue = [];
+  let vIdx = 0;
+  let vScore = 0;
+  let vAnswered = false;
+  const verdictStage = document.getElementById("verdict-stage");
+
+  function startVerdictRound() {
+    let pool = VERDICTS.slice();
+    if (activeCat === "missed") pool = pool.filter(v => state.missed.includes(v.id));
+    else if (activeCat !== "all") pool = pool.filter(v => v.cat === activeCat);
+    vQueue = shuffle(pool);
+    vIdx = 0;
+    vScore = 0;
+    if (!vQueue.length) {
+      verdictStage.innerHTML = `<div class="card summary-card"><p class="summary-sub">No Gavel Verdict scenarios in this filter. Switch to <strong>All (32)</strong>!</p></div>`;
+      return;
+    }
+    renderVerdict();
+  }
+
+  function renderVerdict() {
+    vAnswered = false;
+    const item = vQueue[vIdx];
+    verdictStage.innerHTML = `
+      <div class="card">
+        <div class="q-meta">
+          <span class="badge badge-cat">${esc(CAT_LABELS[item.cat])}</span>
+          <span class="q-num">Verdict ${vIdx + 1} / ${vQueue.length}</span>
+        </div>
+        <div style="font-size:0.86rem;font-weight:800;color:var(--accent);margin-bottom:4px;">⚖️ ${esc(item.title)}</div>
+        <p class="q-text">${esc(item.stmt)}</p>
+        <div class="verdict-grid">
+          <button class="verdict-btn yes" type="button" data-val="true">✓ YES / TRUE</button>
+          <button class="verdict-btn no" type="button" data-val="false">✕ NO / FALSE</button>
+        </div>
+        <div class="feedback-box" id="v-fb"></div>
+        <div class="action-row" id="v-act" style="display:none;">
+          <button class="btn-primary" type="button" id="v-next">${vIdx + 1 < vQueue.length ? "Next Verdict →" : "View Verdict Summary →"}</button>
+        </div>
+      </div>
+    `;
+
+    const btns = verdictStage.querySelectorAll(".verdict-btn");
+    btns.forEach(b => b.addEventListener("click", () => {
+      if (vAnswered) return;
+      vAnswered = true;
+      const picked = b.dataset.val === "true";
+      const ok = picked === item.ans;
+      btns.forEach(x => {
+        x.disabled = true;
+        const isAns = (x.dataset.val === "true") === item.ans;
+        if (isAns) x.classList.add("correct");
+        else if (x === b) x.classList.add("wrong", "anim-shake");
+      });
+      if (ok) vScore += 10;
+      recordOutcome(item.id, ok, 10);
+
+      const fb = document.getElementById("v-fb");
+      fb.className = `feedback-box show ${ok ? "ok" : "err"}`;
+      fb.innerHTML = `
+        <p class="fb-title">${ok ? "✓ Correct Ruling! (+10)" : "✕ Reversed on Appeal!"}</p>
+        <p class="fb-detail">${esc(item.exp)}</p>
+        <div class="hook-banner">💡 Hook: ${esc(item.hook)}</div>
+      `;
+      document.getElementById("v-act").style.display = "flex";
+    }));
+
+    document.getElementById("v-next").addEventListener("click", () => {
+      vIdx++;
+      if (vIdx < vQueue.length) renderVerdict();
+      else {
+        const max = vQueue.length * 10;
+        verdictStage.innerHTML = `
+          <div class="card summary-card">
+            <span class="badge badge-gold">Court Adjourned</span>
+            <div class="summary-score">${vScore} / ${max}</div>
+            <p class="summary-sub">${Math.round((vScore / max) * 100)}% Accuracy across ${vQueue.length} Landmark Verdicts</p>
+            <button class="btn-primary" type="button" id="v-again">Run Verdicts Again</button>
+          </div>
+        `;
+        document.getElementById("v-again").addEventListener("click", startVerdictRound);
+      }
+    });
+  }
+
+  /* ==========================================================================
+     MODE 4: VAULT & 3D FLASHCARDS
+     ========================================================================== */
+  let vaultView = "cards";
+  let fcDeck = [];
+  let fcIdx = 0;
+  let vaultSearch = "";
+
+  const vaultStage = document.getElementById("vault-stage");
+  const fcShuffleBtn = document.getElementById("fc-shuffle-btn");
+
+  document.getElementById("vault-view-group").querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      vaultView = btn.dataset.view;
+      document.getElementById("vault-view-group").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      fcShuffleBtn.style.display = vaultView === "cards" ? "inline-flex" : "none";
+      renderVault();
+    });
+  });
+
+  fcShuffleBtn.addEventListener("click", () => {
+    fcDeck = shuffle(getFilteredCases());
+    fcIdx = 0;
+    renderFlashcard();
+  });
+
+  function renderVault() {
+    fcDeck = getFilteredCases();
+    if (fcIdx >= fcDeck.length) fcIdx = 0;
+    if (vaultView === "cards") renderFlashcard();
+    else renderVaultList();
+  }
+
+  function renderFlashcard() {
+    if (!fcDeck.length) {
+      vaultStage.innerHTML = `<div class="card summary-card"><p class="summary-sub">No flashcards in this filter.</p></div>`;
+      return;
+    }
+    const c = fcDeck[fcIdx];
+    const isMastered = state.mastered.includes(c.id);
+
+    vaultStage.innerHTML = `
+      <div class="fc-scene">
+        <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Flip Flashcard">
+          <div class="fc-face">
+            <div class="q-meta">
+              <span class="badge badge-cat">${esc(CAT_LABELS[c.cat])}</span>
+              <span class="q-num">${fcIdx + 1} / ${fcDeck.length} ${isMastered ? "• ✓ Mastered" : ""}</span>
+            </div>
+            <div class="fc-case-title">${esc(c.name)}</div>
+            <div class="fc-tap-hint">Tap card to flip for Facts, Principle &amp; Hook ↻</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="q-meta">
+              <span class="badge badge-gold">${esc(c.tag)}</span>
+              <span class="q-num">${fcIdx + 1} / ${fcDeck.length}</span>
+            </div>
+            <p style="font-size:0.9rem;margin:8px 0;">${esc(c.facts)}</p>
+            <div class="hook-banner">💡 ${esc(c.hook)}</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn-secondary" type="button" id="fc-prev">← Prev</button>
+        <button class="btn-warn" type="button" id="fc-review">Need Review</button>
+        <button class="btn-ok" type="button" id="fc-know">✓ I Know This</button>
+        <button class="btn-secondary" type="button" id="fc-next">Next →</button>
+      </div>
+    `;
+
+    const cardEl = document.getElementById("fc-card");
+    cardEl.addEventListener("click", () => cardEl.classList.toggle("flipped"));
+    document.getElementById("fc-prev").addEventListener("click", () => { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); });
+    document.getElementById("fc-next").addEventListener("click", () => { fcIdx = (fcIdx + 1) % fcDeck.length; renderFlashcard(); });
+    document.getElementById("fc-know").addEventListener("click", () => {
+      recordOutcome(c.id, true, 5);
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+    document.getElementById("fc-review").addEventListener("click", () => {
+      recordOutcome(c.id, false, 0);
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+  }
+
+  function renderVaultList() {
+    const pool = getFilteredCases();
+    vaultStage.innerHTML = `
+      <input type="search" id="vault-search-input" class="search-input" placeholder="Search case name, principle, year, or memory hook..." value="${esc(vaultSearch)}">
+      <div id="vault-results"></div>
+    `;
+    const input = document.getElementById("vault-search-input");
+    const res = document.getElementById("vault-results");
+
+    function paint() {
+      const q = input.value.trim().toLowerCase();
+      vaultSearch = input.value;
+      const items = pool.filter(c => !q || (c.name + " " + c.facts + " " + c.hook + " " + c.tag).toLowerCase().includes(q));
+      res.innerHTML = items.length ? items.map(c => `
+        <div class="vault-item">
+          <div class="vault-item-head">
+            <span class="vault-item-title">${esc(c.name)}</span>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <span class="badge badge-cat">${esc(CAT_LABELS[c.cat])}</span>
+              ${state.mastered.includes(c.id) ? `<span class="badge badge-ok">✓ Mastered</span>` : ""}
+              ${state.missed.includes(c.id) ? `<span class="badge badge-err">Needs Review</span>` : ""}
+            </div>
+          </div>
+          <p class="vault-item-facts">${esc(c.facts)}</p>
+          <div class="hook-banner">💡 ${esc(c.hook)}</div>
+        </div>
+      `).join("") : `<div class="card summary-card"><p class="summary-sub">No matching case laws found.</p></div>`;
+    }
+
+    input.addEventListener("input", paint);
+    paint();
+  }
+
+  /* ==========================================================================
+     RESET PROGRESS (INLINE CONFIRMATION — NO confirm())
+     ========================================================================== */
+  const resetTrigger = document.getElementById("reset-trigger");
+  const resetConfirm = document.getElementById("reset-confirm");
+
+  resetTrigger.addEventListener("click", () => {
+    resetTrigger.style.display = "none";
+    resetConfirm.classList.add("show");
+  });
+  document.getElementById("reset-no").addEventListener("click", () => {
+    resetConfirm.classList.remove("show");
+    resetTrigger.style.display = "inline-block";
+  });
+  document.getElementById("reset-yes").addEventListener("click", () => {
+    const keepTheme = state.theme;
+    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    state.theme = keepTheme;
+    currentStreak = 0;
+    sessionScore = 0;
+    saveState();
+    resetConfirm.classList.remove("show");
+    resetTrigger.style.display = "inline-block";
+    updateHUD(false);
+    refreshActiveMode();
+  });
+
+  // Boot
+  updateHUD(false);
+  startMcqRound();
+})();
+</script>
+</body>
+</html>
