@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CDA Honorarium, Timelines &amp; Who Files What — Exam Arcade</title>
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --bg-sub: #ebe7de;
+      --surface: #ffffff;
+      --surface-2: #fbfaf7;
+      --border: #dcd6c8;
+      --border-strong: #c4bba8;
+      --text: #18212b;
+      --muted: #52606e;
+      --soft: #6c7a89;
+      --accent: #145c52;
+      --accent-soft: #e3f2ef;
+      --accent-ink: #0d443c;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --indigo: #3730a3;
+      --indigo-soft: #eef2ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --bad: #b91c1c;
+      --bad-soft: #fee2e2;
+      --shadow: 0 2px 10px rgba(24,33,43,0.06);
+      --r: 14px;
+      --nav-h: 64px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-sub: #172136;
+      --surface: #1e293b;
+      --surface-2: #243247;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45,212,191,0.14);
+      --accent-ink: #5eead4;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251,191,36,0.14);
+      --indigo: #a5b4fc;
+      --indigo-soft: rgba(165,180,252,0.14);
+      --ok: #4ade80;
+      --ok-soft: rgba(74,222,128,0.15);
+      --bad: #f87171;
+      --bad-soft: rgba(248,113,113,0.16);
+      --shadow: 0 4px 16px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: 15px; line-height: 1.48; min-height: 100vh;
+    }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* Header */
+    .hdr {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .hdr-in {
+      max-width: 820px; margin: 0 auto; padding: 8px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { min-width: 0; }
+    .brand-t { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-s { font-size: 11px; color: var(--soft); font-weight: 600; }
+    .hdr-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pill-stat {
+      padding: 4px 8px; border-radius: 999px; background: var(--bg-sub); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ico-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-sub); display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+    }
+    .ico-btn.active { background: var(--amber-soft); border-color: var(--amber); }
+
+    /* Main */
+    .main { max-width: 820px; margin: 0 auto; padding: 12px 12px calc(var(--nav-h) + 26px + env(safe-area-inset-bottom)); }
+    .panel { display: none; animation: fadeIn 0.16s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .title { font-size: 16px; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.01em; }
+    .sub { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .b-acc { background: var(--accent-soft); color: var(--accent-ink); }
+    .b-amb { background: var(--amber-soft); color: var(--amber); }
+    .b-ind { background: var(--indigo-soft); color: var(--indigo); }
+    .b-ok { background: var(--ok-soft); color: var(--ok); }
+    .b-bad { background: var(--bad-soft); color: var(--bad); }
+
+    .seg {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg-sub); padding: 4px; border-radius: 11px; border: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .seg-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-btn {
+      padding: 9px 6px; border-radius: 8px; font-size: 12.5px; font-weight: 800; color: var(--muted); text-align: center;
+    }
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pill {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-sub); color: var(--muted); font-size: 12px; font-weight: 700;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] .pill.active { color: #062c27; }
+    .pill.done { border-color: var(--ok); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; min-height: 42px; border-radius: 10px; font-size: 13.5px; font-weight: 800;
+    }
+    .btn-pri { background: var(--accent); color: #fff; }
+    [data-theme="dark"] .btn-pri { color: #062c27; }
+    .btn-sec { background: var(--bg-sub); border: 1px solid var(--border-strong); color: var(--text); }
+    .btn-full { width: 100%; }
+
+    /* Simulator */
+    .sim-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) { .sim-grid { grid-template-columns: 1fr 1fr; } }
+    .sim-box { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 11px; padding: 11px; }
+    .sim-lbl { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .sim-val { font-family: var(--mono); color: var(--accent-ink); font-weight: 900; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .pay-out {
+      background: var(--surface-2); border: 1.5px solid var(--accent); border-radius: 12px; padding: 12px; margin-top: 10px;
+    }
+    .pay-row {
+      display: flex; justify-content: space-between; align-items: center; padding: 5px 0;
+      border-bottom: 1px dashed var(--border); font-size: 13px;
+    }
+    .pay-row:last-child { border-bottom: none; font-weight: 900; font-size: 15px; color: var(--accent-ink); padding-top: 8px; }
+    .mono { font-family: var(--mono); font-weight: 800; }
+
+    /* Quiz Cards */
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow);
+    }
+    .q-stem { font-size: 14px; font-weight: 800; margin-bottom: 9px; line-height: 1.42; }
+    .opts { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    @media (min-width: 520px) { .opts.two { grid-template-columns: 1fr 1fr; } }
+    .opt {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border-strong); background: var(--bg-sub); font-size: 13px; font-weight: 700;
+      display: flex; align-items: flex-start; gap: 8px; transition: border-color 0.12s;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--accent); }
+    .opt.hit { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .opt.miss { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+    .okey {
+      min-width: 22px; height: 22px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; flex-shrink: 0;
+    }
+    .hook {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: var(--amber-soft); border-left: 3px solid var(--amber); font-size: 12.5px; display: none;
+    }
+    .hook.show { display: block; }
+    .cast-hint {
+      display: inline-block; margin-top: 5px; font-size: 11.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 6px; background: var(--indigo-soft); color: var(--indigo);
+    }
+    body.hide-cast .cast-hint { display: none; }
+
+    /* Tables & Dropdown Builders */
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 540px; }
+    table.tbl th, table.tbl td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    table.tbl th { background: var(--bg-sub); font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--accent-ink); }
+    table.tbl tr:last-child td { border-bottom: none; }
+    select.sel {
+      width: 100%; padding: 7px 6px; border-radius: 8px; border: 1.5px solid var(--border-strong);
+      background: var(--surface-2); font-size: 12px; font-weight: 700;
+    }
+    select.sel.ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+    select.sel.err { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+
+    /* Match the Column */
+    .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .m-col { display: flex; flex-direction: column; gap: 6px; }
+    .m-cell {
+      background: var(--bg-sub); border: 1.5px solid var(--border); border-radius: 9px;
+      padding: 8px 9px; font-size: 12px; min-height: 52px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
+    }
+    .m-cell.sel { border-color: var(--amber); background: var(--amber-soft); }
+    .m-cell.paired { border-color: var(--accent); background: var(--accent-soft); }
+    .m-cell.ok { border-color: var(--ok); background: var(--ok-soft); }
+    .m-cell.err { border-color: var(--bad); background: var(--bad-soft); }
+    .mpill { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 99px; background: var(--accent); color: #fff; white-space: nowrap; }
+    [data-theme="dark"] .mpill { color: #062c27; }
+    .mpill.ok { background: var(--ok); color: #fff; }
+    .mpill.err { background: var(--bad); color: #fff; }
+
+    /* CVC Sequence Relay */
+    .seq-list { display: flex; flex-direction: column; gap: 7px; }
+    .seq-row {
+      display: grid; grid-template-columns: 34px 1fr 118px; gap: 8px; align-items: center;
+      padding: 8px 10px; border-radius: 10px; background: var(--bg-sub); border: 1px solid var(--border);
+    }
+    .seq-num {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px;
+    }
+    [data-theme="dark"] .seq-num { color: #062c27; }
+
+    /* Collapsible Vault */
+    details.vault {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 13px; margin-bottom: 10px; box-shadow: var(--shadow);
+    }
+    details.vault summary {
+      cursor: pointer; font-weight: 800; font-size: 14px; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details.vault summary::-webkit-details-marker { display: none; }
+    .v-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+    /* Bottom Nav */
+    .bnav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: var(--surface); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.06);
+    }
+    .bnav-in { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--nav-h); }
+    .nbtn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      color: var(--soft); font-size: 10.5px; font-weight: 800; position: relative;
+    }
+    .nbtn .nico { font-size: 18px; line-height: 1; }
+    .nbtn.active { color: var(--accent); }
+    .nbtn.active::before {
+      content: ""; position: absolute; top: 0; left: 20%; right: 20%; height: 3px;
+      border-radius: 0 0 4px 4px; background: var(--accent);
+    }
+
+    .toast {
+      position: fixed; bottom: calc(var(--nav-h) + 12px); left: 50%; transform: translateX(-50%) translateY(18px);
+      background: var(--text); color: var(--bg); padding: 8px 15px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="brand">
+        <div class="brand-t">CDA Honorarium, Timelines &amp; Flow Arcade</div>
+        <div class="brand-s">OICL CDA 2014 &bull; CR 7004 / 7063 / 4189 / CVC &bull; Offline</div>
+      </div>
+      <div class="hdr-r">
+        <span class="pill-stat" title="Total XP">⚡ <span id="hudXp">0</span></span>
+        <span class="pill-stat" title="Current Streak">🔥 <span id="hudStreak">0</span></span>
+        <button class="ico-btn active" id="castToggle" title="Toggle Story Character Hints (Manoj, Teji, Vijay, Aamir, Suruchi...)">🎭</button>
+        <button class="ico-btn" id="themeBtn" title="Toggle Light/Dark Mode">🌙</button>
+        <button class="ico-btn" id="resetBtn" title="Reset Score">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ==================== TAB 1: HONORARIUM LAB & BLITZ ==================== -->
+    <section id="tab-hon" class="panel active">
+      <div class="seg" id="honSeg">
+        <button class="seg-btn active" data-hmode="quiz">🎯 Honorarium Blitz (12 Qs)</button>
+        <button class="seg-btn" data-hmode="sim">🧮 Live Slab Calculator</button>
+      </div>
+
+      <div id="honQuizView">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="title" style="margin:0;">CR 7004 &amp; CR 7063 Slab Challenge</span>
+            <span class="badge b-ok" id="honScore">0 / 12</span>
+          </div>
+          <p class="sub" style="margin:4px 0 0;">Calculate exact fees for Serving EO/PO, Retired EO, Secretarial Allowance, Local Conveyance, 50% Delay Cut &amp; Case Caps.</p>
+        </div>
+        <div id="honBoard"></div>
+      </div>
+
+      <div id="honSimView" style="display:none;">
+        <div class="card">
+          <span class="badge b-amb">Interactive Formula Sandbox</span>
+          <h2 class="title" style="margin-top:6px;">EO / PO Honorarium &amp; Allowances Simulator</h2>
+          <p class="sub">Slide the parameters to see how CR 7004 (01.06.2015) &amp; CR 7063 (23.03.2016) compute payouts in real time.</p>
+
+          <div class="sim-grid">
+            <div class="sim-box">
+              <div class="sim-lbl"><span>Official Role</span></div>
+              <div class="seg" style="margin:0;" id="simRoleSeg">
+                <button class="seg-btn active" data-role="serving">Serving EO / PO</button>
+                <button class="seg-btn" data-role="retired">Retired EO</button>
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:6px;" id="simCapNote">
+                Annual Cap: <b>10 cases/yr</b> &bull; Max <b>2 at a time</b>
+              </div>
+            </div>
+
+            <div class="sim-box">
+              <div class="sim-lbl"><span>Number of Accused</span><span class="sim-val" id="simAccVal">1 accused</span></div>
+              <input type="range" id="simAcc" min="1" max="20" value="1" />
+              <div style="font-size:11px;color:var(--soft);margin-top:4px;">Test boundaries: 1, 2, 5, 6, 10, 19 accused!</div>
+            </div>
+
+            <div class="sim-box">
+              <div class="sim-lbl"><span>Local Station Hearing Days (Retired EO)</span><span class="sim-val" id="simDaysVal">3 days</span></div>
+              <input type="range" id="simDays" min="0" max="10" value="3" />
+              <div style="font-size:11px;color:var(--soft);margin-top:4px;">Max ₹1,000/day, capped at ₹5,000/case (CR 7063)</div>
+            </div>
+
+            <div class="sim-box">
+              <div class="sim-lbl"><span>Modifiers</span></div>
+              <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;margin-bottom:6px;cursor:pointer;">
+                <input type="checkbox" id="simNoSec" checked /> No dept secretarial help (Retired EO)
+              </label>
+              <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="simDelay" /> Delay &gt; 6 months attributable to EO (50% cut)
+              </label>
+            </div>
+          </div>
+
+          <div class="pay-out" id="simOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TIMELINES & CVC RELAY ==================== -->
+    <section id="tab-time" class="panel">
+      <div class="seg" id="timeSeg">
+        <button class="seg-btn active" data-tmode="sniper">⏱️ Clock Sniper (24 Qs)</button>
+        <button class="seg-btn" data-tmode="relay">🏁 CVC 8-Step Relay</button>
+      </div>
+
+      <div id="timeSniperView">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span class="title" style="margin:0;">Timeline Sniper (3 Rounds &times; 8)</span>
+            <span class="badge b-ok" id="tmScore">0 / 8</span>
+          </div>
+          <div class="pills" id="tmRounds"></div>
+        </div>
+        <div id="tmBoard"></div>
+      </div>
+
+      <div id="timeRelayView" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div>
+              <span class="badge b-ind">CVC Time Frame Drill</span>
+              <h2 class="title" style="margin-top:4px;">Match Each CVC Milestone to Its Exact Time Limit</h2>
+            </div>
+            <span class="badge b-ok" id="relayScore">0 / 8</span>
+          </div>
+          <p class="sub">Memory hook: <b>15 &ndash; 15 &ndash; 10 &ndash; 10 &ndash; 6m &ndash; 15 &ndash; 15 &ndash; 15</b> (twin 15s, twin 10s, 6m trial, triple 15s!).</p>
+          <div class="seq-list" id="relayList"></div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn btn-sec" id="relayReset" style="flex:1;">Clear</button>
+            <button class="btn btn-pri" id="relayCheck" style="flex:2;">Verify CVC Relay</button>
+          </div>
+          <div class="hook" id="relayFeed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WHO FILES / ISSUES WHAT ==================== -->
+    <section id="tab-who" class="panel">
+      <div class="seg" id="whoSeg">
+        <button class="seg-btn active" data-wmode="flow">📂 Who Files What? (18 Qs)</button>
+        <button class="seg-btn" data-wmode="table">🏗️ Sender &rarr; Receiver Builder</button>
+      </div>
+
+      <div id="whoFlowView">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span class="title" style="margin:0;">Document, Report, Order &amp; Reply Ownership</span>
+            <span class="badge b-ok" id="whoScore">0 / 6</span>
+          </div>
+          <p class="sub" style="margin-bottom:8px;">Tap 🎭 in the top bar anytime to show/hide Story Cast anchors (Manoj, Teji, Vijay, Aamir, Suruchi, Seema, Devendra, Manjeet, Chauhan, Mona, Anu, Sanjay).</p>
+          <div class="pills" id="whoRounds"></div>
+        </div>
+        <div id="whoBoard"></div>
+      </div>
+
+      <div id="whoTableView" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span class="title" style="margin:0;">Interactive Flow Matrix (2 Stages)</span>
+            <span class="badge b-ok" id="wtScore">0 / 16</span>
+          </div>
+          <div class="pills" id="wtRounds"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <span style="font-size:12px;color:var(--muted);">Pick exact <b>Issued / Filed By</b> &amp; <b>Submitted To</b></span>
+            <div style="display:flex;gap:6px;">
+              <button class="pill" id="wtClear">Clear</button>
+              <button class="pill active" id="wtCheck">Check Matrix</button>
+            </div>
+          </div>
+          <div class="tbl-wrap" id="wtWrap"></div>
+          <div class="hook" id="wtFeed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MATCH & TRAP BUSTER ==================== -->
+    <section id="tab-mix" class="panel">
+      <div class="seg" id="mixSeg">
+        <button class="seg-btn active" data-mmode="match">🔗 Match Column (4&times;6)</button>
+        <button class="seg-btn" data-mmode="traps">⚡ Trap Buster T/F (21 Qs)</button>
+      </div>
+
+      <div id="mixMatchView">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span class="title" style="margin:0;">Cross-Topic Match the Column</span>
+            <span class="badge b-ok" id="mtScore">0 / 6</span>
+          </div>
+          <div class="pills" id="mtRounds"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <span style="font-size:12px;color:var(--muted);">Tap <b>Left (1–6)</b> &rarr; tap match on <b>Right (A–F)</b></span>
+            <div style="display:flex;gap:6px;">
+              <button class="pill" id="mtClear">Clear</button>
+              <button class="pill active" id="mtCheck">Check</button>
+            </div>
+          </div>
+          <div class="m-grid">
+            <div class="m-col" id="mColA"></div>
+            <div class="m-col" id="mColB"></div>
+          </div>
+          <div class="hook" id="mtFeed"></div>
+        </div>
+      </div>
+
+      <div id="mixTrapView" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span class="title" style="margin:0;">Exam Trap Buster (3 Rounds &times; 7)</span>
+            <span class="badge b-ok" id="trScore">0 / 7</span>
+          </div>
+          <div class="pills" id="trRounds"></div>
+        </div>
+        <div id="trBoard"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: QUICK VAULT ==================== -->
+    <section id="tab-vault" class="panel">
+      <div class="card">
+        <span class="badge b-acc">Last-Minute Exam Vault</span>
+        <h2 class="title" style="margin-top:5px;">All Numbers, Slabs, Flows &amp; Story Cast in One Place</h2>
+        <p class="sub" style="margin:0;">Tap any section below to expand for a 2-minute revision before opening the quiz tabs.</p>
+      </div>
+
+      <details class="vault" open>
+        <summary><span>🎭 Story Cast &harr; Official Role Anchor</span><span class="badge b-ind">12 Roles</span></summary>
+        <div class="v-body">
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Character</th><th>Official Designation / Scale</th><th>Key Documents / Orders Handled</th></tr></thead>
+              <tbody>
+                <tr><td><b>Manoj</b></td><td>VO / CVO (Vigilance Dept)</td><td>1st Stage Advice, Self-Contained Note, Draft Charge Sheet, 2nd Stage Concurrence</td></tr>
+                <tr><td><b>Teji</b></td><td>Scale-V (Disciplinary Authority)</td><td>Issues Charge Sheet (Devendra), Common Proceeding Order (R29), Appoints IO/PO, Reasoned Order on Bias, Final Penalty/Exoneration Order, Appellate Auth for Manjeet</td></tr>
+                <tr><td><b>Devendra &amp; Manjeet</b></td><td>Scale-II &amp; Assistant (COs)</td><td>Written Statement of Defence, List &amp; Relevance of Defence Docs/Witnesses, Written Brief (after PO), Bias Rep, ER Reply, Appeal, Memorial</td></tr>
+                <tr><td><b>Vijay</b></td><td>Scale-III (Serving IO)</td><td>Enquiry Programme, PH Notices (8d/15d), Daily Order Sheets (DOS), Exhibit Marking (P1...), Requisition of Docs, Inquiry Report (ER)</td></tr>
+                <tr><td><b>Aamir</b></td><td>Retired Scale-V (Empaneled IO)</td><td>Same IO duties + Declaration of case count + Secrecy Undertaking + Local Conveyance Declaration (₹1k/day, max ₹5k)</td></tr>
+                <tr><td><b>Suruchi</b></td><td>Scale-II (Presenting Officer)</td><td>Produces Prosecution Exhibits, Examines/Re-examines PWs, Cross-examines DWs, Submits Written Brief FIRST</td></tr>
+                <tr><td><b>Seema</b></td><td>Scale-I (Defence Assistant)</td><td>Assists CO (max 2 cases, same RO/city; consent letter + Regional I/c permission), Examines DWs &amp; Cross-examines PWs</td></tr>
+                <tr><td><b>Chauhan</b></td><td>Typist</td><td>Types substance of witness depositions dictated by IO in presence of both PO &amp; CO</td></tr>
+                <tr><td><b>Mona</b></td><td>Scale-VI (Regional I/c)</td><td>Appointing Auth (Devendra &amp; Sc I–III), Grants Defence Asst permission (CR 4189), Approves Retired EO fees (Scale V Regional I/c per CR 7004), Recovery referral if staff benefitted</td></tr>
+                <tr><td><b>Anu</b></td><td>Scale-IV (Appointing Auth)</td><td>Appointing Auth for Manjeet / Assistants / Sub-Staff (mandatory authority for Removal/Dismissal!)</td></tr>
+                <tr><td><b>Sanjay</b></td><td>CMD</td><td>Memorial Authority (OICL Sch-A up to Sc III), Suo Motu Review (R39), Admin Instructions (R44), Relaxes Honorarium/TE norms (CR 7004), Legal Support for Sc VI–VII</td></tr>
+                <tr><td><b>Vivek</b></td><td>IAD (Internal Audit Dept)</td><td>Audits irregular transactions &amp; flags financial discrepancies leading to vigilance investigation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="vault">
+        <summary><span>💰 Honorarium, Conveyance &amp; Case Caps (CR 7004 / 7063 / 4189)</span><span class="badge b-amb">Slabs</span></summary>
+        <div class="v-body">
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Category</th><th>1 Accused</th><th>Additional Accused</th><th>Maximum Cap</th></tr></thead>
+              <tbody>
+                <tr><td><b>Serving EO &amp; PO</b> (Vijay, Suruchi)</td><td class="mono">₹5,000</td><td>+₹1,000 / additional co-accused</td><td class="mono">₹10,000</td></tr>
+                <tr><td><b>Retired EO (2–5 Accused)</b> (Aamir)</td><td class="mono">₹15,000</td><td>+₹5,000 / additional (&gt;1 up to 5)</td><td class="mono">₹35,000</td></tr>
+                <tr><td><b>Retired EO (&gt;5 Accused)</b> (Aamir)</td><td>Base ₹35,000 (at 5)</td><td>+₹3,000 / additional (&gt;5)</td><td class="mono">₹75,000</td></tr>
+                <tr><td><b>Secretarial Allow. (Retired EO, no dept help)</b></td><td class="mono">₹5,000</td><td>+₹1,000 / additional (&gt;1)</td><td class="mono">₹30,000</td></tr>
+                <tr><td><b>Local Conveyance (Retired EO — CR 7063)</b></td><td colspan="2">Max ₹1,000/day (incl. taxes) on declaration basis</td><td class="mono">₹5,000 / case</td></tr>
+                <tr><td><b>Case Allotment Limits</b></td><td colspan="3"><b>Serving EO/PO:</b> 10/yr, max 2 at a time &bull; <b>Retired EO:</b> 20/yr, max 4 at a time &bull; <b>Defence Asst:</b> max 2 at a time (same RO/city)</td></tr>
+                <tr><td><b>Delay Penalty &amp; Authorities</b></td><td colspan="3"><b>&gt;6m delay attributable to EO:</b> <b>50% reduction</b> &bull; <b>Approval:</b> Regional I/c (Scale V) &bull; <b>Relaxation:</b> CMD &bull; <b>Precondition:</b> Hand over all records + ER to DA &amp; sign confidentiality undertaking</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="vault">
+        <summary><span>⏱️ Complete Timelines Master Table (CVC + Rules 2014)</span><span class="badge b-acc">All Clocks</span></summary>
+        <div class="v-body">
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Stage / Provision</th><th>Exact Limit</th><th>Rule / Source</th></tr></thead>
+              <tbody>
+                <tr><td>Issue Charge Sheet after CVO advice</td><td class="mono">15 days</td><td>CVC</td></tr>
+                <tr><td>CO Defence Reply (Major / Minor)</td><td class="mono">15d (ext. 45d max) / 7d (or ≤15d R27)</td><td>CVC / R25 / R27</td></tr>
+                <tr><td>Forward Comments to CVO &bull; Appoint EO/PO</td><td class="mono">10 days &bull; 10 days</td><td>CVC</td></tr>
+                <tr><td>PH Notice (Same Station / Outstation)</td><td class="mono">8 days / 15 days</td><td>Brief</td></tr>
+                <tr><td>PH Adjournment (Not Guilty Plea)</td><td class="mono">≤ 30 days</td><td>Rule 25</td></tr>
+                <tr><td>Custodian to Produce Requisitioned Docs</td><td class="mono">Within 1 month</td><td>Rule 25</td></tr>
+                <tr><td>Written Briefs (PO first, then CO)</td><td class="mono">15 days (exact dates in DOS)</td><td>Rule 25</td></tr>
+                <tr><td>Inquiry Report Submission (&amp; Extension)</td><td class="mono">6 months (ext. ≤6m at a time)</td><td>CVC / R25 / CR 8184</td></tr>
+                <tr><td>Post-Retirement Pending Inquiry Target</td><td class="mono">3 months (not ipso-facto closed)</td><td>Rule 25</td></tr>
+                <tr><td>CO Reply on ER &bull; View to CVO &bull; Final Order</td><td class="mono">15d &bull; 15d &bull; 15d</td><td>CVC / R26</td></tr>
+                <tr><td>Absence Misconduct &bull; Deemed Abandonment</td><td class="mono">&gt; 4 consec. d &bull; 90 cont. days</td><td>R4 / R30</td></tr>
+                <tr><td>Police Custody Deemed Suspension &bull; Review</td><td class="mono">&gt; 48 hrs (retro) &bull; Every 3 months</td><td>Rule 20</td></tr>
+                <tr><td>Subsistence Change (50% &rarr; 75% / 25% / 0%)</td><td class="mono">After &gt; 6 months</td><td>Rule 21</td></tr>
+                <tr><td>Property Returns (Annual / Movable &gt;2m basic)</td><td class="mono">30th April / within 30 days</td><td>Rule 16A</td></tr>
+                <tr><td>Debt Statement (&gt;6m sal; unable to clear in 3 yrs)</td><td class="mono">31st March &amp; 30th September</td><td>Rule 17</td></tr>
+                <tr><td>Appeal File &bull; Resubmit Withheld &bull; Disposal</td><td class="mono">3m &bull; 1m &bull; ≤ 6m</td><td>R32 / R35 / R37</td></tr>
+                <tr><td>Suo Motu Review by AA &bull; Memorial Filing</td><td class="mono">Within 6m &bull; Within 6m of AA order</td><td>R39 / R40</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="vault">
+        <summary><span>🛡️ Key Circulars: Recovery (7055), Vigilance (8049), Legal Support (8209)</span><span class="badge b-ind">Circulars</span></summary>
+        <div class="v-body">
+          <ul style="margin:0;padding-left:18px;font-size:13px;">
+            <li><b>CR 7055 (Recovery of Financial Losses):</b> Immediate <b>administrative action</b> by Officer I/c (do NOT wait for vigilance). Misappropriation &rarr; recover from employee. Gross negligence &rarr; recover from beneficiary; if employee benefitted, refer to Regional I/c.</li>
+            <li><b>CR 8049 (Vigilance Clearance — 12 items + Education Loan):</b> Only for Vigilance posting, Foreign deputation/projects, Foreign training/visits, NOC passport/abroad, Special pay posts, Promotions, Confirmation after probation, Outside deputation apps, Repatriation, Final dues/withheld payments, Retirement/Resignation/VRS/CR/Premature, Post-retirement re-employment/commercial job — plus <b>Education Loan</b>.</li>
+            <li><b>CR 8053 (HR Grievances) &amp; CR 7029/8052 (Rule 41):</b> Address HR grievances to Immediate Reporting Officer / Head of Office — <b>NEVER</b> to Vigilance/CVO, and <b>NEVER</b> directly to PM/PMO/Ministers or by name.</li>
+            <li><b>CR 8289 (Donations):</b> Employee/spouse/dependent associations taking donations/sponsorships from vendors/contractors = bribery under Prevention of Corruption Act, 1988 &amp; CDA action.</li>
+            <li><b>CR 8293 (HO Appeals/Memorials):</b> Must be forwarded to HO <b>through proper channel only</b> with complete case records &amp; original representation; <b>no advance copy entertained</b>.</li>
+            <li><b>CR 8209 (Legal &amp; Financial Support — Bona Fide Duty):</b> Excluded if removed/dismissed/compulsorily retired. Support only on acquittal if Company filed complaint/found mala fides/permitted prosecution. Approval authorities: <b>Class II–IV:</b> RM(P) at RO / CM(P) at HO &bull; <b>Scale I–III:</b> RM(P) at RO / DGM(P) at HO &bull; <b>Scale IV–V:</b> GM(P) &bull; <b>Scale VI–VII:</b> CMD &bull; <b>CMD:</b> Committee of 2 Whole-Time Directors + GM(P) + Advocate of repute. HR refers to <b>Legal Dept</b> to engage advocate &amp; decide fees.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <nav class="bnav">
+    <div class="bnav-in">
+      <button class="nbtn active" data-tab="hon"><span class="nico">💰</span><span>Honorarium</span></button>
+      <button class="nbtn" data-tab="time"><span class="nico">⏱️</span><span>Timelines</span></button>
+      <button class="nbtn" data-tab="who"><span class="nico">📂</span><span>Who Files</span></button>
+      <button class="nbtn" data-tab="mix"><span class="nico">⚡</span><span>Mix &amp; Traps</span></button>
+      <button class="nbtn" data-tab="vault"><span class="nico">🗂️</span><span>Vault</span></button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORE = "oicl_cda_hon_time_who_v1";
+    let st = { theme: "light", cast: true, xp: 0, streak: 0, honAns: {}, tmAns: {}, whoAns: {}, trAns: {}, done: {} };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (saved) st = { ...st, ...saved };
+    } catch (e) {}
+
+    function save() {
+      try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {}
+      document.getElementById("hudXp").textContent = st.xp;
+      document.getElementById("hudStreak").textContent = st.streak;
+    }
+    let toastT = null;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastT);
+      toastT = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+    function reward(ok) {
+      if (ok) { st.streak++; st.xp += 10 + Math.min(st.streak * 2, 20); }
+      else { st.streak = 0; }
+      save();
+    }
+    function shuffle(a) {
+      const c = a.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    /* ===================== DATA: 1. HONORARIUM BLITZ (12 Qs) ===================== */
+    const HON_QS = [
+      { q: "Serving EO Vijay (Sc III) and Serving PO Suruchi (Sc II) conduct a Common Proceeding against 2 accused (Devendra & Manjeet) and finish in 4 months. What honorarium does EACH receive?", cast: "Vijay (Serving IO) + Suruchi (Serving PO) | 2 accused", opts: ["₹5,000 each", "₹6,000 each", "₹7,000 each", "₹10,000 each"], ans: 1, hook: "Serving EO & PO (CR 7004): ₹5,000 for 1st accused + ₹1,000 per additional co-accused (max ₹10,000). For 2 accused = ₹5,000 + ₹1,000 = ₹6,000." },
+      { q: "If a Serving EO conducts a common proceeding against 8 accused, what is the MAXIMUM honorarium payable under CR 7004?", cast: "Serving EO/PO Ceiling Trap", opts: ["₹12,000", "₹10,000", "₹13,000", "₹15,000"], ans: 1, hook: "₹5,000 + 7×₹1,000 = ₹12,000, but Serving EO/PO honorarium is strictly capped at ₹10,000 maximum!" },
+      { q: "Retired EO Aamir (Retd Sc V) is appointed for an inquiry with 1 accused, completes it in 5 months, and gets NO secretarial help from the department. What are his Honorarium & Secretarial Allowance?", cast: "Aamir (Retired EO) | 1 accused | No dept help", opts: ["₹15,000 Honorarium + ₹5,000 Secretarial", "₹15,000 Honorarium + ₹1,000 Secretarial", "₹5,000 Honorarium + ₹5,000 Secretarial", "₹20,000 Honorarium + ₹0 Secretarial"], ans: 0, hook: "Retired EO for 1 accused = ₹15,000 honorarium + ₹5,000 Secretarial Allowance (if no dept assistance)." },
+      { q: "Retired EO Aamir conducts a Common Proceeding against 4 co-accused and finishes in 5 months. Calculate his exact Honorarium (excluding secretarial allowance):", cast: "Aamir (Retired EO) | 4 accused (in 2–5 slab)", opts: ["₹25,000", "₹30,000", "₹35,000", "₹24,000"], ans: 1, hook: "2 to 5 accused slab: ₹15,000 + ₹5,000 × (4 - 1) = ₹15,000 + ₹15,000 = ₹30,000 (caps at ₹35,000 at 5 accused)." },
+      { q: "Retired EO Aamir handles a massive common proceeding involving 7 co-accused and completes on time. What is his exact Honorarium?", cast: "Aamir (Retired EO) | >5 accused slab", opts: ["₹45,000", "₹41,000", "₹38,000", "₹56,000"], ans: 1, hook: ">5 accused slab: ₹35,000 + ₹3,000 per accused in excess of 5 = ₹35,000 + (2 × ₹3,000) = ₹41,000 (max cap ₹75,000)." },
+      { q: "What are the absolute MAXIMUM caps for Retired EO Honorarium (>5 accused) and Retired EO Secretarial Allowance (>1 accused)?", cast: "Retired EO Ceiling Pair", opts: ["₹75,000 & ₹30,000", "₹50,000 & ₹25,000", "₹75,000 & ₹15,000", "₹35,000 & ₹30,000"], ans: 0, hook: "Retired EO Honorarium maxes at ₹75,000 (>5 accused); Secretarial Allowance maxes at ₹30,000." },
+      { q: "Retired EO Aamir conducts 7 local station hearing days in one inquiry case. Under CR 7063 (23.03.2016), what is the MAXIMUM Local Conveyance reimbursable on declaration basis?", cast: "Aamir (Retired EO) | CR 7063 Local Conveyance", opts: ["₹7,000 (₹1,000 × 7 days)", "₹5,000 (capped per case at ₹1,000/day max)", "₹3,500 (₹500 × 7 days)", "Actual TE bills only — no declaration basis"], ans: 1, hook: "CR 7063: Max ₹1,000/day (incl. taxes) on declaration basis, subject to an overall ceiling of ₹5,000 per case!" },
+      { q: "Retired EO Aamir delays submitting the Inquiry Report to 8 months, and the delay is attributable to him. What happens to his ₹30,000 honorarium?", cast: "CR 7004 — 6-Month Completion Rule", opts: ["Reduced by 25% (gets ₹22,500)", "Reduced by 50% (gets ₹15,000)", "Forfeited 100% (gets ₹0)", "No reduction if DA grants extension"], ans: 1, hook: "Full honorarium is paid ONLY if completed within 6 months; delay attributable to EO reduces honorarium by 50%!" },
+      { q: "Compare the annual and concurrent inquiry allotment limits for Serving Officials (Vijay/Suruchi) vs. Retired Public Servants (Aamir):", cast: "CR 7004 Allotment Caps", opts: ["Serving: 10/yr (max 2 at a time) | Retired: 20/yr (max 4 at a time)", "Serving: 5/yr (max 2 at a time) | Retired: 10/yr (max 4 at a time)", "Serving: 10/yr (max 4 at a time) | Retired: 20/yr (max 6 at a time)", "Serving: 6/yr (max 1 at a time) | Retired: 12/yr (max 2 at a time)"], ans: 0, hook: "Easy 2x multiplier: Serving = 10/yr & 2 at a time; Retired = 20/yr & 4 at a time!" },
+      { q: "Who approves the empaneled Retired EO's fees at RO, and who has authority to RELAX honorarium / TE / other expense provisions in exceptional cases?", cast: "Mona / Scale V Regional I/c vs Sanjay (CMD)", opts: ["Regional I/c [Scale V] approves fees | CMD relaxes provisions", "DA approves fees | Board relaxes provisions", "CVO approves fees | Regional I/c relaxes provisions", "CMD approves all fees | Ministry relaxes provisions"], ans: 0, hook: "CR 7004: Fees approved by Regional I/c [Scale V]; relaxation in exceptional cases vested strictly with CMD." },
+      { q: "Before honorarium is released to EO/PO, what mandatory precondition must be satisfied under CR 7004?", cast: "Handover & Secrecy Check", opts: ["Appellate Authority must uphold the penalty", "All case records and the Inquiry Report must be handed over to the DA", "CO must sign a no-objection certificate", "CVO must issue 2nd stage advice first"], ans: 1, hook: "CR 7004: Before payment, all case records and the Inquiry Report must be handed over to the Disciplinary Authority (plus secrecy undertaking signed)." },
+      { q: "What is the concurrent case limit for a Defence Assistant (Seema) under CR 4189 & Rule 25, who grants her permission, and what happens if she breaches the station/RO rule?", cast: "Seema (Defence Asst) & Mona (Regional I/c)", opts: ["Max 2 cases at a time | Regional Incharge grants permission | Breach = disentitled from TA/DA", "Max 4 cases at a time | DA grants permission | Breach = inquiry void", "Max 2 cases at a time | IO grants permission | Breach = ₹5,000 fine", "Max 1 case at a time | CMD grants permission | Breach = Censure"], ans: 0, hook: "CR 4189 + Rule 25: Max 2 cases at a time, within same RO (or same city diff RO); Regional Incharge grants permission; breach = no TA/DA." }
+    ];
+
+    /* ===================== DATA: 2. TIMELINES SNIPER (3 × 8 = 24 Qs) ===================== */
+    const TIME_ROUNDS = [
+      { id: "tr1", title: "R1: CVC & Charge Sheet", items: [
+        { q: "CVC time limit to ISSUE the Charge Sheet after receiving First Stage Advice of CVO (Manoj)?", opts: ["7 days", "10 days", "15 days", "30 days"], ans: 2, hook: "CVC Step 1: 15 days from advice of CVO." },
+        { q: "CVC time limit to forward comments to CVO, and CVC time limit to appoint EO/PO?", opts: ["10 days & 10 days", "15 days & 10 days", "7 days & 15 days", "15 days & 15 days"], ans: 0, hook: "CVC Twin 10s: Forwarding comments to CVO = 10 days; Appointment of EO/PO = 10 days." },
+        { q: "Maximum extendable period for CO (Devendra) to submit his Written Statement of Defence under Rule 25?", opts: ["15 days extendable up to 30 days", "15 days extendable by 15 days at a time, max 45 days", "7 days extendable up to 21 days", "30 days extendable up to 60 days"], ans: 1, hook: "Rule 25: 15 days initially, extendable max 15 days at a time (reasons in writing), under NO circumstances exceeding 45 days from receipt." },
+        { q: "Time given to CO for submission of defence statement in a Minor Penalty case (Brief vs. Rule 27)?", opts: ["7 days (Brief) / not exceeding 15 days (Rule 27)", "3 days (Brief) / 10 days (Rule 27)", "15 days (Brief) / 30 days (Rule 27)", "10 days (Brief) / 45 days (Rule 27)"], ans: 0, hook: "Brief states 7 days for Minor Penalty (15 days Major); Rule 27 caps it at 'not exceeding 15 days'." },
+        { q: "CVC time frame for: (a) CO's reply on ER, (b) Forwarding view to CVO (2nd stage), (c) Issue of Final Penalty Order?", opts: ["15 days each (Triple 15s!)", "10d / 15d / 15d", "15d / 10d / 30d", "30d / 15d / 15d"], ans: 0, hook: "CVC Final Triple-15: CO Reply (15d) → View to CVO (15d) → Final Orders (15d)." },
+        { q: "Time limit for IO (Vijay/Aamir) to conclude inquiry and submit Inquiry Report, and maximum extension at a time by DA?", opts: ["3 months; extendable 3 months", "6 months; extendable not exceeding 6 months at a time", "6 months; no extension allowed", "12 months; extendable 6 months"], ans: 1, hook: "CVC / CR 8184 / Rule 25: 6 months from receipt of appointment order; DA may extend ≤ 6 months at a time with written reasons." },
+        { q: "If a departmental inquiry is pending on the date of retirement/superannuation, what is the target completion time under Rule 25?", opts: ["3 months of retirement (does NOT ipso-facto conclude on expiry)", "6 months of retirement (auto-drops on expiry)", "1 month of retirement", "Immediately abates on retirement"], ans: 0, hook: "Rule 25 proviso: Conclude within 3 months of retirement/superannuation, but NOT ipso-facto concluded on expiry of 3 months." },
+        { q: "What is the CVC deadline for CO to submit initial reply from delivery of Charge Sheet?", opts: ["7 days", "10 days", "15 days", "30 days"], ans: 2, hook: "CVC Step 2: 15 days from delivery of Charge Sheet." }
+      ]},
+      { id: "tr2", title: "R2: PH, RH & Custody Clocks", items: [
+        { q: "Preliminary Hearing (PH) notice period sent by IO (Vijay) when all parties are in the SAME station vs. OUTSTATION?", opts: ["7 days (same) | 15 days (outstation)", "8 days (same) | 15 days (outstation)", "10 days (same) | 21 days (outstation)", "15 days (same) | 30 days (outstation)"], ans: 1, hook: "Brief p.5: About 8 days notice if same station; 15 days notice if at outstations." },
+        { q: "If CO pleads Not Guilty at the Preliminary Hearing, IO adjourns the case for inspection/lists to a date NOT exceeding:", opts: ["15 days", "30 days", "45 days", "60 days"], ans: 1, hook: "Rule 25: Adjourned to a later date not exceeding 30 days." },
+        { q: "Within what period must the Document Custodian produce requisitioned documents before the IO under Rule 25?", opts: ["Within 15 days", "Within 1 month of receipt of requisition", "Within 45 days", "Within 7 days"], ans: 1, hook: "Rule 25: Produce within 1 month of requisition (unless custodian claims privilege in public/Company interest)." },
+        { q: "After completion of evidence in Regular Hearing, PO (Suruchi) and CO (Devendra) may file Written Briefs within:", opts: ["7 days", "10 days", "15 days (exact dates to be recorded in DOS!)", "30 days"], ans: 2, hook: "Rule 25: 15 days of completion of production of evidence. DOS on last day should fix exact DATES (not days)!" },
+        { q: "Police custody duration that triggers Deemed Suspension retrospectively from the date of detention (Rule 20)?", opts: ["Exceeding 24 hours", "Exceeding 48 hours", "Exceeding 72 hours", "Exceeding 7 days"], ans: 1, hook: "Rule 20: Detained in custody > 48 hours → deemed suspended from date of detention." },
+        { q: "How often should the Competent Authority review a Suspension order under Rule 20?", opts: ["Once a month", "At least once in 3 months", "Once in 6 months", "Once a year"], ans: 1, hook: "Rule 20 Note: Review at least once in 3 months." },
+        { q: "After what duration of suspension can Subsistence Allowance be varied from 50% to 75% (not a right) or 25%?", opts: ["Exceeding 3 months", "Exceeding 6 months", "Exceeding 9 months", "Exceeding 12 months"], ans: 1, hook: "Rule 21: Subsequent to the first 6 months (50% → 75% not CO fault [not a right] / 25% CO fault)." },
+        { q: "Maximum duration for Minor Penalty 'reduction to a lower stage in time-scale' without cumulative effect (Rule 23)?", opts: ["Not exceeding 1 year", "Not exceeding 2 years", "Not exceeding 3 years", "Not exceeding 5 years"], ans: 2, hook: "Rule 23: ≤ 3 years without cumulative effect = Minor Penalty; > 3 yrs or cumulative = Major Penalty." }
+      ]},
+      { id: "tr3", title: "R3: Conduct, Appeals & Memorial", items: [
+        { q: "Absence without leave / overstaying sanctioned leave becomes Misconduct (Rule 4) after how many days vs. Deemed Abandonment (Rule 30)?", opts: ["> 4 consecutive days (R4) | 90 continuous days w/o written intimation (R30)", "> 7 consecutive days (R4) | 60 continuous days (R30)", "> 4 consecutive days (R4) | 60 continuous days (R30)", "> 10 consecutive days (R4) | 90 continuous days (R30)"], ans: 0, hook: "Rule 4 = > 4 consecutive days; Rule 30 Abandonment = continuous 90 days without intimation in writing." },
+        { q: "Annual Immovable Property Return due date & reporting deadline for Movable Property > 2 months' basic salary (Rule 16A)?", opts: ["30th April (for yr ending 31st Mar) | Within 30 days of transaction", "31st March | Within 15 days", "30th June | Within 30 days", "30th April | Within 60 days"], ans: 0, hook: "Rule 16A (30-2-30): Annual by 30th April; Movable > 2 months' Basic Salary within 30 days." },
+        { q: "Under Rule 17 (Employees in Debt), when is the signed debt statement submitted, what defines 'in debt', and what is the reasonable liquidation time?", opts: ["Half-yearly (31 Mar & 30 Sep) | Liabilities > 6m salary | Liquidation within 3 years", "Annually (30 Apr) | Liabilities > 3m salary | Liquidation within 2 years", "Quarterly | Liabilities > 12m salary | Liquidation within 5 years", "Half-yearly (30 Jun & 31 Dec) | Liabilities > 6m salary | Liquidation within 1 year"], ans: 0, hook: "Rule 17: 31st March & 30th September; unsecured/non-society debt > 6 months' salary; unable to clear within 3 years." },
+        { q: "Aggregate gifts exceeding ₹5,000 from the same person/firm must be reported to Competent Authority if received within:", opts: ["6 months", "12 months", "1 financial year", "24 months"], ans: 1, hook: "Rule 13: Within a period of 12 months (Individual caps: ₹10k relatives / ₹7k personal friends / ₹5k others)." },
+        { q: "Limitation period to file an Appeal under Rule 32 (and CR 8293)?", opts: ["1 month", "2 months", "3 months from receipt of order", "6 months"], ans: 2, hook: "Rule 32: 3 months from date appellant receives copy of order." },
+        { q: "If an Appeal is withheld under Rule 35, within what period can it be resubmitted, and how often is a list of withheld appeals sent to Appellate Authority?", opts: ["Resubmit within 1 month | List sent at commencement of each quarter", "Resubmit within 15 days | List sent monthly", "Resubmit within 3 months | List sent annually", "Resubmit within 1 month | List sent half-yearly"], ans: 0, hook: "Rule 35: Resubmit within 1 month; withholding authority sends list + reasons to AA at commencement of each quarter." },
+        { q: "Maximum time for Appellate Authority to dispose of an Appeal (Rule 37), and time limit for AA's suo motu Review (Rule 39)?", opts: ["Both 6 months", "3 months & 6 months", "6 months & 12 months", "3 months & 3 months"], ans: 0, hook: "Rule 37 Appeal disposal ≤ 6 months; Rule 39 AA suo motu review cannot be initiated > 6 months after order date." },
+        { q: "Limitation period to submit a Memorial under Rule 40 (and CR 8293)?", opts: ["3 months of AA order", "6 months from receipt of Appellate Authority's order", "1 year of AA order", "1 month of AA order"], ans: 1, hook: "Rule 40: Within 6 months from date appellant received copy of Appellate Authority's order." }
+      ]}
+    ];
+
+    const CVC_STEPS = [
+      { step: "1. Issuance of Charge Sheet (after CVO advice)", ans: "15 days" },
+      { step: "2. Submission of Reply by CO (from delivery)", ans: "15 days" },
+      { step: "3. Forwarding Comments to CVO", ans: "10 days" },
+      { step: "4. Appointment of EO / PO", ans: "10 days" },
+      { step: "5. Submission of Enquiry Report by IO", ans: "6 months" },
+      { step: "6. Reply of Charged Officer on Enquiry Report", ans: "15 days" },
+      { step: "7. Forwarding View to CVO (2nd Stage Advice)", ans: "15 days" },
+      { step: "8. Issue of Final Orders / Penalty", ans: "15 days" }
+    ];
+    const CVC_OPTS = ["7 days", "10 days", "15 days", "30 days", "3 months", "6 months"];
+
+    /* ===================== DATA: 3. WHO FILES / ISSUES WHAT (3 × 6 = 18 Qs) ===================== */
+    const WHO_ROUNDS = [
+      { id: "wh1", title: "R1: Pre-Inquiry & Hearings", items: [
+        { q: "Who forwards the Self-Contained Note and Draft Charge Sheet as First Stage Advice? (And what if it is a CBI case?)", cast: "Manoj (VO / CVO) → Teji (DA)", opts: ["Vigilance Dept / CVO (in CBI cases, CBI gives advice & HO Vigilance gives Draft Charge Sheet)", "Disciplinary Authority drafts it and sends to CVO", "Inquiry Officer issues Draft Charge Sheet", "Internal Audit Dept issues First Stage Advice"], ans: 0, hook: "CVO/Vigilance sends 1st Stage Advice + Draft CS. Since CBI stopped providing draft CS, HO Vigilance is approached for the draft." },
+        { q: "If the Disciplinary Authority disagrees with Vigilance's 1st Stage Advice (finds no prima facie misconduct or weak evidence), what must DA do?", cast: "Teji (DA) → Manoj (Vigilance)", opts: ["Drop the case unilaterally without informing anyone", "Refer back to Vigilance Dept with his observations", "Send directly to Inquiry Officer", "Ask CMD to amend rules"], ans: 1, hook: "Brief p.4: On DA agreement, RO issues CS; on disagreement, DA refers back to Vigilance Dept with observations." },
+        { q: "Who grants permission to an employee to act as Defence Assistant, and under whose delegated authority?", cast: "Mona (Regional I/c) under Sanjay's (CMD) Rule 44 authority", opts: ["Regional Incharge (authorized by CMD under Rule 44)", "Inquiry Officer", "Presenting Officer", "Vigilance Officer"], ans: 0, hook: "CR 4189: CMD under Rule 44 authorized Regional Incharges to dispose of Defence Asst applications at RO level (max 2 cases, within RO)." },
+        { q: "Who must issue all orders/decisions in writing via Daily Order Sheets (DOS), and who must receive copies?", cast: "Vijay (IO) → copies to Suruchi (PO) & Devendra (CO)", opts: ["IO passes orders in DOS; copies MUST be given to BOTH PO and CO", "PO writes DOS; copy only to IO", "DA writes DOS; copy to CVO", "Typist writes DOS; kept confidential until report"], ans: 0, hook: "Brief p.6: IO must never pass an order without intimation to PO/CO; DOS copies go to both (and next hearing date should be noted in DOS)." },
+        { q: "Who dictates the substance of witness depositions, who types it, and in whose presence?", cast: "Vijay (IO) dictates → Chauhan (Typist) types in front of Suruchi (PO) & Devendra (CO)", opts: ["IO dictates to typist; typed in the presence of PO and CO", "Witness writes own statement privately", "PO dictates to typist in absence of CO", "CO's Defence Assistant dictates and submits later"], ans: 0, hook: "Brief p.6: IO dictates substance to typist in presence of PO & CO for uniform language, clarity, and to avoid delays/misunderstanding." },
+        { q: "Who orders Common Proceedings when two or more employees of different cadres (Devendra Sc II & Manjeet Asst) are involved in one event?", cast: "Teji (Scale-V — Highest Cadre DA for Devendra)", opts: ["Authority competent to impose a MAJOR penalty on the employee of the HIGHEST cadre", "Authority competent for the lowest cadre", "Inquiry Officer at Preliminary Hearing", "Presenting Officer"], ans: 0, hook: "Rule 29: Highest Cadre DA competent to impose major penalty directs common proceedings (stated clearly in EO/PO appointment order)." }
+      ]},
+      { id: "wh2", title: "R2: Briefs, Bias, Report & Penalty", items: [
+        { q: "In what MANDATORY sequence must Written Briefs be submitted at the end of Regular Hearing?", cast: "Suruchi (PO) FIRST → Devendra (CO) ONLY AFTER", opts: ["PO submits first to IO & CO; CO submits to IO ONLY AFTER receiving PO's brief", "CO submits first, then PO replies", "Both submit simultaneously in sealed covers", "Only IO writes a brief"], ans: 0, hook: "Brief p.7: Courts held it denial of reasonable opportunity if CO submits brief before receiving PO's brief!" },
+        { q: "If the CO submits a written representation alleging BIAS against the EO/IO, who stays the inquiry and who passes a reasoned order?", cast: "Devendra (CO) alleges → Vijay (IO) stays & refers → Teji (DA) passes Reasoned Order", opts: ["IO stays inquiry & refers to DA; DA passes a Reasoned Order on whether bias is substantiated", "IO dismisses the bias plea himself and continues", "PO decides the bias plea", "CVO stays the inquiry"], ans: 0, hook: "Brief p.8: On written bias allegation, enquiry is stayed and referred to DA, who passes a reasoned order." },
+        { q: "When an EO is replaced mid-inquiry (Part-Heard Enquiry), what does the succeeding EO do?", cast: "Aamir (Successor EO) resumes from Vijay (Predecessor)", opts: ["Resumes from where predecessor left off (unless change was due to allegation of bias); may recall witnesses if justice requires", "Must restart the entire inquiry from scratch in every case", "Must drop all charges automatically", "Can only rely on written briefs"], ans: 0, hook: "Brief p.8 & Rule 25: Succeeding EO picks up the thread unless changed for bias; may recall/examine witnesses in interest of justice." },
+        { q: "If the DA DISAGREES with the IO's findings in the Inquiry Report, what must the DA do before imposing penalty?", cast: "Teji (DA) → Devendra (CO)", opts: ["Record reasons for disagreement & communicate disagreement points + ER copy to CO for his defence/reply", "Impose penalty immediately since DA's view is final", "Ask PO to rewrite the Inquiry Report", "Send directly to Appellate Authority"], ans: 0, hook: "Brief p.11 & Rule 26: DA records reasons for disagreement and communicates disagreement points to CO so CO gets defence opportunity." },
+        { q: "Before imposing penalty, the DA sends the proposed penalty to whom for Second Stage Advice? What if there is a difference of opinion?", cast: "Teji (DA) → Manoj (CVO); Difference → Head Office (HO)", opts: ["Sent to CVO for concurrence; difference of opinion referred to HO", "Sent to IO for concurrence; difference referred to PO", "Sent to Appellate Authority; difference referred to Board", "No concurrence needed at 2nd stage"], ans: 0, hook: "Brief p.11: Proposed penalty goes to CVO for 2nd stage concurrence; DA vs CVO difference is referred to HO." },
+        { q: "Under Schedule A Proviso, who MUST award the penalty of Removal from Service or Dismissal if the normal DA is junior to the Appointing Authority?", cast: "Anu (Sc IV) for Manjeet | Mona (Sc VI) for Devendra", opts: ["An authority NOT lower than the Appointing Authority (and next higher becomes Appellate Authority)", "The normal DA listed in Column 3 can still dismiss", "The Inquiry Officer awards dismissal", "The CVO awards dismissal"], ans: 0, hook: "Schedule A Note (p.35): Removal/Dismissal CANNOT be awarded by an authority lower than the Appointing Authority!" }
+      ]},
+      { id: "wh3", title: "R3: Appeals, Recovery & Circulars", items: [
+        { q: "Under Rules 33 & 34, to whom is an Appeal ADDRESSED, and through whom is it SUBMITTED? (Plus what does CR 8293 say for HO Appeals?)", cast: "Devendra → Addressed to AA, Submitted THROUGH Teji (Order-Maker)", opts: ["Addressed to Appellate Authority; submitted THROUGH the authority who made the order (CR 8293: HO Appeals via proper channel with full records, NO advance copy entertained)", "Addressed to Order-Maker; submitted directly to CMD", "Addressed to Board; submitted through IO", "Addressed to CVO by name"], ans: 0, hook: "Rule 33 = Addressed to AA; Rule 34 = Submitted through order-maker; CR 8293 = For HO Appellate/Memorial Authority, proper channel only with complete records (no advance copy entertained)." },
+        { q: "Under CR 7055 (Recovery of Financial Losses), who initiates recovery action, and when?", cast: "Officer I/c — Immediate Administrative Action", opts: ["Officer I/c initiates IMMEDIATE administrative recovery (without waiting for vigilance): from employee if misappropriated, or beneficiary if gross negligence (to Regional I/c if employee benefitted)", "Vigilance Dept initiates recovery only after Inquiry Report", "Inquiry Officer recovers money during Regular Hearing", "Wait until Memorial is rejected"], ans: 0, hook: "CR 7055: Recovery is an Administrative action — do NOT wait for vigilance intervention!" },
+        { q: "Under CR 8053 (HR/Administrative Grievances) & Rule 41, to whom must an employee submit service grievances?", cast: "Proper Channel vs. Vigilance/PMO Ban", opts: ["Immediate Reporting Officer / Head of Office / Competent Authority — NEVER to Vigilance/CVO or directly to PM/PMO/Ministers", "Directly to CVO with copy to PMO", "Directly to CMD by name", "To Ministry of Finance"], ans: 0, hook: "CR 8053 bans sending HR grievances to Vigilance/CVO; CR 7029 & 8052 (Rule 41) ban writing to PM/PMO/Ministers or canvassing." },
+        { q: "Under CR 8209 (Legal & Financial Support for bona fide duty), who grants administrative approval for: (a) Scale I–III officers & (b) Scale IV–V officers?", cast: "CR 8209 Approval Matrix", opts: ["Scale I–III: RM(P) at RO / DGM(P) at HO | Scale IV–V: GM(P)", "Scale I–III: CMD | Scale IV–V: Board", "Scale I–III: Officer I/c | Scale IV–V: CVO", "All officers: Legal Department directly"], ans: 0, hook: "CR 8209: Class II–IV = RM(P)/CM(P); Scale I–III = RM(P)/DGM(P); Scale IV–V = GM(P); Scale VI–VII = CMD; CMD = Committee of 2 WTDs + GM(P) + Advocate." },
+        { q: "After administrative approval under CR 8209 (Legal Support), which department refers the matter and which department engages the advocate & decides fees?", cast: "HR Dept → Legal Dept", opts: ["HR Department refers to Legal Department (HO/RO), which identifies/engages advocate & decides fees", "Vigilance refers to Police", "Accounts Dept hires advocate directly", "Employee picks any lawyer without consultation"], ans: 0, hook: "CR 8209: Competent Authority approves → HR Dept refers → Legal Dept identifies/engages advocate & fixes fees." },
+        { q: "Who holds exclusive authority for: (a) Interpreting CDA Rules (R42), (b) Amending CDA Rules (R43), and (c) Issuing Administrative Instructions (R44)?", cast: "Board (R42 & R43) vs. Sanjay CMD (R44)", opts: ["Board interprets (R42) & amends (R43) | CMD issues Administrative Instructions (R44)", "CMD interprets & amends | Board issues Instructions", "CVO interprets | CMD amends | Board issues Instructions", "Board Sub-Committee (HR) does all three"], ans: 0, hook: "B-B-C Lock: 42 = Board, 43 = Board, 44 = CMD!" }
+      ]}
+    ];
+
+    const WHO_TABLES = [
+      {
+        id: "wt1", title: "Stage 1: Vigilance to Inquiry Report",
+        rows: [
+          { doc: "1st Stage Advice + Self-Contained Note + Draft CS", from: "CVO / Vigilance (Manoj)", to: "Disciplinary Authority (Teji)" },
+          { doc: "Charge Sheet (4 Parts)", from: "DA / RO (Teji)", to: "Charged Officer (Devendra/Manjeet)" },
+          { doc: "Written Statement of Defence (15d / ext. 45d)", from: "Charged Officer (Devendra)", to: "Disciplinary Authority (Teji)" },
+          { doc: "Permission to act as Defence Assistant (CR 4189)", from: "Regional Incharge (Mona)", to: "Defence Assistant (Seema) / CO" },
+          { doc: "PH Notices (8d/15d) & Daily Order Sheets (DOS)", from: "Inquiry Officer (Vijay/Aamir)", to: "Both PO (Suruchi) & CO (Devendra)" },
+          { doc: "Requisition for Official Custody Documents", from: "Inquiry Officer (Vijay/Aamir)", to: "Document Custodian (1m reply)" },
+          { doc: "Written Briefs (Submitted FIRST, then reply)", from: "PO (Suruchi) first → CO second", to: "Inquiry Officer (Vijay/Aamir)" },
+          { doc: "Inquiry Report (ER) + Complete Case Records", from: "Inquiry Officer (Vijay/Aamir)", to: "Disciplinary Authority (Teji)" }
+        ],
+        fromOpts: ["CVO / Vigilance (Manoj)", "DA / RO (Teji)", "Charged Officer (Devendra)", "Regional Incharge (Mona)", "Inquiry Officer (Vijay/Aamir)", "PO (Suruchi) first → CO second"],
+        toOpts: ["Disciplinary Authority (Teji)", "Charged Officer (Devendra/Manjeet)", "Defence Assistant (Seema) / CO", "Both PO (Suruchi) & CO (Devendra)", "Document Custodian (1m reply)", "Inquiry Officer (Vijay/Aamir)"]
+      },
+      {
+        id: "wt2", title: "Stage 2: Penalty, Appeal, Recovery & Governance",
+        rows: [
+          { doc: "Copy of ER (+ Disagreement Points if any)", from: "Disciplinary Authority (Teji)", to: "Charged Officer (15d reply)" },
+          { doc: "Proposed Penalty for 2nd Stage Advice", from: "Disciplinary Authority (Teji)", to: "CVO (Manoj) [HO if diff.]" },
+          { doc: "Removal / Dismissal Order (Sch-A Proviso)", from: "Appointing Authority (Anu/Mona)", to: "Charged Officer (Personal/Post/Board)" },
+          { doc: "Appeal Petition (R33/34 — within 3 months)", from: "Charged Officer (Devendra)", to: "Order-Maker (for Appellate Auth)" },
+          { doc: "Quarterly List of Withheld Appeals (R35)", from: "Withholding Authority (DA)", to: "Appellate Authority" },
+          { doc: "Memorial Petition (R40 — within 6 months)", from: "Charged Officer", to: "Memorial Authority (CMD / BSC / Board)" },
+          { doc: "Immediate Financial Loss Recovery (CR 7055)", from: "Officer Incharge (Admin)", to: "Erring Employee / Beneficiary" },
+          { doc: "HR / Administrative Grievance (CR 8053)", from: "Employee", to: "Immediate Reporting Officer / Head" }
+        ],
+        fromOpts: ["Disciplinary Authority (Teji)", "Appointing Authority (Anu/Mona)", "Charged Officer (Devendra)", "Withholding Authority (DA)", "Charged Officer", "Officer Incharge (Admin)", "Employee"],
+        toOpts: ["Charged Officer (15d reply)", "CVO (Manoj) [HO if diff.]", "Charged Officer (Personal/Post/Board)", "Order-Maker (for Appellate Auth)", "Appellate Authority", "Memorial Authority (CMD / BSC / Board)", "Erring Employee / Beneficiary", "Immediate Reporting Officer / Head"]
+      }
+    ];
+
+    /* ===================== DATA: 4. MATCH COLUMN & TRAP BUSTER ===================== */
+    const MATCH_ROUNDS = [
+      { id: "mr1", title: "R1: Honorarium & Caps", pairs: [
+        { a: "Serving EO / PO (CR 7004)", b: "₹5k + ₹1k/extra (Max ₹10k); 10/yr, 2 at a time", h: "Vijay & Suruchi slab." },
+        { a: "Retired EO (2–5 Accused)", b: "₹15k + ₹5k/extra (Max ₹35k); 20/yr, 4 at a time", h: "Aamir medium slab." },
+        { a: "Retired EO (>5 Accused)", b: "₹35k + ₹3k/extra >5 (Max ₹75k)", h: "Aamir large-case slab." },
+        { a: "Secretarial Allow. (Retd EO)", b: "₹5k (1) + ₹1k/extra (Max ₹30k) if no dept help", h: "Only if dept gives no assistance." },
+        { a: "Local Conveyance (CR 7063)", b: "Max ₹1,000/day & ₹5,000/case on declaration", h: "Includes taxes; local station only." },
+        { a: "EO Delay > 6 Months", b: "50% cut in honorarium (CMD can relax rules)", h: "Full fee only within 6 months." }
+      ]},
+      { id: "mr2", title: "R2: Circulars Decode", pairs: [
+        { a: "CR 4189 (07.07.1995)", b: "Regional I/c grants Defence Asst permission (max 2 cases)", h: "CMD delegated under Rule 44." },
+        { a: "CR 7055 (02.02.2016)", b: "Immediate administrative recovery of financial loss", h: "Do not await vigilance!" },
+        { a: "CR 8049 (09.03.2017)", b: "12 matters + Education Loan needing Vigilance Clearance", h: "No VC needed for routine admin." },
+        { a: "CR 8053 (20.03.2017)", b: "Never send HR/Admin grievances to Vigilance/CVO", h: "Send to Immediate Reporting Officer." },
+        { a: "CR 8209 (04.01.2019)", b: "Legal & Financial Support for bona fide execution of duty", h: "Excludes removed/dismissed/CR staff." },
+        { a: "CR 8289 & CR 8293 (2019)", b: "No vendor donations (PC Act) & HO Appeals proper channel only", h: "No advance copy for HO appeals!" }
+      ]},
+      { id: "mr3", title: "R3: Critical Clocks", pairs: [
+        { a: "8 days / 15 days", b: "PH Notice: Same station / Outstation", h: "Preliminary Hearing notice." },
+        { a: "10 days / 10 days", b: "CVC: Comments to CVO / Appointment of EO & PO", h: "CVC Twin-10s." },
+        { a: "15 days (ext. 45 days max)", b: "CO Written Statement of Defence (Major Penalty, R25)", h: "Max 15d at a time up to 45d." },
+        { a: "1 month (Rule 25 & R35)", b: "Custodian doc production & Resubmit withheld appeal", h: "Twin 1-month rules." },
+        { a: "3 months (R20, R25, R32)", b: "Suspension review, Post-retire IR target, Appeal limit", h: "Triple 3-month clocks." },
+        { a: "90 continuous days", b: "Deemed abandonment of post w/o written intimation (R30)", h: "No inquiry needed." }
+      ]},
+      { id: "mr4", title: "R4: Mandatory Checks", pairs: [
+        { a: "End of Prosecution Case", b: "IO MUST ask CO if he denies/agrees with CS (else technical lapse)", h: "Before defence opens!" },
+        { a: "CO Doesn't Examine Self", b: "IO MUST generally question CO on adverse evidence (Rule 25)", h: "Else denial of reasonable opportunity." },
+        { a: "Ex-Parte Proceeding", b: "Charges NOT auto-proved; PO still proves; CO may join prospectively", h: "Send all notices & PO brief!" },
+        { a: "CO Admits Charges", b: "Oral inquiry may be waived, BUT advisable to proceed & prove", h: "Avoids later plea of coercion." },
+        { a: "No Reply to ER from CO", b: "Confirm from CO's posted office that no reply was submitted", h: "Prevents natural justice challenge." },
+        { a: "Order Delivery (Rule 28)", b: "Personal → Registered Post → Affix on Office Notice Board", h: "3-tier deemed service." }
+      ]}
+    ];
+
+    const TRAP_ROUNDS = [
+      { id: "tb1", title: "R1: Honorarium & Role Traps", items: [
+        { s: "A Presenting Officer (PO) must always be senior in rank to the Charged Officer (CO).", ans: false, hook: "FALSE: Preferably IO should be senior to CO (and IO must be 1 step higher than PO), but PO can even be JUNIOR to CO! (Brief p.4)" },
+        { s: "If an inquiry is delayed beyond 6 months due to reasons attributable to the EO, the EO's honorarium is reduced by 25%.", ans: false, hook: "FALSE: It is reduced by 50% under CR 7004!" },
+        { s: "A Retired EO conducting an inquiry at his local station can claim Local Conveyance up to ₹1,000/day subject to ₹5,000/case on declaration basis.", ans: true, hook: "TRUE: CR 7063 (23.03.2016) allows max ₹5,000/case (₹1,000/day incl. taxes) on declaration basis." },
+        { s: "An employee from another PSU general insurer (like NIACL or NICL) can act as Defence Assistant for an OICL employee.", ans: false, hook: "FALSE: Rule 25 expressly bars employees from other organizations, including other PSGICs, from acting as Defence Assistant." },
+        { s: "A Charged Officer can engage a Legal Practitioner as Defence Assistant if the Presenting Officer appointed by the DA is a Legal Practitioner.", ans: true, hook: "TRUE: Rule 25 allows a legal practitioner as Defence Assistant ONLY if the PO appointed by DA is a legal practitioner." },
+        { s: "An officer against whom disciplinary proceedings are pending can still be appointed as Inquiry Officer if he is senior to the CO.", ans: false, hook: "FALSE: Rule 25 expressly prohibits appointing officers with pending disciplinary proceedings as IO or PO." },
+        { s: "Regional I/c (Scale V) has the authority to relax Honorarium and TE provisions in exceptionally complex inquiries.", ans: false, hook: "FALSE: Regional I/c approves fees as per slabs, but relaxation authority rests EXCLUSIVELY with the CMD (CR 7004)." }
+      ]},
+      { id: "tb2", title: "R2: Inquiry Procedure Traps", items: [
+        { s: "In CBI vigilance cases, the CBI always provides the Draft Charge Sheet along with its First Stage Advice.", ans: false, hook: "FALSE: CBI has stopped providing draft Charge Sheets; HO Vigilance Dept must be approached for the draft (Brief p.4)." },
+        { s: "Witnesses are examined during the Preliminary Hearing (PH) to save time.", ans: false, hook: "FALSE: NO witnesses are examined on the day fixed for PH — PH is solely for confirming CS receipt, inspecting docs, listing defence docs/witnesses, and fixing RH dates." },
+        { s: "If a prosecution document is dropped by the PO and not taken on record, the IO may still take it on record as a defence document if the CO wants it.", ans: true, hook: "TRUE: Brief p.6 explicitly empowers IO to take a dropped prosecution document on record as a defence document if CO desires." },
+        { s: "If the Charged Officer refuses to attend (Ex-Parte proceeding), the charges are automatically treated as proved.", ans: false, hook: "FALSE: Non-participation does NOT auto-prove charges; PO must still prove them, notices/PO brief must be sent, and CO can join prospectively." },
+        { s: "The Daily Order Sheet (DOS) on the last day of hearing should specify '15 days' rather than exact calendar dates for submitting briefs.", ans: false, hook: "FALSE: Brief p.7 advises specifying exact DATES (not days) in the DOS to prevent cumulative delays; late briefs become infructuous." },
+        { s: "Standard of proof in departmental proceedings is 'beyond reasonable doubt', identical to criminal trials.", ans: false, hook: "FALSE: Standard of proof is 'Preponderance of Probability' (NOT beyond reasonable doubt)." },
+        { s: "If a pending inquiry continues past an employee's retirement and crosses 3 months, the inquiry automatically terminates in the employee's favour.", ans: false, hook: "FALSE: Rule 25 sets a 3-month target post-retirement, but expressly states it shall NOT be ipso-facto deemed concluded on expiry of 3 months." }
+      ]},
+      { id: "tb3", title: "R3: Circulars & Appeals Traps", items: [
+        { s: "Recovery of financial loss from an erring employee who misappropriated funds should wait until CVO gives Second Stage Advice.", ans: false, hook: "FALSE: CR 7055 makes recovery an IMMEDIATE administrative action by Officer I/c without awaiting vigilance intervention." },
+        { s: "Vigilance Clearance is mandatory before granting an Education Loan to an employee.", ans: true, hook: "TRUE: CR 8049 lists 12 specific matters AND expressly states Vigilance Clearance for Education Loan continues!" },
+        { s: "Where the Appellate or Memorial Authority lies at Head Office, an advance copy sent directly to HO is always entertained to save time.", ans: false, hook: "FALSE: CR 8293 strictly states HO Appeals/Memorials must come through proper channel with complete records; NO advance copy will be entertained." },
+        { s: "Employees who have been removed, dismissed, or compulsorily retired are still eligible for Legal & Financial Support under CR 8209 for past bona fide work.", ans: false, hook: "FALSE: CR 8209 Clause 3 explicitly EXCLUDES removed, dismissed, or compulsorily retired employees/officers/directors and their families!" },
+        { s: "If a serving employee is arrested in a criminal case arising from bona fide execution of Company's work, the arrest is treated as a black mark on performance.", ans: false, hook: "FALSE: CR 8209 Clause 5(v) states such arrest will NOT be treated as a black mark, and the Company urgently seeks anticipatory/regular bail." },
+        { s: "Employee associations formed by spouses/dependents can accept sponsorships or advertisements from Company vendors if used for welfare.", ans: false, hook: "FALSE: CR 8289 strictly prohibits donations/ads/sponsorships from vendors/contractors — treated as bribery under Prevention of Corruption Act, 1988!" },
+        { s: "If an employee who is suspended is honorably acquitted upon reinstatement, he must refund the subsistence allowance paid during suspension before getting salary.", ans: false, hook: "FALSE: Rule 22 grants full pay & allowances LESS subsistence allowance already paid, and expressly states NO order can compel refund of subsistence allowance." }
+      ]}
+    ];
+
+    /* ===================== RENDER: TAB 1 HONORARIUM ===================== */
+    function renderHonQuiz() {
+      let ok = 0;
+      HON_QS.forEach((q, i) => { if (st.honAns[i] === q.ans) ok++; });
+      document.getElementById("honScore").textContent = `${ok} / ${HON_QS.length}`;
+
+      document.getElementById("honBoard").innerHTML = HON_QS.map((q, i) => {
+        const ch = st.honAns[i];
+        return `<div class="q-card">
+          <div class="q-stem">${i + 1}. ${q.q}</div>
+          <div class="cast-hint">🎭 ${q.cast}</div>
+          <div class="opts" style="margin-top:8px;">
+            ${q.opts.map((o, oi) => {
+              let cls = "opt";
+              if (ch !== undefined) {
+                if (oi === q.ans) cls += " hit";
+                else if (oi === ch) cls += " miss";
+              }
+              return `<button class="${cls}" data-hq="${i}" data-ho="${oi}" ${ch !== undefined ? "disabled" : ""}>
+                <span class="okey">${String.fromCharCode(65 + oi)}</span><span>${o}</span>
+              </button>`;
+            }).join("")}
+          </div>
+          <div class="hook ${ch !== undefined ? "show" : ""}">💡 ${q.hook}</div>
+        </div>`;
+      }).join("");
+
+      document.querySelectorAll("[data-hq]").forEach(b => b.addEventListener("click", () => {
+        const qi = Number(b.dataset.hq), oi = Number(b.dataset.ho);
+        if (st.honAns[qi] !== undefined) return;
+        st.honAns[qi] = oi;
+        reward(oi === HON_QS[qi].ans);
+        renderHonQuiz();
+      }));
+    }
+
+    let simRole = "serving";
+    function updateSim() {
+      const acc = Number(document.getElementById("simAcc").value);
+      const days = Number(document.getElementById("simDays").value);
+      const noSec = document.getElementById("simNoSec").checked;
+      const delay = document.getElementById("simDelay").checked;
+
+      document.getElementById("simAccVal").textContent = `${acc} ${acc === 1 ? "accused" : "accused"}`;
+      document.getElementById("simDaysVal").textContent = `${days} ${days === 1 ? "day" : "days"}`;
+      document.getElementById("simCapNote").innerHTML = simRole === "serving"
+        ? "Annual Cap: <b>10 cases/yr</b> &bull; Max <b>2 at a time</b> (Vijay / Suruchi)"
+        : "Annual Cap: <b>20 cases/yr</b> &bull; Max <b>4 at a time</b> (Aamir — Retired EO)";
+
+      let baseHon = 0, formula = "", secAllow = 0, conv = 0;
+      if (simRole === "serving") {
+        baseHon = Math.min(10000, 5000 + (acc - 1) * 1000);
+        formula = acc === 1 ? "₹5,000 (1 accused)" : `min(₹10,000, ₹5,000 + ${acc - 1}×₹1,000)`;
+      } else {
+        if (acc === 1) {
+          baseHon = 15000; formula = "₹15,000 (1 accused)";
+        } else if (acc <= 5) {
+          baseHon = Math.min(35000, 15000 + (acc - 1) * 5000);
+          formula = `min(₹35,000, ₹15,000 + ${acc - 1}×₹5,000)`;
+        } else {
+          baseHon = Math.min(75000, 35000 + (acc - 5) * 3000);
+          formula = `min(₹75,000, ₹35,000 + ${acc - 5}×₹3,000)`;
+        }
+        secAllow = noSec ? Math.min(30000, 5000 + (acc - 1) * 1000) : 0;
+        conv = Math.min(5000, days * 1000);
+      }
+      const finalHon = delay ? Math.round(baseHon * 0.5) : baseHon;
+      const total = finalHon + secAllow + conv;
+
+      document.getElementById("simOutput").innerHTML = `
+        <div class="pay-row"><span>Honorarium Formula</span><span class="mono" style="font-size:12px;">${formula}</span></div>
+        <div class="pay-row"><span>Base Honorarium</span><span class="mono">₹${baseHon.toLocaleString("en-IN")}</span></div>
+        ${delay ? `<div class="pay-row" style="color:var(--bad);"><span>50% EO Delay Penalty (&gt;6m)</span><span class="mono">-₹${(baseHon - finalHon).toLocaleString("en-IN")}</span></div>` : ""}
+        <div class="pay-row"><span>Secretarial Allowance ${simRole === "serving" ? "(N/A Serving)" : (noSec ? "(No Dept Help)" : "(Dept Provided)")}</span><span class="mono">₹${secAllow.toLocaleString("en-IN")}</span></div>
+        <div class="pay-row"><span>Local Conveyance (CR 7063 — ${simRole === "serving" ? "N/A Serving" : `max ₹1k/d, cap ₹5k`})</span><span class="mono">₹${conv.toLocaleString("en-IN")}</span></div>
+        <div class="pay-row"><span>Total Estimated Payout</span><span class="mono">₹${total.toLocaleString("en-IN")}</span></div>
+      `;
+    }
+
+    /* ===================== RENDER: TAB 2 TIMELINES ===================== */
+    let tmIdx = 0;
+    function renderTimeSniper() {
+      document.getElementById("tmRounds").innerHTML = TIME_ROUNDS.map((r, i) => {
+        const d = st.done[r.id];
+        return `<button class="pill ${i === tmIdx ? "active" : ""} ${d ? "done" : ""}" data-tmr="${i}">${r.title} ${d ? `(${d})` : ""}</button>`;
+      }).join("");
+      document.querySelectorAll("[data-tmr]").forEach(b => b.addEventListener("click", () => { tmIdx = Number(b.dataset.tmr); renderTimeSniper(); }));
+
+      const r = TIME_ROUNDS[tmIdx];
+      let ok = 0, ans = 0;
+      r.items.forEach((it, idx) => {
+        const k = `${r.id}_${idx}`;
+        if (st.tmAns[k] !== undefined) { ans++; if (st.tmAns[k] === it.ans) ok++; }
+      });
+      if (ans === r.items.length) { st.done[r.id] = `${ok}/8`; save(); }
+      document.getElementById("tmScore").textContent = `${ok} / 8`;
+
+      document.getElementById("tmBoard").innerHTML = r.items.map((it, idx) => {
+        const ch = st.tmAns[`${r.id}_${idx}`];
+        return `<div class="q-card">
+          <div class="q-stem">${idx + 1}. ${it.q}</div>
+          <div class="opts">
+            ${it.opts.map((o, oi) => {
+              let cls = "opt";
+              if (ch !== undefined) { if (oi === it.ans) cls += " hit"; else if (oi === ch) cls += " miss"; }
+              return `<button class="${cls}" data-tmq="${idx}" data-tmo="${oi}" ${ch !== undefined ? "disabled" : ""}>
+                <span class="okey">${String.fromCharCode(65 + oi)}</span><span>${o}</span>
+              </button>`;
+            }).join("")}
+          </div>
+          <div class="hook ${ch !== undefined ? "show" : ""}">💡 ${it.hook}</div>
+        </div>`;
+      }).join("");
+
+      document.querySelectorAll("[data-tmq]").forEach(b => b.addEventListener("click", () => {
+        const qi = Number(b.dataset.tmq), oi = Number(b.dataset.tmo);
+        const k = `${r.id}_${qi}`;
+        if (st.tmAns[k] !== undefined) return;
+        st.tmAns[k] = oi;
+        reward(oi === r.items[qi].ans);
+        renderTimeSniper();
+      }));
+    }
+
+    function renderRelay() {
+      document.getElementById("relayScore").textContent = "0 / 8";
+      document.getElementById("relayFeed").classList.remove("show");
+      document.getElementById("relayList").innerHTML = CVC_STEPS.map((s, i) => `
+        <div class="seq-row">
+          <div class="seq-num">${i + 1}</div>
+          <div style="font-size:13px;font-weight:700;">${s.step.replace(/^\d+\.\s*/, "")}</div>
+          <select class="sel" id="cvc_sel_${i}">
+            <option value="">-- Time --</option>
+            ${CVC_OPTS.map(o => `<option value="${o}">${o}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+    }
+    function checkRelay() {
+      let ok = 0;
+      CVC_STEPS.forEach((s, i) => {
+        const el = document.getElementById(`cvc_sel_${i}`);
+        el.classList.remove("ok", "err");
+        if (el.value === s.ans) { el.classList.add("ok"); ok++; }
+        else el.classList.add("err");
+      });
+      reward(ok === CVC_STEPS.length);
+      document.getElementById("relayScore").textContent = `${ok} / 8`;
+      const f = document.getElementById("relayFeed");
+      f.innerHTML = `<b>Score: ${ok}/8.</b> Lock in the rhythm: <b>15d &rarr; 15d &rarr; 10d &rarr; 10d &rarr; 6m &rarr; 15d &rarr; 15d &rarr; 15d</b>!`;
+      f.classList.add("show");
+    }
+
+    /* ===================== RENDER: TAB 3 WHO FILES WHAT ===================== */
+    let whoIdx = 0;
+    function renderWhoQuiz() {
+      document.getElementById("whoRounds").innerHTML = WHO_ROUNDS.map((r, i) => {
+        const d = st.done[r.id];
+        return `<button class="pill ${i === whoIdx ? "active" : ""} ${d ? "done" : ""}" data-whr="${i}">${r.title} ${d ? `(${d})` : ""}</button>`;
+      }).join("");
+      document.querySelectorAll("[data-whr]").forEach(b => b.addEventListener("click", () => { whoIdx = Number(b.dataset.whr); renderWhoQuiz(); }));
+
+      const r = WHO_ROUNDS[whoIdx];
+      let ok = 0, ans = 0;
+      r.items.forEach((it, idx) => {
+        const k = `${r.id}_${idx}`;
+        if (st.whoAns[k] !== undefined) { ans++; if (st.whoAns[k] === it.ans) ok++; }
+      });
+      if (ans === r.items.length) { st.done[r.id] = `${ok}/6`; save(); }
+      document.getElementById("whoScore").textContent = `${ok} / 6`;
+
+      document.getElementById("whoBoard").innerHTML = r.items.map((it, idx) => {
+        const ch = st.whoAns[`${r.id}_${idx}`];
+        return `<div class="q-card">
+          <div class="q-stem">${idx + 1}. ${it.q}</div>
+          <div class="cast-hint">🎭 ${it.cast}</div>
+          <div class="opts" style="margin-top:8px;">
+            ${it.opts.map((o, oi) => {
+              let cls = "opt";
+              if (ch !== undefined) { if (oi === it.ans) cls += " hit"; else if (oi === ch) cls += " miss"; }
+              return `<button class="${cls}" data-whq="${idx}" data-who="${oi}" ${ch !== undefined ? "disabled" : ""}>
+                <span class="okey">${String.fromCharCode(65 + oi)}</span><span>${o}</span>
+              </button>`;
+            }).join("")}
+          </div>
+          <div class="hook ${ch !== undefined ? "show" : ""}">💡 ${it.hook}</div>
+        </div>`;
+      }).join("");
+
+      document.querySelectorAll("[data-whq]").forEach(b => b.addEventListener("click", () => {
+        const qi = Number(b.dataset.whq), oi = Number(b.dataset.who);
+        const k = `${r.id}_${qi}`;
+        if (st.whoAns[k] !== undefined) return;
+        st.whoAns[k] = oi;
+        reward(oi === r.items[qi].ans);
+        renderWhoQuiz();
+      }));
+    }
+
+    let wtIdx = 0;
+    function renderWhoTable() {
+      const t = WHO_TABLES[wtIdx];
+      document.getElementById("wtRounds").innerHTML = WHO_TABLES.map((x, i) => `
+        <button class="pill ${i === wtIdx ? "active" : ""}" data-wtr="${i}">${x.title}</button>
+      `).join("");
+      document.querySelectorAll("[data-wtr]").forEach(b => b.addEventListener("click", () => { wtIdx = Number(b.dataset.wtr); renderWhoTable(); }));
+
+      document.getElementById("wtScore").textContent = `0 / ${t.rows.length * 2}`;
+      document.getElementById("wtFeed").classList.remove("show");
+      document.getElementById("wtWrap").innerHTML = `<table class="tbl">
+        <thead><tr><th>Document / Order / Report</th><th>Filed / Issued By</th><th>Sent / Submitted To</th></tr></thead>
+        <tbody>${t.rows.map((r, i) => `
+          <tr>
+            <td><b>${r.doc}</b></td>
+            <td><select class="sel" id="wtf_${i}"><option value="">-- Sender --</option>${t.fromOpts.map(o => `<option value="${o}">${o}</option>`).join("")}</select></td>
+            <td><select class="sel" id="wtt_${i}"><option value="">-- Receiver --</option>${t.toOpts.map(o => `<option value="${o}">${o}</option>`).join("")}</select></td>
+          </tr>
+        `).join("")}</tbody></table>`;
+    }
+    function checkWhoTable() {
+      const t = WHO_TABLES[wtIdx];
+      let ok = 0, tot = t.rows.length * 2;
+      t.rows.forEach((r, i) => {
+        const f = document.getElementById(`wtf_${i}`), to = document.getElementById(`wtt_${i}`);
+        f.classList.remove("ok", "err"); to.classList.remove("ok", "err");
+        if (f.value === r.from) { f.classList.add("ok"); ok++; } else f.classList.add("err");
+        if (to.value === r.to) { to.classList.add("ok"); ok++; } else to.classList.add("err");
+      });
+      reward(ok === tot);
+      document.getElementById("wtScore").textContent = `${ok} / ${tot}`;
+      const fd = document.getElementById("wtFeed");
+      fd.innerHTML = `<b>Score: ${ok} / ${tot}.</b> Green = exact match, Red = check the Vault tab for the exact flow.`;
+      fd.classList.add("show");
+    }
+
+    /* ===================== RENDER: TAB 4 MATCH & TRAPS ===================== */
+    let mtIdx = 0, mtRight = [], mtSelA = null, mtMap = {}, mtDone = false;
+    function initMatch(i) {
+      mtIdx = i; mtSelA = null; mtMap = {}; mtDone = false;
+      mtRight = shuffle([0, 1, 2, 3, 4, 5]);
+      if (mtRight.every((v, x) => v === x)) mtRight.reverse();
+      renderMatch();
+    }
+    function renderMatch() {
+      document.getElementById("mtRounds").innerHTML = MATCH_ROUNDS.map((r, i) => {
+        const d = st.done[r.id];
+        return `<button class="pill ${i === mtIdx ? "active" : ""} ${d ? "done" : ""}" data-mtr="${i}">${r.title} ${d ? `(${d})` : ""}</button>`;
+      }).join("");
+      document.querySelectorAll("[data-mtr]").forEach(b => b.addEventListener("click", () => initMatch(Number(b.dataset.mtr))));
+
+      const r = MATCH_ROUNDS[mtIdx];
+      const r2l = {};
+      Object.entries(mtMap).forEach(([l, rp]) => { r2l[rp] = Number(l); });
+
+      document.getElementById("mColA").innerHTML = r.pairs.map((p, li) => {
+        const rp = mtMap[li], ltr = rp !== undefined ? String.fromCharCode(65 + rp) : null;
+        let cls = "m-cell", badge = "";
+        if (mtDone) {
+          const ok = rp !== undefined && mtRight[rp] === li;
+          cls += ok ? " ok" : " err";
+          badge = ok ? `<span class="mpill ok">✓ ${ltr}</span>` : `<span class="mpill err">✗ ${String.fromCharCode(65 + mtRight.indexOf(li))}</span>`;
+        } else {
+          if (mtSelA === li) cls += " sel"; else if (ltr) cls += " paired";
+          if (ltr) badge = `<span class="mpill">&rarr; ${ltr}</span>`;
+        }
+        return `<div class="${cls}" data-ma="${li}"><div><b>${li + 1}.</b> ${p.a}</div>${badge}</div>`;
+      }).join("");
+
+      document.getElementById("mColB").innerHTML = mtRight.map((oi, rp) => {
+        const p = r.pairs[oi], li = r2l[rp];
+        let cls = "m-cell", badge = "";
+        if (mtDone) {
+          const ok = li === oi; cls += ok ? " ok" : " err";
+          badge = li !== undefined ? `<span class="mpill ${ok ? "ok" : "err"}">&larr; ${li + 1}</span>` : "";
+        } else if (li !== undefined) { cls += " paired"; badge = `<span class="mpill">&larr; ${li + 1}</span>`; }
+        return `<div class="${cls}" data-mb="${rp}"><div><b>${String.fromCharCode(65 + rp)}.</b> ${p.b}</div>${badge}</div>`;
+      }).join("");
+
+      document.querySelectorAll("[data-ma]").forEach(el => el.addEventListener("click", () => {
+        if (mtDone) return;
+        const li = Number(el.dataset.ma);
+        if (mtMap[li] !== undefined && mtSelA === null) { delete mtMap[li]; renderMatch(); return; }
+        mtSelA = (mtSelA === li) ? null : li; renderMatch();
+      }));
+      document.querySelectorAll("[data-mb]").forEach(el => el.addEventListener("click", () => {
+        if (mtDone) return;
+        const rp = Number(el.dataset.mb);
+        const ex = Object.keys(mtMap).find(k => mtMap[k] === rp);
+        if (mtSelA === null) { if (ex !== undefined) { delete mtMap[ex]; renderMatch(); } return; }
+        if (ex !== undefined) delete mtMap[ex];
+        mtMap[mtSelA] = rp; mtSelA = null; renderMatch();
+      }));
+
+      if (!mtDone) {
+        document.getElementById("mtFeed").classList.remove("show");
+        document.getElementById("mtScore").textContent = `${Object.keys(mtMap).length} / 6`;
+      }
+    }
+    function checkMatch() {
+      if (Object.keys(mtMap).length < 6) { toast("Pair all 6 rows first!"); return; }
+      const r = MATCH_ROUNDS[mtIdx];
+      mtDone = true;
+      let sc = 0;
+      r.pairs.forEach((_, i) => { const ok = mtRight[mtMap[i]] === i; if (ok) sc++; reward(ok); });
+      st.done[r.id] = `${sc}/6`; save();
+      document.getElementById("mtScore").textContent = `${sc} / 6`;
+      renderMatch();
+      const f = document.getElementById("mtFeed");
+      f.innerHTML = r.pairs.map((p, i) => `<b>${i + 1}&rarr;${String.fromCharCode(65 + mtRight.indexOf(i))}</b>: ${p.h}`).join(" &bull; ");
+      f.classList.add("show");
+    }
+
+    let trIdx = 0;
+    function renderTraps() {
+      document.getElementById("trRounds").innerHTML = TRAP_ROUNDS.map((r, i) => {
+        const d = st.done[r.id];
+        return `<button class="pill ${i === trIdx ? "active" : ""} ${d ? "done" : ""}" data-trr="${i}">${r.title} ${d ? `(${d})` : ""}</button>`;
+      }).join("");
+      document.querySelectorAll("[data-trr]").forEach(b => b.addEventListener("click", () => { trIdx = Number(b.dataset.trr); renderTraps(); }));
+
+      const r = TRAP_ROUNDS[trIdx];
+      let ok = 0, ans = 0;
+      r.items.forEach((it, idx) => {
+        const k = `${r.id}_${idx}`;
+        if (st.trAns[k] !== undefined) { ans++; if (st.trAns[k] === it.ans) ok++; }
+      });
+      if (ans === r.items.length) { st.done[r.id] = `${ok}/7`; save(); }
+      document.getElementById("trScore").textContent = `${ok} / 7`;
+
+      document.getElementById("trBoard").innerHTML = r.items.map((it, idx) => {
+        const ch = st.trAns[`${r.id}_${idx}`];
+        return `<div class="q-card">
+          <div class="q-stem">${idx + 1}. "${it.s}"</div>
+          <div class="opts two">
+            <button class="opt ${ch !== undefined ? (it.ans === true ? "hit" : (ch === true ? "miss" : "")) : ""}" data-trq="${idx}" data-trv="1" ${ch !== undefined ? "disabled" : ""}>TRUE</button>
+            <button class="opt ${ch !== undefined ? (it.ans === false ? "hit" : (ch === false ? "miss" : "")) : ""}" data-trq="${idx}" data-trv="0" ${ch !== undefined ? "disabled" : ""}>FALSE (Trap)</button>
+          </div>
+          <div class="hook ${ch !== undefined ? "show" : ""}">💡 ${it.hook}</div>
+        </div>`;
+      }).join("");
+
+      document.querySelectorAll("[data-trq]").forEach(b => b.addEventListener("click", () => {
+        const qi = Number(b.dataset.trq), val = b.dataset.trv === "1";
+        const k = `${r.id}_${qi}`;
+        if (st.trAns[k] !== undefined) return;
+        st.trAns[k] = val;
+        reward(val === r.items[qi].ans);
+        renderTraps();
+      }));
+    }
+
+    /* ===================== INIT & EVENTS ===================== */
+    function applyPrefs() {
+      document.documentElement.setAttribute("data-theme", st.theme);
+      document.getElementById("themeBtn").textContent = st.theme === "dark" ? "☀️" : "🌙";
+      document.body.classList.toggle("hide-cast", !st.cast);
+      document.getElementById("castToggle").classList.toggle("active", st.cast);
+      save();
+    }
+
+    document.querySelectorAll(".nbtn").forEach(btn => btn.addEventListener("click", () => {
+      const t = btn.dataset.tab;
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`tab-${t}`).classList.add("active");
+      document.querySelectorAll(".nbtn").forEach(b => b.classList.toggle("active", b === btn));
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }));
+
+    document.querySelectorAll("#honSeg .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#honSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      document.getElementById("honQuizView").style.display = b.dataset.hmode === "quiz" ? "block" : "none";
+      document.getElementById("honSimView").style.display = b.dataset.hmode === "sim" ? "block" : "none";
+    }));
+    document.querySelectorAll("#simRoleSeg .seg-btn").forEach(b => b.addEventListener("click", () => {
+      simRole = b.dataset.role;
+      document.querySelectorAll("#simRoleSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      updateSim();
+    }));
+    ["simAcc", "simDays", "simNoSec", "simDelay"].forEach(id => document.getElementById(id).addEventListener("input", updateSim));
+
+    document.querySelectorAll("#timeSeg .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#timeSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      document.getElementById("timeSniperView").style.display = b.dataset.tmode === "sniper" ? "block" : "none";
+      document.getElementById("timeRelayView").style.display = b.dataset.tmode === "relay" ? "block" : "none";
+    }));
+    document.getElementById("relayReset").addEventListener("click", renderRelay);
+    document.getElementById("relayCheck").addEventListener("click", checkRelay);
+
+    document.querySelectorAll("#whoSeg .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#whoSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      document.getElementById("whoFlowView").style.display = b.dataset.wmode === "flow" ? "block" : "none";
+      document.getElementById("whoTableView").style.display = b.dataset.wmode === "table" ? "block" : "none";
+    }));
+    document.getElementById("wtClear").addEventListener("click", renderWhoTable);
+    document.getElementById("wtCheck").addEventListener("click", checkWhoTable);
+
+    document.querySelectorAll("#mixSeg .seg-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#mixSeg .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      document.getElementById("mixMatchView").style.display = b.dataset.mmode === "match" ? "block" : "none";
+      document.getElementById("mixTrapView").style.display = b.dataset.mmode === "traps" ? "block" : "none";
+    }));
+    document.getElementById("mtClear").addEventListener("click", () => initMatch(mtIdx));
+    document.getElementById("mtCheck").addEventListener("click", checkMatch);
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      st.theme = st.theme === "dark" ? "light" : "dark";
+      applyPrefs();
+    });
+    document.getElementById("castToggle").addEventListener("click", () => {
+      st.cast = !st.cast;
+      applyPrefs();
+      toast(st.cast ? "Story Cast Hints ON" : "Story Cast Hints OFF (Exam Mode)");
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const th = st.theme, ca = st.cast;
+      st = { theme: th, cast: ca, xp: 0, streak: 0, honAns: {}, tmAns: {}, whoAns: {}, trAns: {}, done: {} };
+      save();
+      renderHonQuiz(); renderTimeSniper(); renderRelay(); renderWhoQuiz(); renderWhoTable(); initMatch(0); renderTraps();
+      toast("All scores reset!");
+    });
+
+    applyPrefs();
+    renderHonQuiz();
+    updateSim();
+    renderTimeSniper();
+    renderRelay();
+    renderWhoQuiz();
+    renderWhoTable();
+    initMatch(0);
+    renderTraps();
+  </script>
+</body>
+</html>
