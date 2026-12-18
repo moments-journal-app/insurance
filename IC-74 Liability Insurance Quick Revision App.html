@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC-74 Liability Insurance (2024–2026 Ed.) — Quick Revision App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    button, input {
+      font-family: inherit;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      width: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: #1E293B;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .app-container {
+      max-width: 1024px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .mode-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+      background-color: rgba(30, 41, 59, 0.92);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    @media (min-width: 640px) {
+      .mode-nav-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    .chapter-bar {
+      background-color: #0F172A;
+      border-top: 1px solid rgba(51, 65, 85, 0.85);
+    }
+    .chapter-bar-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+    .chapter-bar-inner button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .mode-nav-grid button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    @media (max-width: 639px) {
+      .app-header {
+        position: static;
+      }
+      .mode-nav-grid button:last-child {
+        grid-column: span 2;
+      }
+    }
+    .surface-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .grid-responsive-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .grid-responsive-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid-responsive-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 768px) {
+      .grid-responsive-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .grid-responsive-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#1E293B]">
+
+  <!-- Sticky Top App Header & Primary Mode Navigation -->
+  <header class="app-header sticky top-0 z-30 bg-[#1E293B] text-white shadow-md">
+    <div class="app-container max-w-5xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold tracking-wider uppercase bg-[#0F766E] text-white">
+              IC-74 • 2024–26 Ed.
+            </span>
+            <span class="text-xs text-slate-300 hidden sm:inline">All Liability Policies &amp; Latest Limits</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight mt-0.5">Liability Insurance Quick Revision</h1>
+        </div>
+        <div class="text-right text-xs text-slate-300">
+          <div id="headerStatBadge" class="font-semibold text-teal-300">Loading counts...</div>
+          <div class="text-[11px] text-slate-400">Exam Date: Dec 20, 2026</div>
+        </div>
+      </div>
+
+      <!-- 5 Mode Navigation Tabs -->
+      <nav class="mode-nav-grid grid grid-cols-2 sm:grid-cols-5 gap-1.5 mt-3 bg-slate-800/90 p-1 rounded-xl" role="tablist" aria-label="Study Modes">
+        <button id="tab-explorer" type="button" onclick="switchMode('explorer')" role="tab" aria-selected="true"
+          class="mode-tab py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all bg-[#0F766E] text-white shadow-sm flex items-center justify-center gap-1.5">
+          <span>📋</span><span>Policy Explorer</span>
+        </button>
+        <button id="tab-flashcards" type="button" onclick="switchMode('flashcards')" role="tab" aria-selected="false"
+          class="mode-tab py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5">
+          <span>⚡</span><span>Limits Flashcards</span>
+        </button>
+        <button id="tab-mcq" type="button" onclick="switchMode('mcq')" role="tab" aria-selected="false"
+          class="mode-tab py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5">
+          <span>🎯</span><span>Quick MCQ</span>
+        </button>
+        <button id="tab-match" type="button" onclick="switchMode('match')" role="tab" aria-selected="false"
+          class="mode-tab py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5">
+          <span>🔗</span><span>Match Column</span>
+        </button>
+        <button id="tab-tf" type="button" onclick="switchMode('tf')" role="tab" aria-selected="false"
+          class="mode-tab col-span-2 sm:col-span-1 py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5">
+          <span>⚖️</span><span>True / False</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Shared Chapter Filter Bar -->
+    <div class="chapter-bar bg-slate-900/90 border-t border-slate-700/80">
+      <div class="app-container chapter-bar-inner max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="chapterFilterBar">
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="app-container flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-14">
+
+    <!-- MODE 1: POLICY EXPLORER -->
+    <section id="view-explorer" class="space-y-4">
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">🔍</span>
+          <input id="searchInput" type="text" placeholder="Search policies, clauses, exclusions (8.1–8.16), limits (e.g., PLI 5L, Table A, 1 km, 90 days, Cosmesis)..."
+            oninput="renderExplorer()"
+            class="w-full pl-9 pr-8 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0F766E] focus:border-transparent" />
+          <button id="clearSearchBtn" type="button" onclick="clearSearch()" title="Clear search"
+            class="hidden absolute inset-y-0 right-2.5 flex items-center text-slate-400 hover:text-slate-700 text-sm font-bold">✕</button>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl cursor-pointer select-none">
+            <input type="checkbox" id="irdaiOnlyToggle" onchange="renderExplorer()" class="rounded text-[#B45309] focus:ring-amber-500" />
+            <span>Regulatory Updates Only</span>
+          </label>
+          <span id="explorerCount" class="text-xs font-semibold text-slate-500 whitespace-nowrap px-1">19 Policies</span>
+        </div>
+      </div>
+
+      <div id="chapterSnapshotBox"></div>
+      <div id="policyList" class="space-y-4"></div>
+    </section>
+
+    <!-- MODE 2: NUMBERS & LIMITS FLASHCARDS -->
+    <section id="view-flashcards" class="hidden space-y-4">
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+          <button id="fcFilterAll" type="button" onclick="setFlashcardFilter('all')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E293B] text-white transition">All Cards</button>
+          <button id="fcFilterMarked" type="button" onclick="setFlashcardFilter('marked')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">★ Marked Only (<span id="markedCountBadge">0</span>)</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="fcProgressText" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">Card 1</span>
+          <button type="button" onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-[#0F766E] border border-teal-200 hover:bg-teal-100 transition">
+            🔀 Shuffle
+          </button>
+        </div>
+      </div>
+
+      <div id="flashcardStage" class="max-w-2xl mx-auto">
+        <div class="perspective-1000 cursor-pointer select-none" onclick="flipCard()">
+          <div id="flipCardInner" class="flip-card-inner min-h-[270px] sm:min-h-[300px]">
+            <div class="flip-card-front surface-card bg-white rounded-2xl border-2 border-slate-200 shadow-md p-6 flex flex-col justify-between min-h-[270px] sm:min-h-[300px]">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fcFrontChapter" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Ch. 4</span>
+                <button id="fcStarBtnFront" type="button" onclick="event.stopPropagation(); toggleMarkCard()"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+                  ☆ Mark for Revision
+                </button>
+              </div>
+              <div class="my-auto py-4 text-center">
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-[#0F766E] mb-2">Recall Prompt</p>
+                <h2 id="fcQuestion" class="text-lg sm:text-xl font-bold text-[#1E293B] leading-snug">Loading...</h2>
+              </div>
+              <div class="text-center text-xs text-slate-400 font-medium">
+                Tap card anywhere to reveal exact figure &amp; rule ↻
+              </div>
+            </div>
+
+            <div class="flip-card-back bg-[#1E293B] text-white rounded-2xl border-2 border-[#0F766E] shadow-md p-6 flex flex-col justify-between min-h-[270px] sm:min-h-[300px] absolute inset-0">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fcBackChapter" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-teal-900/80 text-teal-200 border border-teal-700">Answer</span>
+                <button id="fcStarBtnBack" type="button" onclick="event.stopPropagation(); toggleMarkCard()"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-amber-400/50 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 transition">
+                  ☆ Mark for Revision
+                </button>
+              </div>
+              <div class="my-auto py-3 text-center space-y-2.5">
+                <div id="fcAnswer" class="text-lg sm:text-xl font-extrabold text-teal-300 leading-snug">Answer</div>
+                <p id="fcDetail" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">Detail</p>
+              </div>
+              <div class="text-center text-xs text-slate-400">
+                Tap card to flip back ↺
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col grid grid-cols-2 gap-3 mt-4">
+          <button type="button" onclick="prevFlashcard()" class="py-3 px-4 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 active:scale-[0.99] transition shadow-sm">
+            ← Previous Card
+          </button>
+          <button type="button" onclick="nextFlashcard()" class="py-3 px-4 rounded-xl bg-[#0F766E] text-sm font-semibold text-white hover:bg-teal-800 active:scale-[0.99] transition shadow-sm">
+            Next Card →
+          </button>
+        </div>
+      </div>
+
+      <div id="fcEmptyState" class="hidden surface-card bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+        <p class="text-base font-bold text-slate-700">No Marked Flashcards in this Filter</p>
+        <p class="text-xs text-slate-500">Tap “Mark for Revision” on any flashcard while studying to build your custom high-risk drill deck.</p>
+        <button type="button" onclick="setFlashcardFilter('all')" class="mt-2 px-4 py-2 rounded-xl bg-[#0F766E] text-white text-xs font-semibold">Show All Flashcards</button>
+      </div>
+    </section>
+
+    <!-- MODE 3: QUICK MCQ DRILL -->
+    <section id="view-mcq" class="hidden space-y-4">
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200">
+            Score: <span id="mcqScore">0</span> / <span id="mcqAttempted">0</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-600">
+            Question <span id="mcqIndexLabel">1</span> of <span id="mcqTotalLabel">0</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shuffleMcqs()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            🔀 Shuffle
+          </button>
+          <button type="button" onclick="resetMcqQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+            ↺ Reset Score
+          </button>
+        </div>
+      </div>
+
+      <div id="mcqCardContainer" class="surface-card max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="mcqChapterTag" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Ch. 4</span>
+          <span id="mcqTopicTag" class="text-xs font-semibold text-[#0F766E]">Statutory Liability</span>
+        </div>
+
+        <h2 id="mcqQuestionText" class="text-base sm:text-lg font-bold text-[#1E293B] leading-snug">
+          Loading question...
+        </h2>
+
+        <div id="mcqOptionsList" class="space-y-2.5"></div>
+
+        <div id="mcqFeedbackBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
+          <div id="mcqFeedbackTitle" class="font-bold mb-1"></div>
+          <p id="mcqFeedbackExplanation" class="text-xs sm:text-sm"></p>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" onclick="prevMcq()" class="py-2.5 px-4 rounded-xl bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-200 transition">
+            ← Previous
+          </button>
+          <button type="button" onclick="nextMcq()" class="py-2.5 px-5 rounded-xl bg-[#1E293B] text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 transition">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 4: MATCH THE COLUMN (TAP-TO-PAIR) -->
+    <section id="view-match" class="hidden space-y-4">
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200">
+            Matched: <span id="matchSolvedCount">0</span> / <span id="matchTotalCount">5</span>
+          </span>
+          <span class="text-xs font-semibold text-slate-600">
+            Rounds Cleared: <span id="matchRoundsCleared" class="font-bold text-[#1E293B]">0</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="revealAllMatches()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+            👁️ Reveal Pairs
+          </button>
+          <button type="button" onclick="rebuildMatchBoard()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0F766E] text-white hover:bg-teal-800 transition">
+            🔄 New Set
+          </button>
+        </div>
+      </div>
+
+      <div id="matchStatusBanner" class="bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-700 text-center">
+        Tap an item in <strong>Column A</strong>, then tap its matching limit, rule, or exclusion in <strong>Column B</strong>.
+      </div>
+
+      <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-sm space-y-3">
+        <div class="grid-2col grid grid-cols-2 gap-2.5 sm:gap-4 border-b border-slate-200 pb-2">
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1E293B] flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#1E293B] shrink-0"></span>
+            <span>Column A • Policy / Clause</span>
+          </div>
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F766E] flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#0F766E] shrink-0"></span>
+            <span>Column B • Limit / Rule / Trigger</span>
+          </div>
+        </div>
+
+        <div id="matchGridRows" class="grid-2col grid grid-cols-2 gap-x-2.5 sm:gap-x-4 gap-y-2.5 items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- MODE 5: TRUE / FALSE DRILL -->
+    <section id="view-tf" class="hidden space-y-4">
+      <div class="surface-card bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200">
+            Score: <span id="tfScore">0</span> / <span id="tfAttempted">0</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-600">
+            Statement <span id="tfIndexLabel">1</span> of <span id="tfTotalLabel">0</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shuffleTf()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            🔀 Shuffle
+          </button>
+          <button type="button" onclick="resetTfQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+            ↺ Reset Score
+          </button>
+        </div>
+      </div>
+
+      <div id="tfCardContainer" class="surface-card max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="tfChapterTag" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Ch. 4</span>
+          <span id="tfTopicTag" class="text-xs font-semibold text-[#0F766E]">Exam Trap Check</span>
+        </div>
+
+        <h2 id="tfStatementText" class="text-base sm:text-lg font-bold text-[#1E293B] leading-snug">
+          Loading statement...
+        </h2>
+
+        <div class="grid-2col grid grid-cols-2 gap-3">
+          <button id="tfBtnTrue" type="button" onclick="answerTf(true)"
+            class="py-3.5 px-4 rounded-xl border-2 border-slate-300 bg-slate-50 text-sm sm:text-base font-bold text-slate-800 hover:border-emerald-500 hover:bg-emerald-50/70 transition flex items-center justify-center gap-2">
+            <span>✓</span><span>TRUE</span>
+          </button>
+          <button id="tfBtnFalse" type="button" onclick="answerTf(false)"
+            class="py-3.5 px-4 rounded-xl border-2 border-slate-300 bg-slate-50 text-sm sm:text-base font-bold text-slate-800 hover:border-rose-500 hover:bg-rose-50/70 transition flex items-center justify-center gap-2">
+            <span>✕</span><span>FALSE</span>
+          </button>
+        </div>
+
+        <div id="tfFeedbackBox" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
+          <div id="tfFeedbackTitle" class="font-bold mb-1"></div>
+          <p id="tfFeedbackExplanation" class="text-xs sm:text-sm"></p>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" onclick="prevTf()" class="py-2.5 px-4 rounded-xl bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-200 transition">
+            ← Previous
+          </button>
+          <button type="button" onclick="nextTf()" class="py-2.5 px-5 rounded-xl bg-[#1E293B] text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 transition">
+            Next Statement →
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA: CHAPTERS METADATA & QUICK SNAPSHOTS
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 'all',
+        label: 'All (6 Modules)',
+        icon: '📚',
+        title: 'IC-74 Liability Insurance — Complete Policy Revision Suite',
+        subtitle: 'Exhaustive breakdown of every IC-74 policy, clause (8.1–8.16), sub-extension & 2024–2026 updates',
+        bullets: [
+          '<strong>Occurrence vs. Claims-Made:</strong> Statutory policies (<strong>PLI Act, EC Act / WC</strong>) run on <strong>Occurrence</strong> basis. Commercial liability (<strong>PL Industrial/Non-Industrial, Products, PI, Tech E&amp;O, D&amp;O</strong>) runs on <strong>Claims-Made</strong> basis with a <strong>Retroactive Date</strong>.',
+          '<strong>2024–26 Statutory Upgrades:</strong> <strong>PLI Act (Jan Viswas 2023 / Rules 2024)</strong> raised Fatal/PTD from ₹25k to <strong>₹5 Lakh</strong>; <strong>EC Act</strong> wage ceiling is <strong>₹15,000</strong> (actual medical reimbursed); <strong>ESIC</strong> ceiling is <strong>₹21,000</strong>; <strong>CPA 2019 (2021 Rules)</strong> slabs are ₹50L / ₹2Cr / &gt;₹2Cr.',
+          '<strong>Key Policy Ratios &amp; Caps:</strong> Standard AOA:AOY ratios are <strong>1:1, 1:2, 1:3, 1:4</strong>; Extended Claim Reporting = <strong>90 days</strong>; Claims Series Window = <strong>3 years</strong>; Cancellation Notice = <strong>30 days</strong> (7 days for WC).',
+          '<strong>Defence Costs Trap:</strong> Under <strong>WC / EC Act</strong>, defence costs are paid <strong>in addition</strong> to compensation. Under <strong>PL / Products / PI / D&amp;O</strong>, defence costs are normally <strong>inclusive within</strong> the limit of indemnity.'
+        ]
+      },
+      {
+        id: 'stat',
+        label: 'Ch 4: Statutory & Transit',
+        icon: '⚖️',
+        title: 'Chapter 4: Statutory Liability & Transit Policies',
+        subtitle: 'PLI Act 1991 (2024 Rules), NET Act 1995, EC Act 1923 (Table A/B), ESIS, Carriers & MTO',
+        bullets: [
+          '<strong>PLI Act (No-Fault):</strong> Compulsory insurance ≥ Paid-up capital; Insurer max cap <strong>₹5 Cr AOA / ₹15 Cr AOY</strong> (Rule 10) + equivalent premium to <strong>ERF</strong>. Claim window: <strong>5 years</strong>; Award deposit: <strong>30 days</strong>.',
+          '<strong>NET Act 1995:</strong> Expands PLI no-fault heads from <strong>6 to 14</strong> (includes flora, fauna &amp; environmental restoration); no prescribed indemnity limit or compulsory insurance.',
+          '<strong>EC Act (WC) Table A vs. B:</strong> <strong>Table A</strong> covers Statute + Fatal Accidents Act + Common Law; <strong>Table B</strong> covers Common Law &amp; Fatal Accidents Act ONLY (cannot be issued to WC "workmen").',
+          '<strong>Carriers &amp; MTO:</strong> Carriers covers <strong>7 days post-arrival</strong> storage; MTO covers Cargo, TP, PI &amp; Fines/Duties rated on <strong>Gross Freight Receipt (GFR)</strong> or <strong>20 TEU containers</strong>.'
+        ]
+      },
+      {
+        id: 'pl',
+        label: 'Ch 5: Public Liability',
+        icon: '🏭',
+        title: 'Chapter 5: General Public Liability (Industrial & Non-Industrial)',
+        subtitle: 'Clauses 1–9, All 15+1 Exclusions (8.1–8.16), Conditions & Specific Extensions',
+        bullets: [
+          '<strong>Operative &amp; Indemnity Clauses:</strong> Claims-made trigger; covers <strong>Injury</strong> (bodily injury/death/disease) &amp; <strong>Damage</strong> (physical damage to tangible property). Excludes products after leaving custody (<em>staff food &amp; beverages ARE covered</em>).',
+          '<strong>Pipeline &amp; Extensions (Industrial):</strong> Treated effluent pipelines outside premises are free up to <strong>1 km</strong> (extra premium beyond 1 km). Sudden/accidental <strong>Pollution</strong> includes clean-up costs; <strong>Transportation</strong> covers full-load only.',
+          '<strong>Non-Industrial Extensions:</strong> Hotels/Clubs <strong>Property in Custody</strong> carries <strong>1/4% (0.25%) compulsory excess (min ₹1,000)</strong> and excludes monies/securities/credit cards. Sports &amp; Swimming Pool extensions have no 1/4% excess.',
+          '<strong>Key Clauses:</strong> <strong>Clause 4</strong> (Indemnity to Others/officials/canteen), <strong>Clause 5</strong> (Cross Liabilities), <strong>Clause 3(b)</strong> (90-day Extended Reporting), <strong>Clause 7.1</strong> (3-year Claims Series), <strong>Clause 9.12</strong> (12-month disclaimer suit bar).'
+        ]
+      },
+      {
+        id: 'prod',
+        label: 'Ch 6: Products & Recall',
+        icon: '📦',
+        title: 'Chapter 6: Products Liability & Product Recall',
+        subtitle: 'Defective Goods, Sale of Goods Act, Specific Exclusions, North American Jurisdiction & Vendor’s Clause',
+        bullets: [
+          '<strong>Product-Specific Exclusions:</strong> <strong>8.1</strong> Repair/replacement of defective product itself; <strong>8.2</strong> Product recall costs; <strong>8.3</strong> Aircraft components; <strong>8.9</strong> Property in insured\'s custody; <strong>8.14</strong> Product guarantee; <strong>8.15</strong> Efficacy risk; <strong>8.16</strong> Products leaving custody before retroactive date.',
+          '<strong>Condition 9.9(a) Omitted:</strong> Unlike Industrial PL, Products Liability retains <strong>9.9 (Contribution)</strong> but omits <strong>9.9(a) (Non-contribution/Excess clause)</strong>.',
+          '<strong>North American Jurisdiction:</strong> USA/Canada awards excluded unless specifically endorsed with separate retroactive date &amp; higher compulsory excess (punitive/exemplary damages always excluded).',
+          '<strong>Vendor’s Clause &amp; Recall:</strong> Limited Vendor\'s Liability excludes relabelling/alterations/unauthorized sales/injuries on vendor premises. Standalone <strong>Product Recall</strong> covers notification, shipping &amp; disposal.'
+        ]
+      },
+      {
+        id: 'pi',
+        label: 'Ch 7: Prof. Indemnity & Tech E&O',
+        icon: '🩺',
+        title: 'Chapter 7: Professional Indemnity & Tech Errors & Omissions',
+        subtitle: 'Doctors, Medical Establishments, CAs/Lawyers/Architects/Brokers & Software Developers',
+        bullets: [
+          '<strong>Limit &amp; Excess Rule:</strong> Single aggregate limit for the policy period (inclusive of defence costs). <strong>Doctors Policy</strong> has NO excess; <strong>Medical Establishments Policy</strong> has compulsory excess (e.g., <strong>0.25%, min ₹1,500, max ₹1,25,000</strong>).',
+          '<strong>Medical Special Exclusions:</strong> Violation of law, narcotics/intoxicants, third-party PL, AIDS, genetic X-ray/radioactive injuries, and <strong>Cosmesis</strong> (except burns/trauma repair, scar repair from non-cosmetic surgery, and anaesthesia/X-ray/nursing services).',
+          '<strong>Doctors-Only Extra Exclusions:</strong> (1) Dentists performing <strong>general anaesthesia outside a hospital</strong>; (2) Use of <strong>drugs for weight reduction</strong>.',
+          '<strong>Other Professionals &amp; Tech E&amp;O:</strong> Rated on annual fees/turnover &amp; staff strength (medical establishments on patient count). Tech E&amp;O adds extensions for <strong>Loss of Docs/Data, Dishonesty, Unintentional IPR &amp; Cyber/DoS</strong>.'
+        ]
+      },
+      {
+        id: 'modern',
+        label: 'Ch 3 & Modern: CGL, D&O, Cyber & CPA',
+        icon: '🌐',
+        title: 'Structuring, CGL, D&O, Cyber & Consumer Protection Act',
+        subtitle: 'DIC/DIL, Umbrella, Directors & Officers, Standalone Cyber Liability & CPA 2019 (2021 Rules)',
+        bullets: [
+          '<strong>CGL &amp; Structuring:</strong> <strong>DIC/DIL</strong> tops up restrictive local foreign policies on a standalone basis. <strong>Umbrella</strong> = Part 1 Follow-form DIL + Part 2 Broad-form DIC. Large limits use <strong>Co-insurance, Facultative RI, or Layered Programs</strong>.',
+          '<strong>D&amp;O Liability (3 Sides):</strong> <strong>Side A</strong> (personal non-indemnifiable), <strong>Side B</strong> (company reimbursement), <strong>Side C</strong> (Entity securities claims). Excludes fraud, personal profit &amp; Insured vs. Insured.',
+          '<strong>CPA 2019 (2021 Rules):</strong> District Commission ≤<strong>₹50 Lakh</strong>; State Commission <strong>₹50L–₹2 Cr</strong>; National Commission <strong>&gt;₹2 Cr</strong>. Limitation = <strong>2 years</strong>. Replaced the old 1986 Act slabs (₹20L / ₹1Cr).',
+          '<strong>Cyber &amp; Modern IRDAI:</strong> Covers 1st-party breach response/ransomware/BI + 3rd-party privacy liability. <strong>IRDAI 2024 Master Circular</strong> removes mandatory arbitration clauses from retail policies.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 19 DEDICATED POLICY CARDS
+    // =========================================================================
+    const POLICIES = [
+      {
+        id: 'stat-pli',
+        chapter: 'stat',
+        chapterTitle: 'Ch 4: Statutory Liability',
+        title: 'Compulsory Public Liability Insurance (PLI Act, 1991)',
+        tag: 'No-Fault Liability • Hazardous Substances',
+        badges: {
+          rating: 'Turnover + AOA Limit (equal amt to ERF)',
+          deductible: 'Nil (Statutory relief schedule)',
+          limit: 'SI ≥ Paid-up Capital | Cap: ₹5 Cr AOA / ₹15 Cr AOY',
+          timeline: 'Claim ≤5 yrs | Collector 15d | Deposit ≤30d'
+        },
+        sections: [
+          '<strong>2024 Statutory Relief (vs. 1991 Textbook):</strong> Fatal Accident: <strong>₹5,00,000</strong> (was ₹25k); Permanent Total Disability: <strong>₹5,00,000</strong> (was ₹25k); PPD: % of ₹5L; TPD (hospitalised &gt;3 days, age &gt;16): <strong>₹25,000/mo up to 3 mos</strong> (was ₹1k/mo); Medical: <strong>₹25,000</strong> (was ₹12.5k); Property Damage: <strong>₹25,000</strong> (was ₹6k).',
+          '<strong>Environment Relief Fund (ERF):</strong> Owner must pay an amount <strong>equal to the policy premium</strong> to the insurer, remitted to the Central Govt ERF for awards exceeding the insurer’s policy limit.',
+          '<strong>Definitions:</strong> "Turnover" means gross sales (manufacturing), annual rental (godowns), freight receipts (transporters), or gross receipts (others). Applies to third parties (<em>employees/workmen excluded</em>).'
+        ],
+        rules: [
+          '<strong>Section 8 (Right to Claim):</strong> Victims can also sue under common law/other Acts, but any award is <strong>reduced by the relief already paid</strong> under the PLI Act.',
+          '<strong>Exemptions (Govt/PSUs):</strong> Central/State Govts, Govt Corps &amp; local authorities may be exempted if they maintain a <strong>Public Liability Insurance Fund</strong> of ₹5 Cr or paid-up capital (whichever less) in a nationalised bank.',
+          '<strong>Exclusions &amp; Cancellation:</strong> Excludes wilful statutory non-compliance, fines/penalties/punitive damages, property owned/leased/in custody, war &amp; nuclear risks. Cancellation: <strong>30 days’ notice</strong> (short-period refund if insured cancels with no claim; pro-rata if insurer cancels). Disclaimer suit bar: <strong>12 months</strong>.'
+        ],
+        irdaiCallout: 'Under the Jan Vishwas (Amendment of Provisions) Act, 2023 & Public Liability Insurance (Amendment) Rules, 2024, statutory relief limits were raised to ₹5 Lakh (Fatal/PTD) and ₹25,000 (Medical/Property/Monthly TPD). Note: Act mentions ₹50 Cr AOY cap while Rule 10 restricts insurer maximum liability to ₹5 Cr AOA / ₹15 Cr AOY.'
+      },
+      {
+        id: 'stat-net',
+        chapter: 'stat',
+        chapterTitle: 'Ch 4: Statutory Liability',
+        title: 'The National Environment Tribunal Act, 1995 (NET Act)',
+        tag: 'No-Fault Liability • 14 Compensation Heads',
+        badges: {
+          rating: 'No compulsory insurance prescribed',
+          deductible: 'N/A (Tribunal-adjudicated)',
+          limit: 'NO monetary limit prescribed in Act',
+          timeline: 'Tribunal awards (14 heads vs. 6 in PLI)'
+        },
+        sections: [
+          '<strong>14 Heads of Compensation (vs. 6 under PLI Act):</strong> Covers (a) Death, (b) Permanent/temp/total/partial disability or sickness, (c) Loss of wages, (d) Medical expenses, (e) Private property damage, (f) Govt relief/aid/rehabilitation costs, (g) Govt admin/legal &amp; environmental degradation restoration, (h) Loss to Govt/local authority.',
+          '<strong>Ecological Heads (i–n):</strong> (i) Fauna/milch/draught/aquatic animals, (j) Flora/crops/trees/orchards, (k) <strong>Soil, air, water, land &amp; ecosystem pollution restoration</strong>, (l) Non-private property loss, (m) Loss of business or employment, (n) Any other hazardous-handling claim.'
+        ],
+        rules: [
+          '<strong>PLI vs. NET Comparison:</strong> Both impose <strong>no-fault liability</strong> for hazardous substances, but NET Act includes environmental damage within property damage, prescribes <strong>no monetary ceiling</strong>, and mandates <strong>no compulsory insurance</strong>.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'stat-ec',
+        chapter: 'stat',
+        chapterTitle: 'Ch 4: Statutory Liability',
+        title: 'Employees’ Compensation (WC) / Employers’ Liability Policy',
+        tag: 'Occurrence Basis • Table A vs. Table B',
+        badges: {
+          rating: 'Per mille on total wages (annual adjustment)',
+          deductible: 'Nil (Interest YES; Penalty 50% EXCLUDED)',
+          limit: 'Unlimited Common Law | Death min ₹1.20L',
+          timeline: 'Notice ≤2 yrs | Deposit ≤1 mo | Cancel 7d'
+        },
+        sections: [
+          '<strong>Table A vs. Table B Forms:</strong> <strong>Table A</strong> covers legal liability under (i) EC/WC Act 1923 (+ pre-policy amendments), (ii) Fatal Accidents Act 1855, AND (iii) Common Law. <strong>Table B</strong> covers Fatal Accidents Act &amp; Common Law ONLY (<em>cannot cover EC Act "workmen"</em>).',
+          '<strong>Statutory Formula (Schedule IV Age Factor):</strong> Death = <strong>50% monthly wage × Factor</strong> (min <strong>₹1,20,000</strong>); PTD = <strong>60% monthly wage × Factor</strong> (min <strong>₹1,40,000</strong>); TTD/TPD = <strong>25% wage half-monthly</strong> (16th day; 3-day waiting period if &lt;28 days, max 5 yrs). Funeral = <strong>₹5,000</strong>; Medical = <strong>actual expenses reimbursed</strong> (2009 Amendment).',
+          '<strong>Key Extensions:</strong> (1) <strong>Contractor’s Workmen</strong> (extra premium on labour contract value or actual wages); (2) <strong>Part C Schedule III Occupational Diseases</strong> — Silicosis, Coal Miner’s Pneumoconiosis, Asbestosis, Bagassosis (<strong>+50% extra premium</strong>); (3) <strong>Medical Expenses</strong> (+20% to +45% extra).'
+        ],
+        rules: [
+          '<strong>3 Employer Defences (Non-Fatal ONLY):</strong> Drink/drugs, wilful disobedience of safety rules, wilful removal of safety devices — <em>NONE apply if injury results in death</em>.',
+          '<strong>Ved Prakash Garg Case &amp; Condition 6:</strong> Insurer pays compensation + <strong>interest</strong>, NOT the <strong>penalty (max 50%)</strong>. Wage adjustment statement due within <strong>1 month of expiry</strong> (includes overtime, bonus, lodging, PF/TDS not deducted). Domestic servants rated per capita. Cancellation: <strong>7 days registered letter</strong>. Defence costs paid <strong>in addition</strong>.'
+        ],
+        irdaiCallout: 'Monthly wage ceiling for EC Act calculation was raised to ₹15,000 w.e.f. January 3, 2020 (replacing ₹8,000 from May 2010 and ₹4,000 in older text). Clerical staff were included via the 2009 Amendment (eff. 18 Jan 2010).'
+      },
+      {
+        id: 'stat-esis',
+        chapter: 'stat',
+        chapterTitle: 'Ch 4: Statutory Liability',
+        title: 'Employees’ State Insurance Scheme (ESIS) Interaction',
+        tag: 'Social Legislation • Overrides EC/WC Act',
+        badges: {
+          rating: 'Contributory wage deduction scheme',
+          deductible: 'N/A (Social security fund)',
+          limit: 'Wage eligibility ceiling: ₹21,000 / month',
+          timeline: '10+ employees (all factories, power or not)'
+        },
+        sections: [
+          '<strong>Applicability:</strong> Applies to all factories employing <strong>10 or more employees</strong> (since 2010, whether using power or not), and notified shops, hotels, restaurants, cinemas, road transport &amp; newspaper establishments with <strong>20+ employees</strong>.',
+          '<strong>Benefits:</strong> Full hospitalisation for member &amp; dependents, sickness/ailment allowances, employment injury/occupational disease compensation &amp; dependent death allowances.'
+        ],
+        rules: [
+          '<strong>Override Rule:</strong> Employees covered under ESIS are <strong>NOT eligible for EC/WC Act benefits</strong>. Employees earning <em>above</em> the monthly ceiling (₹21,000; ₹15,000 in older textbook) remain covered under EC/WC Act &amp; Common Law.'
+        ],
+        irdaiCallout: 'ESIC wage ceiling was enhanced to ₹21,000 per month (₹25,000 for persons with disabilities), replacing the ₹15,000 figure cited in the IC-74 textbook.'
+      },
+      {
+        id: 'stat-carriers',
+        chapter: 'stat',
+        chapterTitle: 'Ch 4: Statutory Liability',
+        title: 'Carriers Legal Liability Insurance Policy',
+        tag: 'Road Common Carriers • Basic vs. Wider',
+        badges: {
+          rating: 'Indemnity limit + per vehicle (GVW & cargo)',
+          deductible: 'Hazardous cargo attracts extra loading',
+          limit: 'Reinstated on loss payment',
+          timeline: 'Transit + transhipment + 7 days post-arrival'
+        },
+        sections: [
+          '<strong>Basic Cover:</strong> Carrier’s legal liability arising out of <strong>fire, explosion, or accident</strong> caused by negligence of insured, employees, or representatives whilst in transport vehicles.',
+          '<strong>Wider Cover:</strong> Basic perils PLUS <strong>Riot &amp; Strike, Malicious Damage, Burglary</strong> while in custody, shortage due to <strong>theft &amp; pilferage</strong>, flood/water damage, damage by other cargo, breakage, leakage &amp; improper handling.'
+        ],
+        rules: [
+          '<strong>Conditions &amp; Duration:</strong> Vehicle must be road-worthy and hold a valid <strong>Motor Comprehensive policy</strong> throughout (insurer cannot be changed mid-term). Covers transit, incidental storage, transhipments &amp; up to <strong>7 days after reaching final destination</strong>.',
+          '<strong>Exclusions:</strong> Riot &amp; strike (unless add-on/wider), war, nuclear, contractual liability, own/employee property, inherent defects, mechanical/electrical derangement, consequential loss, illegal/smuggled goods.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'stat-mto',
+        chapter: 'stat',
+        chapterTitle: 'Ch 4: Statutory Liability',
+        title: 'Multimodal Transport Operator (MTO) Liability Policy',
+        tag: 'MTO Act 1993 • 4 Cover Sections',
+        badges: {
+          rating: 'Gross Freight Receipt (GFR) or 20 TEU',
+          deductible: 'Sub-limits & sub-deductibles on expenses',
+          limit: 'Cargo + TP + optional PI & Fines/Duties',
+          timeline: 'Sudden pollution discovered ≤7 days'
+        },
+        sections: [
+          '<strong>Section 1 — Cargo Liability:</strong> Loss/damage under FIATA/COMBICON Bill of Lading, House BoL, Indian MTO Act 1993 or international conventions; direct consequential loss; irrecoverable General Average &amp; salvage; extra costs (uncollected cargo, mis-directed non-air rerouting, quarantine/fumigation, debris removal).',
+          '<strong>Section 2 — Third-Party Legal Liability:</strong> Bodily injury, physical property damage &amp; direct consequential loss whilst performing insured services.',
+          '<strong>Optional Extensions (3 &amp; 4):</strong> (3) <strong>Professional Indemnity</strong> (negligent duty, employee fraud, libel/slander, unintentional breach of warranty of authority, misdirected claims); (4) <strong>Fines &amp; Duties</strong> (unintentional breach of import/export, immigration, pollution or workplace safety rules).'
+        ],
+        rules: [
+          '<strong>Key Exclusions:</strong> Dishonesty/fraud, contraband, exceeding safe working load, contractual penalties/punitive damages, mysterious disappearance/inventory shortages, IPR infringement, inherent vice, insolvency, bullion/cash/securities, cross-claims by associated companies, asbestos/silica/tobacco/EMF, war/terrorism/nuclear.',
+          '<strong>Pollution Carve-Out:</strong> Sudden &amp; accidental pollution covered only if started on an identifiable date, discovered within <strong>7 days</strong>, and reported properly.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'pl-industrial',
+        chapter: 'pl',
+        chapterTitle: 'Ch 5: Public Liability',
+        title: 'Public Liability Policy — Industrial Risks (Clauses 1–9)',
+        tag: 'Manufacturing Units & Incidental Warehouses',
+        badges: {
+          rating: 'AOA:AOY Ratio + Risk Category + Turnover',
+          deductible: 'Compulsory % (min amt) + Voluntary Excess',
+          limit: 'AOA:AOY Ratios 1:1, 1:2, 1:3, 1:4',
+          timeline: 'ECRC: 90d | Series: 3 yrs | Cancel: 30d'
+        },
+        sections: [
+          '<strong>Core Clauses (1–7):</strong> <strong>Cl.1</strong> Operative (excl. PLI Act no-fault inside operative clause); <strong>Cl.2</strong> Indemnity (claims-made, Injury = bodily/death/disease, Damage = tangible property, staff food/beverages ARE covered); <strong>Cl.3(a)</strong> Notification Extension (Indian Limitation Act 3 yrs); <strong>Cl.3(b)</strong> Extended Claim Reporting (<strong>90 days</strong> on non-renewal/cancellation if no other policy); <strong>Cl.4</strong> Indemnity to Others (officials, canteen/sports/firefighting/welfare committees); <strong>Cl.5</strong> Cross Liabilities; <strong>Cl.6</strong> Defence Costs (within limit); <strong>Cl.7.1</strong> Claims Series (3-yr cap).',
+          '<strong>All 15 Exclusions (Clause 8):</strong> <strong>8.1</strong> Contractual, <strong>8.2</strong> Act of God (EQ buyback), <strong>8.3</strong> Wilful statutory breach, <strong>8.4</strong> Pure financial/goodwill, <strong>8.5</strong> Libel/slander/false arrest/IPR, <strong>8.6</strong> Fines/penalties/punitive, <strong>8.7</strong> War, <strong>8.8</strong> Nuclear, <strong>8.9</strong> Compulsory Motor TP (4 non-MV exceptions covered), <strong>8.10</strong> Hazardous transit (buyback), <strong>8.11</strong> Aircraft/watercraft/hovercraft, <strong>8.12</strong> Owned/custody property (<em>3 exceptions: temp worked-upon, employee/visitor effects, tenanted premises</em>), <strong>8.13</strong> Pre-retroactive (first medical visit/evident date), <strong>8.14</strong> Deliberate disregard, <strong>8.15</strong> WC Act.'
+        ],
+        rules: [
+          '<strong>Key Conditions (Clause 9):</strong> <strong>9.1</strong> Immediate notice; <strong>9.2</strong> No admission; <strong>9.5</strong> Material change notice; <strong>9.6</strong> Insurer can pay AOA &amp; relinquish defence; <strong>9.8</strong> Turnover audit; <strong>9.9</strong> Contribution + <strong>9.9(a)</strong> Non-contribution/Excess; <strong>9.10</strong> 30d cancellation (min <strong>25% retention</strong> if insurer cancels); <strong>9.11</strong> NO reinstatement of AOY; <strong>9.12</strong> <strong>12-month</strong> disclaimer suit bar; <strong>9.14</strong> Indian law &amp; courts.'
+        ],
+        irdaiCallout: 'Under IRDAI (Protection of Policyholders\' Interests) Regulations, 2024, wordings are filed under File & Use / Use & File and retail policies exclude mandatory arbitration clauses.'
+      },
+      {
+        id: 'pl-ind-ext',
+        chapter: 'pl',
+        chapterTitle: 'Ch 5: Public Liability',
+        title: 'Industrial PL Extensions (Effluent, Pollution, Transit, EQ & Collaborator)',
+        tag: 'Optional Endorsements • Clause 8 Buybacks',
+        badges: {
+          rating: 'Scale AP (Effluent >1km) & Add-on Loading',
+          deductible: 'Sub-limits form part of overall AOA/AOY',
+          limit: 'Effluent free ≤1 km | Transportation: Full Load',
+          timeline: 'Pollution: Sudden & Accidental ONLY'
+        },
+        sections: [
+          '<strong>Carriage of Effluents (Outside Premises):</strong> Free within <strong>1 km</strong> of premises (included in "Premises" definition); additional scale premium charged beyond 1 km. Excludes pollution unless separately endorsed.',
+          '<strong>Pollution Coverage (Sudden &amp; Accidental):</strong> Covers death/BI/tangible property damage + <strong>clean-up costs</strong> (whether claim made or not) from sudden, unintended, unexpected events (e.g., fire, explosion, ETP breakdown). Requires additional questionnaire (flash point &lt;+55°C, lethal dose &lt;5 mg/kg, pipes &gt;10m, tanks &gt;20,000L, 2km/5km radius) + <strong>PCB Consent Letter</strong>. <em>Gradual 24-hr pollution is uninsurable</em>.',
+          '<strong>Transportation of Hazardous Goods:</strong> Rail/road/pipeline transit; <strong>full-load ONLY</strong> (part-load excluded); can be issued jointly with transport contractor; separate sub-limit within overall AOA/AOY. <strong>Technical Collaborators:</strong> Indian courts only. <strong>Earthquake:</strong> Buyback of Exclusion 8.2.'
+        ],
+        rules: [
+          '<strong>Key Exam Trap:</strong> Clean-up costs under the Pollution extension are payable <em>even if no third-party claim has been filed</em>, to prevent imminent hazard.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'pl-nonind',
+        chapter: 'pl',
+        chapterTitle: 'Ch 5: Public Liability',
+        title: 'Public Liability Policy — Non-Industrial Risks & Extensions',
+        tag: 'Hotels, Schools, Cinemas, Offices, Warehouses',
+        badges: {
+          rating: 'Construction, Occupancy, Seats / Students / Turnover',
+          deductible: 'Property in Custody: 1/4% AOA (min ₹1,000)',
+          limit: 'Hotel Custody: 10% overall limit | Excl. 8.16 PLI',
+          timeline: 'Claim made ≤ policy period | 90d ECRC'
+        },
+        sections: [
+          '<strong>Structure Difference vs. Industrial PL:</strong> Almost identical to Industrial PL, except <strong>PLI Act 1991 exclusion is listed as Exclusion 8.16</strong> (instead of inside Operative Clause 1). Minimum premium retention on cancellation varies by risk class.',
+          '<strong>Non-Industrial Extensions:</strong> (1) <strong>Property in Custody</strong> (Hotels/Clubs/Motels/Restaurants/Flight Kitchens — valuables MUST be in strong room/cloak room with proper records; excludes monies, securities, credit cards, documents, plans; <strong>1/4% compulsory excess min ₹1,000</strong>); (2) <strong>Sports Facilities</strong> (good maintenance, guards/trainers; <em>NO 1/4% excess</em>); (3) <strong>Food &amp; Beverages</strong> (poisoning/deleterious matter); (4) <strong>Swimming Pool</strong> (hygienic, sanitary, lifeguards on duty); (5) Other specified facilities.'
+        ],
+        rules: [
+          '<strong>Classification Trap:</strong> Standalone warehouses, godowns, depots &amp; shops are <strong>Non-Industrial</strong>. Only storage <em>incidental to a manufacturing plant</em> is classified as <strong>Industrial</strong>.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'prod-main',
+        chapter: 'prod',
+        chapterTitle: 'Ch 6: Products Liability',
+        title: 'Products Liability Insurance Policy',
+        tag: 'Defective Goods After Leaving Custody',
+        badges: {
+          rating: 'Product Group, Turnover, Exports & AOA:AOY',
+          deductible: 'Higher compulsory excess for USA/Canada',
+          limit: 'Claims Series: 3 yrs | Omits Cond. 9.9(a)',
+          timeline: 'Must leave custody AFTER Retroactive Date'
+        },
+        sections: [
+          '<strong>Legal Triggers:</strong> Sale of Goods Act 1930 (Sec. 15 description, Sec. 16 fitness/merchantable quality, Sec. 17 sample, Sec. 59 damages), Law of Tort (<em>Donoghue v. Stevenson</em>), &amp; Consumer Protection Act 2019.',
+          '<strong>Product-Specific Exclusions:</strong> <strong>8.1</strong> Repair/reconditioning/replacement of defective product itself; <strong>8.2</strong> Product recall costs; <strong>8.3</strong> Products for aircraft structure/machinery/controls; <strong>8.9</strong> Property owned/in custody (<em>no PL exceptions a/b/c</em>); <strong>8.14</strong> Product guarantee; <strong>8.15</strong> <strong>Efficacy risk</strong> (failure to fulfil intended purpose, e.g., failed burglar alarm/pesticide); <strong>8.16</strong> Products leaving custody <strong>prior to retroactive date</strong>.'
+        ],
+        rules: [
+          '<strong>Key Extensions:</strong> (1) <strong>North American Jurisdiction</strong> (separate retroactive date &amp; compulsory excess; punitive/exemplary damages always excluded); (2) <strong>Vendor’s Clause</strong> (excludes express warranty, unauthorised sale, altering/relabelling goods, failure to inspect, injuries on vendor premises); (3) <strong>Technical Collaborators</strong> (Indian courts except exports); (4) <strong>Third-Party / Loan &amp; Licence Manufacturers</strong>.',
+          '<strong>Risk Assessment Report Mandatory:</strong> Always required for exports to USA/Canada regardless of indemnity limit.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'prod-recall',
+        chapter: 'prod',
+        chapterTitle: 'Ch 6: Products Liability',
+        title: 'Product Recall Insurance Policy',
+        tag: 'Standalone / Extension • Recall Expenses',
+        badges: {
+          rating: 'Turnover, traceability, QC & recall plan',
+          deductible: 'First-party expenses (+ optional 3rd-party)',
+          limit: 'Sub-limit / Standalone Sum Insured',
+          timeline: 'Immediate withdrawal upon defect notice'
+        },
+        sections: [
+          '<strong>Coverage:</strong> Indemnifies manufacturers (food &amp; beverage, toys, auto parts, electronics, pharma) for recall expenditure excluded under Products Liability Exclusion 8.2: <strong>customer notification costs, shipping/retrieval costs &amp; disposal/destruction costs</strong>.'
+        ],
+        rules: [
+          '<strong>Underwriting Focus:</strong> Requires batch/lot <strong>product traceability</strong>, quality certifications, written recall plan, and 5-year prior recall/discontinuation history.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'pi-doctors',
+        chapter: 'pi',
+        chapterTitle: 'Ch 7: Professional Indemnity',
+        title: 'Doctors & Medical Establishments PI Policy',
+        tag: 'Bodily Injury/Death from Medical Negligence',
+        badges: {
+          rating: 'Doctors: Indemnity Limit | Hosp: # of Patients',
+          deductible: 'Doctors: NIL | Hosp: 0.25% (₹1.5k–₹1.25L)',
+          limit: 'Single aggregate policy-period limit',
+          timeline: 'Claims Series: 3 yrs | ECRC: 90 days'
+        },
+        sections: [
+          '<strong>Indemnity Coverage:</strong> Claims-made cover for bodily injury and/or death of any patient caused by error, omission, or negligence in professional service by Insured, named qualified assistants, or employed nurses/technicians.',
+          '<strong>Special Exclusions (Both):</strong> (i) Violation of law, (ii) Under influence of narcotics/intoxicants, (iii) Third-party public liability, (iv) <strong>AIDS</strong>, (v) Genetic injuries from X-ray/radioactive treatment, (vi) Pre-retroactive services, (vii) <strong>Cosmesis</strong> (plastic surgery/hair transplants/punch grafts — <em>NOT deemed cosmesis: anaesthetic/X-ray/nursing services, scar repair from prior non-cosmetic surgery, burns/traumatic injury repair</em>).'
+        ],
+        rules: [
+          '<strong>Doctors-Only Extra Exclusions (2):</strong> (1) Dentists/dental surgeons performing <strong>general anaesthesia outside a hospital</strong>; (2) Use of <strong>drugs for weight reduction</strong>.',
+          '<strong>Medical Establishments Only:</strong> Compulsory excess applies (e.g., <strong>0.25% of indemnity limit, min ₹1,500, max ₹1,25,000</strong>). Extra facilities like X-ray attract premium loading.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'pi-other',
+        chapter: 'pi',
+        chapterTitle: 'Ch 7: Professional Indemnity',
+        title: 'Other Professionals PI (CAs, Lawyers, Architects, Brokers)',
+        tag: 'Errors & Omissions • Financial Loss & BI',
+        badges: {
+          rating: 'Individuals: Limit | Firms: Fees + Staff',
+          deductible: 'Compulsory + Voluntary Excess',
+          limit: 'Single AOY limit (incl. defence costs)',
+          timeline: 'Retroactive Date | 3-yr Claims Series'
+        },
+        sections: [
+          '<strong>3 Risk Groups:</strong> (1) Bodily injury (doctors/dentists); (2) Pure financial loss (CAs, auditors, lawyers, brokers); (3) Both financial loss &amp; BI (architects, consulting engineers, interior decorators).',
+          '<strong>Specific Exclusions:</strong> Dishonest/fraudulent/criminal/malicious acts; deliberate non-compliance with technical standards; business outside Schedule; unscheduled joint ventures/partnerships; pollution/contamination; consequential construction/material damage (e.g., loss of production); earthquake/flood/storm.'
+        ],
+        rules: [
+          '<strong>Regulatory Mandate:</strong> <strong>Insurance brokers</strong> operating in India are <strong>compulsorily required</strong> to hold Professional Indemnity insurance under IRDAI Broker Regulations.',
+          '<strong>Case Law Note:</strong> <em>Hedley Byrne</em> established liability to non-clients under fiduciary reliance even without contract (absent clear disclaimer).'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'pi-tech',
+        chapter: 'pi',
+        chapterTitle: 'Ch 7: Professional Indemnity',
+        title: 'Computer Services & Software Developers (Tech E&O)',
+        tag: 'Wrongful Act • IT Services for a Fee',
+        badges: {
+          rating: 'Contract value/revenue, territory & # of staff',
+          deductible: 'Per wrongful act (AOA) & aggregate (AOY)',
+          limit: 'Pro-rata contribution if multiple policies',
+          timeline: 'Retroactive Date + Claims-Made'
+        },
+        sections: [
+          '<strong>Core Cover:</strong> Compensates third parties for losses from Insured’s "wrongful act" (actual/alleged negligent act, error or omission) while performing computer/software services for others <strong>for a fee</strong>.',
+          '<strong>5 Key Optional Extensions:</strong> (1) Loss of Documents (entrusted customer docs), (2) Loss of Data (entrusted customer data), (3) Dishonesty of Employees, (4) Unintentional <strong>IPR Infringement</strong>, (5) <strong>Technology Liability</strong> (hacking, virus attack, DoS attack).'
+        ],
+        rules: [
+          '<strong>Additional Exclusions:</strong> Delay/failure to perform contract (unless caused by a wrongful act); guarantee/warranty/penalty clause liabilities; intentional non-performance or default of contractual obligations.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'mod-cgl-dic',
+        chapter: 'modern',
+        chapterTitle: 'Modern & Structuring',
+        title: 'CGL, Admitted/Non-Admitted, DIC/DIL & Umbrella Policies',
+        tag: 'Global Liability Program Structuring',
+        badges: {
+          rating: 'Primary + Excess Layers (Attachment Point)',
+          deductible: 'Self-Insured Retention (SIR) / Underlying Limits',
+          limit: 'Follow-form excess layers / Co-insurance',
+          timeline: 'Claims-Made or Occurrence (Master Program)'
+        },
+        sections: [
+          '<strong>Admitted vs. Non-Admitted:</strong> Admitted policies comply with local state regulation &amp; defend locally (rigid rates/wordings). Non-admitted policies are issued in home territory (flexible forms; claims handled at arm’s length).',
+          '<strong>DIC / DIL Policies:</strong> <strong>Difference in Conditions (DIC)</strong> fills peril/term gaps; <strong>Difference in Limits (DIL)</strong> tops up low local indemnity limits. Issued standalone over local policies. <strong>Reverse DIC</strong> / <strong>Follow-form</strong> aligns when local policy is wider than master.',
+          '<strong>Umbrella Policy (2 Parts):</strong> Origin in USA; covers multiple classes. Part 1 = <strong>Follow-form DIL</strong> over scheduled underlying policies; Part 2 = <strong>Broad-form standalone DIC</strong> general liability.'
+        ],
+        rules: [
+          '<strong>Capacity Structuring:</strong> Co-insurance is avoided on primary layers (claims conflict) and preferred on excess layers; <strong>Facultative RI</strong> covers small add-on gaps; <strong>Layered Programs</strong> stack insurers above an "attachment point".'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'mod-do',
+        chapter: 'modern',
+        chapterTitle: 'Modern & Structuring',
+        title: 'Directors & Officers (D&O) Liability Insurance',
+        tag: 'Side A, Side B & Side C • Personal Liability',
+        badges: {
+          rating: 'Asset size, shareholding, listing & US exposure',
+          deductible: 'Side A: Nil | Sides B & C: Corporate retention',
+          limit: 'Aggregate limit (defence costs inside limit)',
+          timeline: 'Claims-Made • Includes pre-claim inquiries'
+        },
+        sections: [
+          '<strong>3 Insuring Clauses:</strong> <strong>Side A</strong> (personal, non-indemnifiable loss of directors/officers); <strong>Side B</strong> (company reimbursement when company indemnifies directors); <strong>Side C</strong> (Entity cover for securities claims against listed company).',
+          '<strong>Key Trigger:</strong> Originates from personal tort liability principles (e.g., <em>Shriram Foods &amp; Fertilisers / M.C. Mehta</em>, Companies Act 2013 &amp; SEBI LODR).'
+        ],
+        rules: [
+          '<strong>Core Exclusions:</strong> Fraud/dishonesty (final adjudication), illegal personal profit/remuneration, bodily injury/property damage (covered by PL/CGL), Insured vs. Insured (with carve-backs), prior/pending litigation.'
+        ],
+        irdaiCallout: null
+      },
+      {
+        id: 'mod-cyber',
+        chapter: 'modern',
+        chapterTitle: 'Modern & Structuring',
+        title: 'Cyber Security & Privacy Liability Insurance',
+        tag: '1st-Party Breach + 3rd-Party Liability',
+        badges: {
+          rating: 'Industry, data volume, revenue & IT controls',
+          deductible: 'Monetary deductible + BI waiting period',
+          limit: '₹50,000 (retail) to multi-crore (corporate)',
+          timeline: 'Claims-Made + Retroactive Date'
+        },
+        sections: [
+          '<strong>First-Party Cover:</strong> Incident response &amp; forensics, ransomware/cyber extortion, data/system restoration, business interruption (BI), PR/crisis management, customer notification &amp; credit monitoring.',
+          '<strong>Third-Party Cover:</strong> Privacy/data breach lawsuits, network security liability, multimedia/defamation liability, and insurable regulatory defence/penalties.'
+        ],
+        rules: [
+          '<strong>Exclusions:</strong> Intentional/dishonest acts, sharing/divulging passwords, contractual guarantees, war/terrorism, prior known breaches, and loss of reputation/goodwill.'
+        ],
+        irdaiCallout: 'No single mandatory standard wording exists in India (per 2020 IRDAI Working Committee report); DPDP Act 2023 elevates corporate data-breach penalty exposures.'
+      },
+      {
+        id: 'mod-cpa',
+        chapter: 'modern',
+        chapterTitle: 'Modern & Structuring',
+        title: 'Consumer Protection Act, 2019 (2021 Rules Update)',
+        tag: 'Redressal Slabs • Product Liability Chapter VI',
+        badges: {
+          rating: 'Applies to defective goods & deficient services',
+          deductible: 'No court advocate required',
+          limit: 'Dist ≤₹50L | State ₹50L–₹2Cr | Nat >₹2Cr',
+          timeline: 'Complaint ≤2 yrs | Appeal 30d/45d'
+        },
+        sections: [
+          '<strong>Pecuniary Jurisdiction (2021 Rules vs. 1986 Act):</strong> <strong>District Commission:</strong> value paid <strong>≤₹50 Lakh</strong> (1986 Act: &lt;₹20L); <strong>State Commission:</strong> <strong>&gt;₹50 Lakh to ₹2 Crore</strong> (1986 Act: ₹20L–₹1Cr); <strong>National Commission:</strong> <strong>&gt;₹2 Crore</strong> (1986 Act: &gt;₹1Cr).',
+          '<strong>Strict Product Liability (Chapter VI, 2019 Act):</strong> Codifies direct liability on manufacturer, product service provider, and product seller for manufacturing/design defects, inadequate warnings, or non-conformity.'
+        ],
+        rules: [
+          '<strong>Limitation &amp; Insurance:</strong> Complaint must be filed within <strong>2 years</strong> from date of cause of action. Insurance is explicitly included under the definition of "Service" (<em>free/personal services excluded</em>).'
+        ],
+        irdaiCallout: 'Under Consumer Protection (Jurisdiction of District, State & National Commission) Rules, 2021, jurisdiction is based on value of goods/services PAID as consideration (NOT compensation claimed).'
+      },
+      {
+        id: 'mod-principles',
+        chapter: 'modern',
+        chapterTitle: 'Modern & Structuring',
+        title: 'Liability Underwriting & Trigger Mechanisms',
+        tag: 'Long-Tail Risks • 5 Policy Triggers',
+        badges: {
+          rating: 'Combined Operating Ratio ≤ 100% target',
+          deductible: 'SIR / Excess manages frequency losses',
+          limit: 'AOA vs. AOY (Aggregate) Limits',
+          timeline: 'IBNR & IBNER reserved via actuaries'
+        },
+        sections: [
+          '<strong>5 Policy Triggers:</strong> (1) <strong>Causation</strong> (event in period; used in WC/EL), (2) <strong>Occurrence</strong> (loss in period, reported anytime — forward-looking), (3) <strong>Manifestation</strong> (becomes manifest in period — rare), (4) <strong>Losses Discovered</strong> (reinsurance), (5) <strong>Claims-Made</strong> (claim &amp; event after retroactive date — retrospective).',
+          '<strong>Combined Operating Ratio (COR):</strong> Expense Ratio + Commission Ratio + Incurred Claims Ratio (paid + reserves + <strong>IBNR</strong> + <strong>IBNER</strong>). Profitable if Net COR ≤ <strong>100%</strong>.'
+        ],
+        rules: [
+          '<strong>Legal Risk Factors:</strong> Jurisdiction (foreign suits), litigious societies ("no-win-no-fee" contingency lawyers), and <strong>Class Actions</strong>. Rating media: wages (EL), turnover (PL/Products), fees (PI), physical counts (hospital beds/cinema seats/hotel rooms).'
+        ],
+        irdaiCallout: null
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 52 HIGH-YIELD FLASHCARDS
+    // =========================================================================
+    const FLASHCARDS = [
+      { id: 'f1', chapter: 'stat', q: 'PLI Act 1991 (2024 Rules): Fatal & PTD relief?', a: '₹5,00,000 per person (was ₹25,000)', d: 'Amended via Jan Vishwas Act 2023 & PLI Rules 2024.' },
+      { id: 'f2', chapter: 'stat', q: 'PLI Act 1991 (2024 Rules): Medical, Property & TPD monthly relief?', a: '₹25,000 each (TPD max 3 mos, hosp >3d, age >16)', d: 'Previously ₹12,500 medical, ₹6,000 property, and ₹1,000/mo TPD.' },
+      { id: 'f3', chapter: 'stat', q: 'PLI Act: Minimum SI & Rule 10 insurer max liability?', a: 'SI ≥ Paid-up capital | ₹5 Cr AOA / ₹15 Cr AOY', d: 'Act mentions ₹50 Cr AOY, while Rule 10 caps insurer at ₹5 Cr AOA / ₹15 Cr AOY.' },
+      { id: 'f4', chapter: 'stat', q: 'PLI Act: ERF contribution & claim filing deadline?', a: 'Equal to policy premium to ERF | Claim ≤5 years', d: 'Collector delivers award in 15 days; insurer deposits within 30 days.' },
+      { id: 'f5', chapter: 'stat', q: 'PLI Act: Compulsory insurance exemption fund limit?', a: '₹5 Cr or Paid-up capital, whichever less', d: 'Available to Govt/PSU/Local authority maintaining Public Liability Insurance Fund in nationalised bank.' },
+      { id: 'f6', chapter: 'stat', q: 'NET Act 1995 vs PLI Act: Compensation heads & limit?', a: '14 heads (no limit) vs. 6 heads (capped)', d: 'NET Act adds flora, fauna & environmental restoration; no compulsory insurance.' },
+      { id: 'f7', chapter: 'stat', q: 'EC Act (WC): Death & PTD formulas & minimum payouts?', a: 'Death: 50% × Factor (min ₹1.20L) | PTD: 60% × Factor (min ₹1.40L)', d: 'Funeral expenses: ₹5,000. Medical expenses: actual reimbursed.' },
+      { id: 'f8', chapter: 'stat', q: 'EC Act (WC): Current monthly wage ceiling?', a: '₹15,000 / month (w.e.f. Jan 3, 2020)', d: 'Raised from ₹8,000 (May 2010) and ₹4,000 (older textbook).' },
+      { id: 'f9', chapter: 'stat', q: 'EC Act: Temporary disablement payment & waiting period?', a: '25% wage half-monthly (16th day) | Max 5 yrs', d: '3-day waiting period applies ONLY if disablement lasts <28 days.' },
+      { id: 'f10', chapter: 'stat', q: 'EC Act: Penalty & interest on delayed payment (>1 month)?', a: 'Max 50% penalty (EXCLUDED) | Interest (COVERED)', d: 'Per Supreme Court ruling in Ved Prakash Garg v. Premi Devi.' },
+      { id: 'f11', chapter: 'stat', q: 'EC Act Table A vs. Table B difference?', a: 'Table A: Statute + Fatal + Common | Table B: Fatal + Common ONLY', d: 'Table B cannot be issued to employees defined as "workmen" under EC Act.' },
+      { id: 'f12', chapter: 'stat', q: 'EC Act: Part C Schedule III occupational diseases extra premium?', a: '+50% of standard rate', d: 'Covers Silicosis, Coal Miner’s Pneumoconiosis, Asbestosis & Bagassosis.' },
+      { id: 'f13', chapter: 'stat', q: 'EC Act: Medical expenses add-on loading & Condition 6 audit?', a: '+20% to +45% loading | Wage statement ≤1 month post-expiry', d: 'Condition 7 allows insurer cancellation on 7 days’ registered letter.' },
+      { id: 'f14', chapter: 'stat', q: 'ESIC wage eligibility ceiling & factory headcount?', a: '₹21,000/mo | 10+ staff (all factories)', d: 'Shops/hotels/cinemas/transport: 20+ staff. ESIC overrides EC Act.' },
+      { id: 'f15', chapter: 'stat', q: 'Carriers Legal Liability: Post-arrival storage duration?', a: 'Up to 7 days after reaching final place', d: 'Vehicle must maintain Motor Comprehensive cover throughout policy.' },
+      { id: 'f16', chapter: 'stat', q: 'MTO Policy: Rating basis & sudden pollution discovery window?', a: 'GFR or 20 TEU containers | Discovered ≤7 days', d: 'Covers Cargo, TP, and optional PI & Fines/Duties extensions.' },
+      { id: 'f17', chapter: 'pl', q: 'Standard AOA:AOY indemnity ratios?', a: '1:1, 1:2, 1:3, or 1:4 (in amounts, NOT claim count)', d: 'Applies across PL, Products & Commercial Liability policies.' },
+      { id: 'f18', chapter: 'pl', q: 'PL Policy: Extended Claim Reporting Clause (Cl. 3b) window?', a: 'Max 90 days from expiry or cancellation', d: 'Applies only if non-renewed/cancelled and no other policy is in force.' },
+      { id: 'f19', chapter: 'pl', q: 'PL Policy: Claims Series Clause (Cl. 7.1) time limit?', a: '3 years after first claim in writing', d: 'All claims from same originating cause treated as one AOA claim.' },
+      { id: 'f20', chapter: 'pl', q: 'Industrial PL: Effluent pipeline outside premises free limit?', a: 'Up to 1 km (free) | Scale AP beyond 1 km', d: 'Included within the definition of "Premises". Excludes pollution.' },
+      { id: 'f21', chapter: 'pl', q: 'Industrial PL: Cancellation notice & min insurer retention?', a: '30 days written notice | Min 25% retained (insurer cancel)', d: 'Insured cancel: short-period scale (no refund if claim occurred).' },
+      { id: 'f22', chapter: 'pl', q: 'PL Policy Condition 9.12: Disclaimer suit-filing bar?', a: '12 months from date of disclaimer', d: 'Claim deemed abandoned if civil suit is not filed within 12 months.' },
+      { id: 'f23', chapter: 'pl', q: 'PL Policy: Staff food & beverages covered or excluded?', a: 'COVERED under PL (excluded from Product definition)', d: 'Products outside custody are excluded and need Products Liability.' },
+      { id: 'f24', chapter: 'pl', q: 'PL Exclusion 8.12: 3 exceptions to custody property?', a: 'Temp worked-upon, employee/visitor effects, tenanted premises', d: 'Defective workmanship & tenancy-agreement liability stay excluded.' },
+      { id: 'f25', chapter: 'pl', q: 'PL Exclusion 8.13: Date of injury/damage for gradual exposure?', a: 'First medical consultation / date damage became evident', d: 'Resolves dispute on whether accidental exposure hit after retroactive date.' },
+      { id: 'f26', chapter: 'pl', q: 'Pollution Extension Questionnaire thresholds?', a: 'Flash point <+55°C | Lethal <5 mg/kg | Pipes >10m | Tank >20,000L', d: 'Also checks 2 km & 5 km radius surroundings + PCB consent letter.' },
+      { id: 'f27', chapter: 'pl', q: 'Non-Industrial PL: PLI Act exclusion location?', a: 'Exclusion 8.16 (vs. Operative Clause 1 in Industrial)', d: 'Both exclude PLI Act no-fault statutory liability.' },
+      { id: 'f28', chapter: 'pl', q: 'Non-Industrial PL: Hotel Property in Custody excess & cap?', a: '1/4% (0.25%) AOA (min ₹1,000) | 10% overall limit', d: 'Excludes monies, securities, credit cards, documents & plans.' },
+      { id: 'f29', chapter: 'pl', q: 'Industrial PL: Hazardous transportation full vs. part load?', a: 'Full load ONLY (part load NOT covered)', d: 'Sub-limit sits inside overall AOA/AOY; excludes pollution unless endorsed.' },
+      { id: 'f30', chapter: 'prod', q: 'Products Liability: Efficacy risk exclusion number?', a: 'Exclusion 8.15 (failure to fulfil intended purpose)', d: 'E.g., burglar alarm fails to ring or pesticide fails to kill pests.' },
+      { id: 'f31', chapter: 'prod', q: 'Products Liability: Condition omitted vs. Industrial PL?', a: 'Condition 9.9(a) omitted (9.9 Contribution kept)', d: 'Industrial PL has both 9.9 and 9.9(a).' },
+      { id: 'f32', chapter: 'prod', q: 'Products Liability: Recall & Aircraft components exclusions?', a: 'Recall: 8.2 | Aircraft parts: 8.3 | Repair defective: 8.1', d: 'Guarantee = 8.14; left custody pre-retroactive = 8.16.' },
+      { id: 'f33', chapter: 'prod', q: 'Products Risk Assessment Report: When always mandatory?', a: 'ALL exports to USA & Canada regardless of limit', d: 'Separate retroactive date & higher compulsory excess apply.' },
+      { id: 'f34', chapter: 'prod', q: 'Products Vendor’s Clause: 3 key exclusions?', a: 'Relabelling/altering, express warranty, vendor-premise injury', d: 'Covers distribution/sale in regular course of vendor’s business.' },
+      { id: 'f35', chapter: 'pi', q: 'Doctors PI vs Medical Establishments PI excess?', a: 'Doctors: NIL | Medical Est: 0.25% (min ₹1,500, max ₹1,25,000)', d: 'Single overall aggregate limit applies per policy period.' },
+      { id: 'f36', chapter: 'pi', q: 'Doctors PI: 2 extra exclusions not in Medical Est.?', a: 'Dentist general anaesthesia outside hospital & weight-loss drugs', d: 'Both exclude AIDS, law violation, narcotics, genetic X-ray & cosmesis.' },
+      { id: 'f37', chapter: 'pi', q: 'Medical PI: 3 carve-outs NOT deemed "Cosmesis"?', a: 'Anaesthetic/X-ray/nursing, non-cosmetic scar repair, burns/trauma', d: 'Elective cosmetic plastic surgery, hair transplants & punch grafts excluded.' },
+      { id: 'f38', chapter: 'pi', q: 'PI Policies: Rating basis (Individual vs Firm vs Hospital)?', a: 'Ind: Limit | Firm: Fees + Staff | Hosp: # of Patients', d: 'Extra facilities like X-ray attract premium loading.' },
+      { id: 'f39', chapter: 'pi', q: 'Which professional MUST compulsorily buy PI in India?', a: 'Insurance Brokers (under IRDAI Broker Regulations)', d: 'Protects clients from broking errors & omissions.' },
+      { id: 'f40', chapter: 'pi', q: 'Tech E&O: 5 key optional extensions?', a: 'Loss of Docs, Loss of Data, Dishonesty, IPR, Tech/Cyber/DoS', d: 'Covers wrongful acts in computer services performed for a fee.' },
+      { id: 'f41', chapter: 'modern', q: 'CPA 2019 (2021 Rules): District / State / National slabs?', a: 'Dist ≤₹50L | State ₹50L–₹2Cr | Nat >₹2Cr', d: 'Based on value PAID as consideration (1986 Act was ₹20L / ₹1Cr).' },
+      { id: 'f42', chapter: 'modern', q: 'CPA 2019: Time limit to file complaint & appeal?', a: 'Complaint: 2 years | Appeal: 30 days (Nat→SC)', d: 'No fee/advocate required; insurance is a covered "service".' },
+      { id: 'f43', chapter: 'modern', q: 'India general Law of Limitation vs EU?', a: 'India: 3 years | European Union: 6 years', d: 'Time-barred thereafter unless delay is condoned by court.' },
+      { id: 'f44', chapter: 'modern', q: 'D&O Policy: Side A, Side B & Side C meaning?', a: 'A: Personal | B: Company reimburse | C: Entity securities', d: 'Born from corporate personal tort liability (Shriram Foods case).' },
+      { id: 'f45', chapter: 'modern', q: 'Umbrella Policy: Two structural parts?', a: 'Part 1: Follow-form DIL | Part 2: Standalone Broad DIC', d: 'Origin: USA; bridges multi-state liability gaps across classes.' },
+      { id: 'f46', chapter: 'modern', q: 'Reverse DIC vs Follow-Form?', a: 'Reverse DIC endorses master wider | Follow-Form deletes diff', d: 'Used when local foreign policy cover is wider than master policy.' },
+      { id: 'f47', chapter: 'modern', q: 'Net Combined Operating Ratio profitability threshold?', a: '≤ 100% (Expense + Commission + Incurred Claims)', d: 'Incurred claims include paid + reserves + IBNR + IBNER.' },
+      { id: 'f48', chapter: 'modern', q: '5 Liability Policy Triggers?', a: 'Causation, Occurrence, Manifestation, Losses Discovered, Claims-Made', d: 'Claims-made is retrospective; Occurrence is forward-looking.' },
+      { id: 'f49', chapter: 'modern', q: 'Layered Program: What is the "Attachment Point"?', a: 'Monetary floor where an excess layer begins paying', d: 'Excess insurer assumes liability above primary + lower layers.' },
+      { id: 'f50', chapter: 'modern', q: 'Punitive / Exemplary Damages: Covered or Excluded?', a: 'EXCLUDED across all standard liability policies', d: 'Also called multiplicatory damages (common in USA juries).' },
+      { id: 'f51', chapter: 'modern', q: 'Special vs General Damages?', a: 'Special: Actual calculable | General: Court-estimated', d: 'Special = lost wages/medical/funeral; General = pain & suffering.' },
+      { id: 'f52', chapter: 'modern', q: 'Structured Settlement definition?', a: 'Compensation paid in instalments via annuity', d: 'Alternative to lump sum; common in USA/UK bodily injury claims.' }
+    ];
+
+    // =========================================================================
+    // DATA: 44 EXAM-STYLE MCQS
+    // =========================================================================
+    const MCQS = [
+      { id: 'q1', chapter: 'stat', topic: 'Ch 4 • PLI Act 2024', q: 'Under the updated PLI Act Rules (2024), what is the immediate relief payable for a Fatal Accident and maximum medical expenses per person?', options: ['₹25,000 and ₹12,500', '₹5,00,000 and ₹25,000', '₹1,00,000 and ₹25,000', '₹5,00,000 and ₹50,000'], correct: 1, exp: '2024 PLI Rules raised Fatal/PTD from ₹25,000 to ₹5,00,000 and Medical/Property/TPD monthly relief to ₹25,000.' },
+      { id: 'q2', chapter: 'stat', topic: 'Ch 4 • PLI Rule 10', q: 'What is the maximum aggregate liability of an insurer under Rule 10 of the PLI Act, 1991 for Any One Accident (AOA) and Any One Year (AOY)?', options: ['₹5 Cr AOA and ₹50 Cr AOY', '₹5 Cr AOA and ₹15 Cr AOY', '₹10 Cr AOA and ₹30 Cr AOY', '₹1 Cr AOA and ₹5 Cr AOY'], correct: 1, exp: 'While the Act mentions ₹50 Cr AOY, Rule 10 limits the insurer’s maximum liability to ₹5 Cr AOA and ₹15 Cr AOY.' },
+      { id: 'q3', chapter: 'stat', topic: 'Ch 4 • PLI Time Bar', q: 'Within what period from the date of accident can a claim for relief be filed before the Collector under the PLI Act?', options: ['1 year', '2 years', '3 years', '5 years'], correct: 3, exp: 'Section 6 / policy conditions allow claims within 5 years from the occurrence of the accident.' },
+      { id: 'q4', chapter: 'stat', topic: 'Ch 4 • NET Act 1995', q: 'How many heads of compensation are listed in the National Environment Tribunal Act, 1995, compared to the PLI Act, 1991?', options: ['6 vs. 14', '14 vs. 6', '10 vs. 6', '12 vs. 8'], correct: 1, exp: 'NET Act covers 14 heads (including flora, fauna & environmental restoration) with no cap, vs. 6 heads under PLI Act.' },
+      { id: 'q5', chapter: 'stat', topic: 'Ch 4 • EC Act Defence', q: 'Which of the three employer defences under Section 3 of the EC Act applies if the accident results in the workman’s DEATH?', options: ['Under influence of drink/drugs', 'Wilful disobedience of safety rule', 'Removal of safety device', 'None of the above'], correct: 3, exp: 'All three defences under proviso (b) to Section 3(1) are unavailable to the employer if the injury results in death.' },
+      { id: 'q6', chapter: 'stat', topic: 'Ch 4 • Ved Prakash Garg', q: 'Per the Supreme Court ruling in Ved Prakash Garg v. Premi Devi, what is the insurer’s liability when an employer delays WC compensation beyond 1 month?', options: ['Compensation only', 'Compensation + Interest + Penalty', 'Compensation + Interest (NOT 50% Penalty)', 'Penalty only'], correct: 2, exp: 'The insurer pays statutory compensation plus interest, but NOT the unjustified-delay penalty (max 50%).' },
+      { id: 'q7', chapter: 'stat', topic: 'Ch 4 • EC Table A vs B', q: 'Which category of employees CANNOT be insured under a Table B Employers’ Liability policy?', options: ['Clerical staff above ceiling', 'Workmen defined under EC/WC Act, 1923', 'Managers under Common Law', 'All of the above'], correct: 1, exp: 'Table B covers Common Law & Fatal Accidents Act only and cannot cover employees falling within the definition of "workmen" under the WC/EC Act.' },
+      { id: 'q8', chapter: 'stat', topic: 'Ch 4 • EC Occupational Disease', q: 'What extra premium is typically charged to extend a Table A WC policy to cover Part C Schedule III occupational diseases (Silicosis, Asbestosis, Bagassosis)?', options: ['10% extra', '25% extra', '50% extra', '100% extra'], correct: 2, exp: 'Covering Part C Schedule III diseases (excluded by Exception e) attracts an additional premium of 50% of the standard rate.' },
+      { id: 'q9', chapter: 'stat', topic: 'Ch 4 • EC Cancellation', q: 'How many days’ notice is required for an insurer to cancel a Workmen’s Compensation policy under Condition 7?', options: ['7 days by registered letter', '14 days written notice', '30 days written notice', '60 days written notice'], correct: 0, exp: 'Unlike PL policies (30 days), WC Condition 7 allows insurer cancellation by 7 days’ notice via registered letter.' },
+      { id: 'q10', chapter: 'stat', topic: 'Ch 4 • EC Wage Ceiling', q: 'What is the current monthly wage ceiling for calculating compensation under the Employees’ Compensation Act (2020 notification)?', options: ['₹4,000', '₹8,000', '₹15,000', '₹21,000'], correct: 2, exp: 'The EC Act wage ceiling was increased from ₹8,000 (2010) to ₹15,000 w.e.f. January 3, 2020. (ESIC is ₹21,000).' },
+      { id: 'q11', chapter: 'stat', topic: 'Ch 4 • Carriers Duration', q: 'Under a Carriers Legal Liability policy, how long does cover continue after cargo reaches its final destination?', options: ['24 hours', '48 hours', '7 days', '14 days'], correct: 2, exp: 'Carriers Legal Liability covers transit, incidental storage, transhipments, and up to 7 days after reaching final place.' },
+      { id: 'q12', chapter: 'stat', topic: 'Ch 4 • MTO Rating', q: 'Which two economic measures are used to rate a Multimodal Transport Operator (MTO) Liability policy?', options: ['Annual turnover & staff', 'Gross Freight Receipt (GFR) or 20 TEU containers', 'Wages & GVW', 'Sum Insured & distance'], correct: 1, exp: 'MTO rating uses Gross Freight Receipt (GFR) or the number of containers handled (in terms of 20 TEU).' },
+      { id: 'q13', chapter: 'stat', topic: 'Ch 4 • MTO Pollution', q: 'Under MTO exclusions, sudden and accidental pollution is covered only if discovered within how many days of commencement?', options: ['24 hours', '7 days', '14 days', '30 days'], correct: 1, exp: 'Sudden and accidental pollution must start on an identified date, be discovered within 7 days, and reported properly.' },
+      { id: 'q14', chapter: 'pl', topic: 'Ch 5 • Industrial Classification', q: 'Which of the following is classified as an INDUSTRIAL risk under Public Liability Insurance?', options: ['Standalone commercial warehouse', 'Manufacturing plant’s incidental depot/warehouse', 'Cinema hall', 'Medical establishment'], correct: 1, exp: 'Storage risks (depots/warehouses/godowns) incidental to a manufacturing plant are Industrial; standalone warehouses are Non-Industrial.' },
+      { id: 'q15', chapter: 'pl', topic: 'Ch 5 • PL Clause 4', q: 'What does Clause 4 ("Indemnity to Others") in a Public Liability policy cover?', options: ['Claims after expiry', 'Officials, canteen/sports/firefighting/welfare committees', 'Sub-contractors’ employees', 'Foreign tourists'], correct: 1, exp: 'Clause 4 extends cover to officials of the insured and officers/members of canteen, social, sports, medical, firefighting & welfare organisations.' },
+      { id: 'q16', chapter: 'pl', topic: 'Ch 5 • ECRC Window', q: 'What is the maximum time limit under the Extended Claim Reporting Clause (3b) after policy non-renewal or cancellation?', options: ['30 days', '60 days', '90 days', '180 days'], correct: 2, exp: 'ECRC allows notification for up to 90 days post-expiry/cancellation provided no other insurance is in force.' },
+      { id: 'q17', chapter: 'pl', topic: 'Ch 5 • Effluent Pipeline', q: 'Beyond what distance outside the premises is additional premium charged for the Carriage of Effluents extension?', options: ['100 metres', '500 metres', '1 kilometre', '5 kilometres'], correct: 2, exp: '"Premises" includes treated effluent pipelines up to 1 km outside the boundary free; scale AP applies beyond 1 km.' },
+      { id: 'q18', chapter: 'pl', topic: 'Ch 5 • Pollution Clean-up', q: 'Under the Industrial PL Pollution extension, are clean-up costs payable if NO third-party claim has been filed?', options: ['No, only after court award', 'Yes, whether or not a claim has been made', 'Only up to 10% of cost', 'Only for gradual pollution'], correct: 1, exp: 'Reasonable clean-up costs for sudden/accidental pollution are payable whether or not a claim has been made against the insured.' },
+      { id: 'q19', chapter: 'pl', topic: 'Ch 5 • Transportation Ext', q: 'Does the Industrial PL Transportation extension cover part-load carriage of hazardous substances?', options: ['Yes, at 2× rate', 'No, full-load ONLY', 'Yes, if under 5 tonnes', 'Yes, with PCB approval'], correct: 1, exp: 'The Transportation extension applies only to full loads; part loads are excluded.' },
+      { id: 'q20', chapter: 'pl', topic: 'Ch 5 • Hotel Custody', q: 'What compulsory excess applies to the Non-Industrial "Property in Custody" extension for hotels/clubs?', options: ['Nil', '1/4% of AOA limit (min ₹1,000)', '1% of AOA limit', '5% of claim'], correct: 1, exp: 'Property in Custody carries a compulsory excess of 1/4% (0.25%) of AOA limit, min ₹1,000 (excludes monies/securities/credit cards).' },
+      { id: 'q21', chapter: 'pl', topic: 'Ch 5 • Sports Extension', q: 'Which condition does NOT apply to the Sports Facilities extension in a Non-Industrial PL policy?', options: ['Equipment properly maintained', 'Trained guards/trainers on duty', 'Limits form part of overall AOA/AOY', 'Compulsory excess of 1/4% of AOA'], correct: 3, exp: 'The 1/4% compulsory excess applies to Property in Custody, NOT to Sports Facilities.' },
+      { id: 'q22', chapter: 'pl', topic: 'Ch 5 • PL Exclusions', q: 'Which exception is covered under Exclusion 8.12 (property in insured’s custody/control)?', options: ['Goods owned by insured', 'Premises tenanted by insured (excl. tenancy agreement)', 'Defective workmanship on temp property', 'Aircraft in hangar'], correct: 1, exp: 'Three exceptions to 8.12: temp worked-upon property (excl. defective workmanship), employee/visitor effects, and tenanted premises.' },
+      { id: 'q23', chapter: 'pl', topic: 'Ch 5 • Disclaimer Bar', q: 'Under Condition 9.12 of PL policies, within how many months of disclaimer must a civil suit be filed?', options: ['3 months', '6 months', '12 months', '36 months'], correct: 2, exp: 'If no suit is filed in court within 12 months of disclaimer, the claim is deemed abandoned.' },
+      { id: 'q24', chapter: 'pl', topic: 'Ch 5 • Insurer Retention', q: 'If the INSURER cancels an Industrial PL policy mid-term, what is the minimum annual premium retained?', options: ['0% (full pro-rata)', '10%', '25%', '50%'], correct: 2, exp: 'Clause 9.10 specifies 30 days’ notice with proportionate refund subject to a minimum retention of 25% of annual premium.' },
+      { id: 'q25', chapter: 'prod', topic: 'Ch 6 • Efficacy Risk', q: 'A burglary alarm fails to sound during a break-in. Which Products Liability exclusion bars this claim?', options: ['8.1 Repair/Replacement', '8.2 Product Recall', '8.14 Product Guarantee', '8.15 Efficacy Risk'], correct: 3, exp: 'Exclusion 8.15 excludes failure of goods/products to fulfil the purpose for which they were intended (efficacy risk).' },
+      { id: 'q26', chapter: 'prod', topic: 'Ch 6 • Recall Exclusion', q: 'Under Products Liability, costs incurred to recall defective toys from the market are excluded under which clause?', options: ['8.1', '8.2', '8.3', '8.16'], correct: 1, exp: 'Clause 8.2 excludes product recall costs, which require a separate Product Recall policy/extension.' },
+      { id: 'q27', chapter: 'prod', topic: 'Ch 6 • Cond 9.9(a)', q: 'Which condition present in Industrial PL is OMITTED from the Products Liability policy?', options: ['9.1 Notice', '9.9 Contribution', '9.9(a) Non-Contribution / Excess', '9.12 Disclaimer'], correct: 2, exp: 'Products Liability keeps 9.9 (Contribution) but omits Condition 9.9(a).' },
+      { id: 'q28', chapter: 'prod', topic: 'Ch 6 • North America', q: 'When is a Risk Assessment Report ALWAYS mandatory for Products Liability regardless of indemnity limit?', options: ['Domestic sales >₹10 Cr', 'All exports to USA & Canada', 'All pharmaceutical products', 'Exports to OECD countries'], correct: 1, exp: 'Any export to USA or Canada requires a mandatory Risk Assessment Report irrespective of the limit of indemnity.' },
+      { id: 'q29', chapter: 'prod', topic: 'Ch 6 • Vendor Clause', q: 'Which claim IS EXCLUDED under the Limited Vendor’s Liability endorsement?', options: ['Sale in regular course of business', 'Unchanged manufacturer-sealed product', 'Product relabelled by vendor', 'Injury to customer outside vendor premises'], correct: 2, exp: 'Vendor’s clause excludes relabelled/altered products, express warranties, unauthorised sales, and injuries on vendor premises.' },
+      { id: 'q30', chapter: 'pi', topic: 'Ch 7 • Excess Comparison', q: 'Which Professional Indemnity policy has NO compulsory excess clause?', options: ['Medical Establishments PI', 'Doctors & Medical Practitioners PI', 'Architects PI', 'Tech E&O'], correct: 1, exp: 'The compulsory excess clause (e.g., 0.25%, min ₹1,500, max ₹1,25,000) applies to Medical Establishments, NOT individual Doctors.' },
+      { id: 'q31', chapter: 'pi', topic: 'Ch 7 • Cosmesis Carve-Out', q: 'Which procedure is NOT deemed an excluded "Cosmesis" under Medical PI?', options: ['Elective hair transplant', 'Punch grafts', 'Plastic surgery for burns/traumatic injury', 'Cosmetic nose reshaping'], correct: 2, exp: 'Burns/traumatic injury plastic surgery, scar repair from prior non-cosmetic surgery, and anaesthetic/X-ray/nursing services are NOT excluded.' },
+      { id: 'q32', chapter: 'pi', topic: 'Ch 7 • Doctors Extra Excl', q: 'Which two additional exclusions appear ONLY in the Doctors PI policy (not Medical Establishments)?', options: ['AIDS & X-ray genetic injury', 'Dentist GA outside hospital & weight-loss drugs', 'Violation of law & narcotics', 'Third-party PL & goodwill'], correct: 1, exp: 'Doctors PI adds (1) dentists performing general anaesthesia outside a hospital, and (2) use of drugs for weight reduction.' },
+      { id: 'q33', chapter: 'pi', topic: 'Ch 7 • Compulsory PI', q: 'Which professionals in India are compulsorily required by IRDAI regulations to buy Professional Indemnity insurance?', options: ['Doctors', 'Chartered Accountants', 'Insurance Brokers', 'Lawyers'], correct: 2, exp: 'Insurance brokers operating in India must compulsorily hold PI insurance under IRDAI Broker Regulations.' },
+      { id: 'q34', chapter: 'pi', topic: 'Ch 7 • Rating Basis', q: 'How are Medical Establishments PI policies primarily rated?', options: ['Annual turnover', 'Number of patients', 'Number of doctors only', 'Square footage'], correct: 1, exp: 'Individuals = limit; Firms = fees + staff strength; Medical establishments = number of patients (+ loading for X-ray etc.).' },
+      { id: 'q35', chapter: 'pi', topic: 'Ch 7 • Tech E&O', q: 'Which of the following is a standard optional extension under a Tech E&O (Software Developers PI) policy?', options: ['Product recall', 'Loss of Data / Unintentional IPR / DoS', 'Motor TP', 'Workmen’s Compensation'], correct: 1, exp: 'Tech E&O offers Loss of Documents, Loss of Data, Employee Dishonesty, Unintentional IPR, and Technology Liability (hacking/virus/DoS).' },
+      { id: 'q36', chapter: 'modern', topic: 'Ch 3 • Umbrella Policy', q: 'What are the two parts of a classic Umbrella liability policy?', options: ['Primary + Reinsurance', 'Follow-form DIL + Standalone Broad DIC', 'Occurrence + Claims-Made', 'Local + Non-Admitted'], correct: 1, exp: 'Part 1 = follow-form DIL over underlying policies; Part 2 = standalone broad-form DIC general liability.' },
+      { id: 'q37', chapter: 'modern', topic: 'Ch 3 • Claims-Made', q: 'What is the fundamental difference between Claims-Made and Occurrence policies?', options: ['Occurrence is cheaper initially', 'Claims-Made is retrospective; Occurrence is forward-looking', 'Occurrence needs extended reporting', 'Claims-Made covers pre-retroactive events'], correct: 1, exp: 'Claims-Made covers events after retroactive date reported during policy period (retrospective); Occurrence covers events in period reported anytime (forward-looking).' },
+      { id: 'q38', chapter: 'modern', topic: 'Ch 3 • COR Formula', q: 'A liability portfolio is profitable if its Net Combined Operating Ratio (COR) is within what percentage?', options: ['70%', '85%', '100%', '120%'], correct: 2, exp: 'COR = Expense Ratio + Commission Ratio + Incurred Claims Ratio (incl. IBNR/IBNER). Within 100% = profitable.' },
+      { id: 'q39', chapter: 'modern', topic: 'Ch 2 • CPA 2019 (2021)', q: 'Under the 2021 Rules of CPA 2019, what is the pecuniary jurisdiction of the State Commission?', options: ['₹20L to ₹1 Cr', '₹50L to ₹2 Cr', '₹1 Cr to ₹10 Cr', 'Up to ₹50L'], correct: 1, exp: 'District ≤₹50L; State >₹50L to ₹2 Cr; National >₹2 Cr (based on consideration PAID).' },
+      { id: 'q40', chapter: 'modern', topic: 'Ch 2 • Punitive Damages', q: 'How are punitive / exemplary damages treated in standard liability insurance policies?', options: ['Covered up to 10%', 'Covered under North America Ext', 'Specifically EXCLUDED', 'Covered as defence costs'], correct: 2, exp: 'Punitive/exemplary damages are awarded as punishment/deterrence and are excluded on grounds of public policy.' },
+      { id: 'q41', chapter: 'modern', topic: 'Modern • D&O Sides', q: 'Which D&O insuring clause reimburses the company when it legally indemnifies its own directors?', options: ['Side A', 'Side B', 'Side C', 'Side D'], correct: 1, exp: 'Side A = personal non-indemnifiable; Side B = company reimbursement; Side C = Entity securities cover.' },
+      { id: 'q42', chapter: 'modern', topic: 'Modern • Cyber Excl', q: 'Which of the following is commonly EXCLUDED under Cyber Security Liability policies?', options: ['Forensics investigation', 'Ransomware extortion', 'Intentional password sharing', 'PR crisis management'], correct: 2, exp: 'Sharing/divulging user ID & password, dishonest acts, war/terrorism, and pure goodwill loss are excluded.' },
+      { id: 'q43', chapter: 'modern', topic: 'Ch 2 • Law of Limitation', q: 'What is the standard statutory limitation period for filing civil liability suits in India vs. the European Union?', options: ['India: 2 yrs | EU: 5 yrs', 'India: 3 yrs | EU: 6 yrs', 'India: 5 yrs | EU: 10 yrs', 'Both 3 yrs'], correct: 1, exp: 'Standard limitation is 3 years in India and 6 years in the EU (courts may condone delay on cause shown).' },
+      { id: 'q44', chapter: 'modern', topic: 'Ch 3 • Layered Program', q: 'In a layered liability program, what is the monetary floor where an excess layer begins responding called?', options: ['Deductible', 'Attachment point', 'Retroactive date', 'Retention limit'], correct: 1, exp: 'The monetary value at the bottom of an excess layer is termed the "attachment point".' }
+    ];
+
+    // =========================================================================
+    // DATA: 40 MATCH-THE-COLUMN PAIRS
+    // =========================================================================
+    const MATCH_PAIRS = [
+      { id: 'm1', chapter: 'stat', left: 'PLI Act 2024 Fatal / PTD Relief', right: '₹5,00,000 per person (was ₹25k)' },
+      { id: 'm2', chapter: 'stat', left: 'PLI Act Rule 10 Insurer Cap', right: '₹5 Cr AOA / ₹15 Cr AOY' },
+      { id: 'm3', chapter: 'stat', left: 'PLI Act Claim Filing Limit', right: '5 years from date of accident' },
+      { id: 'm4', chapter: 'stat', left: 'NET Act 1995 Compensation Heads', right: '14 heads (no monetary limit)' },
+      { id: 'm5', chapter: 'stat', left: 'EC Act Death Minimum Payout', right: '₹1,20,000 (50% × Factor)' },
+      { id: 'm6', chapter: 'stat', left: 'EC Act PTD Minimum Payout', right: '₹1,40,000 (60% × Factor)' },
+      { id: 'm7', chapter: 'stat', left: 'EC Act Monthly Wage Ceiling', right: '₹15,000 / month (2020 Update)' },
+      { id: 'm8', chapter: 'stat', left: 'EC Act Part C Occupational Diseases', right: '+50% extra premium (Silicosis etc.)' },
+      { id: 'm9', chapter: 'stat', left: 'EC Act Insurer Cancellation Notice', right: '7 days by registered letter' },
+      { id: 'm10', chapter: 'stat', left: 'ESIC Monthly Wage Ceiling', right: '₹21,000 / month (10+ factory staff)' },
+      { id: 'm11', chapter: 'stat', left: 'Carriers Post-Arrival Storage', right: 'Up to 7 days after final place' },
+      { id: 'm12', chapter: 'stat', left: 'MTO Policy Rating Measure', right: 'GFR or 20 TEU containers' },
+      { id: 'm13', chapter: 'pl', left: 'PL Clause 3(b) ECRC Window', right: 'Max 90 days post-expiry/cancel' },
+      { id: 'm14', chapter: 'pl', left: 'PL Clause 7.1 Claims Series Cap', right: '3 years from first written claim' },
+      { id: 'm15', chapter: 'pl', left: 'PL Clause 4 Indemnity to Others', right: 'Officials & canteen/sports/welfare' },
+      { id: 'm16', chapter: 'pl', left: 'PL Clause 9.12 Disclaimer Bar', right: 'Civil suit within 12 months' },
+      { id: 'm17', chapter: 'pl', left: 'PL Clause 9.10 Insurer Retention', right: 'Min 25% of annual premium' },
+      { id: 'm18', chapter: 'pl', left: 'Industrial Effluent Pipeline Free Limit', right: 'Up to 1 km outside premises' },
+      { id: 'm19', chapter: 'pl', left: 'Pollution Extension Clean-Up Costs', right: 'Payable even if no claim made' },
+      { id: 'm20', chapter: 'pl', left: 'Hazardous Transit Extension Load', right: 'Full-load ONLY (part-load excl.)' },
+      { id: 'm21', chapter: 'pl', left: 'Non-Industrial PLI Act Exclusion', right: 'Exclusion 8.16' },
+      { id: 'm22', chapter: 'pl', left: 'Hotel Property in Custody Excess', right: '1/4% AOA (min ₹1,000) | 10% cap' },
+      { id: 'm23', chapter: 'prod', left: 'Products Excl. 8.1 (Defective Part)', right: 'Repair/replacement of own product' },
+      { id: 'm24', chapter: 'prod', left: 'Products Excl. 8.2 (Recall)', right: 'Costs to withdraw from market' },
+      { id: 'm25', chapter: 'prod', left: 'Products Excl. 8.3 (Aviation)', right: 'Aircraft structure/machinery parts' },
+      { id: 'm26', chapter: 'prod', left: 'Products Excl. 8.15 (Efficacy)', right: 'Failure to fulfil intended purpose' },
+      { id: 'm27', chapter: 'prod', left: 'Products Omitted Condition', right: 'Condition 9.9(a) omitted' },
+      { id: 'm28', chapter: 'prod', left: 'USA/Canada Exports Survey Rule', right: 'Risk Assessment Report always req.' },
+      { id: 'm29', chapter: 'pi', left: 'Doctors PI Compulsory Excess', right: 'NIL excess' },
+      { id: 'm30', chapter: 'pi', left: 'Medical Est. Compulsory Excess', right: '0.25% (min ₹1,500, max ₹1,25,000)' },
+      { id: 'm31', chapter: 'pi', left: 'Doctors-Only Extra Exclusions', right: 'Dentist GA outside hosp & diet drugs' },
+      { id: 'm32', chapter: 'pi', left: 'Compulsory PI Profession in India', right: 'Insurance Brokers (IRDAI Regs)' },
+      { id: 'm33', chapter: 'pi', left: 'Medical Est. PI Rating Basis', right: 'Number of patients (+ X-ray load)' },
+      { id: 'm34', chapter: 'pi', left: 'Tech E&O Optional Extension', right: 'Loss of Data / Unintentional IPR / DoS' },
+      { id: 'm35', chapter: 'modern', left: 'CPA 2019 (2021) District Slab', right: 'Consideration paid ≤ ₹50 Lakh' },
+      { id: 'm36', chapter: 'modern', left: 'CPA 2019 (2021) State Slab', right: '₹50 Lakh to ₹2 Crore' },
+      { id: 'm37', chapter: 'modern', left: 'D&O Side A vs Side B vs Side C', right: 'Personal / Reimburse / Entity' },
+      { id: 'm38', chapter: 'modern', left: 'Umbrella Policy 2 Parts', right: 'Follow-form DIL + Broad DIC' },
+      { id: 'm39', chapter: 'modern', left: 'India vs EU Limitation Period', right: 'India: 3 years | EU: 6 years' },
+      { id: 'm40', chapter: 'modern', left: 'Layered Program Floor', right: 'Attachment Point' }
+    ];
+
+    // =========================================================================
+    // DATA: 36 TRUE / FALSE STATEMENTS
+    // =========================================================================
+    const TF_QUESTIONS = [
+      { id: 't1', chapter: 'stat', topic: 'Ch 4 • PLI Act', statement: 'Under the Public Liability Insurance Act, 1991, employees/workmen of the factory handling hazardous substances are covered for relief.', answer: false, exp: 'False. Section 3 explicitly states death or injury to any person "other than a workman". Workmen are covered under the EC/WC Act.' },
+      { id: 't2', chapter: 'stat', topic: 'Ch 4 • PLI Act', statement: 'A victim who receives relief under the PLI Act, 1991 is barred from filing a separate civil suit under common law for higher damages.', answer: false, exp: 'False. Section 8 allows claiming under other laws, but any award is reduced by the relief already paid under the PLI Act.' },
+      { id: 't3', chapter: 'stat', topic: 'Ch 4 • PLI Rules', statement: 'Under the PLI Act, the owner must pay an amount equal to the policy premium to the insurer for remittance to the Environment Relief Fund (ERF).', answer: true, exp: 'True. Equivalent amount is collected alongside premium and remitted to ERF.' },
+      { id: 't4', chapter: 'stat', topic: 'Ch 4 • NET Act', statement: 'The National Environment Tribunal Act, 1995 mandates compulsory insurance up to ₹50 crore for all hazardous industries.', answer: false, exp: 'False. NET Act prescribes neither monetary limits nor compulsory insurance.' },
+      { id: 't5', chapter: 'stat', topic: 'Ch 4 • EC Act', statement: 'If an employee dies due to an accident caused by his own intoxication while on duty, the employer can deny EC Act compensation.', answer: false, exp: 'False. The 3 defences (drink/drugs, wilful disobedience, removing safety device) do NOT apply if the injury results in death.' },
+      { id: 't6', chapter: 'stat', topic: 'Ch 4 • EC Act', statement: 'Under a Workmen’s Compensation policy, legal costs of defence incurred with insurer consent are paid IN ADDITION to compensation.', answer: true, exp: 'True. Unlike PL/Products/PI where defence costs sit inside the limit, WC pays defence costs in addition.' },
+      { id: 't7', chapter: 'stat', topic: 'Ch 4 • EC Act', statement: 'Table B Employers’ Liability policies can be issued to cover factory workmen under the EC/WC Act, 1923.', answer: false, exp: 'False. Table B covers Fatal Accidents Act & Common Law ONLY—it cannot cover EC Act workmen.' },
+      { id: 't8', chapter: 'stat', topic: 'Ch 4 • EC Act', statement: 'Per Ved Prakash Garg v. Premi Devi, the insurer must pay both statutory interest and the 50% delay penalty imposed by the Commissioner.', answer: false, exp: 'False. Insurer pays compensation + interest, NOT the penalty imposed for unjustified delay.' },
+      { id: 't9', chapter: 'stat', topic: 'Ch 4 • EC Act', statement: 'In calculating wages under EC Condition 6, employee deductions for PF, pension, and TDS are subtracted before computing premium.', answer: false, exp: 'False. Total gross remuneration including overtime/bonus/lodging is used; PF/pension/TDS are NOT deducted.' },
+      { id: 't10', chapter: 'stat', topic: 'Ch 4 • ESIS', statement: 'Since the 2010 amendment, ESIS applies to all factories employing 10 or more employees irrespective of whether power is used.', answer: true, exp: 'True. Non-powered factories were aligned to the 10-employee threshold in 2010.' },
+      { id: 't11', chapter: 'stat', topic: 'Ch 4 • Carriers', statement: 'Under a Carriers Legal Liability policy, the insured can freely switch the vehicle’s Motor Comprehensive insurer mid-term.', answer: false, exp: 'False. A key policy condition requires maintaining Motor Comprehensive cover without changing the insurer mid-term.' },
+      { id: 't12', chapter: 'stat', topic: 'Ch 4 • MTO', statement: 'In MTO Liability, mysterious disappearance or unexplained shortage discovered upon stock-taking is excluded.', answer: true, exp: 'True. Mysterious disappearance/inventory shortages are standard general exclusions.' },
+      { id: 't13', chapter: 'pl', topic: 'Ch 5 • PL Operative', statement: 'In an Industrial PL policy, food and beverages supplied by the insured primarily to employees as a staff benefit are excluded as "products".', answer: false, exp: 'False. Staff food/beverages are carved out of the "product" definition, so food-poisoning claims ARE covered under PL.' },
+      { id: 't14', chapter: 'pl', topic: 'Ch 5 • PL ECRC', statement: 'The 90-day Extended Claim Reporting Clause applies even if the insured has purchased a replacement PL policy from another insurer.', answer: false, exp: 'False. It applies ONLY if no other insurance is in force for the same interest during the 90-day period.' },
+      { id: 't15', chapter: 'pl', topic: 'Ch 5 • PL Reinstatement', statement: 'Under Condition 9.11 of a PL policy, the AOY aggregate limit can be reinstated to its original level by paying extra premium.', answer: false, exp: 'False. Condition 9.11 states the AOY limit cannot be reinstated even on payment of extra premium.' },
+      { id: 't16', chapter: 'pl', topic: 'Ch 5 • PL Exclusions', statement: 'Gradual, continuous 24-hour industrial air pollution is covered under the standard Pollution Extension of Industrial PL.', answer: false, exp: 'False. Only sudden, unintended, unexpected pollution is insurable; gradual 24-hr pollution is excluded.' },
+      { id: 't17', chapter: 'pl', topic: 'Ch 5 • Effluent Ext', statement: 'No extra premium is charged for treated effluent pipelines outside the factory premises if the disposal point is within 1 kilometre.', answer: true, exp: 'True. Pipelines up to 1 km outside premises are deemed included within "Premises".' },
+      { id: 't18', chapter: 'pl', topic: 'Ch 5 • Non-Ind Custody', statement: 'The Hotel "Property in Custody" extension covers loss of guests’ cash, credit cards, and share certificates kept in the strong room.', answer: false, exp: 'False. Monies, securities, documents (incl. credit cards) and plans are expressly excluded even if stored in the strong room.' },
+      { id: 't19', chapter: 'pl', topic: 'Ch 5 • Non-Ind PL', statement: 'The Sports Facilities extension in a Non-Industrial PL policy carries a compulsory excess of 1/4% of AOA limit.', answer: false, exp: 'False. The 1/4% compulsory excess applies to Property in Custody, NOT Sports Facilities.' },
+      { id: 't20', chapter: 'pl', topic: 'Ch 5 • PL Cross Liab', statement: 'Under the Cross Liabilities clause (Cl. 5), each named insured is treated as if issued a separate policy, multiplying the indemnity limit.', answer: false, exp: 'False. Total liability across all named insureds combined cannot exceed the single limit of indemnity stated in the Schedule.' },
+      { id: 't21', chapter: 'prod', topic: 'Ch 6 • Products', statement: 'If a defective car tyre bursts and injures a pedestrian, Products Liability pays for both the pedestrian’s injuries and replacing the defective tyre.', answer: false, exp: 'False. Exclusion 8.1 excludes repair/replacement of the defective product itself; only the third-party injury is covered.' },
+      { id: 't22', chapter: 'prod', topic: 'Ch 6 • Products', statement: 'Products leaving the insured’s custody BEFORE the retroactive date are excluded under Clause 8.16 even if the accident occurs during the policy period.', answer: true, exp: 'True. Clause 8.16 bars liabilities from products that left custody prior to the retroactive date.' },
+      { id: 't23', chapter: 'prod', topic: 'Ch 6 • Products', statement: 'Under the North American Jurisdiction extension, punitive and exemplary damages awarded by US juries become covered.', answer: false, exp: 'False. Punitive/exemplary damages remain expressly excluded even with North American Jurisdiction.' },
+      { id: 't24', chapter: 'prod', topic: 'Ch 6 • Products', statement: 'Condition 9.9(a) (excess/non-contribution) is included in Products Liability just like Industrial PL.', answer: false, exp: 'False. Products Liability retains 9.9 (Contribution) but omits Condition 9.9(a).' },
+      { id: 't25', chapter: 'pi', topic: 'Ch 7 • Medical PI', statement: 'Plastic surgical repair of scar tissue resulting from a previous non-cosmetic surgery performed by the insured IS covered under Medical PI.', answer: true, exp: 'True. It is explicitly carved out from the Cosmesis exclusion (along with burns/trauma & anaesthetic/X-ray/nursing).' },
+      { id: 't26', chapter: 'pi', topic: 'Ch 7 • Medical PI', statement: 'A dentist performing a procedure under general anaesthesia inside a private clinic (not a hospital) is covered under Doctors PI.', answer: false, exp: 'False. Doctors PI specifically excludes general anaesthesia performed by dentists outside a hospital.' },
+      { id: 't27', chapter: 'pi', topic: 'Ch 7 • Medical PI', statement: 'Medical Establishments PI carries a compulsory excess, whereas individual Doctors PI does not.', answer: true, exp: 'True. Excess (e.g., 0.25%, ₹1,500–₹1,25,000) applies only to Medical Establishments PI.' },
+      { id: 't28', chapter: 'pi', topic: 'Ch 7 • Other PI', statement: 'Chartered Accountants PI covers dishonest, fraudulent, or criminal acts committed by a partner.', answer: false, exp: 'False. Dishonest, fraudulent, criminal or malicious acts/omissions are expressly excluded.' },
+      { id: 't29', chapter: 'pi', topic: 'Ch 7 • Tech E&O', statement: 'Delay in performing a software contract is covered under Tech E&O even when NOT caused by a wrongful act.', answer: false, exp: 'False. Delay/failure to perform is excluded unless arising out of a covered wrongful act.' },
+      { id: 't30', chapter: 'modern', topic: 'Ch 3 • Trigger', statement: 'An Occurrence-based policy requires purchasing extended reporting ("tail") coverage when switching insurers.', answer: false, exp: 'False. Tail/extended reporting is only needed for Claims-Made policies; Occurrence covers events in the period forever.' },
+      { id: 't31', chapter: 'modern', topic: 'Ch 3 • Co-insurance', statement: 'In liability insurance, co-insurance is widely preferred on the primary layer rather than on excess layers.', answer: false, exp: 'False. Co-insurance is avoided on primary layers (due to claims handling conflicts) and preferred on layered/excess layers.' },
+      { id: 't32', chapter: 'modern', topic: 'Ch 2 • CPA 2019', statement: 'Under the 2021 Rules of CPA 2019, pecuniary jurisdiction is determined by the compensation claimed rather than value paid.', answer: false, exp: 'False. CPA 2019 / 2021 Rules base jurisdiction strictly on value of goods/services PAID as consideration.' },
+      { id: 't33', chapter: 'modern', topic: 'Ch 2 • CPA 2019', statement: 'A consumer does NOT need an advocate to file a complaint before District, State, or National Commissions.', answer: true, exp: 'True. Complaints can be filed in person, by post, or via authorised agent without an advocate.' },
+      { id: 't34', chapter: 'modern', topic: 'Modern • D&O', statement: 'In a D&O policy, Side A covers the corporate entity itself for securities fraud lawsuits.', answer: false, exp: 'False. Side A covers personal non-indemnifiable loss of directors/officers; Side C covers the entity for securities claims.' },
+      { id: 't35', chapter: 'modern', topic: 'Modern • Cyber', statement: 'IRDAI has mandated a single uniform standard Cyber Liability policy wording across all Indian general insurers.', answer: false, exp: 'False. Per the 2020 IRDAI Working Committee report, there is no single standard wording in India.' },
+      { id: 't36', chapter: 'modern', topic: 'Ch 2 • Res Ipsa', statement: 'Under the doctrine of res ipsa loquitur, the burden of proof shifts to the defendant to prove they were not negligent.', answer: true, exp: 'True. "The thing speaks for itself" creates prima facie evidence of negligence (e.g., falling flowerpot from balcony).' }
+    ];
+
+    // =========================================================================
+    // APP STATE & NAVIGATION
+    // =========================================================================
+    let currentMode = 'explorer';
+    let selectedChapter = 'all';
+    let fcDeck = [];
+    let fcIndex = 0;
+    let isFlipped = false;
+    let fcFilter = 'all';
+    let markedCardIds = new Set();
+    try {
+      const savedMarks = JSON.parse(localStorage.getItem('ic74_marked_cards') || '[]');
+      if (Array.isArray(savedMarks)) markedCardIds = new Set(savedMarks);
+    } catch (e) {}
+
+    let mcqDeck = [];
+    let mcqIndex = 0;
+    let mcqAnswers = {};
+
+    let matchActivePairs = [];
+    let matchLeftOrder = [];
+    let matchRightOrder = [];
+    let matchSelectedLeft = null;
+    let matchSelectedRight = null;
+    let matchMatchedIds = new Set();
+    let matchRoundsCleared = 0;
+
+    let tfDeck = [];
+    let tfIndex = 0;
+    let tfAnswers = {};
+
+    function updateHeaderBadge() {
+      const el = document.getElementById('headerStatBadge');
+      if (el) {
+        el.textContent = `${POLICIES.length} Policies • ${FLASHCARDS.length} Cards • ${MCQS.length} MCQs • ${MATCH_PAIRS.length} Pairs • ${TF_QUESTIONS.length} T/F`;
+      }
+    }
+
+    function initChapterBar() {
+      const bar = document.getElementById('chapterFilterBar');
+      if (!bar) return;
+      bar.innerHTML = CHAPTERS.map(ch => {
+        const isActive = selectedChapter === ch.id;
+        const btnClass = isActive
+          ? 'bg-[#0F766E] text-white shadow-sm border-teal-500'
+          : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700 hover:text-white';
+        return `<button type="button" onclick="selectChapter('${ch.id}')"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap transition flex items-center gap-1.5 ${btnClass}">
+          <span>${ch.icon}</span><span>${ch.label}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function selectChapter(chapterId) {
+      selectedChapter = chapterId;
+      initChapterBar();
+      renderExplorer();
+      rebuildFlashcardDeck();
+      rebuildMcqDeck();
+      rebuildMatchBoard();
+      rebuildTfDeck();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const modes = ['explorer', 'flashcards', 'mcq', 'match', 'tf'];
+      modes.forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        const active = m === mode;
+        const spanClass = m === 'tf' ? 'col-span-2 sm:col-span-1 ' : '';
+        if (tab) {
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.className = active
+            ? `mode-tab ${spanClass}py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all bg-[#0F766E] text-white shadow-sm flex items-center justify-center gap-1.5`
+            : `mode-tab ${spanClass}py-2 px-2 sm:px-2.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center justify-center gap-1.5`;
+        }
+        if (view) view.classList.toggle('hidden', !active);
+      });
+    }
+
+    // =========================================================================
+    // MODE 1: POLICY EXPLORER
+    // =========================================================================
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      renderExplorer();
+    }
+
+    function renderExplorer() {
+      const input = document.getElementById('searchInput');
+      const query = (input ? input.value : '').trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', query.length === 0);
+
+      const irdaiOnly = document.getElementById('irdaiOnlyToggle')?.checked || false;
+      const chMeta = CHAPTERS.find(c => c.id === selectedChapter) || CHAPTERS[0];
+      const snapshotBox = document.getElementById('chapterSnapshotBox');
+      if (snapshotBox) {
+        snapshotBox.innerHTML = `
+          <div class="bg-gradient-to-r from-teal-50/90 to-slate-50 border border-teal-200/80 rounded-2xl p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-[#0F766E] flex items-center gap-1.5">
+                  <span>${chMeta.icon}</span><span>${chMeta.title}</span>
+                </h2>
+                <p class="text-xs text-slate-600 mt-0.5">${chMeta.subtitle}</p>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white text-[#0F766E] border border-teal-200">
+                Quick Snapshot
+              </span>
+            </div>
+            <ul class="grid-responsive-2 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-700 leading-relaxed mt-2">
+              ${chMeta.bullets.map(b => `
+                <li class="bg-white/80 rounded-xl p-2.5 border border-teal-100 flex items-start gap-2">
+                  <span class="text-[#0F766E] font-bold mt-0.5">•</span>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      const filtered = POLICIES.filter(p => {
+        if (selectedChapter !== 'all' && p.chapter !== selectedChapter) return false;
+        if (irdaiOnly && !p.irdaiCallout) return false;
+        if (!query) return true;
+        const haystack = [
+          p.title, p.chapterTitle, p.tag,
+          p.badges.rating, p.badges.deductible, p.badges.limit, p.badges.timeline,
+          ...p.sections, ...p.rules, p.irdaiCallout || ''
+        ].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+
+      const countEl = document.getElementById('explorerCount');
+      if (countEl) countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Policy' : 'Policies'}`;
+
+      const listEl = document.getElementById('policyList');
+      if (!listEl) return;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="surface-card bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <p class="text-base font-bold text-slate-700">No Matching Policies Found</p>
+            <p class="text-xs text-slate-500">Try clearing your search keyword or switching to “All (6 Modules)”.</p>
+            <button type="button" onclick="clearSearch(); document.getElementById('irdaiOnlyToggle').checked=false; renderExplorer();"
+              class="mt-2 px-4 py-2 rounded-xl bg-[#0F766E] text-white text-xs font-semibold">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => `
+        <article class="surface-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:border-teal-300">
+          <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#1E293B] text-white">
+                  ${p.chapterTitle.split(':')[0]}
+                </span>
+                <span class="text-xs font-semibold text-[#0F766E]">${p.tag}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-[#1E293B] mt-1">${p.title}</h3>
+            </div>
+            ${p.irdaiCallout ? `
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">
+                ⚠️ Regulatory Update
+              </span>
+            ` : ''}
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-4">
+            <div class="grid-responsive-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">📊 Rating Basis</div>
+                <div class="text-xs font-semibold text-slate-800 mt-1 leading-snug">${p.badges.rating}</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">🛡️ Deductible / Excess</div>
+                <div class="text-xs font-semibold text-slate-800 mt-1 leading-snug">${p.badges.deductible}</div>
+              </div>
+              <div class="bg-teal-50/70 border border-teal-200/80 rounded-xl p-2.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#0F766E]">💰 Key Limit / SI</div>
+                <div class="text-xs font-bold text-slate-900 mt-1 leading-snug">${p.badges.limit}</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">⏱️ Trigger / Notice</div>
+                <div class="text-xs font-semibold text-slate-800 mt-1 leading-snug">${p.badges.timeline}</div>
+              </div>
+            </div>
+
+            <div class="grid-responsive-2 grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div class="space-y-1.5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#0F766E] border-b border-slate-100 pb-1">
+                  Coverage, Clauses &amp; Extensions
+                </h4>
+                <ul class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  ${p.sections.map(s => `<li class="flex items-start gap-2"><span class="text-[#0F766E] font-bold">▪</span><span>${s}</span></li>`).join('')}
+                </ul>
+              </div>
+              <div class="space-y-1.5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#1E293B] border-b border-slate-100 pb-1">
+                  Exclusions, Conditions &amp; Rules
+                </h4>
+                <ul class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  ${p.rules.map(r => `<li class="flex items-start gap-2"><span class="text-slate-400 font-bold">▪</span><span>${r}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            ${p.irdaiCallout ? `
+              <div class="bg-amber-50 border-l-4 border-[#B45309] rounded-r-xl p-3 text-xs text-amber-950 leading-relaxed">
+                <span class="font-bold text-[#B45309] block mb-0.5">⚠️ 2024–2026 Regulatory / Statutory Update:</span>
+                ${p.irdaiCallout}
+              </div>
+            ` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // MODE 2: FLASHCARDS
+    // =========================================================================
+    function updateMarkedBadge() {
+      const badge = document.getElementById('markedCountBadge');
+      if (badge) badge.textContent = markedCardIds.size;
+      try {
+        localStorage.setItem('ic74_marked_cards', JSON.stringify([...markedCardIds]));
+      } catch (e) {}
+    }
+
+    function setFlashcardFilter(filterMode) {
+      fcFilter = filterMode;
+      const btnAll = document.getElementById('fcFilterAll');
+      const btnMarked = document.getElementById('fcFilterMarked');
+      if (btnAll && btnMarked) {
+        btnAll.className = filterMode === 'all'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E293B] text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        btnMarked.className = filterMode === 'marked'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E293B] text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+      rebuildFlashcardDeck();
+    }
+
+    function rebuildFlashcardDeck() {
+      fcDeck = FLASHCARDS.filter(c => {
+        if (selectedChapter !== 'all' && c.chapter !== selectedChapter) return false;
+        if (fcFilter === 'marked' && !markedCardIds.has(c.id)) return false;
+        return true;
+      });
+      fcIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById('flashcardStage');
+      const emptyState = document.getElementById('fcEmptyState');
+      const progressText = document.getElementById('fcProgressText');
+      const inner = document.getElementById('flipCardInner');
+      if (!stage || !emptyState || !progressText || !inner) return;
+
+      if (fcDeck.length === 0) {
+        stage.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        progressText.textContent = '0 Cards';
+        return;
+      }
+
+      stage.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = fcDeck.length - 1;
+
+      const card = fcDeck[fcIndex];
+      inner.classList.toggle('is-flipped', isFlipped);
+
+      const chObj = CHAPTERS.find(c => c.id === card.chapter);
+      const chName = chObj ? chObj.label : card.chapter;
+
+      document.getElementById('fcFrontChapter').textContent = chName;
+      document.getElementById('fcBackChapter').textContent = `${chName} • Answer`;
+      document.getElementById('fcQuestion').textContent = card.q;
+      document.getElementById('fcAnswer').textContent = card.a;
+      document.getElementById('fcDetail').textContent = card.d;
+      progressText.textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+
+      const isMarked = markedCardIds.has(card.id);
+      const starLabel = isMarked ? '★ Marked' : '☆ Mark for Revision';
+      document.getElementById('fcStarBtnFront').textContent = starLabel;
+      document.getElementById('fcStarBtnBack').textContent = starLabel;
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      isFlipped = !isFlipped;
+      const inner = document.getElementById('flipCardInner');
+      if (inner) inner.classList.toggle('is-flipped', isFlipped);
+    }
+
+    function toggleMarkCard() {
+      if (fcDeck.length === 0) return;
+      const card = fcDeck[fcIndex];
+      if (markedCardIds.has(card.id)) markedCardIds.delete(card.id);
+      else markedCardIds.add(card.id);
+      updateMarkedBadge();
+      if (fcFilter === 'marked') rebuildFlashcardDeck();
+      else renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      if (fcDeck.length === 0) return;
+      isFlipped = false;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (fcDeck.length === 0) return;
+      isFlipped = false;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // MODE 3: MCQ DRILL
+    // =========================================================================
+    function rebuildMcqDeck() {
+      mcqDeck = MCQS.filter(q => selectedChapter === 'all' || q.chapter === selectedChapter);
+      mcqIndex = 0;
+      renderMcq();
+    }
+
+    function updateMcqScoreBar() {
+      let attempted = 0, score = 0;
+      mcqDeck.forEach(item => {
+        if (mcqAnswers[item.id] !== undefined) {
+          attempted++;
+          if (mcqAnswers[item.id] === item.correct) score++;
+        }
+      });
+      document.getElementById('mcqScore').textContent = score;
+      document.getElementById('mcqAttempted').textContent = attempted;
+      document.getElementById('mcqIndexLabel').textContent = mcqDeck.length ? mcqIndex + 1 : 0;
+      document.getElementById('mcqTotalLabel').textContent = mcqDeck.length;
+    }
+
+    function renderMcq() {
+      updateMcqScoreBar();
+      if (mcqDeck.length === 0) return;
+      if (mcqIndex >= mcqDeck.length) mcqIndex = 0;
+      if (mcqIndex < 0) mcqIndex = mcqDeck.length - 1;
+
+      const item = mcqDeck[mcqIndex];
+      const chosen = mcqAnswers[item.id];
+      const answered = chosen !== undefined;
+      const chObj = CHAPTERS.find(c => c.id === item.chapter);
+
+      document.getElementById('mcqChapterTag').textContent = chObj ? chObj.label : item.chapter;
+      document.getElementById('mcqTopicTag').textContent = item.topic;
+      document.getElementById('mcqQuestionText').textContent = item.q;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('mcqOptionsList').innerHTML = item.options.map((opt, idx) => {
+        let btnStyle = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-teal-50/60 hover:border-teal-300';
+        let badgeStyle = 'bg-white border-slate-300 text-slate-700';
+        if (answered) {
+          if (idx === item.correct) {
+            btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+            badgeStyle = 'bg-emerald-600 border-emerald-600 text-white';
+          } else if (idx === chosen) {
+            btnStyle = 'bg-rose-50 border-rose-500 text-rose-950';
+            badgeStyle = 'bg-rose-600 border-rose-600 text-white';
+          } else {
+            btnStyle = 'bg-slate-50/60 border-slate-200 text-slate-400';
+          }
+        }
+        return `
+          <button type="button" onclick="selectMcqOption(${idx})" ${answered ? 'disabled' : ''}
+            class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${btnStyle}">
+            <span class="w-6 h-6 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+              ${letters[idx]}
+            </span>
+            <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const feedbackBox = document.getElementById('mcqFeedbackBox');
+      if (answered) {
+        const isRight = chosen === item.correct;
+        feedbackBox.classList.remove('hidden');
+        feedbackBox.className = isRight
+          ? 'rounded-xl p-4 border text-sm leading-relaxed bg-emerald-50 border-emerald-300 text-emerald-950'
+          : 'rounded-xl p-4 border text-sm leading-relaxed bg-rose-50 border-rose-300 text-rose-950';
+        document.getElementById('mcqFeedbackTitle').textContent = isRight ? '✓ Correct!' : `✕ Incorrect — Correct Answer: Option ${letters[item.correct]}`;
+        document.getElementById('mcqFeedbackExplanation').textContent = item.exp;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+    }
+
+    function selectMcqOption(idx) {
+      if (mcqDeck.length === 0) return;
+      const item = mcqDeck[mcqIndex];
+      if (mcqAnswers[item.id] !== undefined) return;
+      mcqAnswers[item.id] = idx;
+      renderMcq();
+    }
+
+    function nextMcq() {
+      if (mcqDeck.length === 0) return;
+      mcqIndex = (mcqIndex + 1) % mcqDeck.length;
+      renderMcq();
+    }
+
+    function prevMcq() {
+      if (mcqDeck.length === 0) return;
+      mcqIndex = (mcqIndex - 1 + mcqDeck.length) % mcqDeck.length;
+      renderMcq();
+    }
+
+    function shuffleMcqs() {
+      for (let i = mcqDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mcqDeck[i], mcqDeck[j]] = [mcqDeck[j], mcqDeck[i]];
+      }
+      mcqIndex = 0;
+      renderMcq();
+    }
+
+    function resetMcqQuiz() {
+      mcqAnswers = {};
+      mcqIndex = 0;
+      renderMcq();
+    }
+
+    // =========================================================================
+    // MODE 4: MATCH THE COLUMN
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function rebuildMatchBoard() {
+      const pool = MATCH_PAIRS.filter(p => selectedChapter === 'all' || p.chapter === selectedChapter);
+      const picked = shuffleArray(pool).slice(0, 5);
+      matchActivePairs = picked;
+      matchLeftOrder = shuffleArray(picked);
+      matchRightOrder = shuffleArray(picked);
+      matchSelectedLeft = null;
+      matchSelectedRight = null;
+      matchMatchedIds = new Set();
+      setMatchBanner('Tap an item in <strong>Column A</strong>, then tap its matching limit, rule, or exclusion in <strong>Column B</strong>.', 'neutral');
+      renderMatchBoard();
+    }
+
+    function setMatchBanner(htmlText, tone) {
+      const banner = document.getElementById('matchStatusBanner');
+      if (!banner) return;
+      const styles = {
+        neutral: 'bg-slate-100 border-slate-200 text-slate-700',
+        success: 'bg-emerald-50 border-emerald-300 text-emerald-900',
+        error: 'bg-rose-50 border-rose-300 text-rose-900'
+      };
+      banner.className = `border rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-center transition ${styles[tone] || styles.neutral}`;
+      banner.innerHTML = htmlText;
+    }
+
+    function renderMatchBoard() {
+      document.getElementById('matchSolvedCount').textContent = matchMatchedIds.size;
+      document.getElementById('matchTotalCount').textContent = matchActivePairs.length;
+      document.getElementById('matchRoundsCleared').textContent = matchRoundsCleared;
+
+      const gridRows = document.getElementById('matchGridRows');
+      if (!gridRows) return;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      gridRows.innerHTML = matchLeftOrder.map((leftItem, idx) => {
+        const rightItem = matchRightOrder[idx];
+        const leftMatched = matchMatchedIds.has(leftItem.id);
+        const leftSelected = matchSelectedLeft === leftItem.id;
+        let leftCls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-teal-400 hover:bg-teal-50/40';
+        if (leftMatched) leftCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 cursor-default';
+        else if (leftSelected) leftCls = 'bg-teal-50 border-[#0F766E] text-[#0F766E] ring-2 ring-[#0F766E]/30 font-semibold';
+
+        const rightMatched = matchMatchedIds.has(rightItem.id);
+        const rightSelected = matchSelectedRight === rightItem.id;
+        let rightCls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-teal-400 hover:bg-teal-50/40';
+        if (rightMatched) rightCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 cursor-default';
+        else if (rightSelected) rightCls = 'bg-teal-50 border-[#0F766E] text-[#0F766E] ring-2 ring-[#0F766E]/30 font-semibold';
+
+        return `
+          <button type="button" onclick="selectMatchItem('left', '${leftItem.id}')" ${leftMatched ? 'disabled' : ''}
+            class="w-full h-full min-h-[54px] text-left p-2.5 sm:p-3 rounded-xl border-2 text-xs sm:text-[13px] leading-snug transition flex items-center justify-between gap-2 ${leftCls}">
+            <span class="flex items-start gap-1.5">
+              <span class="font-bold text-slate-400 shrink-0">${idx + 1}.</span>
+              <span>${leftItem.left}</span>
+            </span>
+            ${leftMatched ? '<span class="text-emerald-700 font-bold text-xs shrink-0">✓</span>' : ''}
+          </button>
+          <button type="button" onclick="selectMatchItem('right', '${rightItem.id}')" ${rightMatched ? 'disabled' : ''}
+            class="w-full h-full min-h-[54px] text-left p-2.5 sm:p-3 rounded-xl border-2 text-xs sm:text-[13px] leading-snug transition flex items-center justify-between gap-2 ${rightCls}">
+            <span class="flex items-start gap-1.5">
+              <span class="font-bold text-[#0F766E] shrink-0">${letters[idx]}.</span>
+              <span>${rightItem.right}</span>
+            </span>
+            ${rightMatched ? '<span class="text-emerald-700 font-bold text-xs shrink-0">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMatchItem(side, id) {
+      if (matchMatchedIds.has(id)) return;
+      if (side === 'left') matchSelectedLeft = (matchSelectedLeft === id) ? null : id;
+      else matchSelectedRight = (matchSelectedRight === id) ? null : id;
+
+      if (matchSelectedLeft && matchSelectedRight) {
+        if (matchSelectedLeft === matchSelectedRight) {
+          matchMatchedIds.add(matchSelectedLeft);
+          matchSelectedLeft = null;
+          matchSelectedRight = null;
+          const matchedList = matchLeftOrder.filter(item => matchMatchedIds.has(item.id));
+          const unmatchedLeft = matchLeftOrder.filter(item => !matchMatchedIds.has(item.id));
+          const unmatchedRight = matchRightOrder.filter(item => !matchMatchedIds.has(item.id));
+          matchLeftOrder = [...matchedList, ...unmatchedLeft];
+          matchRightOrder = [...matchedList, ...unmatchedRight];
+          if (matchMatchedIds.size === matchActivePairs.length) {
+            matchRoundsCleared++;
+            setMatchBanner('🎉 <strong>All 5 pairs matched!</strong> Tap <strong>New Set</strong> for another round.', 'success');
+          } else {
+            setMatchBanner(`✓ <strong>Correct match!</strong> (${matchMatchedIds.size} of ${matchActivePairs.length} paired)`, 'success');
+          }
+        } else {
+          setMatchBanner('✕ <strong>Not a match!</strong> Check the exact limit, clause, or rule and try again.', 'error');
+          matchSelectedLeft = null;
+          matchSelectedRight = null;
+        }
+      } else {
+        setMatchBanner('Now tap the corresponding item in the other column.', 'neutral');
+      }
+      renderMatchBoard();
+    }
+
+    function revealAllMatches() {
+      matchActivePairs.forEach(p => matchMatchedIds.add(p.id));
+      matchRightOrder = [...matchLeftOrder];
+      matchSelectedLeft = null;
+      matchSelectedRight = null;
+      setMatchBanner('All pairs aligned side-by-side for review. Tap <strong>New Set</strong> to practice again.', 'neutral');
+      renderMatchBoard();
+    }
+
+    // =========================================================================
+    // MODE 5: TRUE / FALSE
+    // =========================================================================
+    function rebuildTfDeck() {
+      tfDeck = TF_QUESTIONS.filter(q => selectedChapter === 'all' || q.chapter === selectedChapter);
+      tfIndex = 0;
+      renderTf();
+    }
+
+    function updateTfScoreBar() {
+      let attempted = 0, score = 0;
+      tfDeck.forEach(item => {
+        if (tfAnswers[item.id] !== undefined) {
+          attempted++;
+          if (tfAnswers[item.id] === item.answer) score++;
+        }
+      });
+      document.getElementById('tfScore').textContent = score;
+      document.getElementById('tfAttempted').textContent = attempted;
+      document.getElementById('tfIndexLabel').textContent = tfDeck.length ? tfIndex + 1 : 0;
+      document.getElementById('tfTotalLabel').textContent = tfDeck.length;
+    }
+
+    function renderTf() {
+      updateTfScoreBar();
+      if (tfDeck.length === 0) return;
+      if (tfIndex >= tfDeck.length) tfIndex = 0;
+      if (tfIndex < 0) tfIndex = tfDeck.length - 1;
+
+      const item = tfDeck[tfIndex];
+      const chosen = tfAnswers[item.id];
+      const answered = chosen !== undefined;
+      const chObj = CHAPTERS.find(c => c.id === item.chapter);
+
+      document.getElementById('tfChapterTag').textContent = chObj ? chObj.label : item.chapter;
+      document.getElementById('tfTopicTag').textContent = item.topic;
+      document.getElementById('tfStatementText').textContent = item.statement;
+
+      const btnTrue = document.getElementById('tfBtnTrue');
+      const btnFalse = document.getElementById('tfBtnFalse');
+      const base = 'py-3.5 px-4 rounded-xl border-2 text-sm sm:text-base font-bold transition flex items-center justify-center gap-2 ';
+
+      if (!answered) {
+        btnTrue.disabled = false;
+        btnFalse.disabled = false;
+        btnTrue.className = base + 'border-slate-300 bg-slate-50 text-slate-800 hover:border-emerald-500 hover:bg-emerald-50/70';
+        btnFalse.className = base + 'border-slate-300 bg-slate-50 text-slate-800 hover:border-rose-500 hover:bg-rose-50/70';
+      } else {
+        btnTrue.disabled = true;
+        btnFalse.disabled = true;
+        if (item.answer === true) {
+          btnTrue.className = base + 'border-emerald-600 bg-emerald-600 text-white shadow-sm';
+          btnFalse.className = base + (chosen === false ? 'border-rose-500 bg-rose-50 text-rose-900' : 'border-slate-200 bg-slate-50 text-slate-400');
+        } else {
+          btnFalse.className = base + 'border-emerald-600 bg-emerald-600 text-white shadow-sm';
+          btnTrue.className = base + (chosen === true ? 'border-rose-500 bg-rose-50 text-rose-900' : 'border-slate-200 bg-slate-50 text-slate-400');
+        }
+      }
+
+      const fbBox = document.getElementById('tfFeedbackBox');
+      if (answered) {
+        const isRight = chosen === item.answer;
+        fbBox.classList.remove('hidden');
+        fbBox.className = isRight
+          ? 'rounded-xl p-4 border text-sm leading-relaxed bg-emerald-50 border-emerald-300 text-emerald-950'
+          : 'rounded-xl p-4 border text-sm leading-relaxed bg-rose-50 border-rose-300 text-rose-950';
+        document.getElementById('tfFeedbackTitle').textContent = isRight
+          ? `✓ Correct! The statement is ${item.answer ? 'TRUE' : 'FALSE'}.`
+          : `✕ Incorrect — The statement is ${item.answer ? 'TRUE' : 'FALSE'}.`;
+        document.getElementById('tfFeedbackExplanation').textContent = item.exp;
+      } else {
+        fbBox.classList.add('hidden');
+      }
+    }
+
+    function answerTf(val) {
+      if (tfDeck.length === 0) return;
+      const item = tfDeck[tfIndex];
+      if (tfAnswers[item.id] !== undefined) return;
+      tfAnswers[item.id] = val;
+      renderTf();
+    }
+
+    function nextTf() {
+      if (tfDeck.length === 0) return;
+      tfIndex = (tfIndex + 1) % tfDeck.length;
+      renderTf();
+    }
+
+    function prevTf() {
+      if (tfDeck.length === 0) return;
+      tfIndex = (tfIndex - 1 + tfDeck.length) % tfDeck.length;
+      renderTf();
+    }
+
+    function shuffleTf() {
+      tfDeck = shuffleArray(tfDeck);
+      tfIndex = 0;
+      renderTf();
+    }
+
+    function resetTfQuiz() {
+      tfAnswers = {};
+      tfIndex = 0;
+      renderTf();
+    }
+
+    function initApp() {
+      updateHeaderBadge();
+      initChapterBar();
+      updateMarkedBadge();
+      renderExplorer();
+      rebuildFlashcardDeck();
+      rebuildMcqDeck();
+      rebuildMatchBoard();
+      rebuildTfDeck();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
