@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC-85: The Devil's Detail — Last-Hour RI Sniper Prep</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Newsreader, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'Cambria', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* ========== WARM EDITORIAL PAPER (DEFAULT LIGHT) ========== */
+    :root {
+      --bg-canvas: #F6F4EF;
+      --bg-card: #FFFFFF;
+      --bg-inset: #EFECE5;
+      --border: #E5E0D6;
+      --border-strong: #D3CCC0;
+      --shadow: 0 1px 3px rgba(28, 25, 20, 0.05), 0 6px 18px rgba(28, 25, 20, 0.03);
+      --text-primary: #1F1D1A;
+      --text-secondary: #5C574F;
+      --text-muted: #7E786E;
+
+      --accent: #1D3E63;
+      --accent-hover: #16304E;
+      --accent-bg: #E8EFF7;
+      --accent-border: #C5D5E8;
+      --accent-fg: #FFFFFF;
+
+      --ok: #246A5F;
+      --ok-bg: #E6F3F0;
+      --ok-border: #B8DBD4;
+
+      --warn: #9A5812;
+      --warn-bg: #FDF3E3;
+      --warn-border: #ECD3A8;
+
+      --err: #9B2C2C;
+      --err-bg: #FBEDED;
+      --err-border: #E8C2C2;
+
+      --law: #5A4673;
+      --law-bg: #F2EEF7;
+      --law-border: #D4CBE2;
+    }
+
+    /* ========== WARM NIGHT SLATE (DARK TOGGLE) ========== */
+    html.theme-dark {
+      --bg-canvas: #15171A;
+      --bg-card: #1D2025;
+      --bg-inset: #252930;
+      --border: #2E323A;
+      --border-strong: #3E434E;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 10px 24px rgba(0, 0, 0, 0.18);
+      --text-primary: #EDEAE3;
+      --text-secondary: #B2ADA4;
+      --text-muted: #858078;
+
+      --accent: #7FA8D9;
+      --accent-hover: #97BAE3;
+      --accent-bg: rgba(127, 168, 217, 0.14);
+      --accent-border: rgba(127, 168, 217, 0.30);
+      --accent-fg: #15171A;
+
+      --ok: #6AB5A6;
+      --ok-bg: rgba(106, 181, 166, 0.14);
+      --ok-border: rgba(106, 181, 166, 0.30);
+
+      --warn: #E0A95C;
+      --warn-bg: rgba(224, 169, 92, 0.14);
+      --warn-border: rgba(224, 169, 92, 0.30);
+
+      --err: #DE7D7D;
+      --err-bg: rgba(222, 125, 125, 0.14);
+      --err-border: rgba(222, 125, 125, 0.30);
+
+      --law: #B29EC9;
+      --law-bg: rgba(178, 158, 201, 0.14);
+      --law-border: rgba(178, 158, 201, 0.30);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Editorial Card Surfaces */
+    .ed-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 14px;
+      transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .ed-inset {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    .ed-input {
+      background-color: var(--bg-inset);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .ed-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .ed-btn:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+    .border-ed { border-color: var(--border); }
+
+    /* Semantic Accent Strips */
+    .strip-accent { border-left: 3px solid var(--accent); }
+    .strip-ok { border-left: 3px solid var(--ok); }
+    .strip-warn { border-left: 3px solid var(--warn); }
+    .strip-err { border-left: 3px solid var(--err); }
+    .strip-law { border-left: 3px solid var(--law); }
+
+    /* Subtle Tinted Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge-accent { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .badge-err { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
+    .badge-law { background: var(--law-bg); color: var(--law); border-color: var(--law-border); }
+    .badge-neutral { background: var(--bg-inset); color: var(--text-secondary); border-color: var(--border); }
+
+    /* Primary Button */
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      border: 1px solid var(--accent);
+      transition: background-color 180ms ease, opacity 180ms ease;
+    }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+
+    /* Sticky Header Blur */
+    .ed-header {
+      background-color: color-mix(in srgb, var(--bg-canvas) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective { perspective: 1400px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 325px;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Active Recall Mask / Blindfold */
+    .mask-chip {
+      cursor: pointer;
+      transition: filter 180ms ease, background-color 180ms ease, opacity 180ms ease;
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+    .mask-active .mask-chip:not(.revealed) {
+      filter: blur(6px);
+      opacity: 0.72;
+      user-select: none;
+    }
+    .mask-active .mask-chip:not(.revealed):hover {
+      filter: blur(3px);
+      opacity: 0.9;
+    }
+
+    /* Clean subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Print Stylesheet — Crisp Academic Paper Folio */
+    @media print {
+      header, nav, .no-print, #scope-note { display: none !important; }
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 10.5px !important;
+        line-height: 1.4 !important;
+      }
+      .ed-card, .ed-inset {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+        box-shadow: none !important;
+        border-radius: 6px !important;
+      }
+      .mask-chip {
+        filter: none !important;
+        opacity: 1 !important;
+        color: #000000 !important;
+        background: #F2F2F2 !important;
+      }
+      .tab-panel { display: none !important; }
+      #panel-panic { display: block !important; }
+      #panic-grid { break-inside: auto; }
+      .panic-row { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 ed-header">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border border-ed"
+               style="background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border);">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight truncate">
+              IC-85: <span style="color: var(--accent);" class="font-serif italic font-semibold">The Devil's Detail</span>
+            </h1>
+            <p class="text-[10.5px] text-mut truncate">Last-Hour Reinsurance Sniper Prep &middot; III Fellowship (2025 Ed.)</p>
+          </div>
+        </div>
+
+        <!-- Global Search (Desktop) -->
+        <div class="relative flex-1 max-w-xs hidden lg:block">
+          <svg class="w-3.5 h-3.5 text-mut absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/>
+          </svg>
+          <input id="global-search" type="text" placeholder="Search cards, cases, clauses, %..."
+            class="w-full pl-8 pr-7 py-1.5 text-xs ed-input placeholder:opacity-60" />
+          <button id="clear-search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-mut hover:opacity-100 text-sm font-bold leading-none">&times;</button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Mastery Progress -->
+          <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 ed-inset text-[11px] font-mono tabular-nums">
+            <span id="hdr-pct" class="font-semibold" style="color: var(--ok);">0%</span>
+            <div class="w-16 h-1.5 rounded-full overflow-hidden" style="background: var(--border);">
+              <div id="hdr-bar" class="h-full transition-all duration-300" style="width: 0%; background: var(--ok);"></div>
+            </div>
+            <span id="hdr-weak" class="badge badge-err" style="padding: 0px 6px; font-size: 10px;">0 weak</span>
+          </div>
+
+          <!-- Pomodoro Focus Timer -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1 ed-inset text-[11px] font-mono tabular-nums">
+            <button id="timer-toggle" title="Start / Pause Focus Timer" class="flex items-center gap-1 font-semibold" style="color: var(--accent);">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="13" r="8"/><path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6"/>
+              </svg>
+              <span id="timer-display">15:00</span>
+            </button>
+            <select id="timer-preset" aria-label="Timer preset" class="bg-transparent text-[10px] text-mut focus:outline-none cursor-pointer">
+              <option value="900">15m</option>
+              <option value="1800">30m</option>
+              <option value="3600">60m</option>
+            </select>
+          </div>
+
+          <!-- Tactile Theme Toggle (Warm Paper <-> Night Slate) -->
+          <button id="theme-toggle" title="Switch between Warm Editorial Paper and Warm Night Slate"
+            class="flex items-center gap-1.5 px-2.5 py-1 ed-inset text-[11px] font-medium hover:opacity-90 transition">
+            <span class="w-2.5 h-2.5 rounded-full border border-ed shrink-0" id="theme-swatch" style="background: #F6F4EF;"></span>
+            <span id="theme-label" class="hidden sm:inline text-sec">Paper</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search -->
+      <div class="relative mt-2 lg:hidden">
+        <svg class="w-3.5 h-3.5 text-mut absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/>
+        </svg>
+        <input id="global-search-mobile" type="text" placeholder="Search cards, cases, clauses, %..."
+          class="w-full pl-8 pr-7 py-1.5 text-xs ed-input" />
+      </div>
+
+      <!-- Segmented 5-Tab Navigation -->
+      <nav class="mt-2.5 flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-tab="cards" class="tab-btn btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5">
+          Sniper Cards <span class="font-mono text-[10px] opacity-80 tabular-nums">48</span>
+        </button>
+        <button data-tab="quiz" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 text-sec hover:opacity-100 ed-inset">
+          Trap Quiz <span class="font-mono text-[10px] opacity-75 tabular-nums">20</span>
+        </button>
+        <button data-tab="lab" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 text-sec hover:opacity-100 ed-inset">
+          Trap Lab <span class="font-mono text-[10px] opacity-75 tabular-nums">5</span>
+        </button>
+        <button data-tab="matrices" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 text-sec hover:opacity-100 ed-inset">
+          Cheat Matrices <span class="font-mono text-[10px] opacity-75 tabular-nums">4</span>
+        </button>
+        <button data-tab="panic" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 text-sec hover:opacity-100 ed-inset">
+          Panic Sheet <span id="tab-weak-count" class="badge badge-err" style="padding: 0px 5px; font-size: 10px;">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SUBTLE SCOPE FOOTNOTE -->
+  <div id="scope-note" class="max-w-7xl mx-auto px-3 sm:px-5 mt-3">
+    <div class="flex items-center justify-between gap-3 px-3.5 py-2 ed-inset strip-accent text-[11.5px] text-sec">
+      <p>
+        <strong style="color: var(--text-primary);">Verified Scope:</strong>
+        Coverage spans <em>IC-85 Reinsurance Management (Revised Edition 2025)</em>, Chapters 1–9 (through p. 171 of the uploaded PDF). Every number, clause, case, and textbook errata is cited directly from the text.
+      </p>
+      <button onclick="this.closest('#scope-note').remove()" class="text-mut hover:opacity-100 text-base leading-none px-1">&times;</button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 pb-16">
+
+    <!-- ========== TAB 1: SNIPER CARDS (48) ========== -->
+    <section id="panel-cards" class="tab-panel space-y-4">
+      <div class="ed-card p-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="card-cat-filters" class="flex flex-wrap items-center gap-1"></div>
+          <div class="flex items-center gap-1.5">
+            <button id="shuffle-cards" class="px-2.5 py-1 rounded-lg text-xs font-medium ed-inset text-sec hover:opacity-100 transition">Shuffle</button>
+            <button onclick="resetCardFilters()" class="px-2.5 py-1 rounded-lg text-xs font-medium ed-inset text-mut hover:opacity-100 transition">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Stage -->
+      <div class="max-w-3xl mx-auto space-y-3">
+        <div class="flex items-center justify-between text-[11px] font-mono text-mut px-1 tabular-nums">
+          <span id="card-counter">Card 1 / 48</span>
+          <span class="hidden sm:inline">Keys: <kbd class="px-1.5 py-0.5 rounded ed-inset">Space</kbd> Flip &middot; <kbd class="px-1.5 py-0.5 rounded ed-inset">1</kbd> Got It &middot; <kbd class="px-1.5 py-0.5 rounded ed-inset">2</kbd> Weak &middot; <kbd class="px-1.5 py-0.5 rounded ed-inset">&larr;/&rarr;</kbd> Move</span>
+        </div>
+
+        <div id="card-empty" class="hidden ed-card p-10 text-center space-y-2.5">
+          <p class="font-serif text-lg font-semibold">No cards match this filter.</p>
+          <button onclick="resetCardFilters()" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">Show All 48 Cards</button>
+        </div>
+
+        <div id="card-stage" class="perspective cursor-pointer" onclick="flipCard()">
+          <div id="flip-inner" class="flip-inner">
+            <!-- FRONT -->
+            <div class="flip-face ed-card strip-accent p-6 sm:p-8">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="fc-cat" class="badge badge-accent">History &amp; India</span>
+                  <span id="fc-ref" class="badge badge-neutral font-mono">Ch 1</span>
+                </div>
+                <span id="fc-status" class="badge badge-neutral font-mono">UNSEEN</span>
+              </div>
+              <div class="my-auto py-7">
+                <p id="fc-q" class="font-serif text-xl sm:text-2xl font-semibold leading-snug tracking-tight"></p>
+              </div>
+              <div class="flex items-center justify-between text-[11.5px] text-mut border-t border-ed pt-3">
+                <span id="fc-id" class="font-mono tabular-nums">#01</span>
+                <span style="color: var(--accent);" class="font-medium">Click or press Space to reveal &rarr;</span>
+              </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="flip-face flip-back ed-card strip-ok p-6 sm:p-8 overflow-y-auto">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider" style="color: var(--ok);">Exact Answer</span>
+                <span id="fc-back-ref" class="text-[11px] font-mono text-mut"></span>
+              </div>
+              <div class="my-auto py-5 space-y-4">
+                <p id="fc-a" class="font-serif text-base sm:text-lg leading-relaxed"></p>
+                <div class="px-4 py-3 ed-inset strip-warn text-xs sm:text-[13px] leading-relaxed italic text-sec">
+                  <strong class="not-italic" style="color: var(--warn);">Exam Trap:</strong>
+                  <span id="fc-trap"></span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-mut border-t border-ed pt-2.5">
+                <span>Tap card to flip back</span>
+                <span class="font-mono">Press 1 (Got It) or 2 (Weak)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="grid grid-cols-4 gap-2">
+          <button onclick="navCard(-1)" class="py-2.5 rounded-xl ed-card text-xs font-semibold text-sec hover:opacity-90 transition">&larr; Prev</button>
+          <button onclick="markCard('MASTERED')" class="py-2.5 rounded-xl text-xs font-semibold transition border" style="background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border);">✓ Got It (1)</button>
+          <button onclick="markCard('WEAK')" class="py-2.5 rounded-xl text-xs font-semibold transition border" style="background: var(--err-bg); color: var(--err); border-color: var(--err-border);">↻ Weak (2)</button>
+          <button onclick="navCard(1)" class="py-2.5 rounded-xl ed-card text-xs font-semibold text-sec hover:opacity-90 transition">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Compact Index Grid -->
+      <div class="pt-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-[11px] font-mono uppercase tracking-wider text-mut font-semibold">Quick Jump Index</h3>
+          <span id="grid-count" class="text-[11px] font-mono text-mut tabular-nums"></span>
+        </div>
+        <div id="card-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 2: TRAP QUIZ (20) ========== -->
+    <section id="panel-quiz" class="tab-panel hidden space-y-4 max-w-3xl mx-auto">
+      <div class="ed-card p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5">
+          <button id="qmode-review" onclick="setQuizMode('review')" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">Review Mode</button>
+          <button id="qmode-drill" onclick="setQuizMode('drill')" class="px-3 py-1.5 rounded-lg text-xs font-semibold ed-inset text-sec">60s Panic Drill</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono tabular-nums">
+          <span id="drill-timer" class="hidden badge badge-err">60s</span>
+          <span id="quiz-streak" class="badge badge-warn">Streak: 0</span>
+          <span id="quiz-score" class="badge badge-ok">0 / 0</span>
+          <button onclick="retryMissed()" class="px-2.5 py-1 rounded-lg ed-inset text-xs font-medium" style="color: var(--err);">Retry Missed (<span id="missed-count">0</span>)</button>
+        </div>
+      </div>
+
+      <!-- Progress Pills -->
+      <div id="quiz-pills" class="flex flex-wrap gap-1"></div>
+
+      <!-- Quiz Card -->
+      <div id="quiz-card" class="ed-card strip-accent p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between text-[11px] font-mono text-mut">
+          <span id="quiz-meta">Question 1 / 20</span>
+          <span id="quiz-tag" class="badge badge-accent">Ch 1</span>
+        </div>
+        <h2 id="quiz-q" class="font-serif text-lg sm:text-xl font-semibold leading-snug"></h2>
+        <div id="quiz-opts" class="space-y-2"></div>
+        <div id="quiz-exp" class="hidden px-4 py-3.5 rounded-xl text-xs sm:text-[13.5px] leading-relaxed"></div>
+        <div class="flex items-center justify-between pt-3 border-t border-ed">
+          <button onclick="prevQuiz()" class="px-3.5 py-1.5 rounded-lg ed-inset text-xs font-semibold text-sec">&larr; Prev</button>
+          <button onclick="restartQuiz()" class="px-3 py-1.5 rounded-lg ed-inset text-xs font-medium text-mut">Restart All</button>
+          <button onclick="nextQuiz()" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Topic Breakdown -->
+      <div class="ed-card p-5 space-y-3">
+        <h3 class="text-xs font-mono uppercase tracking-wider text-mut font-semibold">Score Breakdown by Topic</h3>
+        <div id="quiz-breakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono tabular-nums"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 3: TRAP LAB (5 CALCULATORS) ========== -->
+    <section id="panel-lab" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- 1. Pure & Loaded Burning Cost Trap -->
+        <div class="ed-card strip-warn p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-mut font-semibold">Lab 01 &middot; Ch. 4 p. 66</span>
+              <h3 class="font-serif text-lg font-semibold leading-tight">Pure &amp; Loaded Burning Cost Trap</h3>
+            </div>
+            <span class="badge badge-warn font-mono">÷ not ×</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <label class="space-y-1"><span class="text-sec font-medium">Paid Losses (₹)</span>
+              <input id="bc-paid" type="number" value="4000000" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-sec font-medium">OS Losses (₹)</span>
+              <input id="bc-os" type="number" value="3000000" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-sec font-medium">GNPI (₹)</span>
+              <input id="bc-gnpi" type="number" value="500000000" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-sec font-medium">Loading %</span>
+              <div class="flex gap-1">
+                <input id="bc-load" type="number" min="1" max="60" value="30" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" />
+                <button onclick="document.getElementById('bc-load').value=25; calcBC();" class="px-2 rounded ed-inset text-[10px] font-mono">25%</button>
+                <button onclick="document.getElementById('bc-load').value=30; calcBC();" class="px-2 rounded ed-inset text-[10px] font-mono">30%</button>
+              </div>
+            </label>
+          </div>
+          <div id="bc-out" class="space-y-2 pt-3 border-t border-ed text-xs font-mono tabular-nums"></div>
+        </div>
+
+        <!-- 2. Net Line vs Gross Line -->
+        <div class="ed-card strip-accent p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-mut font-semibold">Lab 02 &middot; Ch. 3 p. 42–43</span>
+              <h3 class="font-serif text-lg font-semibold leading-tight">Net Line vs. Gross Line (QS + Surplus)</h3>
+            </div>
+            <span class="badge badge-accent font-mono">1 Retention</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-xs">
+            <label class="space-y-1"><span class="text-sec font-medium">QS Limit (₹)</span>
+              <input id="nl-qs" type="number" value="100000" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-sec font-medium">Retention (₹)</span>
+              <input id="nl-ret" type="number" value="10000" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-sec font-medium">Surplus Lines</span>
+              <input id="nl-lines" type="number" min="1" max="50" value="9" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+          </div>
+          <div id="nl-out" class="space-y-2.5 pt-3 border-t border-ed text-xs font-mono tabular-nums"></div>
+        </div>
+
+        <!-- 3. XL Co-insurance & PML Excess 50% Clause -->
+        <div class="ed-card strip-err p-5 space-y-4">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-mut font-semibold">Lab 03 &middot; Ch. 4 p. 56 &amp; Ch. 8 p. 153</span>
+            <h3 class="font-serif text-lg font-semibold leading-tight">XL Co-insurance &amp; PML Excess 50% Clause</h3>
+          </div>
+          <div class="p-3.5 ed-inset space-y-2.5">
+            <p class="text-[11px] font-mono font-bold" style="color: var(--accent);">A) XL Co-insurance Retention</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <label class="space-y-0.5"><span class="text-[10px] text-mut">RI Share %</span>
+                <input id="xl-co" type="number" min="1" max="100" value="90" class="w-full px-2 py-1 ed-input font-mono tabular-nums" /></label>
+              <label class="space-y-0.5"><span class="text-[10px] text-mut">Limit (₹L)</span>
+                <input id="xl-lim" type="number" value="20" class="w-full px-2 py-1 ed-input font-mono tabular-nums" /></label>
+              <label class="space-y-0.5"><span class="text-[10px] text-mut">Deductible (₹L)</span>
+                <input id="xl-ded" type="number" value="5" class="w-full px-2 py-1 ed-input font-mono tabular-nums" /></label>
+              <label class="space-y-0.5"><span class="text-[10px] text-mut">UNL Loss (₹L)</span>
+                <input id="xl-loss" type="number" value="25" class="w-full px-2 py-1 ed-input font-mono tabular-nums" /></label>
+            </div>
+            <div id="xl-out" class="text-xs font-mono tabular-nums"></div>
+          </div>
+          <div class="p-3.5 ed-inset space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-mono font-bold" style="color: var(--err);">B) PML Excess 50% Clause</p>
+              <label class="flex items-center gap-1.5 text-[11px] cursor-pointer font-medium">
+                <input id="pml-air" type="checkbox" class="accent-current" />
+                <span>Aircraft Impact Loss?</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <label class="space-y-0.5"><span class="text-[10px] text-mut">Sum Insured (₹Cr)</span>
+                <input id="pml-si" type="number" value="100" class="w-full px-2 py-1 ed-input font-mono tabular-nums" /></label>
+              <label class="space-y-0.5"><span class="text-[10px] text-mut">Est. PML %</span>
+                <input id="pml-pct" type="number" value="25" class="w-full px-2 py-1 ed-input font-mono tabular-nums" /></label>
+              <label class="space-y-0.5"><span class="text-[10px] text-mut">Retention (₹Cr)</span>
+                <input id="pml-ret" type="number" value="10" class="w-full px-2 py-1 ed-input font-mono tabular-nums" /></label>
+              <label class="space-y-0.5"><span class="text-[10px] text-mut">Actual Loss (₹Cr)</span>
+                <input id="pml-loss" type="number" value="40" class="w-full px-2 py-1 ed-input font-mono tabular-nums" /></label>
+            </div>
+            <div id="pml-out" class="text-xs font-mono tabular-nums"></div>
+          </div>
+        </div>
+
+        <!-- 4. Pareto Exposure Rating & Rate on Line (RoL) -->
+        <div class="ed-card strip-ok p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-mut font-semibold">Lab 04 &middot; Ch. 4 p. 61 &amp; p. 63</span>
+              <h3 class="font-serif text-lg font-semibold leading-tight">Pareto Exposure Rating &amp; Rate on Line</h3>
+            </div>
+            <span class="badge badge-ok font-mono">p. 63 Example</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <label class="space-y-1"><span class="text-sec font-medium">Sum Insured (₹ Cr)</span>
+              <input id="pa-si" type="number" value="100" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-sec font-medium">Gross Rate (‰)</span>
+              <input id="pa-rate" type="number" step="0.1" value="2" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-sec font-medium">Layer Limit (₹ Cr)</span>
+              <input id="pa-lim" type="number" value="50" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-sec font-medium">Upper Curve (%)</span>
+              <input id="pa-up" type="number" step="0.1" value="94.9" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-sec font-medium">Lower Curve (%)</span>
+              <input id="pa-low" type="number" step="0.1" value="56.8" class="w-full px-2.5 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <div class="flex items-end">
+              <button onclick="resetPareto()" class="w-full py-1.5 rounded-lg ed-inset text-[11px] font-medium text-sec">Reset p. 63</button>
+            </div>
+          </div>
+          <div id="pa-out" class="space-y-2 pt-3 border-t border-ed text-xs font-mono tabular-nums"></div>
+        </div>
+
+        <!-- 5. Sliding Scale LR & Ch 9 p. 170 Errata Verifier -->
+        <div class="ed-card strip-law p-5 space-y-4 lg:col-span-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-mut font-semibold">Lab 05 &middot; Ch. 9 p. 170 Errata</span>
+              <h3 class="font-serif text-lg font-semibold leading-tight">Sliding Scale Loss Ratio &amp; Textbook Typo Verifier</h3>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="ss-mode-right" onclick="setSSMode('correct')" class="btn-primary px-3 py-1 rounded-lg text-[11px] font-semibold">Correct (+ Incoming PR)</button>
+              <button id="ss-mode-typo" onclick="setSSMode('literal')" class="px-3 py-1 rounded-lg text-[11px] font-semibold ed-inset text-sec">Literal Printed Label (− Incoming PR)</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-xs">
+            <label class="space-y-1"><span class="text-mut">Prem Ceded</span>
+              <input id="ss-ceded" type="number" value="178436" class="w-full px-2 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-mut">Incoming PR</span>
+              <input id="ss-inpr" type="number" value="65658" class="w-full px-2 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-mut">Outgoing PR</span>
+              <input id="ss-outpr" type="number" value="71374" class="w-full px-2 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-mut">Losses Paid</span>
+              <input id="ss-paid" type="number" value="151362" class="w-full px-2 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-mut">Outgoing LR</span>
+              <input id="ss-outlr" type="number" value="39789" class="w-full px-2 py-1.5 ed-input font-mono tabular-nums" /></label>
+            <label class="space-y-1"><span class="text-mut">Incoming LR</span>
+              <input id="ss-inlr" type="number" value="64499" class="w-full px-2 py-1.5 ed-input font-mono tabular-nums" /></label>
+          </div>
+          <div id="ss-out" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-ed text-xs font-mono tabular-nums"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 4: CHEAT MATRICES (4 TABLES) ========== -->
+    <section id="panel-matrices" class="tab-panel hidden space-y-5">
+
+      <!-- Matrix 1: Commission & Accounting Contrast -->
+      <div class="ed-card p-5 space-y-3 overflow-x-auto">
+        <h3 class="font-serif text-lg font-semibold flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+          1. Commission &amp; Accounting Contrast Matrix
+        </h3>
+        <table class="w-full text-xs border-collapse min-w-[680px]">
+          <thead>
+            <tr class="border-b border-ed text-left font-mono text-[11px] text-mut">
+              <th class="py-2 pr-3">Method / Class</th>
+              <th class="py-2 pr-3">Commission Level</th>
+              <th class="py-2 pr-3">Accounting Basis</th>
+              <th class="py-2">Key Exam Rule / Timeline</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y" style="--tw-divide-opacity:1;">
+            <tr class="border-ed"><td class="py-2.5 pr-3 font-semibold">Quota Share (Prop.)</td><td class="py-2.5 pr-3"><span class="badge badge-ok">Highest</span></td><td class="py-2.5 pr-3">Accounts Year</td><td class="py-2.5 text-sec">No anti-selection; fixed % of every risk. Short-term / new line.</td></tr>
+            <tr class="border-ed"><td class="py-2.5 pr-3 font-semibold">1st Surplus (Prop.)</td><td class="py-2.5 pr-3"><span class="badge badge-accent">High</span></td><td class="py-2.5 pr-3">Accounts Year</td><td class="py-2.5 text-sec">Portfolio entry (Q1) &amp; withdrawal (Q4). Clean-cut possible.</td></tr>
+            <tr class="border-ed"><td class="py-2.5 pr-3 font-semibold">2nd / 3rd Surplus</td><td class="py-2.5 pr-3"><span class="badge badge-warn">Progressively Lower</span></td><td class="py-2.5 pr-3">Accounts Year</td><td class="py-2.5 text-sec">Lower premium, peak exposures; usually no Profit Commission.</td></tr>
+            <tr class="border-ed"><td class="py-2.5 pr-3 font-semibold">Fac / Obligatory</td><td class="py-2.5 pr-3"><span class="badge badge-err">Very Low</span></td><td class="py-2.5 pr-3">Accounts / UW</td><td class="py-2.5 text-sec">Anti-selection (cedant chooses, RI must accept). Weak markets only.</td></tr>
+            <tr class="border-ed"><td class="py-2.5 pr-3 font-semibold">Marine / Aviation Prop.</td><td class="py-2.5 pr-3"><span class="badge badge-neutral">ONR &rarr; ORC ~2.5%</span></td><td class="py-2.5 pr-3 font-semibold" style="color: var(--warn);">UW Year ONLY</td><td class="py-2.5 text-sec">No Portfolio Entry/Withdrawal. Anti-selection strictly banned in Marine!</td></tr>
+            <tr class="border-ed"><td class="py-2.5 pr-3 font-semibold">Non-Proportional (XL)</td><td class="py-2.5 pr-3"><span class="badge badge-err">0% Ceding Comm</span></td><td class="py-2.5 pr-3">LO (Cat) / RA (Mar)</td><td class="py-2.5 text-sec">Brokerage paid separately. Ch 8 specimen: 15d+15d | Ch 9 text: 3m+1m+1m.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Matrix 2: Hours Clause & Liability "One Loss" -->
+      <div class="ed-card p-5 space-y-3 overflow-x-auto">
+        <h3 class="font-serif text-lg font-semibold flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full" style="background: var(--warn);"></span>
+          2. Hours Clause &amp; Liability "One Loss" Matrix
+        </h3>
+        <table class="w-full text-xs border-collapse min-w-[620px]">
+          <thead>
+            <tr class="border-b border-ed text-left font-mono text-[11px] text-mut">
+              <th class="py-2 pr-3">Peril / Liability Class</th>
+              <th class="py-2 pr-3">Duration / Definition</th>
+              <th class="py-2">Exact Nuance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Hurricane, Typhoon, Windstorm, Rain, Hail, Tornado</td><td class="py-2 pr-3 font-mono font-semibold" style="color: var(--warn);">72 consecutive hours</td><td class="py-2 text-sec">Cedant picks start date/time (not before 1st recorded loss); non-overlapping splits allowed.</td></tr>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Earthquake, Seaquake, Tidal Wave, Volcanic Eruption</td><td class="py-2 pr-3 font-mono font-semibold" style="color: var(--warn);">72 consecutive hours</td><td class="py-2 text-sec">Seaquake/EQ sharing same epicentre. Cascading perils: cedant elects period.</td></tr>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Riots, Civil Commotion &amp; Malicious Damage</td><td class="py-2 pr-3 font-mono font-semibold" style="color: var(--err);">168 hrs + 1 State</td><td class="py-2 text-sec">Dual cap: 7 days AND within the geographic limits of ONE State.</td></tr>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Any Other Catastrophe</td><td class="py-2 pr-3 font-mono font-semibold" style="color: var(--accent);">168 consecutive hours</td><td class="py-2 text-sec">Default catch-all duration in Hours Clause.</td></tr>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Occupational Disease</td><td class="py-2 pr-3 font-mono">1 policy period</td><td class="py-2 text-sec">All employees of 1 insured contracting same disease in 1 original policy period = 1 occurrence.</td></tr>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Products Liability</td><td class="py-2 pr-3 font-mono">"Batch" system</td><td class="py-2 text-sec">All claims from manufacture/distribution of 1 faulty batch or lot = 1 occurrence.</td></tr>
+            <tr><td class="py-2 pr-3 font-semibold">Fidelity ("Losses Discovered")</td><td class="py-2 pr-3 font-mono">1 person / collusion</td><td class="py-2 text-sec">Independent acts of embezzlement = SEPARATE losses.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Matrix 3: Number Cruncher Bank (Maskable) -->
+      <div class="ed-card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-lg font-semibold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full" style="background: var(--ok);"></span>
+            3. Number Cruncher Bank (28+ Testable Values)
+          </h3>
+          <div class="flex items-center gap-2">
+            <input id="num-filter" type="text" placeholder="Filter values..." class="text-xs px-2.5 py-1 ed-input" />
+            <button id="mask-num-btn" onclick="toggleMaskNumbers()" class="btn-primary px-3 py-1 rounded-lg text-xs font-semibold">Mask Numbers for Active Recall</button>
+          </div>
+        </div>
+        <div id="num-bank-wrap" class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-ed text-left font-mono text-[11px] text-mut">
+                <th class="py-1.5 pr-3">Fact / Metric</th><th class="py-1.5 pr-3">Exact Value</th><th class="py-1.5">Ref</th>
+              </tr>
+            </thead>
+            <tbody id="num-bank-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Matrix 4: Sneaky Textbook Contrasts & Errata -->
+      <div class="ed-card strip-err p-5 space-y-3 overflow-x-auto">
+        <h3 class="font-serif text-lg font-semibold" style="color: var(--err);">4. Sneaky Textbook Contrasts &amp; Errata (IC-85 2025 Ed.)</h3>
+        <table class="w-full text-xs border-collapse min-w-[620px]">
+          <thead>
+            <tr class="border-b border-ed text-left font-mono text-[11px] text-mut">
+              <th class="py-2 pr-3">Item</th><th class="py-2 pr-3">Passage A / Printed Label</th><th class="py-2">Passage B / Actual Math</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">GIC Obligatory Cession</td><td class="py-2 pr-3 text-sec">Ch 3 specimen slip (p. 44): "10%"</td><td class="py-2 font-semibold" style="color: var(--ok);">Ch 1 (p. 11): 4% (Terrorism = 0% oblig, 100% Pool)</td></tr>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Variable Quota Share</td><td class="py-2 pr-3 text-sec">Ch 3 (p. 33): Retention % drops as SI grows</td><td class="py-2 text-sec">Ch 7 (p. 123): RI % stated as min 20% to max 80%</td></tr>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Account Settlement Timeline</td><td class="py-2 pr-3 text-sec">Ch 8 specimen: 15d confirm / 15d pay</td><td class="py-2 text-sec">Ch 9 text: 3 mo render / 1 mo confirm / 1 mo pay</td></tr>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Ch 4 p. 66 Burning Cost</td><td class="py-2 pr-3 text-sec">Label prints "Pure buring cost = ... × 100/70"</td><td class="py-2 font-semibold" style="color: var(--warn);">Actually the LOADED rate (30% load), not pure!</td></tr>
+            <tr class="border-b border-ed"><td class="py-2 pr-3 font-semibold">Ch 9 p. 170 Earned Prem</td><td class="py-2 pr-3 text-sec">Prints "Less: Incoming PR (65,658)" on 178,436</td><td class="py-2 font-semibold" style="color: var(--err);">Prints subtotal 244,094 — actually ADDED it!</td></tr>
+            <tr><td class="py-2 pr-3 font-semibold">Surplus Anti-Selection</td><td class="py-2 pr-3 text-sec">Property (no line limit): keep less on poor risk</td><td class="py-2 font-semibold" style="color: var(--err);">Marine: strictly banned (cut cession pro-rata)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== TAB 5: 1-PAGE PANIC SHEET & WEAK QUEUE ========== -->
+    <section id="panel-panic" class="tab-panel hidden space-y-5">
+      <div class="ed-card p-4 flex flex-wrap items-center justify-between gap-2.5 no-print">
+        <div>
+          <h2 class="font-serif text-lg font-bold">1-Page Last-Minute Panic Sheet</h2>
+          <p class="text-xs text-sec">Click <em>Blindfold Terms</em> to blur key answers — tap any blurred chip to peek. Print for a clean paper folio.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="blind-btn" onclick="toggleBlindfold()" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold">Blindfold Terms</button>
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg ed-inset text-xs font-semibold text-sec">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div id="panic-grid" class="ed-card p-6 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-xs leading-relaxed"></div>
+
+      <!-- Live Weak Queue -->
+      <div class="ed-card strip-err p-5 space-y-3 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif text-base font-bold" style="color: var(--err);">Live Weak Queue</h3>
+            <p class="text-[11.5px] text-sec">Persisted in <code class="font-mono">localStorage</code> — collects every Sniper Card marked "Weak" and every Quiz MCQ missed.</p>
+          </div>
+          <button onclick="resetAllProgress()" class="px-3 py-1 rounded-lg ed-inset text-[11px] font-medium" style="color: var(--err);">Reset All Progress</button>
+        </div>
+        <div id="weak-queue-body" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== DATA: 48 VERIFIED SNIPER CARDS (IC-85 2025, CH 1–9) ====================
+    const CARDS = [
+      { id: 1, cat: "History & India", ref: "Ch 1", q: "In Prof. Prolss's (Swiss Re) 4 categories of factors affecting RI results, what risk do reinsurers assume NO responsibility for, and what is the 'fictitious margin' tax risk?", a: "Reinsurers assume NO responsibility for rate of exchange risk. In deficit-budget countries, fiscal tax can hit ceded premiums, commissions, PC, interest, and even loss settlements — sometimes on a 'fictitious and very unrealistic margin'.", trap: "Don't confuse FX risk (never assumed by reinsurer) with original contractual risk (covered by Follow the Fortunes)." },
+      { id: 2, cat: "History & India", ref: "Ch 1", q: "Cedant Insolvency vs. Reinsurer Insolvency: 'Insurance Fate' vs. 'Commercial Fate'?", a: "Reinsurer follows technical 'insurance fate' ONLY — NOT 'commercial fate'. If insureds waive part of their claim to help an insolvent cedant recover, the reinsurer STILL pays its full share (minus balances due to it). If the reinsurer is insolvent, the cedant pays 100% to the insured.", trap: "No legal relationship (privity) exists between the original insured and the reinsurer." },
+      { id: 3, cat: "History & India", ref: "Ch 1", q: "Oldest marine RI contract, Louis XIV indirect reference, and the British marine RI ban dates & 3 exceptions?", a: "Oldest marine RI contract: 1370, Genoa. Indirect legal ref: 1681 Ordinances of Louis XIV. Direct British ban: 1746–1864 (allowed ONLY if insurer went bankrupt, became insolvent, or died).", trap: "Exam loves swapping 1681 (indirect) and 1746 (direct ban)." },
+      { id: 4, cat: "History & India", ref: "Ch 1", q: "First reference to Fire RI vs. first actual Fire RI contract?", a: "First reference: 1778 (Royal concession to Royal Chartered Insurance Insurer of Copenhagen). First actual Fire RI contract: 1821.", trap: "Two distinct years — never swap concession year (1778) with contract year (1821)." },
+      { id: 5, cat: "History & India", ref: "Ch 1", q: "Founding dates of the earliest professional reinsurers (Cologne Re, Swiss Re, Munich Re, Mercantile & General)?", a: "Cologne Re: founded 1846, commenced operations 1852 (oldest still existing, merged with Gen Re). Swiss Re: 1863. Munich Re: 1880. Mercantile & General (1st in England): 1917.", trap: "Watch the 6-year gap for Cologne Re (1846 founded vs. 1852 started)." },
+      { id: 6, cat: "History & India", ref: "Ch 1", q: "Who pioneered Excess of Loss (XL) at Lloyd's, and what are the company growth milestones?", a: "Cuthbert Heath (mid-1880s). Company counts: 1850 (306 in 14 countries) → 1900 (1,272 in 26) → 1910 (2,540 in 29) → >10,000 today (+ ~2,600 agencies).", trap: "Prior to mid-1880s, Lloyd's underwriters wrote for net account and were held back by the 1746 Act." },
+      { id: 7, cat: "History & India", ref: "Ch 1", q: "1961 Indian Statutory Cessions: exact percentages & the two approved recipients?", a: "20% Fire & Marine Cargo; 10% Marine Hull & Misc (excl. Credit & Solvency); 5% Credit & Solvency — split equally between India Reinsurance Corp (1956) and Indian Guarantee & General Insurance Co.", trap: "Credit & Solvency is the sneaky 5% tier!" },
+      { id: 8, cat: "History & India", ref: "Ch 1", q: "Which classes had 1966 IICA Reinsurance Pools, and how many insurers were nationalised in 1971?", a: "1966 IICA Pools: Fire and Hull ONLY (not Cargo or Motor). 1971 Nationalisation: 63 domestic + 44 foreign insurers reconstituted in 1973 into 4 GIC subsidiaries under GIBNA 1972.", trap: "Remember: 63 domestic + 44 foreign = 107 total." },
+      { id: 9, cat: "History & India", ref: "Ch 1", q: "What does SWIFT stand for, and what were its exact premium, SI/PML capacity, account, and rating?", a: "Single Window International Facultative and Treaty. Wrote USD 65M premium; capacity USD 5M (Sum Insured) / USD 2M (PML); hard-currency account in London; S&P 'A' rated.", trap: "Don't swap 'International' for 'Indian' or 'Facultative' for 'Facility'!" },
+      { id: 10, cat: "History & India", ref: "Ch 1", q: "GIC Re snapshot (IC-85 2025 PDF Ch 1 p. 10–11) vs. Ch 3 slip discrepancy?", a: "Top 20 globally, A.M. Best A-. Obligatory cession: 4% (terrorism = 0% obligatory, 100% to Pool; life notified since 2013). Overseas cap note: 10% per reinsurer / max 20%. Discrepancy: Ch 3 specimen slip (p. 44) still says '10% obligatory cession to GIC'.", trap: "Both figures appear in the same PDF — know the context of each!" },
+      { id: 11, cat: "History & India", ref: "Ch 1", q: "Name the 3 regional RI co-operation bodies formed in the 1970s.", a: "Asian Reinsurance Corp (India is a member), African Reinsurance Corp, and FAIR (Federation of Afro-Asian Insurers and Reinsurers).", trap: "Goal: reduce foreign exchange drain and build local expertise." },
+      { id: 12, cat: "History & India", ref: "Ch 1", q: "Dr. F.L. Tuma's famous analogy for the function of reinsurance?", a: "A carriage 'shock absorber' — it does NOT make the road smoother (does not reduce losses), but passengers feel fewer jerks (easier to carry material consequences).", trap: "Common direct-attribution MCQ." },
+      { id: 13, cat: "Forms & Proportional", ref: "Ch 2", q: "Name the unusual checklist items for a single Mega Risk Facultative Placement.", a: "Route Survey (for movement of critical machineries), Project Monitoring for delays, Tender Process, Claims Control Clause, Rate Net of Commission, Composite Brokers Intervention.", trap: "Exam loves picking 'Route Survey' or 'Tender Process' as odd-one-out traps." },
+      { id: 14, cat: "Forms & Proportional", ref: "Ch 2", q: "Facultative Obligatory (Fac/Oblig) Treaty: obligation rule, market timing & commission?", a: "Cedant MAY cede agreed-class risks; reinsurer MUST accept if ceded. Placed in weak market conditions; commission progressively LESS than QS & Surplus; NOT reliable as primary RI.", trap: "Still occasionally seen in life reassurance." },
+      { id: 15, cat: "Forms & Proportional", ref: "Ch 3", q: "Is Probable Maximum Loss (PML) a limit of liability in Surplus reinsurance?", a: "NO. PML is strictly the insurer's internal underwriting estimate to set retention and surplus cession. If actual loss exceeds PML, both cedant and reinsurer loss shares increase unduly.", trap: "PML is never a policy cap unless governed by a PML Excess Clause." },
+      { id: 16, cat: "Forms & Proportional", ref: "Ch 3 / Ch 7", q: "Dual definition of Variable Quota Share in IC-85?", a: "Ch 3 (p. 33): retention % varies by SI band and reduces as SI increases (e.g., 10% → 7.5% → 5%). Ch 7 (p. 123): RI % stated between a minimum (say 20%) and maximum (say 80%) — behaves like surplus.", trap: "Expect either phrasing in an MCQ." },
+      { id: 17, cat: "Forms & Proportional", ref: "Ch 3", q: "Which countries are normally excluded from 'Worldwide' proportional treaties?", a: "United States of America and Canada (different legal systems and insurance practices). Marine & Aviation treaties are usually worldwide (restricted by voyage/flag if needed).", trap: "Self-Exam Q4 (p. 48) directly tests Canada!" },
+      { id: 18, cat: "Forms & Proportional", ref: "Ch 3", q: "Which item is NOT in a standard Bordereaux (IC-85 Ch 3 SEQ Q3)?", a: "Territorial scope! Bordereaux includes: insured's name, class of risk, SI, premium rate, cedant's retention, amount reinsured, period of insurance.", trap: "Insisted upon mainly for new cedants, accumulation classes (e.g. CAR), or huge cessions." },
+      { id: 19, cat: "Forms & Proportional", ref: "Ch 3", q: "Are direct agent/broker commissions deducted from proportional RI premiums?", a: "NO (SEQ Q5 p. 48). Exception: Marine/Aviation 'Original Net Rate' (ONR) basis pays premiums net of original commission, so reinsurer pays only a small Overriding Commission (ORC, e.g. ~2.5%).", trap: "Classic True/False trap!" },
+      { id: 20, cat: "Forms & Proportional", ref: "Ch 3", q: "What is the basic Profit Commission formula in IC-85 Ch 3?", a: "Profit to the Treaty = Earned Premium − Incurred Claims − Ceding Commission.", trap: "Other conditions may include exchange-rate differences & management expenses." },
+      { id: 21, cat: "Forms & Proportional", ref: "Ch 3", q: "To which classes do Portfolio Entry & Withdrawal NOT apply, and what liability lingers on cut-off?", a: "Do NOT apply to Marine and Aviation (strictly Underwriting Year basis). On cut-off withdrawal, the outgoing reinsurer STILL remains liable for losses that occurred during the treaty period and are outstanding at termination.", trap: "Portfolio withdrawal cuts off unexpired risk ONLY, never occurred O/S losses." },
+      { id: 22, cat: "Forms & Proportional", ref: "Ch 3", q: "Combined QS + Surplus: Net Line vs. Gross Line (10× trap)?", a: "Cedant CANNOT keep two retentions. Example: QS limit ₹1,00,000, retention 10% (₹10,000) → 9 Net Lines = ₹90,000; 9 Gross Lines = ₹9,00,000.", trap: "Net line = cedant's retention; Gross line = entire underlying QS treaty limit." },
+      { id: 23, cat: "Forms & Proportional", ref: "Ch 3", q: "Hidden specs inside the Engineering Surplus Specimen Slip (p. 43–44)?", a: "90 days' NOC at anniversary ONLY; CECR = Munich Re wording (Wet risks excluded); Escalation Clause 30%; Sliding scale 30–45% at LR 60–45% (Prov. 37.50%, ALOP/DSU 22.50%); treaty year open 7 yrs, OSL transferred at 90%.", trap: "Prior lead approval needed for MLOP, Gas Turbine & Petrochemical Power Plants, ALOP/DSU." },
+      { id: 24, cat: "Non-Proportional / XL", ref: "Ch 4", q: "Stop Loss vs. Aggregate XL (and what is an 'interior deductible')?", a: "Stop Loss = % of loss ratio on ONE class of business. Aggregate XL = Rupee/amount aggregate limit & deductible. An 'interior deductible' filters out small individual losses (e.g., applies only to losses > ₹50,000 each).", trap: "Stop Loss never applies per risk or per catastrophe." },
+      { id: 25, cat: "Non-Proportional / XL", ref: "Ch 4", q: "Whole Account XL vs. Umbrella XL?", a: "Whole Account XL = single composite cover protecting the whole book (all classes) at once. Umbrella XL = plugs gaps across RI arrangements + adds extra catastrophe limit when all RI layers are exhausted.", trap: "Exam pairs these two as look-alike distractors." },
+      { id: 26, cat: "Non-Proportional / XL", ref: "Ch 4", q: "XL Co-insurance Formula Trap: '90% of ₹20 L Xs ₹5 L' — how much does the reinsured retain?", a: "Max reinsurer liability = 90% × ₹20 L = ₹18 L. Reinsured retains ₹5 L (deductible) + ₹2 L (10% co-ins) = ₹7 L.", trap: "Never forget to add the un-reinsured co-insurance slice to the deductible!" },
+      { id: 27, cat: "Non-Proportional / XL", ref: "Ch 4", q: "Ultimate Net Loss (UNL) vs. Ground-Up Loss — what is EXCLUDED from UNL?", a: "Ground-Up Loss = entire loss incl. deductibles, net of salvage/recoveries. UNL includes claim paid + survey, assessor, salvage, legal costs & interest (net of proportional RI & recoveries), EXCLUDING employee salaries & office overheads.", trap: "Inside-office overhead is never recoverable under UNL." },
+      { id: 28, cat: "Non-Proportional / XL", ref: "Ch 4", q: "What is the 'Two Risk Warranty' in Catastrophe XL?", a: "A contract warranty requiring at least TWO risks to be involved in a single event before Cat XL triggers. Event retention is normally higher than per-risk retention.", trap: "Ensures Cat XL does not become a cheap single-risk working cover." },
+      { id: 29, cat: "Non-Proportional / XL", ref: "Ch 4", q: "What is 'Mindip' and what is deducted to get GNPI?", a: "Mindip = Minimum & Deposit Premium. GNPI (Gross Net Premium Income) = Gross written premium LESS return premiums, cancellations, excluded risks, and inuring reinsurances (fac + underlying).", trap: "Mindip is usually also the minimum premium at adjustment." },
+      { id: 30, cat: "Non-Proportional / XL", ref: "Ch 4", q: "Burning Cost Loading Formula Trap (p. 66) & look-back window?", a: "Loaded BC = (Paid + OS) / GNPI × 100/75 (25% load) or × 100/70 (30% load) — NOT ×1.25 or ×1.30! Uses last 5 years (not 15–20). Completely unsuitable for Cat XL.", trap: "Textbook p. 66 mislabels this loaded formula as 'Pure buring cost'!" },
+      { id: 31, cat: "Non-Proportional / XL", ref: "Ch 4", q: "Rate on Line (RoL) & Cat XL Payback Period?", a: "RoL = XL Premium ÷ Layer Limit (payback years = 1/RoL). Higher layers have lower RoL. Stress-scenario catastrophe modelling targets a 250-year payback period.", trap: "Payback differs from Burning Cost (historical) and Exposure (actuarial)." },
+      { id: 32, cat: "Non-Proportional / XL", ref: "Ch 4", q: "Time Zone rule & Marine/Aviation XL attachment basis?", a: "Cat XL uses the time zone of the REINSURED; other XL contracts use 'standard time'. Marine & Aviation XL treaties run on a 'Risk Attaching' basis (underwriting year).", trap: "Don't assume all XL treaties are Losses Occurring!" },
+      { id: 33, cat: "Retentions & Lines", ref: "Ch 5", q: "3 internal views on retention & portfolio 'balance'?", a: "Finance Manager (liquid assets), Direct Underwriter (contain result fluctuations), Shareholder (preserve & return on capital). As portfolio grows, retention increases SLOWER than portfolio growth (conservatism).", trap: "There is no 'correct' retention — only an 'optimum' retention." },
+      { id: 34, cat: "Retentions & Lines", ref: "Ch 5", q: "Per Risk Retention formula & what does PMN stand for?", a: "Retention per risk = Retention per event ÷ PMN, where PMN = Probable Maximum Number of individual risks involved in one event.", trap: "Direct formula question." },
+      { id: 35, cat: "Retentions & Lines", ref: "Ch 5", q: "What are the 4 risk factors in a Property Schedule of Retentions (Table of Limits)?", a: "(1) Location, (2) Separation, (3) Process carried on, (4) Class of construction & fire protection.", trap: "'Demarcation' is a classic IC-85 Test Yourself distractor — NOT a factor!" },
+      { id: 36, cat: "Retentions & Lines", ref: "Ch 5", q: "Engineering ALOP/DSU: PML assumption & peak risk phase?", a: "ALOP / DSU is treated as 100% PML (total loss exposure). Peak hazard phase = Hot Testing & Commissioning at the end of multi-year EAR/CAR projects.", trap: "No mid-term review of terms allowed on long-term projects." },
+      { id: 37, cat: "Retentions & Lines", ref: "Ch 5", q: "Marine Surplus Anti-Selection Ban (p. 100 / SEQ Q2)?", a: "Property (without line limit) lets cedant retain less on a poor risk & cede more. Marine STRICTLY forbids this: if cedant retains less than full retention, cession MUST be reduced in the exact same proportion!", trap: "One of the highest-yield traps in Ch 5." },
+      { id: 38, cat: "Retentions & Lines", ref: "Ch 5", q: "Marine Cargo retention % (with vs. without XL) & War Risk shift?", a: "Without XL: 1–2% of net premium. With XL: 5–6% net retention protected by XL excess of 1–1.5%. War risk shifted from XL to Quota Share due to uneconomic rates/reinstatements & 'one event' ambiguity.", trap: "Schedule scales by vessel SIZE & AGE — NOT by cargo type!" },
+      { id: 39, cat: "Retentions & Lines", ref: "Ch 5", q: "Aviation RI figures & the 6 General Exclusions?", a: "~80% of any aircraft reinsured; combined Hull+Liability CSL up to USD 750M. 6 Exclusions: (1) Hull War, (2) Policies >12m, (3) Inward treaties, (4) 'Tonners', (5) Brokers' Binders/Line Slips (unless London lead rated), (6) PC / Good Experience Return / Deductible insurances.", trap: "'Tonners' is a classic niche term." },
+      { id: 40, cat: "Retentions & Lines", ref: "Ch 5", q: "Life Reassurance quirks (India % share, LIC, private, fac rule)?", a: "RI ≈ 0.15% of Indian life written premium. LIC surplus takes SI > USD 100,000; private life insurers ~₹5,00,000/life. A proposal submitted facultatively CANNOT enter the automatic treaty unless agreed upfront. Keyman protects business debts/value to firm.", trap: "Accelerated death benefits pay for event, not severity — confirm if RI follows." },
+      { id: 41, cat: "Programme & Intermediaries", ref: "Ch 6 / Ch 7", q: "Actuarial meaning of 'Ruin', Reciprocity Math & Cargo 'Bouquet Approach'?", a: "'Ruin' = bankruptcy (primary RI objective: reduce probability of ruin). A 10% profit treaty theoretically gets 200% premium reciprocity from a 5% profit treaty (wide volatility — better to raise PC). Cargo 'Bouquet Approach' tags unprofitable cargo surplus onto fire surplus.", trap: "Professional reinsurers cannot offer 100% reciprocity." },
+      { id: 42, cat: "Programme & Intermediaries", ref: "Ch 7", q: "S&P Sovereign Rating threshold, 'Written Line' sign-down & Cover Note omission?", a: "S&P BBB = investment grade; BB+ & below = credit watch. Written line >100% is signed down pro-rata. Cover Note OMITS claim recoveries (Test Yourself 3 p. 131); Policy Document follows Cover Note.", trap: "Also watch 'oblige' quotes (artificially low broker quote to enter an account)." },
+      { id: 43, cat: "Law & Clauses", ref: "Ch 8", q: "Landmark Cases: Anglo-African Merchants v. Bagley (1969) & St. Paul Fire & Marine v. Morice (1906)?", a: "Anglo-African (1969): 4-part non-disclosure defense test (+ continuing duty of disclosure on treaties). St. Paul v. Morice (1906): reinsurer entitled to proof of loss & valid attachment; distinguishes 'payment' vs. 'liability to pay'.", trap: "Liquidating cedant not yet paying insured does NOT excuse the reinsurer." },
+      { id: 44, cat: "Law & Clauses", ref: "Ch 8", q: "Signing Rules, 30-Day Comms Blackout, PNC vs. NCAD & WTC 9/11?", a: "Fac = signed by reinsurer only; Treaty = signed by BOTH parties. Comms cut >30 days (war/blockade) → terminate forthwith. PNC = Provisional Notice of Cancellation (doubtful legality). NCAD = upfront cancel notice at anniversary. WTC 9/11 (>USD 70B): cancelled w.e.f. 27 Sept 2001; each plane strike = separate event.", trap: "Standard notice = 90 days; Sudden Death = termination without notice." },
+      { id: 45, cat: "Law & Clauses", ref: "Ch 8", q: "Intermediary Clause Credit Risk Asymmetry (p. 145–146)?", a: "Cedant's payment to broker = DEEMED payment to reinsurer. Reinsurer's payment to broker = NOT payment to cedant until ACTUALLY received by cedant!", trap: "Shifts ALL broker credit risk onto the reinsurer." },
+      { id: 46, cat: "Law & Clauses", ref: "Ch 8", q: "Arbitration 'Honorable Engagement', Currency >10% & Accounting Timelines?", a: "Arbitrators interpret treaty as an 'honorable engagement' (reasonable purpose, NOT literal wording). Currency revision option if FX fluctuates >10%. Ch 8 specimen: 15d confirm / 15d pay; Ch 9 text: 3 mo render / 1 mo confirm / 1 mo pay.", trap: "Access to records during arbitration can be restricted to an appointed representative." },
+      { id: 47, cat: "Law & Clauses", ref: "Ch 8", q: "Hours Clause (72h vs 168h), Index Clause & PML Excess 50% Clause?", a: "72h: wind/storm/EQ/seaquake(same epicentre)/tidal/volcano. 168h: riot/CC/MD (within 1 State!) or any other cat. Index Clause: IMF Wage Index, triggers ONLY if deviation >=10%. PML Excess Clause: caps extra liability at 50% — AIRCRAFT IMPACT exempt! Overrides Errors clause.", trap: "Memorize the dual 10% triggers: Currency (>10%) & Index (>=10%)." },
+      { id: 48, cat: "Accounting & Errata", ref: "Ch 8 / Ch 9", q: "Political/Terrorism Reverse Burden, Indian Stamp Act 1899 & Ch 9 p. 170 Errata?", a: "Political Risks & Terrorism exclusions put burden of proof on REINSURED (to prove covered / solely personal). Stamp Act: foreign inward treaty stamped within 3 months of receipt (special adhesive stamp on retained copy; addenda unstamped; domestic = cedant stamps). Ch 9 p. 170 Errata: prints 'Less: Incoming PR (65,658)' on 178,436 yet gives 244,094 (actually ADDED it!).", trap: "True Earned Prem = 178,436 + 65,658 − 71,374 = 172,720." }
+    ];
+
+    // ==================== DATA: 20 DIABOLICAL TRAP QUIZ MCQs ====================
+    const QUIZ = [
+      { id: 1, tag: "History & India", q: "Under the 1961 Indian statutory cessions, what percentage of Credit & Solvency business had to be ceded to the two approved Indian reinsurers?", opts: ["20%", "10%", "5%", "4%"], ans: 2, exp: "1961 cessions: 20% Fire & Cargo, 10% Hull & Misc, and 5% Credit & Solvency (split equally between India Re & Indian Guarantee)." },
+      { id: 2, tag: "Retentions & Lines", q: "In Marine Surplus reinsurance, if the ceding insurer keeps less than its full retention on a hazardous risk, what must happen?", opts: ["Surplus ceded increases automatically", "Cession must be reduced in exact same proportion", "Reinsurer charges extra ORC", "Risk converts to quota share"], ans: 1, exp: "IC-85 p. 100 / SEQ 2: Anti-selection is strictly banned in Marine surplus (unlike Property without a line limit)." },
+      { id: 3, tag: "Non-Proportional / XL", q: "A working XL treaty has a pure burning cost of 2.10%. With a 30% loading for expenses, profit & catastrophe, what is the loaded rate?", opts: ["2.73% (×1.30)", "3.00% (×100/70)", "2.80% (×100/75)", "2.40% (+0.30)"], ans: 1, exp: "IC-85 p. 66 divides by (100 − 30) = 70: 2.10% × (100/70) = 3.00% (a 42.86% markup, NOT ×1.30!)." },
+      { id: 4, tag: "Law & Clauses", q: "The PML Excess Clause caps the reinsurer's additional liability at 50% — EXCEPT for losses caused by:", opts: ["Earthquake", "Impact of aircraft", "Short circuit", "Boiler explosion"], ans: 1, exp: "IC-85 p. 153: Impact of aircraft is explicitly excluded from the 50% PML Excess cap, and the clause overrides Errors & Omissions." },
+      { id: 5, tag: "Law & Clauses", q: "Which index & deviation threshold govern the standard Index Clause in IC-85 Ch 8?", opts: ["CPI India, 5%", "IMF Wage Index, 10%", "Wholesale Price Index, 15%", "LIBOR, 10%"], ans: 1, exp: "IC-85 p. 155–156: IMF Wage Index, applied ONLY if it deviates by 10% or more." },
+      { id: 6, tag: "Law & Clauses", q: "Under a standard Intermediary Clause, when a broker becomes insolvent holding funds, who bears the credit risk?", opts: ["Ceding insurer exclusively", "Reinsurer exclusively", "Split 50:50", "Original insured"], ans: 1, exp: "Cedant → Broker = deemed paid to RI. RI → Broker = NOT paid to cedant until actually received." },
+      { id: 7, tag: "Programme & Intermediaries", q: "Which of the following is NOT included in a broker's Cover Note (IC-85 Ch 7)?", opts: ["Terms of placement", "Premium", "Claim recoveries", "Participating underwriters & shares"], ans: 2, exp: "Test Yourself 3 (p. 131): Claim recoveries are omitted from the Cover Note." },
+      { id: 8, tag: "Accounting & Errata", q: "Under the Indian Stamp Act 1899, a foreign inward treaty executed outside India must be stamped within:", opts: ["30 days of execution", "3 months of receipt in India", "6 months of inception", "15 days of receipt"], ans: 1, exp: "IC-85 p. 160: Within 3 months after receipt in India, using a special adhesive stamp on the retained copy only." },
+      { id: 9, tag: "Accounting & Errata", q: "In IC-85 p. 170 (Ceded 1,78,436; Incoming PR 65,658; Outgoing PR 71,374), what is the TRUE Earned Premium?", opts: ["₹41,404", "₹1,72,720", "₹2,44,094", "₹1,84,152"], ans: 1, exp: "1,78,436 + 65,658 − 71,374 = ₹1,72,720. The PDF misprints 'Less: Incoming Premium Reserve (65,658)'!" },
+      { id: 10, tag: "Law & Clauses", q: "Under the Hours Clause, Riots, Civil Commotion & Malicious Damage are limited to:", opts: ["72 hrs, any 1 city", "168 hrs, within 1 State", "168 hrs, worldwide", "72 hrs, within 1 State"], ans: 1, exp: "IC-85 p. 152: 168 consecutive hours (7 days) AND within the limits of any ONE State." },
+      { id: 11, tag: "Forms & Proportional", q: "QS limit is ₹1,00,000; cedant retains 10% (₹10,000). A '9 Gross Lines' surplus treaty above it adds capacity of:", opts: ["₹90,000", "₹9,00,000", "₹10,00,000", "₹1,00,000"], ans: 1, exp: "IC-85 p. 42–43: 9 Gross Lines = 9 × ₹1,00,000 (entire QS treaty limit) = ₹9,00,000 (10× Net Line!)." },
+      { id: 12, tag: "Forms & Proportional", q: "Which item is NOT included in a standard Surplus Treaty Bordereaux (SEQ Q3 p. 48)?", opts: ["Name of insured", "Territorial scope", "Class of risk", "Ceding insurer's retention"], ans: 1, exp: "Territorial scope is defined in the treaty agreement, not in the bordereaux." },
+      { id: 13, tag: "Retentions & Lines", q: "Which odd item appears in the 6 Aviation proportional treaty General Exclusions (IC-85 p. 101)?", opts: ["Passenger liability", "Tonners", "Hull all risks", "Airport risks"], ans: 1, exp: "The 6 exclusions: Hull war, >12m policies, inward treaties, 'Tonners', unrated binders/line slips, PC/GER/deductible insurances." },
+      { id: 14, tag: "Law & Clauses", q: "Under the 'Access to Records' clause, if a dispute is in arbitration, inspection can be restricted to:", opts: ["Regulatory officers only", "An appointed representative", "The company CEO", "No restriction applies"], ans: 1, exp: "IC-85 p. 145: Inspection (at reinsurer's expense, normal hours) may be restricted to an appointed representative during arbitration." },
+      { id: 15, tag: "Law & Clauses", q: "Which landmark case established that a reinsurer is entitled to proof of loss & distinguishes 'payment' from 'liability to pay'?", opts: ["Anglo-African Merchants v. Bagley (1969)", "St. Paul Fire & Marine v. Morice (1906)", "Prolss v. Tuma (1955)", "Cuthbert Heath v. Lloyd's (1887)"], ans: 1, exp: "St. Paul Fire & Marine Insurer v. Morice (1906), cited on p. 139." },
+      { id: 16, tag: "Forms & Proportional", q: "In Ch 7 (p. 123), a 'Variable Quota Share' treaty has the amount reinsured expressed as:", opts: ["Fixed 50% flat", "Between a min (say 20%) and max (say 80%)", "Only above ₹5 Cr", "Inverse to burning cost"], ans: 1, exp: "IC-85 gives a dual definition: Ch 3 p. 33 (retention % drops with SI) vs. Ch 7 p. 123 (min 20% to max 80% — acts like surplus)." },
+      { id: 17, tag: "Non-Proportional / XL", q: "Treaty covers '90% of ₹20 L Xs ₹5 L'. What total loss does the reinsured retain on a ₹25 L UNL claim?", opts: ["₹5 L", "₹7 L", "₹18 L", "₹2 L"], ans: 1, exp: "Reinsurer pays 90% × ₹20 L = ₹18 L. Reinsured retains ₹5 L (ded) + ₹2 L (10% co-ins) = ₹7 L." },
+      { id: 18, tag: "Non-Proportional / XL", q: "Which underwriting basis is used for Marine & Aviation Excess of Loss contracts?", opts: ["Losses occurring basis", "Risk attaching basis", "Claims discovered basis", "Accounts year basis"], ans: 1, exp: "IC-85 p. 70: Because Marine & Aviation operate on underwriting year basis, their XL uses 'Risk Attaching'." },
+      { id: 19, tag: "Non-Proportional / XL", q: "Under stress-scenario catastrophe modelling, premiums for Cat XL are recouped over a payback period of:", opts: ["25 years", "50 years", "100 years", "250 years"], ans: 3, exp: "IC-85 p. 61: Payback method targets recoupment over 250 years." },
+      { id: 20, tag: "Forms & Proportional", q: "In the Ch 3 Engineering Surplus Specimen Slip (p. 44), how long is each treaty year kept open & at what % is OSL transferred?", opts: ["3 years; 100%", "5 years; 95%", "7 years; 90%", "10 years; 85%"], ans: 2, exp: "Each treaty year stays open 7 years, transferring O/S loss portfolio at 90% to the next open year." }
+    ];
+
+    // ==================== DATA: 29 NUMBER CRUNCHER BANK ====================
+    const NUMBERS = [
+      ["Oldest marine RI contract", "1370 (Genoa)", "Ch 1"],
+      ["Louis XIV indirect marine RI ref", "1681", "Ch 1"],
+      ["British marine RI ban period", "1746–1864", "Ch 1"],
+      ["1st Fire RI concession / contract", "1778 / 1821", "Ch 1"],
+      ["Cologne Re founded / started", "1846 / 1852", "Ch 1"],
+      ["Swiss Re / Munich Re / M&G", "1863 / 1880 / 1917", "Ch 1"],
+      ["1961 Statutory Cessions", "20% / 10% / 5%", "Ch 1"],
+      ["1971 Nationalised insurers", "63 dom + 44 for", "Ch 1"],
+      ["SWIFT prem / SI / PML", "USD 65M / $5M / $2M", "Ch 1"],
+      ["GIC Obligatory (Ch 1 vs Ch 3 slip)", "4% vs. 10%", "Errata"],
+      ["Marine ONR Overriding Comm (ORC)", "~2.5%", "Ch 3"],
+      ["Eng. Slip Escalation Clause", "30%", "Ch 3 p.44"],
+      ["Eng. Slip Prov. Comm / ALOP", "37.50% / 22.50%", "Ch 3 p.44"],
+      ["Eng. Slip open yrs / OSL transfer", "7 yrs / 90%", "Ch 3 p.44"],
+      ["Burning Cost load (25% / 30%)", "×100/75 / ×100/70", "Ch 4 p.66"],
+      ["Burning Cost look-back window", "5 years", "Ch 4"],
+      ["Cat XL payback period", "250 years", "Ch 4 p.61"],
+      ["Pareto example (50% Xs 30%)", "38.1% (₹7,62,000)", "Ch 4 p.63"],
+      ["Cargo retention w/o XL vs w/ XL", "1–2% vs 5–6%", "Ch 5"],
+      ["Aviation % reinsured / CSL max", "~80% / USD 750M", "Ch 5"],
+      ["Life RI share of India written prem", "~0.15%", "Ch 5"],
+      ["LIC surplus / Pvt life retention", ">USD 100k / ₹5L", "Ch 5"],
+      ["Reciprocity (10% vs 5% profit)", "200% premium", "Ch 7"],
+      ["S&P Investment grade / Watch", "BBB / BB+ & below", "Ch 7"],
+      ["WTC 9/11 loss / cancel date", ">USD 70B / 27 Sep 2001", "Ch 8"],
+      ["Comms blackout termination", ">30 days", "Ch 8"],
+      ["Currency clause FX revision", ">10%", "Ch 8"],
+      ["Hours Clause (Cat / Riot+1 State)", "72 hrs / 168 hrs", "Ch 8"],
+      ["PML Excess / Index / Stamp Act", "50% / 10% IMF / 3 mo", "Ch 8"]
+    ];
+
+    // ==================== DATA: 34 PANIC SHEET LINES ====================
+    const PANIC = [
+      ["Oldest marine RI contract:", "1370, Genoa"],
+      ["Indirect vs direct marine RI law:", "1681 Louis XIV vs 1746 UK Act"],
+      ["UK ban 3 exceptions (1746–1864):", "Bankrupt, insolvent, or died"],
+      ["Fire RI ref vs 1st contract:", "1778 (Copenhagen) vs 1821"],
+      ["Cologne Re founded / started:", "1846 / 1852 (Gen Re)"],
+      ["Swiss Re / Munich Re / M&G:", "1863 / 1880 / 1917"],
+      ["Lloyd's XL pioneer (mid-1880s):", "Cuthbert Heath"],
+      ["Prof. Prolss FX rule:", "RI assumes NO FX risk"],
+      ["Dr. F.L. Tuma analogy:", "Shock absorber (smooths jerks)"],
+      ["Cedant insolvency fate:", "Insurance fate ONLY"],
+      ["1961 statutory cessions:", "20% F/C | 10% H/M | 5% Cr&Solv"],
+      ["SWIFT (USD 65M prem):", "$5M SI / $2M PML (S&P A)"],
+      ["Fac/Oblig commission:", "Lower than QS & Surplus"],
+      ["PML legal status:", "Estimate ONLY — not cap"],
+      ["Portfolio Entry/Withdrawal excl.:", "Marine & Aviation (UW Yr)"],
+      ["Omitted from Bordereaux:", "Territorial scope"],
+      ["Excluded from 'Worldwide':", "USA & Canada"],
+      ["Eng. Slip open / OSL transfer:", "7 years / 90%"],
+      ["Stop Loss vs Aggregate XL:", "% Loss Ratio vs ₹ Amount"],
+      ["UNL exclusions:", "Employee salaries & overheads"],
+      ["Cat XL time zone:", "Reinsured's time zone"],
+      ["Burning Cost 25% / 30% load:", "×100/75 / ×100/70"],
+      ["Cat XL payback target:", "250 years"],
+      ["Table of Limits distractor:", "'Demarcation' NOT a factor"],
+      ["ALOP/DSU PML:", "100% PML (Hot Testing peak)"],
+      ["Marine Surplus anti-selection:", "Banned — cut pro-rata"],
+      ["Aviation niche exclusion:", "'Tonners' (+ War, >12m, etc.)"],
+      ["Actuarial 'Ruin':", "Bankruptcy"],
+      ["Cover Note omission:", "Claim recoveries"],
+      ["Anglo-African v Bagley (1969):", "4-part non-disclosure test"],
+      ["St. Paul v Morice (1906):", "Proof of loss; liability ≠ paid"],
+      ["Intermediary Clause risk:", "ALL broker risk → Reinsurer"],
+      ["Hours Clause:", "72h Cat | 168h Riot (1 State)"],
+      ["PML Excess 50% exception:", "Impact of aircraft"]
+    ];
+
+    // ==================== STATE & LOCALSTORAGE ====================
+    const LS_KEY = 'ic85_editorial_v2';
+    let state = {
+      theme: 'light', // Default: Warm Editorial Paper
+      cardStatus: {}, // id -> 'MASTERED' | 'WEAK'
+      missedQuiz: [],
+      quizResults: {}, // id -> true/false
+      timerPreset: 900
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+      state = { ...state, ...saved };
+    } catch {}
+
+    function save() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {}
+      updateHeaderStats();
+    }
+
+    // Theme
+    function applyTheme() {
+      const dark = state.theme === 'dark';
+      document.documentElement.classList.toggle('theme-dark', dark);
+      document.getElementById('theme-swatch').style.background = dark ? '#15171A' : '#F6F4EF';
+      document.getElementById('theme-label').textContent = dark ? 'Slate' : 'Paper';
+    }
+    applyTheme();
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(); save();
+    });
+
+    // Timer
+    let tSec = state.timerPreset || 900, tInt = null;
+    const tDisp = document.getElementById('timer-display');
+    const tSel = document.getElementById('timer-preset');
+    tSel.value = String(tSec);
+    const fmtT = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    tDisp.textContent = fmtT(tSec);
+    tSel.addEventListener('change', e => {
+      clearInterval(tInt); tInt = null;
+      tSec = parseInt(e.target.value, 10);
+      state.timerPreset = tSec; save();
+      tDisp.textContent = fmtT(tSec);
+    });
+    document.getElementById('timer-toggle').addEventListener('click', () => {
+      if (tInt) { clearInterval(tInt); tInt = null; return; }
+      tInt = setInterval(() => {
+        if (tSec > 0) { tSec--; tDisp.textContent = fmtT(tSec); }
+        else { clearInterval(tInt); tInt = null; tDisp.textContent = '00:00'; }
+      }, 1000);
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function switchTab(id) {
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === id;
+        b.className = active
+          ? 'tab-btn btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5'
+          : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 text-sec hover:opacity-100 ed-inset';
+      });
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `panel-${id}`));
+      if (id === 'panic') renderWeakQueue();
+      if (id === 'quiz') renderQuizBreakdown();
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // Global Search
+    let sq = '';
+    const gsD = document.getElementById('global-search');
+    const gsM = document.getElementById('global-search-mobile');
+    const gsClr = document.getElementById('clear-search');
+    function onSearch(v) {
+      sq = v.trim().toLowerCase();
+      if (gsD.value !== v) gsD.value = v;
+      if (gsM.value !== v) gsM.value = v;
+      gsClr.classList.toggle('hidden', !sq);
+      cIdx = 0; renderCards(); renderNumbers(); renderPanic();
+    }
+    gsD.addEventListener('input', e => onSearch(e.target.value));
+    gsM.addEventListener('input', e => onSearch(e.target.value));
+    gsClr.addEventListener('click', () => onSearch(''));
+
+    // ==================== TAB 1: SNIPER CARDS ====================
+    const CATS = ['All', 'History & India', 'Forms & Proportional', 'Non-Proportional / XL', 'Retentions & Lines', 'Programme & Intermediaries', 'Law & Clauses', 'Accounting & Errata', 'Weak Queue Only'];
+    let activeCat = 'All', fCards = [...CARDS], cIdx = 0, flipped = false;
+
+    function renderCatFilters() {
+      document.getElementById('card-cat-filters').innerHTML = CATS.map(c =>
+        `<button onclick="setCat('${c}')" class="px-2.5 py-1 rounded-md text-[11px] font-medium transition ${activeCat === c ? 'btn-primary' : 'ed-inset text-sec'}">${c}</button>`
+      ).join('');
+    }
+    window.setCat = c => { activeCat = c; cIdx = 0; renderCatFilters(); renderCards(); };
+    window.resetCardFilters = () => { activeCat = 'All'; onSearch(''); renderCatFilters(); };
+    document.getElementById('shuffle-cards').addEventListener('click', () => {
+      for (let i = fCards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fCards[i], fCards[j]] = [fCards[j], fCards[i]];
+      }
+      cIdx = 0; renderCurrentCard(); renderCardGrid();
+    });
+
+    function computeCards() {
+      fCards = CARDS.filter(c => {
+        if (activeCat === 'Weak Queue Only' && state.cardStatus[c.id] !== 'WEAK') return false;
+        else if (activeCat !== 'All' && activeCat !== 'Weak Queue Only' && c.cat !== activeCat) return false;
+        if (sq && !`${c.cat} ${c.ref} ${c.q} ${c.a} ${c.trap}`.toLowerCase().includes(sq)) return false;
+        return true;
+      });
+    }
+
+    function renderCards() { computeCards(); renderCurrentCard(); renderCardGrid(); updateHeaderStats(); }
+
+    function renderCurrentCard() {
+      const stg = document.getElementById('card-stage'), emp = document.getElementById('card-empty');
+      if (!fCards.length) {
+        stg.classList.add('hidden'); emp.classList.remove('hidden');
+        document.getElementById('card-counter').textContent = '0 / 0'; return;
+      }
+      stg.classList.remove('hidden'); emp.classList.add('hidden');
+      if (cIdx >= fCards.length) cIdx = 0;
+      if (cIdx < 0) cIdx = fCards.length - 1;
+      const c = fCards[cIdx];
+      flipped = false;
+      document.getElementById('flip-inner').classList.remove('is-flipped');
+      document.getElementById('fc-cat').textContent = c.cat;
+      document.getElementById('fc-ref').textContent = c.ref;
+      const st = state.cardStatus[c.id] || 'UNSEEN';
+      const stEl = document.getElementById('fc-status');
+      stEl.textContent = st;
+      stEl.className = `badge font-mono ${st === 'MASTERED' ? 'badge-ok' : st === 'WEAK' ? 'badge-err' : 'badge-neutral'}`;
+      document.getElementById('fc-q').textContent = c.q;
+      document.getElementById('fc-id').textContent = `#${String(c.id).padStart(2,'0')}`;
+      document.getElementById('fc-back-ref').textContent = `${c.cat} · ${c.ref}`;
+      document.getElementById('fc-a').textContent = c.a;
+      document.getElementById('fc-trap').textContent = c.trap;
+      document.getElementById('card-counter').textContent = `Card ${cIdx + 1} / ${fCards.length}`;
+    }
+
+    function renderCardGrid() {
+      document.getElementById('grid-count').textContent = `${fCards.length} cards`;
+      document.getElementById('card-grid').innerHTML = fCards.map((c, i) => {
+        const st = state.cardStatus[c.id];
+        const dot = st === 'MASTERED' ? 'var(--ok)' : st === 'WEAK' ? 'var(--err)' : 'var(--border-strong)';
+        return `<button onclick="jumpCard(${i})" class="text-left p-3 ed-card hover:opacity-95 transition ${i === cIdx ? 'strip-accent' : ''}">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[10px] font-mono text-mut">#${String(c.id).padStart(2,'0')} · ${c.ref}</span>
+            <span class="w-2 h-2 rounded-full" style="background:${dot};"></span>
+          </div>
+          <p class="text-xs font-medium line-clamp-2 text-sec">${c.q}</p>
+        </button>`;
+      }).join('');
+    }
+    window.jumpCard = i => { cIdx = i; renderCurrentCard(); renderCardGrid(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    window.flipCard = () => { flipped = !flipped; document.getElementById('flip-inner').classList.toggle('is-flipped', flipped); };
+    window.navCard = d => { if (!fCards.length) return; cIdx = (cIdx + d + fCards.length) % fCards.length; renderCurrentCard(); renderCardGrid(); };
+    window.markCard = st => {
+      if (!fCards.length) return;
+      state.cardStatus[fCards[cIdx].id] = st;
+      save();
+      if (activeCat === 'Weak Queue Only') renderCards(); else navCard(1);
+    };
+
+    document.addEventListener('keydown', e => {
+      if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+      if (document.getElementById('panel-cards').classList.contains('hidden')) return;
+      if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+      else if (e.key === '1') markCard('MASTERED');
+      else if (e.key === '2') markCard('WEAK');
+      else if (e.key === 'ArrowRight') navCard(1);
+      else if (e.key === 'ArrowLeft') navCard(-1);
+    });
+
+    // ==================== TAB 2: TRAP QUIZ ====================
+    let qList = [...QUIZ], qIdx = 0, qStreak = 0, qLocked = false, dInt = null, dSec = 60, qMode = 'review';
+
+    window.setQuizMode = m => {
+      qMode = m;
+      document.getElementById('qmode-review').className = m === 'review' ? 'btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold' : 'px-3 py-1.5 rounded-lg text-xs font-semibold ed-inset text-sec';
+      document.getElementById('qmode-drill').className = m === 'drill' ? 'btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold' : 'px-3 py-1.5 rounded-lg text-xs font-semibold ed-inset text-sec';
+      clearInterval(dInt);
+      const dt = document.getElementById('drill-timer');
+      if (m === 'drill') {
+        dt.classList.remove('hidden'); dSec = 60; dt.textContent = '60s';
+        dInt = setInterval(() => { dSec--; dt.textContent = `${dSec}s`; if (dSec <= 0) { clearInterval(dInt); dt.textContent = 'TIME'; } }, 1000);
+      } else dt.classList.add('hidden');
+    };
+
+    function renderQuiz() {
+      const q = qList[qIdx]; if (!q) return;
+      qLocked = false;
+      document.getElementById('quiz-meta').textContent = `Question ${qIdx + 1} / ${qList.length}`;
+      document.getElementById('quiz-tag').textContent = q.tag;
+      document.getElementById('quiz-q').textContent = q.q;
+      document.getElementById('quiz-exp').classList.add('hidden');
+      document.getElementById('quiz-opts').innerHTML = q.opts.map((o, i) =>
+        `<button id="qopt-${i}" onclick="answerQuiz(${i})" class="w-full text-left px-4 py-3 rounded-xl ed-inset text-xs sm:text-sm font-medium transition flex items-start gap-2.5 hover:opacity-90">
+          <span class="font-mono font-bold shrink-0" style="color: var(--accent);">${String.fromCharCode(65+i)}.</span><span>${o}</span>
+        </button>`
+      ).join('');
+      const vals = Object.values(state.quizResults);
+      const okCount = vals.filter(Boolean).length;
+      document.getElementById('quiz-score').textContent = `${okCount} / ${vals.length}`;
+      document.getElementById('quiz-streak').textContent = `Streak: ${qStreak}`;
+      document.getElementById('missed-count').textContent = state.missedQuiz.length;
+      document.getElementById('quiz-pills').innerHTML = qList.map((item, idx) => {
+        const res = state.quizResults[item.id];
+        const bg = res === true ? 'background:var(--ok-bg);color:var(--ok);border-color:var(--ok-border);'
+                 : res === false ? 'background:var(--err-bg);color:var(--err);border-color:var(--err-border);'
+                 : '';
+        return `<button onclick="qIdx=${idx};renderQuiz()" class="w-7 h-7 rounded-md text-[10.5px] font-mono font-semibold border border-ed tabular-nums ${idx===qIdx?'ring-1':''}" style="${bg}${idx===qIdx?'outline:2px solid var(--accent);':''}">${idx+1}</button>`;
+      }).join('');
+      renderQuizBreakdown();
+    }
+
+    window.answerQuiz = choice => {
+      if (qLocked) return; qLocked = true;
+      const q = qList[qIdx];
+      const ok = choice === q.ans;
+      state.quizResults[q.id] = ok;
+      if (ok) { qStreak++; state.missedQuiz = state.missedQuiz.filter(id => id !== q.id); }
+      else { qStreak = 0; if (!state.missedQuiz.includes(q.id)) state.missedQuiz.push(q.id); }
+      save();
+      q.opts.forEach((_, i) => {
+        const el = document.getElementById(`qopt-${i}`);
+        if (i === q.ans) el.style.cssText = 'background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok);';
+        else if (i === choice && !ok) el.style.cssText = 'background:var(--err-bg);border:1px solid var(--err-border);color:var(--err);';
+      });
+      const ex = document.getElementById('quiz-exp');
+      ex.classList.remove('hidden');
+      ex.style.cssText = ok ? 'background:var(--ok-bg);border:1px solid var(--ok-border);' : 'background:var(--err-bg);border:1px solid var(--err-border);';
+      ex.innerHTML = `<strong style="color:${ok?'var(--ok)':'var(--err)'};">${ok?'✓ Exact Hit:':'✗ Caught in Trap:'}</strong> ${q.exp}`;
+      const vals = Object.values(state.quizResults);
+      document.getElementById('quiz-score').textContent = `${vals.filter(Boolean).length} / ${vals.length}`;
+      document.getElementById('quiz-streak').textContent = `Streak: ${qStreak}`;
+      document.getElementById('missed-count').textContent = state.missedQuiz.length;
+      renderQuizBreakdown();
+    };
+
+    function renderQuizBreakdown() {
+      const map = {};
+      QUIZ.forEach(q => {
+        if (!map[q.tag]) map[q.tag] = { ok: 0, tot: 0 };
+        if (state.quizResults[q.id] !== undefined) {
+          map[q.tag].tot++; if (state.quizResults[q.id]) map[q.tag].ok++;
+        }
+      });
+      document.getElementById('quiz-breakdown').innerHTML = Object.entries(map).map(([t, s]) =>
+        `<div class="p-2.5 ed-inset"><div class="text-[10px] text-mut truncate">${t}</div><div class="font-bold mt-0.5" style="color:${s.tot&&s.ok===s.tot?'var(--ok)':'var(--text-primary)'};">${s.ok} / ${s.tot}</div></div>`
+      ).join('');
+    }
+    window.nextQuiz = () => { qIdx = (qIdx + 1) % qList.length; renderQuiz(); };
+    window.prevQuiz = () => { qIdx = (qIdx - 1 + qList.length) % qList.length; renderQuiz(); };
+    window.restartQuiz = () => { qList = [...QUIZ]; qIdx = 0; qStreak = 0; state.quizResults = {}; save(); renderQuiz(); };
+    window.retryMissed = () => { if (!state.missedQuiz.length) return; qList = QUIZ.filter(q => state.missedQuiz.includes(q.id)); qIdx = 0; renderQuiz(); };
+
+    // ==================== TAB 3: TRAP LAB (5 CALCULATORS) ====================
+    const fmtINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+    function calcBC() {
+      const paid = +document.getElementById('bc-paid').value || 0;
+      const os = +document.getElementById('bc-os').value || 0;
+      const gnpi = +document.getElementById('bc-gnpi').value || 1;
+      const load = Math.min(99, Math.max(0, +document.getElementById('bc-load').value || 0));
+      const pure = ((paid + os) / gnpi) * 100;
+      const right = pure * (100 / (100 - load));
+      const wrong = pure * (1 + load / 100);
+      const bpsGap = (right - wrong) * 100;
+      document.getElementById('bc-out').innerHTML = `
+        <div class="flex justify-between"><span class="text-sec">Pure Burning Cost:</span><strong>${pure.toFixed(3)}%</strong></div>
+        <div class="p-2.5 rounded-lg flex justify-between" style="background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok);">
+          <span><strong>RIGHT</strong> (× 100/${100-load}):</span><strong>${right.toFixed(3)}%</strong>
+        </div>
+        <div class="p-2.5 rounded-lg flex justify-between" style="background:var(--err-bg);border:1px solid var(--err-border);color:var(--err);">
+          <span><strong>WRONG</strong> (× ${(1+load/100).toFixed(2)}):</span><strong>${wrong.toFixed(3)}%</strong>
+        </div>
+        <div class="text-[11px]" style="color:var(--warn);">Trap gap: <strong>${bpsGap.toFixed(1)} bps</strong> undercharged if you multiply!</div>`;
+    }
+
+    function calcNL() {
+      const qs = +document.getElementById('nl-qs').value || 0;
+      const ret = +document.getElementById('nl-ret').value || 1;
+      const lines = +document.getElementById('nl-lines').value || 0;
+      const netCap = lines * ret, grossCap = lines * qs;
+      const ratio = grossCap / Math.max(1, netCap);
+      document.getElementById('nl-out').innerHTML = `
+        <div class="flex justify-between"><span class="text-sec">${lines} Net Lines (× retention):</span><strong style="color:var(--warn);">${fmtINR(netCap)}</strong></div>
+        <div class="flex justify-between"><span class="text-sec">${lines} Gross Lines (× QS limit):</span><strong style="color:var(--accent);">${fmtINR(grossCap)}</strong></div>
+        <div class="text-[11px] text-sec">Jump factor: <strong style="color:var(--ok);">${ratio.toFixed(1)}×</strong> larger capacity — cedant STILL retains only <strong>${fmtINR(ret)}</strong>!</div>`;
+    }
+
+    function calcXL() {
+      const co = Math.min(100, Math.max(0, +document.getElementById('xl-co').value || 0)) / 100;
+      const lim = +document.getElementById('xl-lim').value || 0;
+      const ded = +document.getElementById('xl-ded').value || 0;
+      const loss = +document.getElementById('xl-loss').value || 0;
+      const inLayer = Math.max(0, Math.min(lim, loss - ded));
+      const riPay = inLayer * co, cedPay = loss - riPay;
+      document.getElementById('xl-out').innerHTML = `RI pays: <strong style="color:var(--ok);">₹${riPay.toFixed(2)}L</strong> &nbsp;&middot;&nbsp; Reinsured retains: <strong style="color:var(--warn);">₹${cedPay.toFixed(2)}L</strong>`;
+    }
+
+    function calcPML() {
+      const si = +document.getElementById('pml-si').value || 0;
+      const pct = +document.getElementById('pml-pct').value || 0;
+      const ret = +document.getElementById('pml-ret').value || 0;
+      const loss = +document.getElementById('pml-loss').value || 0;
+      const air = document.getElementById('pml-air').checked;
+      const pmlAmt = si * (pct / 100);
+      const excess = Math.max(0, loss - pmlAmt);
+      const extraRI = air ? excess : excess * 0.5;
+      document.getElementById('pml-out').innerHTML = `Est. PML: <strong>₹${pmlAmt.toFixed(1)} Cr</strong> &middot; Excess: <strong>₹${excess.toFixed(1)} Cr</strong> &middot; ${air ? '<strong style="color:var(--ok);">Aircraft Exemption: Uncapped!</strong>' : `<strong style="color:var(--err);">50% Cap → Extra RI: ₹${extraRI.toFixed(2)} Cr</strong>`}`;
+    }
+
+    function calcPareto() {
+      const si = +document.getElementById('pa-si').value || 0;
+      const rate = +document.getElementById('pa-rate').value || 0;
+      const lim = +document.getElementById('pa-lim').value || 1;
+      const up = +document.getElementById('pa-up').value || 0;
+      const low = +document.getElementById('pa-low').value || 0;
+      const grossPrem = si * 10000000 * (rate / 1000);
+      const sharePct = Math.max(0, up - low);
+      const xlPrem = grossPrem * (sharePct / 100);
+      const rol = (xlPrem / (lim * 10000000)) * 100;
+      const payback = rol > 0 ? 100 / rol : 0;
+      document.getElementById('pa-out').innerHTML = `
+        <div class="flex justify-between"><span class="text-sec">Layer Share (${up}% − ${low}%):</span><strong>${sharePct.toFixed(1)}%</strong></div>
+        <div class="flex justify-between"><span class="text-sec">Gross Prem / XL Prem:</span><strong style="color:var(--ok);">${fmtINR(grossPrem)} → ${fmtINR(xlPrem)}</strong></div>
+        <div class="flex justify-between"><span class="text-sec">Rate on Line (RoL) / Payback:</span><strong style="color:var(--accent);">${rol.toFixed(4)}% / ${payback.toFixed(0)} yrs</strong></div>`;
+    }
+    window.resetPareto = () => {
+      document.getElementById('pa-si').value = 100;
+      document.getElementById('pa-rate').value = 2;
+      document.getElementById('pa-lim').value = 50;
+      document.getElementById('pa-up').value = 94.9;
+      document.getElementById('pa-low').value = 56.8;
+      calcPareto();
+    };
+
+    let ssMode = 'correct';
+    window.setSSMode = m => {
+      ssMode = m;
+      document.getElementById('ss-mode-right').className = m === 'correct' ? 'btn-primary px-3 py-1 rounded-lg text-[11px] font-semibold' : 'px-3 py-1 rounded-lg text-[11px] font-semibold ed-inset text-sec';
+      document.getElementById('ss-mode-typo').className = m === 'literal' ? 'btn-primary px-3 py-1 rounded-lg text-[11px] font-semibold' : 'px-3 py-1 rounded-lg text-[11px] font-semibold ed-inset text-sec';
+      calcSS();
+    };
+    function calcSS() {
+      const ceded = +document.getElementById('ss-ceded').value || 0;
+      const inpr = +document.getElementById('ss-inpr').value || 0;
+      const outpr = +document.getElementById('ss-outpr').value || 0;
+      const paid = +document.getElementById('ss-paid').value || 0;
+      const outlr = +document.getElementById('ss-outlr').value || 0;
+      const inlr = +document.getElementById('ss-inlr').value || 0;
+      const earned = ssMode === 'correct' ? (ceded + inpr - outpr) : (ceded - inpr - outpr);
+      const incurred = paid + outlr - inlr;
+      const lr = earned ? (incurred / earned) * 100 : 0;
+      document.getElementById('ss-out').innerHTML = `
+        <div class="p-3 ed-inset"><div class="text-[10px] text-mut">Earned Premium</div><div class="text-sm font-bold">${fmtINR(earned)}</div></div>
+        <div class="p-3 ed-inset"><div class="text-[10px] text-mut">Incurred Losses</div><div class="text-sm font-bold">${fmtINR(incurred)}</div></div>
+        <div class="p-3 rounded-lg" style="${ssMode==='correct'?'background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok);':'background:var(--err-bg);border:1px solid var(--err-border);color:var(--err);'}">
+          <div class="text-[10px] opacity-80">Loss Ratio (${ssMode==='correct'?'Correct Accounting':'Literal Typo'})</div>
+          <div class="text-sm font-bold">${lr.toFixed(2)}%</div>
+        </div>`;
+    }
+
+    ['bc-paid','bc-os','bc-gnpi','bc-load'].forEach(id => document.getElementById(id).addEventListener('input', calcBC));
+    ['nl-qs','nl-ret','nl-lines'].forEach(id => document.getElementById(id).addEventListener('input', calcNL));
+    ['xl-co','xl-lim','xl-ded','xl-loss'].forEach(id => document.getElementById(id).addEventListener('input', calcXL));
+    ['pml-si','pml-pct','pml-ret','pml-loss','pml-air'].forEach(id => document.getElementById(id).addEventListener('input', calcPML));
+    ['pa-si','pa-rate','pa-lim','pa-up','pa-low'].forEach(id => document.getElementById(id).addEventListener('input', calcPareto));
+    ['ss-ceded','ss-inpr','ss-outpr','ss-paid','ss-outlr','ss-inlr'].forEach(id => document.getElementById(id).addEventListener('input', calcSS));
+
+    // ==================== TAB 4: NUMBER BANK ====================
+    let maskNums = false;
+    window.toggleMaskNumbers = () => {
+      maskNums = !maskNums;
+      document.getElementById('mask-num-btn').textContent = maskNums ? 'Unmask All Values' : 'Mask Numbers for Active Recall';
+      document.getElementById('num-bank-wrap').classList.toggle('mask-active', maskNums);
+      if (!maskNums) document.querySelectorAll('#num-bank-body .mask-chip').forEach(e => e.classList.remove('revealed'));
+    };
+    function renderNumbers() {
+      const nf = (document.getElementById('num-filter').value || sq || '').toLowerCase();
+      document.getElementById('num-bank-body').innerHTML = NUMBERS
+        .filter(r => !nf || `${r[0]} ${r[1]} ${r[2]}`.toLowerCase().includes(nf))
+        .map(([m, v, ref]) => `<tr class="border-b border-ed">
+          <td class="py-1.5 pr-3 font-medium">${m}</td>
+          <td class="py-1.5 pr-3 font-mono font-semibold tabular-nums"><span class="mask-chip" style="background:var(--warn-bg);color:var(--warn);" onclick="this.classList.toggle('revealed')">${v}</span></td>
+          <td class="py-1.5 font-mono text-[11px] text-mut">${ref}</td>
+        </tr>`).join('');
+    }
+    document.getElementById('num-filter').addEventListener('input', renderNumbers);
+
+    // ==================== TAB 5: PANIC SHEET & WEAK QUEUE ====================
+    let blind = false;
+    window.toggleBlindfold = () => {
+      blind = !blind;
+      document.getElementById('panic-grid').classList.toggle('mask-active', blind);
+      document.getElementById('blind-btn').textContent = blind ? 'Reveal All Terms' : 'Blindfold Terms';
+      if (!blind) document.querySelectorAll('#panic-grid .mask-chip').forEach(e => e.classList.remove('revealed'));
+    };
+    function renderPanic() {
+      document.getElementById('panic-grid').innerHTML = PANIC
+        .filter(([k, v]) => !sq || `${k} ${v}`.toLowerCase().includes(sq))
+        .map(([k, v]) => `<div class="panic-row flex items-start justify-between gap-2 py-1.5 border-b border-ed">
+          <span class="font-medium text-sec">${k}</span>
+          <span class="mask-chip shrink-0 text-right font-mono font-semibold tabular-nums" style="background:var(--accent-bg);color:var(--accent);" onclick="this.classList.toggle('revealed')">${v}</span>
+        </div>`).join('');
+    }
+    function renderWeakQueue() {
+      const wc = CARDS.filter(c => state.cardStatus[c.id] === 'WEAK');
+      const wq = QUIZ.filter(q => state.missedQuiz.includes(q.id));
+      const el = document.getElementById('weak-queue-body');
+      if (!wc.length && !wq.length) {
+        el.innerHTML = `<p style="color:var(--ok);" class="font-medium">Clean slate — zero Weak cards or missed Quiz MCQs.</p>`;
+        return;
+      }
+      el.innerHTML =
+        wc.map(c => `<div class="flex items-center justify-between gap-2 p-2.5 ed-inset">
+          <div><span class="badge badge-err font-mono mr-1.5">CARD #${c.id}</span><span class="font-medium">${c.q}</span></div>
+          <button onclick="openWeakCard(${c.id})" class="btn-primary px-2.5 py-1 rounded text-[11px] font-semibold shrink-0">Review</button>
+        </div>`).join('') +
+        wq.map(q => `<div class="flex items-center justify-between gap-2 p-2.5 ed-inset">
+          <div><span class="badge badge-warn font-mono mr-1.5">QUIZ #${q.id}</span><span class="font-medium">${q.q}</span></div>
+          <button onclick="switchTab('quiz'); retryMissed();" class="btn-primary px-2.5 py-1 rounded text-[11px] font-semibold shrink-0">Retry</button>
+        </div>`).join('');
+    }
+    window.openWeakCard = id => {
+      activeCat = 'All'; renderCatFilters(); computeCards();
+      cIdx = Math.max(0, fCards.findIndex(c => c.id === id));
+      switchTab('cards'); renderCurrentCard(); renderCardGrid();
+    };
+    window.resetAllProgress = () => {
+      if (confirm('Clear all mastery marks, Weak Queue, and Quiz history?')) {
+        state.cardStatus = {}; state.missedQuiz = []; state.quizResults = {};
+        save(); renderCards(); renderQuiz(); renderWeakQueue();
+      }
+    };
+
+    function updateHeaderStats() {
+      const m = CARDS.filter(c => state.cardStatus[c.id] === 'MASTERED').length;
+      const w = CARDS.filter(c => state.cardStatus[c.id] === 'WEAK').length + state.missedQuiz.length;
+      const pct = Math.round((m / CARDS.length) * 100);
+      document.getElementById('hdr-pct').textContent = `${pct}%`;
+      document.getElementById('hdr-bar').style.width = `${pct}%`;
+      document.getElementById('hdr-weak').textContent = `${w} weak`;
+      document.getElementById('tab-weak-count').textContent = w;
+    }
+
+    // ==================== INIT ====================
+    renderCatFilters();
+    renderCards();
+    renderQuiz();
+    calcBC(); calcNL(); calcXL(); calcPML(); calcPareto(); calcSS();
+    renderNumbers();
+    renderPanic();
+    renderWeakQueue();
+    updateHeaderStats();
+  </script>
+</body>
+</html>
