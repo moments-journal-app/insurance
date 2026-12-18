@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IC-85 Concept Builder v3 (Ch. 2–9) — Easy-Read Exam Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ========== EASY-READ WARM EDITORIAL PAPER (DEFAULT LIGHT) ========== */
+    :root {
+      --fs: 16px;
+
+      --bg-canvas: #F7F4EE;
+      --bg-card: #FFFFFF;
+      --bg-inset: #EFEBE2;
+      --bg-hover: #E7E1D5;
+      --border: #E2DCCF;
+      --border-strong: #C9C0B0;
+      --shadow: 0 1px 3px rgba(28, 25, 20, 0.06), 0 6px 18px rgba(28, 25, 20, 0.03);
+
+      --text-primary: #1D1B18;
+      --text-secondary: #4B463F;
+      --text-muted: #6C665C;
+
+      --accent: #1B4965;
+      --accent-hover: #14384E;
+      --accent-bg: #E7F0F6;
+      --accent-border: #BED3E2;
+      --accent-fg: #FFFFFF;
+
+      --ok: #0F6B60;
+      --ok-bg: #E5F4F1;
+      --ok-border: #B1DAD3;
+
+      --warn: #8F4F0F;
+      --warn-bg: #FDF3E2;
+      --warn-border: #EBCFA0;
+
+      --err: #982626;
+      --err-bg: #FCEDED;
+      --err-border: #E6BDBD;
+
+      --law: #533B73;
+      --law-bg: #F2EDF8;
+      --law-border: #D2C6E2;
+
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', Georgia, Cambria, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* ========== WARM NIGHT SLATE (DARK TOGGLE) ========== */
+    html.theme-dark {
+      --bg-canvas: #14171A;
+      --bg-card: #1C2026;
+      --bg-inset: #252A32;
+      --bg-hover: #2E343E;
+      --border: #303640;
+      --border-strong: #464E5C;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 10px 24px rgba(0, 0, 0, 0.22);
+
+      --text-primary: #F0ECE4;
+      --text-secondary: #C2BCB2;
+      --text-muted: #989288;
+
+      --accent: #82B3D9;
+      --accent-hover: #9BC5E6;
+      --accent-bg: rgba(130, 179, 217, 0.15);
+      --accent-border: rgba(130, 179, 217, 0.34);
+      --accent-fg: #14171A;
+
+      --ok: #6EC4B6;
+      --ok-bg: rgba(110, 196, 182, 0.15);
+      --ok-border: rgba(110, 196, 182, 0.34);
+
+      --warn: #E6B162;
+      --warn-bg: rgba(230, 177, 98, 0.15);
+      --warn-border: rgba(230, 177, 98, 0.34);
+
+      --err: #E68787;
+      --err-bg: rgba(230, 135, 135, 0.15);
+      --err-border: rgba(230, 135, 135, 0.34);
+
+      --law: #BEA6DA;
+      --law-bg: rgba(190, 166, 218, 0.15);
+      --law-border: rgba(190, 166, 218, 0.34);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: var(--fs);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 18px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-canvas) 94%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0 10px;
+    }
+    @media (max-width: 720px) { header { position: static; } }
+
+    .hdr-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: var(--accent-bg); color: var(--accent);
+      border: 1px solid var(--accent-border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .brand h1 em { font-family: var(--font-serif); font-weight: 700; color: var(--accent); font-style: italic; }
+    .brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted); }
+
+    .hdr-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .search-wrap { position: relative; flex: 1 1 250px; max-width: 370px; }
+    .search-wrap input {
+      width: 100%; padding: 9px 32px 9px 34px;
+      background: var(--bg-inset); border: 1px solid var(--border-strong);
+      border-radius: 9px; color: var(--text-primary);
+      font-size: 0.92rem; font-family: var(--font-sans);
+    }
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    .search-wrap input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .search-ico {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--text-muted); pointer-events: none;
+    }
+    .search-clr {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+      border: 0; background: transparent; color: var(--text-muted);
+      cursor: pointer; font-size: 1.25rem; line-height: 1; padding: 2px 4px;
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-sans); cursor: pointer;
+      border-radius: 9px; font-size: 0.85rem; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--bg-inset);
+      color: var(--text-secondary); padding: 7px 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    button:hover { background: var(--bg-hover); color: var(--text-primary); }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--accent-fg); border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); color: var(--accent-fg); }
+    .btn-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .btn-err { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
+
+    .fs-group {
+      display: inline-flex; align-items: center; border: 1px solid var(--border-strong);
+      border-radius: 9px; overflow: hidden; background: var(--bg-inset);
+    }
+    .fs-group button {
+      border: 0; border-radius: 0; padding: 7px 10px; font-size: 0.85rem;
+      background: transparent;
+    }
+    .fs-group button + button { border-left: 1px solid var(--border); }
+    .fs-val {
+      padding: 0 7px; font-family: var(--font-mono); font-size: 0.78rem;
+      color: var(--text-muted); font-weight: 600;
+    }
+
+    .swatch {
+      width: 11px; height: 11px; border-radius: 50%;
+      border: 1px solid var(--border-strong); display: inline-block;
+    }
+
+    /* Tabs */
+    nav.tabs {
+      display: flex; gap: 7px; overflow-x: auto; padding: 11px 0 2px;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap; flex-shrink: 0;
+      font-size: 0.88rem; padding: 8px 13px; border-radius: 9px;
+    }
+    .tab-count {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      padding: 1px 6px; border-radius: 6px;
+      background: rgba(128,128,128,0.16); color: inherit;
+    }
+    .tab-btn.btn-primary .tab-count { background: rgba(255,255,255,0.22); }
+    html.theme-dark .tab-btn.btn-primary .tab-count { background: rgba(0,0,0,0.22); }
+
+    /* ===== SCOPE STRIP ===== */
+    .scope-strip {
+      margin: 14px auto 0;
+      padding: 11px 16px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      line-height: 1.5;
+    }
+    .scope-strip strong { color: var(--text-primary); }
+    .scope-strip button { padding: 2px 8px; font-size: 1.15rem; border: 0; background: transparent; }
+
+    /* ===== MAIN ===== */
+    main { padding: 18px 0 72px; }
+    .section-head { margin-bottom: 14px; }
+    .section-head h2 {
+      margin: 0; font-family: var(--font-serif);
+      font-size: 1.55rem; font-weight: 700; line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .section-head p {
+      margin: 5px 0 0; font-size: 0.96rem;
+      color: var(--text-secondary); max-width: 820px; line-height: 1.55;
+    }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .pill { padding: 7px 13px; font-size: 0.84rem; font-weight: 600; border-radius: 999px; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+    .strip-accent { border-left: 4px solid var(--accent); }
+    .strip-ok { border-left: 4px solid var(--ok); }
+    .strip-warn { border-left: 4px solid var(--warn); }
+    .strip-err { border-left: 4px solid var(--err); }
+    .strip-law { border-left: 4px solid var(--law); }
+
+    .card-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px;
+    }
+    .card-title {
+      margin: 0; font-family: var(--font-serif);
+      font-size: 1.22rem; font-weight: 700; line-height: 1.3;
+    }
+    .card-sub {
+      font-size: 0.8rem; color: var(--text-muted);
+      font-family: var(--font-mono); margin-top: 3px;
+    }
+
+    .flag-btn {
+      padding: 5px 10px; font-size: 0.8rem; border-radius: 7px; flex-shrink: 0;
+      background: transparent; border: 1px solid var(--border-strong); color: var(--text-muted);
+    }
+    .flag-btn.flagged {
+      background: var(--err-bg); border-color: var(--err-border); color: var(--err);
+    }
+
+    /* Badges */
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 9px;
+      border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid transparent; line-height: 1.25;
+    }
+    .b-accent { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+    .b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
+    .b-law { background: var(--law-bg); color: var(--law); border-color: var(--law-border); }
+    .b-neu { background: var(--bg-inset); color: var(--text-secondary); border-color: var(--border); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; }
+    th, td {
+      text-align: left; padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.03em;
+      color: var(--text-muted); background: var(--bg-inset);
+    }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: color-mix(in srgb, var(--bg-inset) 50%, transparent); }
+
+    /* Lists & Callouts */
+    ul.clean { margin: 8px 0 0; padding-left: 20px; }
+    ul.clean li { margin: 7px 0; font-size: 0.94rem; line-height: 1.55; color: var(--text-primary); }
+
+    .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 8px; }
+    @media (max-width: 600px) { .kv-grid { grid-template-columns: 1fr; } }
+    .kv-box {
+      background: var(--bg-inset); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 12px; font-size: 0.89rem; line-height: 1.45;
+    }
+    .kv-box .lbl {
+      font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;
+      color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 2px;
+    }
+
+    .callout {
+      margin-top: 12px; padding: 11px 14px; border-radius: 9px;
+      font-size: 0.91rem; line-height: 1.55;
+      background: var(--bg-inset); border: 1px solid var(--border);
+    }
+    .callout-ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .callout-warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .callout-err { background: var(--err-bg); border-color: var(--err-border); }
+    .callout-law { background: var(--law-bg); border-color: var(--law-border); }
+    .callout strong.lbl {
+      font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.03em; display: inline-block; margin-right: 5px;
+    }
+    .callout-ok strong.lbl { color: var(--ok); }
+    .callout-warn strong.lbl { color: var(--warn); }
+    .callout-err strong.lbl { color: var(--err); }
+    .callout-law strong.lbl { color: var(--law); }
+
+    /* AKA Line */
+    .aka-line {
+      margin-top: 6px; padding: 6px 10px;
+      background: var(--bg-inset); border-radius: 7px;
+      font-size: 0.83rem; color: var(--text-secondary);
+      border-left: 3px solid var(--border-strong);
+    }
+    .aka-line b { color: var(--text-primary); }
+
+    /* Active Recall Blur */
+    .k {
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: filter 150ms ease, opacity 150ms ease;
+    }
+    .k.k-warn { color: var(--warn); background: var(--warn-bg); }
+    .k.k-err { color: var(--err); background: var(--err-bg); }
+    .k.k-ok { color: var(--ok); background: var(--ok-bg); }
+    .mask-active .k:not(.revealed) {
+      filter: blur(6px);
+      opacity: 0.72;
+      user-select: none;
+    }
+    .mask-active .k:not(.revealed):hover { filter: blur(3px); opacity: 0.92; }
+
+    /* Placement Flow */
+    .flow-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      padding: 13px; background: var(--bg-inset);
+      border: 1px solid var(--border); border-radius: 11px; margin-bottom: 16px;
+    }
+    .flow-node {
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: 9px; padding: 7px 12px; font-size: 0.85rem;
+    }
+    .flow-node b { display: block; color: var(--accent); font-size: 0.9rem; }
+    .flow-node span { color: var(--text-muted); font-size: 0.78rem; }
+    .flow-arrow { color: var(--text-muted); font-weight: 700; font-size: 1.05rem; }
+
+    /* Mini Verifiers */
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 9px; margin-top: 9px; }
+    .calc-field label {
+      display: block; font-size: 0.78rem; color: var(--text-muted);
+      font-family: var(--font-mono); margin-bottom: 3px;
+    }
+    .calc-field input {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      background: var(--bg-inset); border: 1px solid var(--border-strong);
+      color: var(--text-primary); font-family: var(--font-mono); font-size: 0.92rem;
+    }
+    .calc-out {
+      margin-top: 11px; padding: 10px 12px; border-radius: 9px;
+      background: var(--bg-inset); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.65;
+    }
+
+    /* Section divider headings */
+    .subhead {
+      font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-muted); margin: 24px 0 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .subhead::after { content: ''; flex: 1; height: 1px; background: var(--border-strong); }
+
+    .flag-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; margin-bottom: 14px;
+      background: var(--err-bg); border: 1px solid var(--err-border);
+      border-radius: 10px; font-size: 0.9rem; color: var(--err);
+    }
+
+    .empty {
+      text-align: center; padding: 40px 18px;
+      background: var(--bg-card); border: 1px dashed var(--border-strong);
+      border-radius: 13px; color: var(--text-muted); font-size: 0.96rem;
+    }
+
+    /* Print */
+    @media print {
+      header, .scope-strip, .filter-bar, .flag-btn, .flag-banner, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; font-size: 11.5px !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .panel { display: block !important; page-break-after: always; }
+      .card { box-shadow: none !important; border: 1px solid #bbb !important; break-inside: avoid; margin-bottom: 10px; padding: 10px 12px !important; }
+      .k { filter: none !important; opacity: 1 !important; background: #f2f2f2 !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="hdr-top">
+        <div class="brand">
+          <div class="brand-icon">RI</div>
+          <div>
+            <h1>IC-85: <em>Concept Builder</em> <span class="mono" style="font-size:0.8rem;color:var(--text-muted);font-weight:500;">v3 · Ch. 2–9</span></h1>
+            <p>Zero Ch. 1 · Synonyms Mapped · Fixed FX Rule · Easy-Read Edition</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/>
+          </svg>
+          <input id="search-input" type="text" placeholder="Search any term, alias, doc, line, limit..." />
+          <button id="search-clear" class="search-clr hidden" title="Clear search">&times;</button>
+        </div>
+
+        <div class="hdr-controls">
+          <div class="fs-group no-print" title="Adjust reading font size">
+            <button type="button" onclick="stepFont(-1)" aria-label="Decrease font size">A−</button>
+            <span class="fs-val" id="fs-val">16</span>
+            <button type="button" onclick="stepFont(1)" aria-label="Increase font size">A+</button>
+          </div>
+          <button type="button" id="mask-btn" title="Blur key facts for recall (Shortcut: M)">Mask Facts</button>
+          <button type="button" id="flag-view-btn" title="Show only flagged items">Flagged <span id="flag-count" class="mono">0</span></button>
+          <button type="button" onclick="window.print()">Print</button>
+          <button type="button" id="theme-btn" title="Switch Warm Paper / Night Slate">
+            <span class="swatch" id="theme-swatch" style="background:#F7F4EE;"></span>
+            <span id="theme-lbl">Paper</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tabs" id="tab-nav">
+        <button type="button" class="tab-btn btn-primary" data-tab="lines">1. Line Exceptions <span class="tab-count" id="cnt-lines">11</span></button>
+        <button type="button" class="tab-btn" data-tab="compare">2. Comparisons <span class="tab-count" id="cnt-compare">14</span></button>
+        <button type="button" class="tab-btn" data-tab="aliases">3. Different Names <span class="tab-count" id="cnt-aliases">34</span></button>
+        <button type="button" class="tab-btn" data-tab="docs">4. Slips &amp; Docs <span class="tab-count" id="cnt-docs">12</span></button>
+        <button type="button" class="tab-btn" data-tab="who">5. Who Does / Governs <span class="tab-count" id="cnt-who">5</span></button>
+        <button type="button" class="tab-btn" data-tab="limits">6. Terms, Cases &amp; Limits <span class="tab-count" id="cnt-limits">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="scope-strip">
+      <div>
+        <strong>Verified Basis:</strong> <em>IC-85 Reinsurance Management (Revised Ed. 2025)</em>, Chapters 2–9 (printed pp. 19–171; Chapter 1 excluded).
+        2025–2026 Indian regulatory limits in Tab 6 come from your saved study notes/circular summaries (Chapter 16 lies beyond p. 171 of the PDF) — cross-check final gazette text where thresholds matter.
+      </div>
+      <button type="button" onclick="this.parentElement.remove()" title="Dismiss">&times;</button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="container" id="app-main">
+    <div id="flag-banner" class="flag-banner hidden">
+      <span><strong>Flagged Review Mode</strong> — showing only items marked with ⚑.</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="clearFlagFilter()">Show All</button>
+        <button type="button" onclick="clearAllFlags()" style="color:var(--err);">Clear All</button>
+      </div>
+    </div>
+
+    <section id="panel-lines" class="panel"></section>
+    <section id="panel-compare" class="panel hidden"></section>
+    <section id="panel-aliases" class="panel hidden"></section>
+    <section id="panel-docs" class="panel hidden"></section>
+    <section id="panel-who" class="panel hidden"></section>
+    <section id="panel-limits" class="panel hidden"></section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA — IC-85 (2025 ED.) CHAPTERS 2–9 (ZERO CHAPTER 1!)
+    // Printed textbook page numbers used throughout.
+    // =========================================================================
+
+    // ---------- TAB 1: BUSINESS LINE EXCEPTIONS (11 SEPARATE LINES) ----------
+    const LINES = [
+      {
+        id: 'ln-mhull', group: 'marine-av', ref: 'Ch. 3 p. 41 · Ch. 5 pp. 90–91, 98–100 · Ch. 7 p. 126 · Ch. 9 p. 167',
+        name: 'Marine Hull', tag: 'Exception Heavy', tagCls: 'b-err',
+        method: 'Surplus Treaty (common); Working XL rare',
+        basis: 'Underwriting Year · Risk-Attaching XL',
+        portfolio: 'NO Portfolio Entry / Withdrawal',
+        retention: '1%–2% net prem (by tonnage &amp; age)',
+        points: [
+          '<b>Two vessel tiers:</b> <span class="k">Ocean-going vessels</span> (bulk carriers, tankers, OBOs — London market checks the <span class="k">Joint Hull Formula</span>) vs. <span class="k">Local craft</span> (barges, lighters, launches, tugs, dredgers, trawlers — looser RI control).',
+          '<b>Anti-selection strictly banned:</b> Unlike Property (without a line limit), the cedant must keep full retention before ceding. Reducing retention forces cutting the treaty cession in the <span class="k k-err">exact same proportion</span>.',
+          '<b>Premium &amp; Commission:</b> Paid on <span class="k">Original Net Rate (ONR)</span> — net of agency commission, brokerage &amp; discount — so RI pays only <span class="k">Overriding Commission (ORC, ~2.5%)</span>.',
+          '<b>Why Working XL is rare:</b> Total losses and large partial losses consume most Hull premium, so working XL costs almost like Quota Share. Surplus stabilises results and earns Profit Commission in good years.',
+          '<b>Slow claims = reserve FX risk:</b> Hull claims mature slowly → cedants can retain reserves at low interest, exposing financial results to currency swings. Common reciprocal trading class alongside Fire.'
+        ],
+        pitfall: 'If the Hull portfolio is small, retention may be based on combined Cargo + Hull net premium. London informally caps total permissible Hull RI commission.'
+      },
+      {
+        id: 'ln-mcargo', group: 'marine-av', ref: 'Ch. 3 p. 41 · Ch. 5 pp. 88–90, 99–100 · Ch. 7 pp. 125–126 · Ch. 9 p. 167',
+        name: 'Marine Cargo', tag: 'Exception Heavy', tagCls: 'b-err',
+        method: 'Surplus or QS + Surplus (QS alone only if exposures cluster)',
+        basis: 'Underwriting Year · Risk-Attaching XL',
+        portfolio: 'NO Portfolio Entry / Withdrawal',
+        retention: 'w/o XL: 1–2% net prem · w/ XL: 5–6% (XL Xs 1–1.5%)',
+        points: [
+          '<b>Accumulation unit:</b> Exposure clusters <span class="k">per vessel ("per bottom")</span> plus port/shore accumulations → requires a <span class="k">Voyage Register</span> (1 folio per voyage). Voyages often end before booking completes, making automatic treaties essential.',
+          '<b>Retention driver:</b> Schedule graded by <span class="k k-warn">vessel SIZE &amp; AGE</span> (older/smaller vessels carry higher Total Loss &amp; GA probability) — <span class="k k-err">NOT by cargo type</span>.',
+          '<b>India difference:</b> Substantial Cargo premium comes from <span class="k">inland transit</span> (rail, road, waterways), unlike mostly ocean/air portfolios abroad.',
+          '<b>War Risk moved off XL:</b> Switched back to <span class="k">Quota Share only</span> because localised hostilities spiked accumulations, XL rates/reinstatements grew uneconomic, and defining "one event" in war proved hard.',
+          '<b>Bouquet Approach &amp; FPA:</b> Unprofitable cargo surplus treaties are often bundled ("bouquet") or tagged onto Fire surplus. In All-Risks books, the <span class="k">FPA portion</span> holds higher catastrophic exposure. XL is placed <em>per voyage per event</em> for shore accumulation.'
+        ],
+        pitfall: 'Primary placement goal in Cargo is stability of RI arrangements (avoid arm-twisting after a bad year). Anti-selection ban applies just like Hull.'
+      },
+      {
+        id: 'ln-av', group: 'marine-av', ref: 'Ch. 4 p. 70 · Ch. 5 pp. 91, 100–101',
+        name: 'Aviation', tag: '6 Unique Exclusions', tagCls: 'b-err',
+        method: 'Mostly Facultative + Treaties + Pools (~80% reinsured)',
+        basis: 'Underwriting Year · Risk-Attaching XL',
+        portfolio: 'NO Portfolio Entry / Withdrawal',
+        retention: 'Very low; ~80% of any aircraft reinsured globally',
+        points: [
+          '<b>Fleet policy structure:</b> Combines Hull (<span class="k">agreed value</span>) + Liability (<span class="k">Combined Single Limit — CSL</span>); combined values can reach <span class="k">USD 750M</span>. Hull War sits in a separate policy or separate section at the same value.',
+          '<b>Two accumulations:</b> (1) Physical — 2+ aircraft colliding on ground/airport or air corridors; (2) Policy — airline hull/liability + aviation products liability.',
+          '<b>6 General Exclusions from proportional treaties:</b> (1) <span class="k k-err">Hull War</span>, (2) Policies <span class="k k-err">&gt;12 months</span> (ended 3-year trend), (3) Inward treaties, (4) <span class="k k-warn">"Tonners"</span>, (5) Brokers’ Binders &amp; Line Slips (except London-lead-rated Line Slips), (6) Profit Commission / Good Experience Return / Deductible insurances.',
+          '<b>Why Fac-Oblig fails:</b> High exposure / low premium aviation accounts make Fac-Oblig completely unbalanced.'
+        ],
+        pitfall: 'Normally worldwide territorial scope (may restrict by aircraft nationality). Continuously absorbs untried new-technology components on new aircraft and satellites.'
+      },
+      {
+        id: 'ln-fire', group: 'prop-eng', ref: 'Ch. 3 pp. 31–33, 37 · Ch. 5 pp. 79–86, 93–94 · Ch. 7 p. 124 · Ch. 9 p. 167',
+        name: 'Fire &amp; Standard Property', tag: 'Baseline Class', tagCls: 'b-accent',
+        method: 'Proportional (1st/2nd Surplus, QS) + Working/Cat XL + Stop Loss',
+        basis: 'Accounts Year · Losses-Occurring Cat XL',
+        portfolio: 'YES — Portfolio Entry / Withdrawal allowed',
+        retention: 'Table of Limits (SI or PML); scaled down in conflagration zones',
+        points: [
+          '<b>Why Proportional dominates:</b> Large risk count yields in-built spread, smooths net volatility, earns ceding commission, and powers <span class="k">reciprocal trading</span> (alongside Marine Hull).',
+          '<b>4 Table of Limits factors:</b> (1) <span class="k">Location</span>, (2) <span class="k">Separation</span>, (3) <span class="k">Process carried on</span>, (4) <span class="k">Class of construction &amp; fire protection</span>. <em>("Demarcation" is a textbook distractor — NOT a factor.)</em>',
+          '<b>Anti-selection contrast:</b> In Property treaties <em>without a line limit</em>, the cedant may keep LESS on a poorer risk and cede more — opposite of Marine.',
+          '<b>Blind retention:</b> Small simple risks are often retained 100% below an SI cut-off without risk-booking to save admin cost, guarded by QS or per-event Working XL.'
+        ],
+        pitfall: 'PML is an internal underwriting estimate to decide retention, NOT a limit of liability. Standard "worldwide" property treaties usually exclude USA & Canada.'
+      },
+      {
+        id: 'ln-engg', group: 'prop-eng', ref: 'Ch. 3 pp. 43–44 · Ch. 5 pp. 86–87, 94–95',
+        name: 'Engineering (CAR / EAR / MB / Boiler / CECR / ALOP)', tag: 'ALOP = 100% PML', tagCls: 'b-warn',
+        method: 'Surplus (or QS + Surplus for new cedants) + heavy Fac on mega risks',
+        basis: 'Accounts Year / Open Treaty Year (7 yrs in Ch. 3 slip)',
+        portfolio: 'OSL transferred at 90% after 7 open yrs (Ch. 3 slip)',
+        retention: 'Small; RI often sets minimum retention',
+        points: [
+          '<b>SI disproportion:</b> MB, Boiler, CPM &amp; Computer policies stay fairly balanced; EAR/CAR vary wildly and one loss can exceed the entire Engineering Dept’s gross premium.',
+          '<b>ALOP / DSU &amp; Peak Phase:</b> Advance Loss of Profit / Delay in Start-Up is treated as <span class="k k-err">100% PML</span>. Peak risk phase = <span class="k k-warn">Hot Testing &amp; Commissioning</span> at project end. Long-term EAR/CAR (&gt;1 yr) allow <span class="k">NO mid-term review</span>.',
+          '<b>Lead RI control:</b> Lead reinsurer often supplies policy wordings (e.g., Munich Re CECR), rating rules, and site-monitoring engineers. Reserving approval <em>before</em> issuing policies turns the treaty <span class="k">obligatory/facultative</span>.',
+          '<b>TPL sub-limit:</b> CAR/EAR Third-Party Liability is ceded proportionately to MD up to a sub-limit (₹25 Cr in Ch. 3 slip); excess pushed to Liability Dept.'
+        ],
+        pitfall: 'Ch. 3 Engineering Slip: Wet risks excluded from CECR; prior lead approval mandatory for MLOP, Gas Turbine & Petrochemical Power Plants, and ALOP/DSU.'
+      },
+      {
+        id: 'ln-iar', group: 'prop-eng', ref: 'Ch. 5 p. 96',
+        name: 'IAR vs. All Risks Property Package (Mega)', tag: 'Treaty vs. Pure Fac', tagCls: 'b-warn',
+        method: 'IAR: Fire-style (+ Fac for petrochem) · Package: PURE Fac (+ XL)',
+        basis: 'Annual / Risk-specific',
+        portfolio: 'Departmental treaties CANNOT absorb Mega Package',
+        retention: 'Moderate/capped on hazardous IAR &amp; Package',
+        points: [
+          '<b>IAR (Industrial All Risks):</b> Fire &amp; perils + Breakdown (sometimes BI &amp; Burglary). Normal occupancies follow Fire RI; hazardous ones (petrochemicals, explosives) get restricted treaty capacity + major Fac + net XL.',
+          '<b>All Risks Property Package (Mega):</b> Seamless multi-line / multi-location / multi-occupancy cover across a selective geographical territory (bundles property, marine/offshore, liability &amp; BI).',
+          '<b>Why departmental treaties fail on Package:</b> (1) Seamless cover pays losses separate treaties might exclude (gap risk), (2) volume-bundled pricing depresses premium base, (3) mixing diverse risks is <span class="k k-err">NOT a true spread of similar risks</span>. Driven fully by Facultative RI.'
+        ],
+        pitfall: 'Do not assume multi-line bundling automatically balances a reinsurer’s book — IC-85 explicitly rejects that assumption.'
+      },
+      {
+        id: 'ln-motor', group: 'cas-misc', ref: 'Ch. 5 pp. 87–88, 97 · Ch. 8 p. 155',
+        name: 'Motor Insurance', tag: 'Burning Cost XL', tagCls: 'b-ok',
+        method: 'Working XL (India standard) · QS for high-value vehicles',
+        basis: 'Accounts Year / LO XL (Motor OD Hours Clause)',
+        portfolio: 'Long-tail TP run-off / IBNR',
+        retention: 'Higher than total loss value of 1 vehicle',
+        points: [
+          '<b>Dual profile:</b> Modest OD claims (except depots, flood/cyclone, buses, cranes, dumpers, bulldozers) vs. <span class="k">severe delayed TP court awards</span>.',
+          '<b>Rating &amp; Inflation:</b> Rated on <span class="k">Burning Cost</span> loaded for expenses. Unlimited TP covers discouraged; modern covers add IBNR, inflation &amp; cost-of-living / <span class="k">Index Clause</span>.',
+          '<b>Saving BC loading:</b> If Burning Cost consistently exceeds a threshold %, carry an <span class="k k-ok">aggregate deductible</span> alongside per-event deductible to save expense loading.',
+          '<b>High-value vehicles:</b> Use <span class="k">Quota Share</span> to spread peak values on luxury cars and commercial vehicles.'
+        ],
+        pitfall: 'Remember Motor OD depot accumulation (Cat exposure) is separate from single-vehicle total loss.'
+      },
+      {
+        id: 'ln-wc', group: 'cas-misc', ref: 'Ch. 5 pp. 87–88',
+        name: 'Workmen’s Compensation (WC)', tag: 'High Accumulation', tagCls: 'b-warn',
+        method: 'Working XL (Burning Cost) + Proportional for weak-rate risks',
+        basis: 'Accounts Year / LO XL (long-tail IBNR)',
+        portfolio: 'Long-tail O/S &amp; IBNR',
+        retention: 'Scaled for workforce concentration',
+        points: [
+          '<b>Key difference vs. Motor:</b> <span class="k k-err">Accumulation hazard is much greater</span> — many workmen gather at one site (single industrial event).',
+          '<b>Short-payback trap:</b> When an entire book rides on a short-payback Working XL, gross underwriting losses flow back into net results → cede high-exposure or underpriced risks on a <span class="k">proportional basis</span>.'
+        ],
+        pitfall: 'Working XL smooths timing volatility, not chronically inadequate direct rates.'
+      },
+      {
+        id: 'ln-misc', group: 'cas-misc', ref: 'Ch. 5 pp. 88, 92, 97',
+        name: 'Miscellaneous Accident (PA, Burglary, CIT, Jewellers’ Block)', tag: 'Normal = Surplus', tagCls: 'b-accent',
+        method: 'Surplus Treaty (single treaty usually suffices); Burglary can use XL',
+        basis: 'Accounts Year',
+        portfolio: 'Clean-cut or Run-off',
+        retention: 'Based on total Misc. prem; reduced for CIT &amp; Jewellers’ Block',
+        points: [
+          '<b>Standard method:</b> <span class="k">Surplus basis</span> (Ch. 5 SEQ Q1). One surplus treaty typically covers the entire department.',
+          '<b>XL exception:</b> Only <span class="k">Burglary</span> practically suits XL; other Misc. classes would face heavy XL premiums.',
+          '<b>PA shift:</b> India once retained PA locally. Post-<span class="k">Gujarat earthquake &amp; WTC 9/11</span>, accumulation risk (group PA, single aircraft) drove PA to Working + Cat XL.'
+        ],
+        pitfall: 'Burglary underwriting varies sharply by country/security (basic guard vs. electronic surveillance & frisking) and law-and-order conditions.'
+      },
+      {
+        id: 'ln-liab', group: 'cas-misc', ref: 'Ch. 5 pp. 97–98 · Ch. 8 p. 153',
+        name: 'Liability (Public, Product, Prof., D&amp;O, Software, Banks)', tag: 'USA Legal Warning', tagCls: 'b-law',
+        method: 'Quota Share + Working XL (lead-RI driven)',
+        basis: 'LO / Batch / Discovered / 1-policy-period (see Tab 6)',
+        portfolio: 'Heavy IBNR &amp; long-tail run-off',
+        retention: 'Sized by how much of a 100%-of-limit loss cedant can bear',
+        points: [
+          '<b>Jurisdiction gulf:</b> Employer’s Liability is modest under Indian common law vs. extreme awards in the <span class="k k-err">USA</span>. Indian software exporters often need ≥<span class="k">USD 1M</span> product liability, which reinsurers may decline even after deep vetting.',
+          '<b>"One Loss" rules (Ch. 8 p. 153):</b> Occupational disease = 1 insured / same disease / 1 policy period · Products = <span class="k">batch/lot system</span> · Fidelity = 1 employee (or collusion); independent embezzlers = <span class="k">separate losses</span>.'
+        ],
+        pitfall: 'Detailed proposal scrutiny and strict restrictions are set by the quoting lead reinsurer.'
+      },
+      {
+        id: 'ln-life', group: 'life', ref: 'Ch. 5 pp. 91–92, 101–103',
+        name: 'Life Reassurance', tag: '8 Unique Quirks', tagCls: 'b-law',
+        method: 'Surplus + Facultative (occasional Fac-Oblig)',
+        basis: 'Per Life vs. Per Policy (must specify explicitly)',
+        portfolio: 'Actuarial long-term reserves',
+        retention: 'LIC: &gt;USD 100,000 · Pvt Life India: ~₹5,00,000/life',
+        points: [
+          '<b>Tiny RI share:</b> Because life is savings-heavy, RI ≈ <span class="k">0.15%</span> of Indian life written premium (IC-85 2025 ed.).',
+          '<b>Keyman Insurance:</b> Protects firm’s <em>business debts / economic value of a key person</em> (e.g., film director), not human life value; firm pays premium as business expense.',
+          '<b>Critical Fac Lock-Out:</b> A proposal submitted facultatively <span class="k k-err">CANNOT enter the automatic treaty</span> unless agreed upfront. While awaiting Fac reply, the insurer is <span class="k k-warn">100% on risk</span>!',
+          '<b>Accumulation &amp; benefits:</b> Watch <em>policy accumulation</em> (multiple policies on 1 life) vs. multi-life events; align monthly vs. lump-sum payouts, <span class="k">accelerated death benefits</span> (event vs. severity), lapse resumption, and retrocession notification limits.'
+        ],
+        pitfall: 'Heavy reliance on one reinsurer exposes a life insurer to severe default risk; regulators discourage tiny retentions.'
+      }
+    ];
+
+    // ---------- TAB 2: COMPARISONS & WHEN BEST (14 CARDS) ----------
+    const COMPS = [
+      {
+        id: 'cmp-prop-forms', group: 'struct', ref: 'Ch. 2 pp. 21–25 · Ch. 3 pp. 31–34 · Ch. 7 p. 123',
+        title: 'Fixed QS vs. Variable QS vs. Surplus vs. Fac-Oblig vs. Facultative',
+        headers: ['Feature', 'Fixed QS', 'Variable QS', 'Surplus', 'Fac-Oblig', 'Facultative'],
+        rows: [
+          ['Obligation', 'Both bound', 'Both bound', 'Both bound above ret.', 'Cedant optional; RI bound', 'Both optional'],
+          ['% Ceded', 'Fixed % of all risks', 'Ch. 3: ret % falls w/ SI · Ch. 7: 20–80% RI band', 'Varies above line', 'Cedant chooses', 'Per risk'],
+          ['Anti-Selection', 'None', 'Low–Mod.', 'Mod. (Prop.) / Banned (Marine)', 'High (worst for RI)', 'None'],
+          ['Commission', '<span class="k k-ok">Highest</span>', 'Med.–High', 'High (drops on 2nd/3rd)', '<span class="k k-err">Very low</span>', 'Negotiated'],
+          ['Admin Load', 'Lowest', 'Moderate', 'Medium', 'Low–Med.', 'Highest']
+        ],
+        when: '<b>QS:</b> New insurer, new class/territory, small account, or retrocession. <b>Surplus:</b> Mature mixed-size book wanting to keep 100% of small good risks. <b>Fac-Oblig:</b> Weak markets only as extra top-up (never primary RI). <b>Fac:</b> Hazardous/excluded risks, mega packages, doubtful proposals.'
+      },
+      {
+        id: 'cmp-net-gross', group: 'struct', ref: 'Ch. 3 pp. 42–43',
+        title: 'Net Line vs. Gross Line (Combined QS + Surplus)',
+        headers: ['Aspect', 'Net Line', 'Gross Line'],
+        rows: [
+          ['1 "Line" =', 'Cedant’s <span class="k">retention</span> under QS', 'Entire <span class="k">underlying QS treaty limit</span>'],
+          ['Ex: QS ₹1L, 10% ret = ₹10k; 9 lines', '9 × ₹10k = <span class="k k-warn">₹90,000</span>', '9 × ₹1L = <span class="k k-ok">₹9,00,000</span> (10× jump)'],
+          ['Cedant’s own max loss', '₹10,000 (1 retention)', '₹10,000 (1 retention)']
+        ],
+        when: 'Always verify wording on combined QS + Surplus slips — Gross vs. Net multiplies capacity by (1 ÷ retention %), while the cedant can never hold two retentions.'
+      },
+      {
+        id: 'cmp-prop-xl', group: 'struct', ref: 'Ch. 3 · Ch. 4 pp. 50–51, 56–65 · Ch. 9 p. 167',
+        title: 'Proportional (QS / Surplus) vs. Non-Proportional (XL)',
+        headers: ['Dimension', 'Proportional', 'Non-Proportional (XL)'],
+        rows: [
+          ['Trigger', 'Same % of SI, prem &amp; every loss', 'Loss exceeding Deductible (Priority)'],
+          ['Cedant’s Term', 'Ceding Insurer / Cedant', '<span class="k">Reinsured</span>'],
+          ['Ceding Commission', 'YES (acq. + admin + margin)', '<span class="k k-err">NONE (0%)</span> — brokerage separate'],
+          ['Small Claims', 'RI shares from ₹1 up', 'Reinsured bears 100% up to Deductible'],
+          ['Upper Exhaustion', 'SI limit per risk', 'Depletes per loss → <span class="k">Reinstatement</span>; excess reverts']
+        ],
+        when: '<b>Proportional</b> suits solvency relief (lower net prem), commission cushion, and new lines. <b>XL</b> suits keeping more premium while capping severity, catastrophe accumulations, and TP awards.'
+      },
+      {
+        id: 'cmp-xl-types', group: 'xl', ref: 'Ch. 4 pp. 52–55',
+        title: 'The 6 Types of Excess of Loss (XL) Compared',
+        headers: ['Type', 'Unit / Trigger', 'Protects Against', 'Retention / Pricing'],
+        rows: [
+          ['Working / Per Risk XL', 'Single risk / accident', 'Day-to-day large claims (Prop., Motor, PA)', 'Ret. &lt; Prop. net line · Burning Cost (5 yrs)'],
+          ['Catastrophe (Cat) XL', 'Per Event (<span class="k">Two Risk Warranty</span>)', 'EQ, flood, cyclone, riot accumulations', 'Ret. &gt; per-risk · Payback (250 yrs) / RoL'],
+          ['Stop Loss (XL Ratio)', '<span class="k">% Net Loss Ratio</span> (1 class/yr)', 'Unbearable annual LR (e.g., crop/hail)', 'Trigger % NWP; often 90% co-ins cap'],
+          ['Aggregate XL', '<span class="k">₹ Amount</span> cumulative/yr', 'Cumulative losses (opt. interior ded.)', '₹ priority (e.g. losses &gt;₹50k each)'],
+          ['Whole Account XL', 'Composite — ALL classes', 'Whole net book at once (Misc.)', 'Sub-class limits inside 1 cover'],
+          ['Umbrella XL', 'Gap-filler / exhaustion', 'Gaps across RI layers + post-exhaustion cat', 'Sits above/outside exhausted treaties']
+        ],
+        when: 'Pick <b>Stop Loss</b> for % loss-ratio swings in dispersed perils (agriculture/hail); <b>Aggregate XL</b> for a fixed Rupee cap; <b>Whole Account</b> for one composite book cover; <b>Umbrella</b> strictly to plug gaps / post-exhaustion peaks.'
+      },
+      {
+        id: 'cmp-claims-ctrl', group: 'legal', ref: 'Ch. 8 pp. 148, 156',
+        title: 'Claims Co-operation Clause vs. Claims Control Clause',
+        headers: ['Feature', 'Claims Co-operation', 'Claims Control'],
+        rows: [
+          ['Who Handles?', 'Cedant adjusts; <span class="k">RI cooperates</span> / appoints rep', '<span class="k k-err">RI has complete control</span> of all claims'],
+          ['Condition Precedent?', 'YES — immediate notice above INR trigger', 'YES — immediate notice of any (possible) claim'],
+          ['Court Proceedings', 'Cedant leads in consultation', 'RI follows local laws, precedents &amp; practices']
+        ],
+        when: '<b>Claims Control</b> protects RIs carrying 80–100% fronting / mega Fac shares from generous local payouts. <b>Claims Co-operation</b> preserves cedant autonomy while keeping RI informed above a threshold.'
+      },
+      {
+        id: 'cmp-ftf', group: 'legal', ref: 'Ch. 8 pp. 148, 150–151',
+        title: 'Follow the Fortunes vs. "Follows the Settlement" (Loss Advices) vs. Financial RI',
+        headers: ['Concept', 'What RI Follows', 'IC-85 Source / Nuance'],
+        rows: [
+          ['Follow the Fortunes (Original Conditions)', 'Cedant’s <span class="k">technical underwriting fate</span> (same terms/rate) — NOT commercial failure', 'Ch. 8 pp. 150–151 · Technical only'],
+          ['"Follows the Settlement" (market label)', 'Bona fide claim settlements incl. <span class="k">ex-gratia</span> payments &amp; LAE (excl. salaries)', 'Ch. 8 p. 148 inside <b>Loss Advices</b> clause (no separate heading)'],
+          ['Financial Reinsurance (Exception)', 'Cedant’s <span class="k k-warn">entire business fortunes</span>, not just technical risk', 'Ch. 8 p. 151 explicit exception!']
+        ],
+        when: 'Note for exams: outside IC-85, "Follow the Settlements" is often tested as a separate clause; inside IC-85 Ch. 8, settlement-following sits under Loss Advices, while Financial RI is the exception to Follow the Fortunes.'
+      },
+      {
+        id: 'cmp-cashloss', group: 'acct', ref: 'Ch. 3 p. 40 · Ch. 6 p. 115 · Ch. 8 p. 148',
+        title: 'Cash Loss Request vs. PLA vs. Normal Quarterly Account',
+        headers: ['Mechanism', 'Money Moves When?', 'Purpose'],
+        rows: [
+          ['Cash Loss Request', '<span class="k k-ok">Immediately</span> (on request above threshold)', 'Protects cedant liquidity / avoids selling investments; credited later in SoA'],
+          ['PLA (Prelim. Loss Advice)', 'No cash — <span class="k">early alert only</span>', 'Flags large loss to RI (often same threshold as Cash Loss)'],
+          ['Quarterly Account (SoA)', 'End of quarter + confirm/pay cycle', 'Routine smaller claims debited against ceded premiums']
+        ],
+        when: 'Finance Managers rely on Cash Loss clauses to avoid liquidating long-term bonds or equities in a down market.'
+      },
+      {
+        id: 'cmp-ra-lo', group: 'basis', ref: 'Ch. 3 p. 37 · Ch. 4 pp. 65–66',
+        title: 'Risk-Attaching (RA) vs. Losses-Occurring (LO)',
+        headers: ['Aspect', 'Risk-Attaching (UW Year)', 'Losses-Occurring (LO)'],
+        rows: [
+          ['Claims Covered', 'Policies <span class="k">incepting</span> in treaty period', 'Losses <span class="k">occurring</span> in treaty period'],
+          ['After Expiry', 'Long run-off until all policies expire', 'No post-expiry losses (still owes incurred O/S &amp; IBNR)'],
+          ['Typical Classes', '<span class="k k-warn">Marine &amp; Aviation</span> (Prop. &amp; XL)', 'Property, Motor, Cat XL']
+        ],
+        when: '<b>RA</b> protects existing policies if RI cancels mid-year. <b>LO</b> keeps annual contract years clean and self-contained.'
+      },
+      {
+        id: 'cmp-cleancut', group: 'basis', ref: 'Ch. 3 p. 41 · Ch. 9 pp. 168–169',
+        title: 'Clean-Cut (Portfolio Transfer) vs. Run-Off (Natural Expiry)',
+        headers: ['Aspect', 'Clean-Cut (Entry / Withdrawal)', 'Run-Off (Natural Expiry)'],
+        rows: [
+          ['Unexpired Risks', 'Transferred via Portfolio Entry (Q1) / Withdrawal (Q4) prem', 'Outgoing RI stays on risk until policies expire'],
+          ['Already-Occurred O/S Losses', 'Outgoing RI <span class="k k-err">STILL LIABLE</span> (unless OSL transferred too)', 'Handled by outgoing RI'],
+          ['Classes Banned', '<span class="k k-err">Marine &amp; Aviation</span> (UW Year only)', 'Allowed everywhere']
+        ],
+        when: 'Clean-cut simplifies panel switches on Fire/Accident proportional treaties; Ch. 3 Engg slip keeps open 7 yrs then transfers OSL at 90%.'
+      },
+      {
+        id: 'cmp-direct-broker', group: 'market', ref: 'Ch. 7 pp. 126–131 · Ch. 8 pp. 145–146',
+        title: 'Direct Placement vs. Intermediary (Broker)',
+        headers: ['Factor', 'Direct Placement', 'Intermediary (Broker)'],
+        rows: [
+          ['Brokerage', 'ZERO', 'Paid by <span class="k">reinsurer</span> (% of ceded prem)'],
+          ['Reciprocity', 'Low (prof. RIs cannot offer 100%)', 'Can work toward <span class="k k-ok">100% reciprocity</span>'],
+          ['Credit Risk', 'Direct 2-party', '<span class="k k-err">ALL broker risk shifts to RI</span>'],
+          ['Advice &amp; Reach', 'Deep free advice from prof. RI', 'Single global window, downgrade alerts, negotiation buffer']
+        ],
+        when: 'IC-85 advises using both judiciously: stable shares to professional RIs for goodwill/expertise; brokers for reciprocity, peak surpluses, and hard/soft cycle leverage. Watch <span class="k k-warn">oblige quotes</span>.'
+      },
+      {
+        id: 'cmp-surplus-tiers', group: 'struct', ref: 'Ch. 3 pp. 35–36, 39 · Ch. 5 p. 85 · Ch. 7 pp. 122, 125',
+        title: '1st Surplus vs. 2nd / 3rd (Higher) Surplus',
+        headers: ['Aspect', '1st Surplus', '2nd / 3rd Surplus'],
+        rows: [
+          ['Priority', 'First above retention', 'Only above Ret. + lower surplus(es)'],
+          ['Commission / PC', 'Higher comm; PC available', 'Lower comm; <span class="k k-err">usually NO PC</span>'],
+          ['Rate Scrutiny', 'Rarely checks original direct rates', '<span class="k">Closely inspects rate adequacy &amp; UW data</span>']
+        ],
+        when: 'Split Surplus into tiers to protect commission rates on the well-balanced 1st Surplus. Within the <em>same</em> treaty, all reinsurers share every cession pro-rata with no priority among them.'
+      },
+      {
+        id: 'cmp-acct-basis', group: 'acct', ref: 'Ch. 9 pp. 167–169',
+        title: 'Accounts Year vs. Underwriting Year · Technical vs. Financial Account',
+        headers: ['Aspect', 'Accounts Year (Fire/Acc. Prop.)', 'Underwriting Year (Marine/Av. Prop.)'],
+        rows: [
+          ['Premium Shown', 'Original <span class="k">gross</span> rates', '<span class="k">Net</span> of agency comm/brokerage/discount (ONR)'],
+          ['Commission', 'Full Ceding Commission', '<span class="k">ORC (~2.5%)</span> only'],
+          ['Closure &amp; Entries', 'Yearly; Q1 entry / Q4 withdrawal', 'Open until vintage matures; NO portfolio transfers']
+        ],
+        when: '<b>Technical Account</b> measures treaty underwriting quality (prem, comm, claims, common XL). <b>Financial Account</b> tracks cash settlement (b/f balance, reserves, interest, cash loss credit).'
+      },
+      {
+        id: 'cmp-comm-xl', group: 'xl', ref: 'Ch. 3 p. 39 · Ch. 4 pp. 60–63 · Ch. 9 pp. 169–171',
+        title: 'Commission Types &amp; XL Rating Methods (Quick Contrast)',
+        headers: ['Method', 'Formula / Basis', 'Who Benefits / Best For'],
+        rows: [
+          ['Flat Comm.', 'Fixed % × (ceded − returns/canc.)', 'Simplest; stable portfolios'],
+          ['Sliding Scale', 'Tied to LR = <span class="k">Incurred ÷ Earned × 100</span>', 'Ch. 6 p. 112: Both — steady small RI profit, rewards good cedant LR'],
+          ['Profit Comm. (PC)', '% of (EP − Incurred − Ceding Comm)', 'Profitable 1st surplus (rare on high surplus)'],
+          ['Burning Cost (5 yrs)', '(Paid + OS) ÷ GNPI × <span class="k">100/(100−Load%)</span>', '<b>Working XL only</b> (unsuitable for Cat XL!)'],
+          ['Pareto (Exposure)', 'Loss curve by % of SI (p. 63: 50% Xs 30% = 38.1%)', 'Actuarial rating when claim history is sparse'],
+          ['Payback (Cat Model)', 'Stress scenario; RoL = Prem ÷ Limit (<span class="k">250 yrs</span>)', '<b>Cat XL</b> — claim-free yrs don’t justify cuts']
+        ],
+        when: 'Higher XL layers always carry a <b>lower RoL</b>. Raising PC is safer than extreme 200% premium reciprocity (10% vs. 5% profit treaties).'
+      },
+      {
+        id: 'cmp-pool-cap', group: 'market', ref: 'Ch. 5 pp. 74–76, 86 · Ch. 7 pp. 122, 126–127',
+        title: 'Group Underwriting vs. Market Pool vs. Co-insurance · Reserve Waivers',
+        headers: ['Structure / Asset', 'Key Mechanics', 'Trade-Off / Regulatory Note'],
+        rows: [
+          ['Group Underwriting', 'Common ownership keeps 1 combined ret. + group RI', 'Redistributes net among group firms'],
+          ['Market Pool', 'Own ret. → priority to pool → XL → share back', 'Best with diverse portfolios; <span class="k">differential comm</span> balances profit'],
+          ['Co-insurance', 'Direct insurers share 1 policy line-by-line', 'Insufficient alone for mega/complex risks'],
+          ['Stocks vs. Reserve Deposits', 'Stocks: capital gain vs. volatility · Reserves: cedant holds cash', 'Excess stocks <span class="k k-err">disallowed for solvency</span>; market pushes <span class="k">reserve waivers</span>']
+        ],
+        when: 'Market pools conserve forex & build local expertise (e.g., Terrorism, Nuclear, Hull). Reserve deposits create FX/interest drag on reinsurers.'
+      }
+    ];
+
+    // ---------- TAB 3: DIFFERENT NAMES / SYNONYMS DIRECTORY (34 CLUSTERS) ----------
+    const ALIASES = [
+      ['Ceding Insurer', 'Cedant · Original Insurer · Reassured (slips) · Reinsured (XL / Ch. 8)', 'Reinsurer (accepting party)', 'Ch. 3 p. 43 · Ch. 4 p. 51 · Ch. 8 p. 136'],
+      ['Deductible (XL)', '<span class="k k-warn">Excess · Priority · Underlying</span> (4 exact synonyms)', 'Interior Deductible (per-loss filter inside Agg XL)', 'Ch. 4 pp. 51, 57'],
+      ['Facultative Reinsurance', '<span class="k">Guarantee Policy</span> (historic fire term) · One-off single-policy RI', 'Treaty Reinsurance (automatic)', 'Ch. 2 p. 20 · Ch. 8 p. 136'],
+      ['Treaty Reinsurance', 'Automatic Reinsurance · Obligatory Contract', 'Fac-Oblig (only RI is obliged)', 'Ch. 2 pp. 20, 23'],
+      ['Facultative Obligatory', 'Fac / Oblig · (Note: Engg term "obligatory/facultative" if RI approves pre-issue)', 'Auto / Fac (additional surplus cover above 2nd surplus)', 'Ch. 2 p. 24 · Ch. 5 pp. 85, 95'],
+      ['Non-Proportional RI', 'Excess of Loss (XL) · "Xs" = in excess of', 'Proportional RI (QS / Surplus)', 'Ch. 4 p. 51'],
+      ['Working XL', '<span class="k">Per Risk XL · Risk XL</span> (Ch. 4 SEQ Q5 equates Working &amp; Per Risk)', 'Catastrophe XL (per event, 2-risk warranty)', 'Ch. 4 pp. 52, 70–71'],
+      ['Catastrophe XL (Cat XL)', 'Per Event XL · "Each Loss Occurrence" cover', 'Whole Account XL (composite book)', 'Ch. 4 p. 52 · Ch. 8 p. 150'],
+      ['Stop Loss', '<span class="k">Excess of Loss Ratio · XL Ratio</span>', 'Aggregate XL (₹ amount instead of %)', 'Ch. 4 pp. 53–54'],
+      ['Whole Account XL', 'Single Composite Whole-Book Cover', 'Umbrella XL (gap-filler / exhaustion backup)', 'Ch. 4 p. 55'],
+      ['Minimum &amp; Deposit Prem', '<span class="k">Mindip</span> (often also minimum final premium)', 'EPI (Est. Prem Income, Prop.) / GNPI (XL base)', 'Ch. 4 p. 57'],
+      ['Burning Cost', '<span class="k">Historical Rating</span> (Working XL only)', 'Exposure Rating / Payback Method', 'Ch. 4 p. 61'],
+      ['Exposure Rating', '<span class="k">Actuarial Method · Pareto Loss Distribution Analysis</span>', 'Burning Cost (historical)', 'Ch. 4 pp. 61–62'],
+      ['Payback Method', 'Catastrophe Modelling · Stress-Scenario Rating (250-yr recoup)', 'RoL payback years (1 ÷ RoL)', 'Ch. 4 p. 61'],
+      ['Line (Surplus)', 'Cedant’s Retention (per risk)', 'Written Line vs. Signed Line (broker slip %)', 'Ch. 3 p. 31 · Ch. 7 p. 129'],
+      ['Gross Line vs. Net Line', 'Gross = whole QS treaty limit · Net = cedant’s QS retention', 'Never keep 2 retentions on QS + Surplus', 'Ch. 3 pp. 42–43'],
+      ['Variable Quota Share', 'Ch. 3: graduated retention % (drops as SI grows) · Ch. 7: min–max RI band (20–80%)', 'Fixed Quota Share (single constant %)', 'Ch. 3 p. 33 · Ch. 7 p. 123'],
+      ['Risk-Attaching Basis', 'Paired with <span class="k">Underwriting Year</span> basis (Marine/Aviation)', 'Losses-Occurring (LO) basis', 'Ch. 3 p. 37 · Ch. 4 p. 65'],
+      ['Portfolio Entry / Withdrawal', 'Portfolio Transfer · Clean-Cut (cut-off exit)', 'Run-Off / Natural Expiry', 'Ch. 3 p. 41 · Ch. 9 p. 169'],
+      ['Original Net Rate (ONR)', 'Net basis (prem less original direct commission)', 'Gross rate (Fire/Accident Prop.)', 'Ch. 3 p. 40 · Ch. 9 p. 167'],
+      ['Overriding Commission', '<span class="k">ORC</span> (~2.5% on ONR Marine/Aviation)', 'Ceding Commission (gross basis) / Brokerage (to broker)', 'Ch. 3 p. 40 · Ch. 9 p. 167'],
+      ['Cash Loss', 'Cash Loss Request · Cash Loss Recovery Facility', 'PLA (Preliminary Loss Advice — no cash)', 'Ch. 6 p. 115 · Ch. 8 p. 148'],
+      ['Schedule of Retentions', '<span class="k">Table of Limits</span> (Property: 4 factors)', 'Voyage Register (Marine Cargo)', 'Ch. 3 p. 31 · Ch. 5 pp. 79, 93'],
+      ['Per Vessel (Marine)', '<span class="k">Per Bottom</span> (Cargo/Hull limit unit)', 'Per Risk (Fire) / Per Life (Life)', 'Ch. 5 pp. 89–90'],
+      ['ALOP', '<span class="k">Advance Loss of Profit · DSU (Delay in Start-Up)</span>', 'MLOP (Machinery Loss of Profit)', 'Ch. 3 p. 43 · Ch. 5 p. 94'],
+      ['Life Reinsurance', '<span class="k">Life Reassurance</span>', 'Keyman Insurance (protects firm’s business debt/value)', 'Ch. 2 p. 24 · Ch. 5 pp. 91, 101'],
+      ['Ruin (Actuarial)', '<span class="k">Bankruptcy</span>', 'Technical insolvency / shortfall in solvency margin', 'Ch. 6 p. 109'],
+      ['Paid-up Cap. &amp; Free Reserves', 'Total Free Assets', 'Disallowed assets (e.g. excess stocks)', 'Ch. 5 p. 76 · Ch. 6 p. 113'],
+      ['Intermediary', 'Reinsurance Broker (dual-role)', 'Lead Underwriter / Leader (sets quote)', 'Ch. 7 pp. 122, 128'],
+      ['Treaty Wording', 'Formal Reinsurance Agreement (body + Schedule)', 'Slip (1st step) · Cover Note (summary) · Addenda (edits)', 'Ch. 8 pp. 140, 159'],
+      ['Operative Clause', '<span class="k">Reinsuring Clause</span> ("Reinsuring the original Risk")', 'Insuring Clause (non-proportional)', 'Ch. 8 pp. 141, 149'],
+      ['Original Conditions Clause', '<span class="k">Follow the Fortunes Clause</span>', 'Financial RI exception (follows full business fate)', 'Ch. 8 pp. 150–151'],
+      ['Loss Occurrence Clause', '<span class="k">Hours Clause</span> (72h Cat / 168h Riot+1 State)', 'Extended Expiry Clause (in-progress loss past expiry)', 'Ch. 8 pp. 152, 154–155'],
+      ['Premium Reserve / Loss Reserve', 'PR = <span class="k">Reserve for Unexpired Risks</span> · LR = <span class="k">Outstanding Losses</span>', 'IBNR (Incurred But Not Reported)', 'Ch. 9 p. 171']
+    ];
+
+    // ---------- TAB 4: SLIPS, DOCUMENTS & CHECKLISTS (12 ITEMS) ----------
+    const DOCS = [
+      {
+        id: 'dc-prop-slip', cat: 'flow', ref: 'Ch. 3 pp. 43–44 · Ch. 8 p. 159',
+        name: '1. Placement / Treaty Slip (Proportional)', badge: 'Step 1', badgeCls: 'b-accent',
+        summary: 'Prepared with the broker; shown first to the lead underwriter, then followers. Evidences written shares.',
+        items: [
+          'Reassured · Period &amp; NOC (e.g., 90 days anniversary only) · Type · Business Covered · Exclusions · Territory · Limits (SI / PML &amp; sub-limits) · Retention',
+          'Commission (Flat / Sliding Scale / Provisional) · Profit Comm · Cash Loss · Portfolio Transfer · Wording ("follow leading underwriter") · Accounts frequency · <b>E.P.I.</b> · Order % · Broker · Lead &amp; Participants'
+        ],
+        trap: 'Relying solely on a signed slip or cover note without formal treaty wording has caused major court disputes (Ch. 8 p. 137).'
+      },
+      {
+        id: 'dc-engg-slip', cat: 'flow', ref: 'Ch. 3 pp. 43–44',
+        name: '2. Engineering Surplus Specimen Slip (Hidden Numbers)', badge: 'Exact Specs', badgeCls: 'b-warn',
+        summary: 'Exact figures tucked inside the Ch. 3 specimen slip that examiners lift directly.',
+        items: [
+          '90 days’ NOC at anniversary only · <b>CECR</b> per Munich Re wording (<b>Wet risks excluded</b>)',
+          'Prior lead approval: <b>MLOP, Gas Turbine &amp; Petrochemical Power Plants, ALOP/DSU</b> · TPL sub-limit ₹25 Cr (prop. to MD)',
+          '<span class="k">30% Escalation Clause</span> · Sliding Scale <b>30–45%</b> at LR <b>60–45%</b> (1% per 1%; Prov. <b>37.50%</b>; ALOP/DSU <b>22.50%</b>)',
+          'Cash Loss: ₹1 Cr · Treaty open <span class="k">7 years</span>, OSL transferred at <span class="k">90%</span> · E.P.I. ₹50 Cr'
+        ],
+        trap: 'Ch. 3 specimen slip p. 44 still prints "Obligatory Cession to GIC: 10%" — active FY 2026–27 rate is <b>4%</b> (see Tab 6)!'
+      },
+      {
+        id: 'dc-cat-slip', cat: 'flow', ref: 'Ch. 4 pp. 66–67',
+        name: '3. Catastrophe XL Specimen Slip', badge: 'Exact Specs', badgeCls: 'b-warn',
+        summary: 'Key headers &amp; clauses inside the Ch. 4 non-proportional Cat XL specimen.',
+        items: [
+          'Period: 12 mo from <b>00:01 hrs</b> (losses occurring) · Business: Net retained account · Territory: India, Nepal &amp; Bhutan',
+          'Exclusions: Obligatory treaties, pools/pooling, Nuclear, War &amp; Civil War · <span class="k">Two Risks Warranty</span>',
+          'Reinstatement: 1 reinstatement, pro-rata AP <em>as to amount</em> · Premium: <b>Mindip</b> in 4 quarterly instalments, adj. on <b>Est. GNPI</b>',
+          '6 clauses: UNL · Net Retained Line · Reinstatement · Extended Expiry · Run-off Protection · <b>72 Hours Clause</b>'
+        ],
+        trap: 'Notice Prop. slips use <b>E.P.I.</b>; XL slips use <b>Estimated G.N.P.I.</b>'
+      },
+      {
+        id: 'dc-cn', cat: 'flow', ref: 'Ch. 7 pp. 129, 131 · Ch. 8 p. 159',
+        name: '4. Cover Note', badge: 'Omission Trap', badgeCls: 'b-err',
+        summary: 'Issued by the <b>broker</b> (or by the <b>reinsurer</b> in direct placement) right after slip placement.',
+        items: ['Terms of placement', 'Premium', 'Participating underwriters with their signed shares opposite their names'],
+        trap: '<span class="k k-err">Claim recoveries</span> are <b>NOT</b> in the Cover Note (Ch. 7 Test Yourself 3, p. 131). Policy document follows the Cover Note.'
+      },
+      {
+        id: 'dc-wording', cat: 'flow', ref: 'Ch. 8 pp. 140–141, 159–160',
+        name: '5. Treaty Wording, Schedule &amp; Addenda', badge: 'Final Contract', badgeCls: 'b-law',
+        summary: 'Drawn up <em>after</em> inception (reflecting utmost good faith). No global standard wording exists.',
+        items: [
+          '<b>General Conditions</b> (uniform across classes) + <b>Special Conditions</b> (specific to class/type)',
+          '<b>2 styles:</b> (a) limits/lines inside body articles, OR (b) narrative body + separate attached <b>Schedule</b>',
+          '<b>Addenda:</b> Consecutively numbered mutual-consent amendments; integral, binding part of agreement'
+        ],
+        trap: 'Maintain a <b>flow chart</b> tracking receipt of agreements &amp; addenda; check immediately for missing standard clauses or unwanted conditions.'
+      },
+      {
+        id: 'dc-bdx', cat: 'acct', ref: 'Ch. 3 pp. 38, 48–49 · Ch. 9 p. 166',
+        name: '6. Bordereaux (All 7 Items)', badge: 'Omission Trap', badgeCls: 'b-err',
+        summary: 'Monthly or quarterly list of risks ceded (separate versions for premiums, claims &amp; recoveries).',
+        items: ['(1) Name of insured', '(2) Class of risk', '(3) Sum insured', '(4) Premium rate', '(5) Ceding insurer’s retention', '(6) Amount reinsured', '(7) Period of insurance'],
+        trap: '<span class="k k-err">Territorial scope</span> is <b>NOT</b> in a Bordereaux (Ch. 3 SEQ Q3). Often waived; insisted upon for <b>new cedants</b>, <b>accumulation classes (CAR)</b>, or <b>huge cessions</b>.'
+      },
+      {
+        id: 'dc-soa', cat: 'acct', ref: 'Ch. 8 p. 147 · Ch. 9 pp. 166–169',
+        name: '7. Statement of Accounts (SoA / Treaty Account)', badge: 'No Standard Format', badgeCls: 'b-accent',
+        summary: 'Core document on <span class="k">"blind"</span> treaties (no bordereaux). Prepared by the <b>cedant</b>.',
+        items: [
+          '<b>Part 1 — Technical Account:</b> Premiums, Commission, Taxes/charges, Common Account XL prem &amp; recoveries, Claims paid',
+          '<b>Part 2 — Financial Account:</b> Balance b/f, Portfolio Prem/Loss Entries (Q1) or Withdrawals (Q4), Prem/Loss Reserves retained &amp; released, Interest &amp; tax on interest, Cash Loss credit, Net balance due',
+          '<b>Ch. 9 specimen (pp. 168–169):</b> Total ₹1,56,000 each side → 100% balance ₹67,750 → @1% = <b>₹677.50</b>'
+        ],
+        trap: '<b>Timeline conflict:</b> Ch. 8 specimen (p. 147) = <b>15d confirm / 15d pay</b> vs. Ch. 9 text (p. 167) = <b>3 mo render / 1 mo confirm / 1 mo pay</b>.'
+      },
+      {
+        id: 'dc-pla', cat: 'acct', ref: 'Ch. 3 p. 40 · Ch. 8 p. 148',
+        name: '8. PLA, Cash Loss Request &amp; Anniversary O/S Advice', badge: 'Claims Docs', badgeCls: 'b-warn',
+        summary: 'Three loss advices used on large or open treaty claims.',
+        items: [
+          '<b>PLA (Preliminary Loss Advice):</b> Heads-up alert at agreed threshold — no cash requested',
+          '<b>Cash Loss Request:</b> Immediate settlement demand for RI’s share; credited back in next quarterly SoA',
+          '<b>Anniversary O/S Loss Advice:</b> Open outstanding losses reported at renewal/year-end (incl. XL)'
+        ],
+        trap: 'Small routine claims go directly into the quarterly account without a Cash Loss call.'
+      },
+      {
+        id: 'dc-mega-fac', cat: 'check', ref: 'Ch. 2 p. 22',
+        name: '9. Mega Risk Facultative Checklist (All 12 Items)', badge: 'Odd-One-Out Traps', badgeCls: 'b-warn',
+        summary: 'Full 12-item checklist from Ch. 2 p. 22 (v2 listed only 6!).',
+        items: [
+          'Risk Inspection · PML Assessment · Composite Brokers Intervention · Valuation · Tender Process · Co-insurance',
+          'Superior credit-rated RIs · Deductible / Time Excess / Other Terms · Rate Net of Commission',
+          '<span class="k k-warn">Project Monitoring for Delays</span> · <span class="k k-warn">Route Survey (critical machineries)</span> · Claims Control Clause (comms, prelim. intimation, survey, tech support)'
+        ],
+        trap: 'Textbook p. 22 swaps lettering order: prints (i), (k), (j), (l).'
+      },
+      {
+        id: 'dc-voyage', cat: 'check', ref: 'Ch. 5 pp. 90, 99',
+        name: '10. Voyage Register (Marine Cargo) &amp; Table of Limits', badge: 'Internal Ledgers', badgeCls: 'b-ok',
+        summary: 'Two key underwriting control registers.',
+        items: [
+          '<b>Voyage Register (Marine Cargo):</b> 1 folio per voyage logging every direct consignment &amp; claim on that vessel to capture per-bottom accumulation',
+          '<b>Table of Limits / Schedule of Retentions (Property):</b> 4 factors — <b>(1) Location, (2) Separation, (3) Process carried on, (4) Class of construction &amp; fire protection</b> (by Zone 1–3)'
+        ],
+        trap: 'Skipping small cargo policies from the Voyage Register blinds XL RIs (higher rates!). <b>"Demarcation"</b> is NOT a Property Table of Limits factor.'
+      },
+      {
+        id: 'dc-stamp', cat: 'legal', ref: 'Ch. 8 p. 160',
+        name: '11. Stamping Procedure (Indian Stamp Act, 1899)', badge: '3-Month Rule', badgeCls: 'b-law',
+        summary: 'Mandatory stamping workflow for executed treaty agreements.',
+        items: [
+          '<b>Between 2 Indian companies:</b> <span class="k">Ceding insurer</span> gets agreement stamped',
+          '<b>Foreign Inward Treaty:</b> Stamped within <span class="k k-warn">3 months of receipt in India</span> (forward 1 copy to Stamp Office before signing → special adhesive stamp → keep stamped, return unstamped)',
+          '<b>Outward Treaties:</b> Copy retained in India gets special adhesive stamp'
+        ],
+        trap: '<b>Addenda</b> are signed in duplicate like the treaty, but are generally <span class="k k-ok">NOT stamped</span>.'
+      },
+      {
+        id: 'dc-excl', cat: 'legal', ref: 'Ch. 4 p. 66 · Ch. 5 p. 101 · Ch. 8 pp. 149, 156–158',
+        name: '12. Master Exclusions Reference List', badge: 'Reverse Burden', badgeCls: 'b-err',
+        summary: 'Cross-chapter exclusions across Proportional, Cat XL, Aviation, Political Risks &amp; Terrorism.',
+        items: [
+          '<b>Standard Prop. Treaty (Ch. 8 p. 149):</b> War/Civil War (<em>excl. Marine &amp; PA</em>) · Nuclear pools · Obligatory RI · Retrocessions of inward <em>treaty</em> RI (<b>Fac inward allowed!</b>) · Terrorism/sabotage (post-2001)',
+          '<b>Aviation Treaty (Ch. 5 p. 101):</b> Hull War · &gt;12m policies · Inward treaties · <b>Tonners</b> · Unrated binders/line slips · PC/GER/Deductible insurances',
+          '<b>Political Risks (Ch. 8 p. 156):</b> War · Confiscation/requisition · Mutiny/insurrection/martial law · Terrorism (4 motives: political/religious/ideological/ethnic)',
+          '<b>Terrorism Exclusion (Ch. 8 pp. 157–158):</b> Adds philosophical/racial/social motives, govt disruption, economy + <b>8 listed acts</b> (hijacking/sabotage, hostages, CBRN, bomb/firearm, utility/telecom disruption, assassinating govt officials, seizing govt buildings, blocking roads/tunnels)'
+        ],
+        trap: 'Under both Political Risks &amp; Terrorism exclusions, <b>burden of proof flips onto the REINSURED</b> to prove cover applies (or purely personal motive).'
+      }
+    ];
+
+    // ---------- TAB 5: WHO DOES, SIGNS, BEARS & GOVERNS (5 MATRICES) ----------
+    const WHO_BLOCKS = [
+      {
+        id: 'w-sign', title: '1. Who Signs &amp; Stamps What?', ref: 'Ch. 7 p. 129 · Ch. 8 pp. 137, 159–160',
+        headers: ['Document', 'Who Signs / Stamps It', 'Key Legal Rule'],
+        rows: [
+          ['Facultative RI Policy', '<span class="k">Reinsurer ONLY</span>', 'Historic fire name: "Guarantee Policy"; no mutual treaty covenant'],
+          ['Treaty Wording (incl. Addenda)', '<span class="k">BOTH Parties</span> (or on behalf)', 'Reciprocal obligations; signed in duplicate'],
+          ['Placement Slip', 'Broker prepares · Lead &amp; Followers sign written lines', 'Written line &gt;100% signed down pro-rata by broker'],
+          ['Cover Note', 'Broker (or Reinsurer if direct)', 'Omits claim recoveries!'],
+          ['Stamp — 2 Indian Cos.', 'Ceding insurer stamps retained copy', 'Indian Stamp Act, 1899'],
+          ['Stamp — Foreign Inward', 'Indian reinsurer (≤3 mo of receipt)', 'Special adhesive stamp; unstamped copy returned'],
+          ['Stamp — Addenda', 'Usually NOT stamped', 'Signed in duplicate like main wording']
+        ]
+      },
+      {
+        id: 'w-life', title: '2. Lifecycle "Who Conducts / Pays What?"', ref: 'Ch. 5–9',
+        headers: ['Action / Cost', 'Who Does / Pays It', 'Ref / Note'],
+        rows: [
+          ['Approve retention limits &amp; certify solvency', 'Management / Board · Actuary certifies', 'Daily UW applies schedule (Ch. 5 p. 73, 77)'],
+          ['Prepare Statement of Accounts (SoA)', 'Cedant ONLY (holds policy data)', 'Broker verifies &amp; routes cash (Ch. 9 p. 167)'],
+          ['Pay Brokerage', 'Reinsurer (% of ceded prem)', 'Covers broker service to BOTH parties (Ch. 7 p. 128)'],
+          ['Pay Ceding Commission / ORC', 'Reinsurer → Cedant', '0% on XL (brokerage separate)'],
+          ['Pay "Access to Records" inspection', 'Reinsurer (normal office hours)', 'During arbitration → appointed rep only (Ch. 8 p. 145)'],
+          ['Adjust claims &amp; ex-gratia payouts', 'Cedant (UNLESS Claims Control Clause)', 'RI shares LAE, excl. employee salaries (Ch. 8 p. 148)'],
+          ['Pick Hours Clause start time', 'Ceding Insurer', 'Not before 1st recorded loss; non-overlapping splits'],
+          ['Set Cat XL time zone', 'Reinsured’s time zone', 'Other XL uses "standard time" (Ch. 4 p. 65)'],
+          ['Site visits &amp; rating rules (Engg)', 'Leading Reinsurer', 'Prior approval for ALOP/DSU, MLOP, etc.'],
+          ['Over-subscribed sign-down', 'Broker (pro-rata)', 'Written line &gt;100% → Signed line (Ch. 7 p. 129)']
+        ]
+      },
+      {
+        id: 'w-int', title: '3. Internal Retention Priorities (3 Competing Views)', ref: 'Ch. 5 pp. 73–75',
+        headers: ['Role', 'Top Priority', 'Retention Lean'],
+        rows: [
+          ['Finance Manager', 'Protect <span class="k">liquid assets</span> &amp; investment yield', 'Uses Cash Loss recovery to avoid forced asset sales'],
+          ['Direct Underwriter', 'Contain <span class="k">fluctuations</span> in technical results', 'Prefers conservative / smoother net LR'],
+          ['Shareholder', 'Preserve capital &amp; <span class="k">return on capital / dividends</span>', 'Decides % of free assets willing to risk yearly'],
+          ['Reinsurance Manager', 'Balance all 3 views into one optimum programme', 'No "correct" retention — only an <em>optimum</em> one']
+        ]
+      },
+      {
+        id: 'w-risk', title: '4. Who Bears the Risk / Burden of Proof? (FX Entry Fixed!)', ref: 'Ch. 1 p. 3 · Ch. 7 p. 126 · Ch. 8 pp. 136, 145–158',
+        headers: ['Risk / Scenario', 'Who Bears It', 'Exact Consequence &amp; Exception'],
+        rows: [
+          ['Rate of Exchange (FX) Risk', '<span class="k k-err">REINSURER absorbs FX impact</span> (fixed from v2!)', 'RI cannot shift FX swings back to cedant ("without insurer bearing consequences"). Currency Clause gives option to revise FX rate only if swing <b>&gt;10%</b>.'],
+          ['Broker Insolvency (Intermediary Clause)', '<span class="k k-err">Reinsurer bears ALL credit risk</span>', 'Cedant→Broker = PAID. RI→Broker = NOT paid until cedant actually receives cash.'],
+          ['Another Reinsurer’s Insolvency', 'Ceding Insurer bears it', 'RI’s liability is NOT increased (Net Retained Lines / Insolvency clause).'],
+          ['Cedant Insolvency / Liquidation', 'RI still pays full technical share', 'Follows "insurance fate" only (not waivers/commercial fate); RI may set off unpaid dues.'],
+          ['Reinsurer Insolvency', 'Cedant pays 100% to original insured', 'Insured has NO privity vs. RI — <em>exception:</em> <span class="k">Cut-Through Endorsement</span>.'],
+          ['Political / Terrorism Exclusion Proof', '<span class="k k-err">Reinsured (Reverse Burden)</span>', 'Must prove cover applies or purely personal motive.'],
+          ['Inadvertent Error (E&amp;O)', 'Protected if rectified ASAP', 'Never raises RI liability; <b>overridden by PML Excess 50% Clause</b>.'],
+          ['Reinsurer Rating Downgrade', 'RI posts security / Cedant cancels', 'Triggered by Downgrade Clause (single-step or floor e.g. B+).'],
+          ['Unilateral UW Policy Change', 'Prohibited without RI consent', 'Ch. 8 p. 150 Underwriting Retention &amp; Limits Clause.']
+        ]
+      },
+      {
+        id: 'w-gov', title: '5. Who Governs, Administers &amp; Resolves Disputes?', ref: 'Ch. 5 p. 76 · Ch. 8 pp. 146, 160 · 2025–26 Notes',
+        headers: ['Authority / Body', 'Governance Role &amp; Scope'],
+        rows: [
+          ['IRDAI', 'Approves annual RI programme &amp; inward philosophy; sets obligatory cession %, min ceding comm, Order of Preference, solvency margin, disallowed assets &amp; CBR caps/collateral.'],
+          ['GIC Re (National Reinsurer)', 'Receives statutory obligatory cession (4% FY 2026–27; Cat 1 priority); manages Indian Terrorism, Nuclear &amp; Marine Hull pools.'],
+          ['IFSCA / IIOs &amp; FRBs', 'Regulated IFSC Insurance Offices &amp; Foreign Reinsurer Branches placed in Order of Preference Tiers 2–3.'],
+          ['Lead Underwriter', 'Issues quote, wordings &amp; construction decisions; slip binds followers to "follow lead".'],
+          ['Stamp Office', 'Applies special adhesive stamp on India-executed &amp; foreign inward treaties (≤3 mo).'],
+          ['Arbitrators / Umpire vs. Courts', '1 Arbitrator, or 2 (1 per party) + Umpire (agreed authority) decide disputes as an "honorable engagement" (binding incl. costs); Courts apply under Jurisdiction Clause only if arbitration fails.'],
+          ['Government (FX Crunch)', 'Acts as "reinsurer of last resort" where hard-currency shortages block foreign RI remittances (Ch. 5 p. 76).']
+        ]
+      }
+    ];
+
+    // ---------- TAB 6: OBSCURE TERMS, CASES, HOURS, CLAUSES, 2026 LIMITS & ERRATA ----------
+    const TERMS = [
+      ['Tonners', 'Ch. 5 p. 101', '1 of the 6 Aviation proportional treaty exclusions (exact textbook term; alongside Hull War, &gt;12m, inward treaties, unrated binders/line slips, PC/GER/deductible).'],
+      ['Mindip', 'Ch. 4 p. 57', 'Minimum &amp; Deposit Premium paid upfront on XL; usually acts as minimum final premium.'],
+      ['GNPI', 'Ch. 4 p. 57', 'Gross written prem LESS returns, cancellations, excluded risks &amp; inuring RI (Fac + underlying).'],
+      ['Ground-Up vs. UNL', 'Ch. 4 p. 56 · Ch. 8 p. 151', 'Ground-Up = whole loss incl. deductibles, net of salvage. UNL = eligible XL loss incl. survey/assessor/salvage/legal/interest, <span class="k k-err">EXCL. employee salaries &amp; office overheads</span>.'],
+      ['Interior Deductible', 'Ch. 4 p. 54', 'Per-loss filter inside Aggregate XL (e.g., counts only losses &gt;₹50k each toward aggregate).'],
+      ['Two Risk Warranty', 'Ch. 4 p. 57', 'Requires ≥2 separate risks hit in 1 event before Cat XL triggers.'],
+      ['XL Co-insurance', 'Ch. 4 p. 56', '90% of ₹20L Xs ₹5L → RI max ₹18L; reinsured keeps ₹5L + ₹2L = <span class="k k-warn">₹7L</span>.'],
+      ['PMN', 'Ch. 5 p. 78', 'Probable Maximum Number of risks hit by 1 event. Formula: <b>Per Risk Ret. = Per Event Ret. ÷ PMN</b>.'],
+      ['Balance (Portfolio)', 'Ch. 5 p. 74', 'Stability as portfolio grows; retention in practice grows <em>slower</em> than portfolio size.'],
+      ['Blind Retention', 'Ch. 5 p. 83', 'Keeping 100% of simple policies below an SI limit without risk-booking.'],
+      ['Blind Treaty', 'Ch. 9 p. 166', 'Proportional treaty with NO bordereaux — RI sees only quarterly SoA.'],
+      ['Bouquet Approach', 'Ch. 7 p. 125', 'Bundling unprofitable Cargo surplus with profitable Fire surplus to secure placement.'],
+      ['Oblige Quote', 'Ch. 7 p. 130', 'Artificially cheap broker quote on incomplete info just to enter an account.'],
+      ['Written vs. Signed Line', 'Ch. 7 p. 129', 'Total written line &gt;100% is scaled down pro-rata to the Signed Line.'],
+      ['NCAD vs. PNC', 'Ch. 8 pp. 143–144', 'NCAD = upfront Notice of Cancellation at Anniversary Date. PNC = Provisional Notice (doubtful legality; follow with definite notice).'],
+      ['Sudden Death &amp; 30d Cut', 'Ch. 8 pp. 142, 144', 'Immediate termination w/o notice (war, insolvency, breach, or postal/telegraphic comms impossible &gt;<span class="k">30 days</span>).'],
+      ['Honorable Engagement', 'Ch. 8 p. 146', 'Arbitrators interpret treaty by reasonable business purpose, NOT strict literal wording.'],
+      ['PML Excess 50% Clause', 'Ch. 8 p. 153', 'Caps extra RI loss above est. PML at <span class="k k-err">50%</span>; reimburses excess prem; <b>EXEMPTS aircraft impact</b>; <b>overrides Errors Clause</b>.'],
+      ['Extended Expiry Clause', 'Ch. 8 p. 154', 'Covers loss occurrence in progress past expiry, provided <b>NO part is claimed on renewal</b>.'],
+      ['Index Clause', 'Ch. 8 pp. 155–156', '<b>IMF Wage Index</b>; triggers ONLY if deviation <span class="k">≥10%</span>. (Paid date / court award / appeal award; advances indexed at final payment.)'],
+      ['Currency Clause', 'Ch. 8 pp. 147–148', 'INR accounting, orig. currency liability; option to revise FX rate if swing <span class="k">&gt;10%</span>.'],
+      ['Sovereign Rating (S&amp;P)', 'Ch. 7 p. 122', '<span class="k k-ok">BBB</span> = investment grade; <span class="k k-err">BB+ &amp; below</span> = credit watch.']
+    ];
+
+    const HOURS = [
+      ['Hurricane, Typhoon, Windstorm, Rain, Hail, Tornado', '<span class="k k-warn">72 consecutive hrs</span>', 'Cedant picks start (not before 1st loss); non-overlapping splits'],
+      ['Earthquake, Seaquake (same epicentre), Tidal Wave, Volcano', '<span class="k k-warn">72 consecutive hrs</span>', 'Cascading perils: cedant elects which period'],
+      ['Riots, Civil Commotions &amp; Malicious Damage', '<span class="k k-err">168 hrs + 1 State</span>', 'Dual cap: 7 days AND within ONE State'],
+      ['Any Other Catastrophe', '<span class="k">168 consecutive hrs</span>', 'Default catch-all (Ch. 8 pp. 152, 155)'],
+      ['Occupational Disease (Liability)', '1 original policy period', 'All employees of 1 insured, same disease, 1 policy period = 1 occurrence'],
+      ['Products Liability (Liability)', '"Batch" / lot system', '1 faulty batch/lot = 1 occurrence'],
+      ['Fidelity ("Losses Discovered")', '1 person / collusion', 'Independent embezzlers = SEPARATE losses']
+    ];
+
+    const CASES = [
+      ['Anglo-African Merchants Ltd v. Bagley (1969)', 'Ch. 8 p. 138', '<b>4-part non-disclosure test:</b> (1) knew facts, (2) reasonable man knew prudent UW would view as material, (3) undisclosed, (4) actually material. On treaties, EVERY cession restarts a <span class="k">continuing duty of disclosure</span>.'],
+      ['St. Paul Fire &amp; Marine Insurer v. Morice (1906)', 'Ch. 8 p. 139', 'RI entitled to <b>proof of loss</b> &amp; valid attachment. Distinguishes <em>payment</em> vs. <em>liability to pay</em> — liquidation / non-payment by cedant does NOT excuse RI.']
+    ];
+
+    const STATUTORY = [
+      ['Obligatory Cession to GIC Re (FY 2026–27)', '<span class="k k-ok">4%</span> (Terrorism &amp; Nuclear Pools = <b>Nil / 0%</b>)', 'Ch. 3 slip p. 44 prints 10% (older circulars: 10% w/ ₹500Cr Fire / ₹25Cr Cargo / ₹40Cr Hull caps)', 'Saved study notes'],
+      ['Obligatory Min. Ceding Comm (FY 2026–27)', 'Motor TP &amp; Oil/Energy: <span class="k">5%</span> · Crop: <span class="k">7.5%</span> · Group Health: <span class="k">10%</span> · Others: <span class="k">15%</span>', 'Not tabulated in Ch. 2–9 PDF', 'Saved study notes (verify gazette)'],
+      ['Order of Preference (2023 framework)', '<b>Cat 1:</b> Indian RIs (GIC Re) → <b>Cat 2:</b> IIOs &amp; FRBs → <b>Cat 3:</b> Other IIOs → <b>Cat 4:</b> Direct Insurers &amp; CBRs', 'In Ch. 16 (beyond p. 171)', 'Saved study notes'],
+      ['CBR Min. Credit Rating (S&amp;P / equiv.)', 'Participate: <span class="k">BBB</span> · Lead terms: <span class="k k-ok">A−</span>', 'Aligns with Ch. 7 p. 122 (BBB = inv. grade)', 'Notes + PDF Ch. 7'],
+      ['CBR Annual Cession Caps', '&gt;A+: <span class="k">20%</span> · &gt;BBB+ to A+: <span class="k">15%</span> · BBB/BBB+: <span class="k">10%</span>', 'Verify exact denominator in Ch. 16', 'Saved study notes (verify gazette)'],
+      ['CBR Collateral (FY 2025–26+)', 'Irrevocable LC: <span class="k">75%</span> (≥A−) · <span class="k k-err">100%</span> (&lt;A−) · Alt: <span class="k">50% funds withheld</span>', 'In Ch. 16 (beyond p. 171)', 'Saved study notes (verify gazette)'],
+      ['FRB Net Owned Funds (NOF)', '<span class="k k-ok">₹1,000 crore</span> (Sabka Bima Sabki Raksha Act, 2025)', 'IIO NOF not confirmed in notes — check IFSCA', 'Saved study notes'],
+      ['Indian Stamp Act, 1899', 'Foreign inward treaty: ≤<span class="k">3 months</span> of receipt · addenda unstamped', 'Unchanged', 'IC-85 Ch. 8 p. 160'],
+      ['Allied 2025–26 Frameworks', 'IRDAI AFIF Amendment Regs 2026 · Income-tax Act, 2025', 'Cross-check section refs in Accounts/Tax notes', 'Saved study notes']
+    ];
+
+    const ERRATA = [
+      ['FX Risk (v2 HTML Error Fixed)', 'v2 HTML wrote "Ceding Insurer (never RI)"', 'IC-85 Ch. 1 p. 3: <b>RI absorbs FX fluctuation</b> (without insurer bearing consequences); Ch. 8 &gt;10% revision option'],
+      ['GIC Obligatory Cession', 'Ch. 3 specimen slip (p. 44) says "10%"', 'FY 2026–27 = <b>4%</b> (Terrorism/Nuclear = 0%)'],
+      ['Variable Quota Share', 'Ch. 3 (p. 33): ret. % drops with SI', 'Ch. 7 (p. 123): RI % stated as 20%–80% band'],
+      ['Account Settlement Timeline', 'Ch. 8 specimen (p. 147): 15d confirm / 15d pay', 'Ch. 9 text (p. 167): 3 mo render / 1 mo confirm / 1 mo pay'],
+      ['Burning Cost Formula Label', 'Ch. 4 (<b>printed p. 62</b>, PDF #66): "Pure buring cost = … × 100/70"', 'Actually the <b>LOADED</b> rate (30% load), NOT pure BC!'],
+      ['Earned Prem Arithmetic', 'Ch. 9 (p. 170): prints "Less: Incoming PR (65,658)" on 178,436', 'Shows subtotal 244,094 — actually <b>ADDED</b> it! True EP = <b>₹1,72,720</b>'],
+      ['Surplus Anti-Selection', 'Property (no line limit): keep less on poor risk', 'Marine (Ch. 5 p. 100): <b>banned</b> — cut cession pro-rata'],
+      ['Mega Fac Checklist Order', 'Ch. 2 (p. 22): lettering printed (i), (k), (j), (l)', '12 items total; j &amp; k swapped']
+    ];
+
+    // =========================================================================
+    // STATE, FONT SCALER, THEME, MASK, FLAGS, SEARCH
+    // =========================================================================
+    const LS_KEY = 'ic85_concept_builder_v3';
+    const FS_STEPS = [15, 16, 17.5, 19, 20.5];
+    let state = {
+      theme: 'light', fsIdx: 1, tab: 'lines', masked: false,
+      flagged: {}, flaggedOnly: false,
+      lineFilter: 'all', compFilter: 'all', docFilter: 'all', search: ''
+    };
+    try { state = { ...state, ...JSON.parse(localStorage.getItem(LS_KEY) || '{}') }; } catch {}
+    const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {} };
+
+    function applyFS() {
+      const sz = FS_STEPS[state.fsIdx] || 16;
+      document.documentElement.style.setProperty('--fs', sz + 'px');
+      document.getElementById('fs-val').textContent = String(sz).replace('.5', '');
+    }
+    window.stepFont = d => {
+      state.fsIdx = Math.max(0, Math.min(FS_STEPS.length - 1, (state.fsIdx ?? 1) + d));
+      applyFS(); save();
+    };
+    applyFS();
+
+    function applyTheme() {
+      const d = state.theme === 'dark';
+      document.documentElement.classList.toggle('theme-dark', d);
+      document.getElementById('theme-swatch').style.background = d ? '#14171A' : '#F7F4EE';
+      document.getElementById('theme-lbl').textContent = d ? 'Slate' : 'Paper';
+    }
+    applyTheme();
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save();
+    });
+
+    const mainEl = document.getElementById('app-main');
+    function applyMask() {
+      mainEl.classList.toggle('mask-active', state.masked);
+      const b = document.getElementById('mask-btn');
+      b.textContent = state.masked ? 'Unmask Facts' : 'Mask Facts';
+      b.classList.toggle('btn-warn', state.masked);
+      if (!state.masked) document.querySelectorAll('.k.revealed').forEach(el => el.classList.remove('revealed'));
+    }
+    applyMask();
+    document.getElementById('mask-btn').addEventListener('click', () => { state.masked = !state.masked; applyMask(); save(); });
+    mainEl.addEventListener('click', e => {
+      if (state.masked && e.target.classList.contains('k')) e.target.classList.toggle('revealed');
+    });
+    document.addEventListener('keydown', e => {
+      if (['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'm' || e.key === 'M') { state.masked = !state.masked; applyMask(); save(); }
+      if (e.key === '/') { e.preventDefault(); document.getElementById('search-input').focus(); }
+    });
+
+    window.toggleFlag = id => {
+      if (state.flagged[id]) delete state.flagged[id]; else state.flagged[id] = true;
+      save(); renderAll();
+    };
+    function updateFlagUI() {
+      document.getElementById('flag-count').textContent = Object.keys(state.flagged).length;
+      document.getElementById('flag-view-btn').classList.toggle('btn-err', state.flaggedOnly);
+      document.getElementById('flag-banner').classList.toggle('hidden', !state.flaggedOnly);
+    }
+    document.getElementById('flag-view-btn').addEventListener('click', () => { state.flaggedOnly = !state.flaggedOnly; save(); renderAll(); });
+    window.clearFlagFilter = () => { state.flaggedOnly = false; save(); renderAll(); };
+    window.clearAllFlags = () => {
+      if (confirm('Clear all flagged bookmarks?')) { state.flagged = {}; state.flaggedOnly = false; save(); renderAll(); }
+    };
+    const flagBtn = id => `<button type="button" class="flag-btn ${state.flagged[id]?'flagged':''}" onclick="toggleFlag('${id}')">${state.flagged[id]?'⚑ Flagged':'⚐ Flag'}</button>`;
+
+    const qIn = document.getElementById('search-input');
+    const qClr = document.getElementById('search-clear');
+    qIn.value = state.search || '';
+    qClr.classList.toggle('hidden', !state.search);
+    function matches(val, id) {
+      if (state.flaggedOnly && id && !state.flagged[id]) return false;
+      const q = (state.search || '').trim().toLowerCase();
+      if (!q) return true;
+      return String(val).replace(/<[^>]+>/g, ' ').toLowerCase().includes(q);
+    }
+    qIn.addEventListener('input', e => {
+      state.search = e.target.value; qClr.classList.toggle('hidden', !state.search); save(); renderAll();
+    });
+    qClr.addEventListener('click', () => { state.search = ''; qIn.value = ''; qClr.classList.add('hidden'); save(); renderAll(); });
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    function switchTab(t) {
+      state.tab = t; save();
+      tabBtns.forEach(b => b.classList.toggle('btn-primary', b.dataset.tab === t));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== `panel-${t}`));
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderLines() {
+      const filters = [['all','All (11)'],['marine-av','Marine &amp; Aviation'],['prop-eng','Fire, Engg &amp; Mega'],['cas-misc','Motor, WC, Misc &amp; Liab'],['life','Life']];
+      const shown = LINES.filter(l => (state.lineFilter==='all'||l.group===state.lineFilter) && matches(JSON.stringify(l), l.id));
+      document.getElementById('cnt-lines').textContent = LINES.filter(l => matches(JSON.stringify(l), l.id)).length;
+
+      const matRows = LINES.filter(l => matches(JSON.stringify(l), l.id)).map(l => `
+        <tr><td><strong>${l.name}</strong></td><td>${l.method}</td><td>${l.basis}</td><td>${l.portfolio}</td></tr>`).join('');
+
+      document.getElementById('panel-lines').innerHTML = `
+        <div class="section-head">
+          <h2>How Each Business Line Differs (Marine Hull &amp; Cargo Split)</h2>
+          <p>Property is the baseline. These cards flag every exception across Marine, Aviation, Engineering, Packages, Motor, WC, Misc, Liability &amp; Life.</p>
+        </div>
+        <div class="filter-bar">${filters.map(([k,lbl]) => `<button type="button" class="pill ${state.lineFilter===k?'btn-primary':''}" onclick="state.lineFilter='${k}';save();renderLines();">${lbl}</button>`).join('')}</div>
+        ${matRows ? `<div class="card strip-accent" style="margin-bottom:16px;"><div class="table-wrap"><table>
+          <thead><tr><th>Business Line</th><th>Preferred Method</th><th>Accounting / XL Basis</th><th>Portfolio Transfer</th></tr></thead>
+          <tbody>${matRows}</tbody></table></div></div>` : ''}
+        <div class="grid-2">${shown.length ? shown.map(l => `
+          <article class="card ${l.tagCls==='b-err'?'strip-err':l.tagCls==='b-warn'?'strip-warn':l.tagCls==='b-law'?'strip-law':l.tagCls==='b-ok'?'strip-ok':'strip-accent'}">
+            <div class="card-top">
+              <div><div class="badges"><span class="badge ${l.tagCls}">${l.tag}</span><span class="badge b-neu mono">${l.ref}</span></div><h3 class="card-title">${l.name}</h3></div>
+              ${flagBtn(l.id)}
+            </div>
+            <div class="kv-grid">
+              <div class="kv-box"><span class="lbl">Method</span>${l.method}</div>
+              <div class="kv-box"><span class="lbl">Basis</span>${l.basis}</div>
+              <div class="kv-box"><span class="lbl">Portfolio Transfer</span>${l.portfolio}</div>
+              <div class="kv-box"><span class="lbl">Retention Rule</span>${l.retention}</div>
+            </div>
+            <ul class="clean">${l.points.map(p => `<li>${p}</li>`).join('')}</ul>
+            <div class="callout callout-warn"><strong class="lbl">Exam Angle:</strong>${l.pitfall}</div>
+          </article>`).join('') : `<div class="empty" style="grid-column:1/-1;">No lines match this search/filter.</div>`}</div>`;
+    }
+
+    function renderCompare() {
+      const filters = [['all','All (14)'],['struct','Methods &amp; Lines'],['xl','XL &amp; Rating'],['basis','Attachment &amp; Exit'],['legal','Claims Clauses'],['acct','Accounts'],['market','Pools &amp; Brokers']];
+      const shown = COMPS.filter(c => (state.compFilter==='all'||c.group===state.compFilter) && matches(JSON.stringify(c), c.id));
+      document.getElementById('cnt-compare').textContent = COMPS.filter(c => matches(JSON.stringify(c), c.id)).length;
+      document.getElementById('panel-compare').innerHTML = `
+        <div class="section-head">
+          <h2>Side-by-Side Comparisons &amp; Which Wins When</h2>
+          <p>Includes Claims Co-operation vs. Control, Cash Loss vs. Quarterly Account, Follow the Fortunes vs. Financial RI, and every proportional / XL trade-off.</p>
+        </div>
+        <div class="filter-bar">${filters.map(([k,lbl]) => `<button type="button" class="pill ${state.compFilter===k?'btn-primary':''}" onclick="state.compFilter='${k}';save();renderCompare();">${lbl}</button>`).join('')}</div>
+        <div class="stack">${shown.length ? shown.map(c => `
+          <article class="card strip-accent">
+            <div class="card-top">
+              <div><h3 class="card-title">${c.title}</h3><div class="card-sub">${c.ref}</div></div>
+              ${flagBtn(c.id)}
+            </div>
+            <div class="table-wrap" style="margin-top:8px;"><table>
+              <thead><tr>${c.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>${c.rows.map(r => `<tr>${r.map((cell,i) => `<td>${i===0?'<strong>'+cell+'</strong>':cell}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table></div>
+            <div class="callout callout-ok"><strong class="lbl">When Best / Who Benefits:</strong>${c.when}</div>
+          </article>`).join('') : `<div class="empty">No comparisons match this search/filter.</div>`}</div>`;
+    }
+
+    function renderAliases() {
+      const shown = ALIASES.filter(a => matches(a.join(' '), 'al-' + a[0].replace(/\W+/g,'').toLowerCase()));
+      document.getElementById('cnt-aliases').textContent = shown.length;
+      document.getElementById('panel-aliases').innerHTML = `
+        <div class="section-head">
+          <h2>Different Names &amp; Synonyms Directory (34 Clusters)</h2>
+          <p>Exams swap labels constantly (e.g. <em>Priority</em> for Deductible, <em>Guarantee Policy</em> for Fac, <em>Reassured</em> for Cedant). Search any alternate name in the top bar to jump straight to its match.</p>
+        </div>
+        <div class="card strip-ok">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Primary Term</th><th>Also Known As / IC-85 Synonyms</th><th>Do Not Confuse With</th><th>Ref</th><th>Flag</th></tr></thead>
+            <tbody>
+              ${shown.length ? shown.map(a => {
+                const fid = 'al-' + a[0].replace(/\W+/g,'').toLowerCase();
+                return `<tr>
+                  <td><strong>${a[0]}</strong></td>
+                  <td>${a[1]}</td>
+                  <td style="color:var(--text-secondary);">${a[2]}</td>
+                  <td class="mono" style="font-size:0.8rem;color:var(--text-muted);">${a[3]}</td>
+                  <td>${flagBtn(fid)}</td>
+                </tr>`;
+              }).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No matching terms/aliases found.</td></tr>`}
+            </tbody>
+          </table></div>
+        </div>`;
+    }
+
+    function renderDocs() {
+      const filters = [['all','All (12)'],['flow','Placement Flow'],['acct','Accounts &amp; Claims'],['check','Checklists &amp; Ledgers'],['legal','Stamping &amp; Exclusions']];
+      const shown = DOCS.filter(d => (state.docFilter==='all'||d.cat===state.docFilter) && matches(JSON.stringify(d), d.id));
+      document.getElementById('cnt-docs').textContent = DOCS.filter(d => matches(JSON.stringify(d), d.id)).length;
+      document.getElementById('panel-docs').innerHTML = `
+        <div class="section-head">
+          <h2>Slips, Documents Shared &amp; Master Checklists</h2>
+          <p>Every item inside slips, cover notes, wordings, bordereaux, accounts, stamping rules, and exclusions — plus what is famously omitted.</p>
+        </div>
+        <div class="flow-strip">
+          <div class="flow-node"><b>1. Slip</b><span>Broker + Lead/Followers</span></div><span class="flow-arrow">&rarr;</span>
+          <div class="flow-node"><b>2. Cover Note</b><span>Broker / Direct RI</span></div><span class="flow-arrow">&rarr;</span>
+          <div class="flow-node"><b>3. Wording + Sched.</b><span>Both Sign</span></div><span class="flow-arrow">&rarr;</span>
+          <div class="flow-node"><b>4. Stamp Duty</b><span>≤3 mo Foreign Inward</span></div><span class="flow-arrow">&rarr;</span>
+          <div class="flow-node"><b>5. Addenda</b><span>Unstamped</span></div><span class="flow-arrow">&rarr;</span>
+          <div class="flow-node"><b>6. Bdx / SoA</b><span>Quarterly (Blind)</span></div><span class="flow-arrow">&rarr;</span>
+          <div class="flow-node"><b>7. PLA / Cash Loss</b><span>Large Claims</span></div>
+        </div>
+        <div class="filter-bar">${filters.map(([k,lbl]) => `<button type="button" class="pill ${state.docFilter===k?'btn-primary':''}" onclick="state.docFilter='${k}';save();renderDocs();">${lbl}</button>`).join('')}</div>
+        <div class="grid-2">${shown.length ? shown.map(d => `
+          <article class="card ${d.badgeCls==='b-err'?'strip-err':d.badgeCls==='b-warn'?'strip-warn':d.badgeCls==='b-law'?'strip-law':d.badgeCls==='b-ok'?'strip-ok':'strip-accent'}">
+            <div class="card-top">
+              <div><div class="badges"><span class="badge ${d.badgeCls}">${d.badge}</span><span class="badge b-neu mono">${d.ref}</span></div><h3 class="card-title">${d.name}</h3></div>
+              ${flagBtn(d.id)}
+            </div>
+            <p style="margin:2px 0 8px;color:var(--text-secondary);font-size:0.92rem;">${d.summary}</p>
+            <ul class="clean">${d.items.map(x => `<li>${x}</li>`).join('')}</ul>
+            <div class="callout callout-err"><strong class="lbl">Omitted / Watch Out:</strong>${d.trap}</div>
+          </article>`).join('') : `<div class="empty" style="grid-column:1/-1;">No documents match this search/filter.</div>`}</div>`;
+    }
+
+    function renderWho() {
+      const shown = WHO_BLOCKS.filter(b => matches(JSON.stringify(b), b.id));
+      document.getElementById('cnt-who').textContent = shown.length;
+      document.getElementById('panel-who').innerHTML = `
+        <div class="section-head">
+          <h2>Who Does, Signs, Bears Risk &amp; Governs What</h2>
+          <p>Includes the corrected FX-risk rule (reinsurer absorbs currency swings; Currency Clause allows &gt;10% rate revision), full stamping ownership, and Indian regulatory governance.</p>
+        </div>
+        <div class="stack">${shown.length ? shown.map(b => `
+          <article class="card strip-law">
+            <div class="card-top">
+              <div><h3 class="card-title">${b.title}</h3><div class="card-sub">${b.ref}</div></div>
+              ${flagBtn(b.id)}
+            </div>
+            <div class="table-wrap" style="margin-top:6px;"><table>
+              <thead><tr>${b.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>${b.rows.map(r => `<tr>${r.map((cell,i) => `<td>${i===0?'<strong>'+cell+'</strong>':cell}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table></div>
+          </article>`).join('') : `<div class="empty">No governance rows match this search.</div>`}</div>`;
+    }
+
+    function renderLimits() {
+      const tShown = TERMS.filter(t => matches(t.join(' '), 'tm-' + t[0].replace(/\W+/g,'').toLowerCase()));
+      const hShown = HOURS.filter(h => matches(h.join(' '), null));
+      const cShown = CASES.filter(c => matches(c.join(' '), 'cs-' + c[1]));
+      const sShown = STATUTORY.filter(s => matches(s.join(' '), 'st-' + s[0].replace(/\W+/g,'').toLowerCase()));
+      const eShown = ERRATA.filter(e => matches(e.join(' '), null));
+      document.getElementById('cnt-limits').textContent = tShown.length + sShown.length + eShown.length;
+
+      document.getElementById('panel-limits').innerHTML = `
+        <div class="section-head">
+          <h2>Lesser-Known Terms, Case Law, 2025–26 Statutory Limits &amp; Errata</h2>
+          <p>Zero Chapter 1 history trivia. Tap <em>Mask Facts</em> (or press <kbd class="mono">M</kbd>) to blur key numbers/phrases and click any blurred chip to reveal it.</p>
+        </div>
+
+        <div class="subhead" style="margin-top:4px;">Indian Statutory Limits (FY 2025–26 / 2026–27)</div>
+        <div class="card strip-ok"><div class="table-wrap"><table>
+          <thead><tr><th>Provision</th><th>Active Rule</th><th>PDF / Older Ref</th><th>Source</th><th>Flag</th></tr></thead>
+          <tbody>${sShown.length ? sShown.map(s => {
+            const fid = 'st-' + s[0].replace(/\W+/g,'').toLowerCase();
+            return `<tr><td><strong>${s[0]}</strong></td><td>${s[1]}</td><td style="color:var(--text-secondary);">${s[2]}</td><td class="mono" style="font-size:0.78rem;color:var(--text-muted);">${s[3]}</td><td>${flagBtn(fid)}</td></tr>`;
+          }).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No statutory items match search.</td></tr>`}</tbody>
+        </table></div></div>
+
+        <div class="subhead">PDF Conflicts, Misprints &amp; v2 Corrections</div>
+        <div class="card strip-err"><div class="table-wrap"><table>
+          <thead><tr><th>Topic</th><th>Earlier / Misprinted Label</th><th>Correct Position</th></tr></thead>
+          <tbody>${eShown.length ? eShown.map(e => `<tr><td><strong>${e[0]}</strong></td><td style="color:var(--text-secondary);">${e[1]}</td><td>${e[2]}</td></tr>`).join('') : `<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">No errata match search.</td></tr>`}</tbody>
+        </table></div></div>
+
+        <div class="subhead">Lesser-Known Definitions (Ch. 2–9)</div>
+        <div class="grid-3">${tShown.length ? tShown.map(t => {
+          const fid = 'tm-' + t[0].replace(/\W+/g,'').toLowerCase();
+          return `<div class="card" style="padding:14px 16px;">
+            <div class="card-top" style="margin-bottom:4px;">
+              <div><span class="badge b-accent mono">${t[1]}</span><h4 style="margin:5px 0 0;font-family:var(--font-serif);font-size:1.08rem;">${t[0]}</h4></div>
+              ${flagBtn(fid)}
+            </div>
+            <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);line-height:1.5;">${t[2]}</p>
+          </div>`;
+        }).join('') : `<div class="empty" style="grid-column:1/-1;">No definitions match search.</div>`}</div>
+
+        ${cShown.length ? `<div class="subhead">2 Landmark Case Laws (Ch. 8)</div><div class="grid-2">${cShown.map(c => `
+          <div class="card strip-law">
+            <div class="card-top"><div><span class="badge b-law mono">${c[1]}</span><h3 class="card-title" style="margin-top:5px;">${c[0]}</h3></div>${flagBtn('cs-'+c[1])}</div>
+            <p style="margin:0;font-size:0.92rem;line-height:1.55;">${c[2]}</p>
+          </div>`).join('')}</div>` : ''}
+
+        ${hShown.length ? `<div class="subhead">Hours Clause &amp; Liability "One Loss" (Ch. 8 pp. 152–155)</div>
+          <div class="card strip-warn"><div class="table-wrap"><table>
+            <thead><tr><th>Peril / Liability</th><th>Duration / Rule</th><th>Exact Nuance</th></tr></thead>
+            <tbody>${hShown.map(h => `<tr><td><strong>${h[0]}</strong></td><td>${h[1]}</td><td style="color:var(--text-secondary);">${h[2]}</td></tr>`).join('')}</tbody>
+          </table></div></div>` : ''}
+
+        <div class="subhead no-print">3 Quick Formula Sanity Verifiers</div>
+        <div class="grid-3 no-print">
+          <div class="card strip-accent">
+            <h4 style="margin:0;font-family:var(--font-serif);font-size:1.08rem;">Net Line vs. Gross Line</h4>
+            <div class="card-sub">Ch. 3 pp. 42–43</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>QS Limit (₹)</label><input id="c-qs" type="number" value="100000" /></div>
+              <div class="calc-field"><label>Retention (₹)</label><input id="c-ret" type="number" value="10000" /></div>
+              <div class="calc-field"><label>Lines</label><input id="c-ln" type="number" value="9" /></div>
+            </div>
+            <div class="calc-out" id="c-ng-out"></div>
+          </div>
+
+          <div class="card strip-warn">
+            <h4 style="margin:0;font-family:var(--font-serif);font-size:1.08rem;">Burning Cost Load (÷ not ×)</h4>
+            <div class="card-sub">Ch. 4 printed p. 62 (PDF #66)</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Pure BC (%)</label><input id="c-bc" type="number" step="0.01" value="2.10" /></div>
+              <div class="calc-field"><label>Load (%)</label><input id="c-ld" type="number" value="30" /></div>
+            </div>
+            <div class="calc-out" id="c-bc-out"></div>
+          </div>
+
+          <div class="card strip-law">
+            <h4 style="margin:0;font-family:var(--font-serif);font-size:1.08rem;">Earned Prem (Ch. 9 p. 170)</h4>
+            <div class="card-sub">+ Incoming PR vs. printed "Less"</div>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Ceded</label><input id="c-cp" type="number" value="178436" /></div>
+              <div class="calc-field"><label>In PR</label><input id="c-ip" type="number" value="65658" /></div>
+              <div class="calc-field"><label>Out PR</label><input id="c-op" type="number" value="71374" /></div>
+            </div>
+            <div class="calc-out" id="c-ep-out"></div>
+          </div>
+        </div>`;
+
+      bindCalcs();
+    }
+
+    function bindCalcs() {
+      const fmt = n => Math.round(n).toLocaleString('en-IN');
+      const ng = () => {
+        const qs = +document.getElementById('c-qs').value || 0;
+        const ret = +document.getElementById('c-ret').value || 0;
+        const ln = +document.getElementById('c-ln').value || 0;
+        document.getElementById('c-ng-out').innerHTML = `${ln} Net Lines: <b>₹${fmt(ln*ret)}</b><br>${ln} Gross Lines: <b>₹${fmt(ln*qs)}</b><br>Own retention: <b>₹${fmt(ret)}</b>`;
+      };
+      const bc = () => {
+        const v = +document.getElementById('c-bc').value || 0;
+        const ld = Math.min(99, Math.max(0, +document.getElementById('c-ld').value || 0));
+        document.getElementById('c-bc-out').innerHTML = `RIGHT (×100/${100-ld}): <b style="color:var(--ok);">${(v*100/(100-ld)).toFixed(3)}%</b><br>WRONG (×${(1+ld/100).toFixed(2)}): <b style="color:var(--err);">${(v*(1+ld/100)).toFixed(3)}%</b>`;
+      };
+      const ep = () => {
+        const cp = +document.getElementById('c-cp').value || 0;
+        const ip = +document.getElementById('c-ip').value || 0;
+        const op = +document.getElementById('c-op').value || 0;
+        const right = cp + ip - op;
+        document.getElementById('c-ep-out').innerHTML = `TRUE (+ In PR): <b style="color:var(--ok);">₹${fmt(right)}</b><br>Printed "Less": <b style="color:var(--err);">₹${fmt(cp-ip-op)}</b><br>LR (Incurred 1,26,652): <b>${((126652/Math.max(1,right))*100).toFixed(2)}%</b>`;
+      };
+      ['c-qs','c-ret','c-ln'].forEach(i => document.getElementById(i).addEventListener('input', ng));
+      ['c-bc','c-ld'].forEach(i => document.getElementById(i).addEventListener('input', bc));
+      ['c-cp','c-ip','c-op'].forEach(i => document.getElementById(i).addEventListener('input', ep));
+      ng(); bc(); ep();
+    }
+
+    function renderAll() {
+      updateFlagUI();
+      renderLines();
+      renderCompare();
+      renderAliases();
+      renderDocs();
+      renderWho();
+      renderLimits();
+    }
+
+    renderAll();
+    switchTab(state.tab || 'lines');
+  </script>
+</body>
+</html>
