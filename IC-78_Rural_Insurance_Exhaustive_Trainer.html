@@ -723,8 +723,10 @@ function pickHL(side) {
   updateScore(ok);
   const ba = document.getElementById('hl-a'), bb = document.getElementById('hl-b');
   ba.disabled = bb.disabled = true;
-  ba.classList.add(aWins ? 'ok' : (side === 'a' ? 'no' : ''));
-  bb.classList.add(!aWins ? 'ok' : (side === 'b' ? 'no' : ''));
+  if (aWins) ba.classList.add('ok');
+  else if (side === 'a') ba.classList.add('no');
+  if (!aWins) bb.classList.add('ok');
+  else if (side === 'b') bb.classList.add('no');
   document.getElementById('g-fb').innerHTML = `
     <div class="fb-box ${ok ? 'ok' : 'no'}">
       <strong>${ok ? 'Correct!' : 'Not quite!'}</strong><br>
