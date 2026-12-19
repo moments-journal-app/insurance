@@ -1,21 +1,9 @@
-
-
-
-
-Shaifali
-Pro
-
-
-IC-78_30Min_Rapid_Revision
-
-Export
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IC-78 Rural Insurance — 30-Minute Rapid Revision (by Rate &amp; %)</title>
+<title>IC-78 Rural Insurance — Complete Rate-Sorted Trainer &amp; Mini-Games</title>
 <style>
   :root {
     --bg: #EFF3EE;
@@ -39,66 +27,76 @@ Export
     background: var(--bg); color: var(--ink);
     font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
-  main { max-width: 820px; margin: 0 auto; padding: 18px 14px 60px; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px 14px 64px; }
   h1 { font: 700 24px/1.22 Georgia, serif; margin: 0 0 4px; color: var(--ink); }
-  h2 { font: 700 18px/1.25 Georgia, serif; margin: 0; color: var(--acc2); }
-  .sub { color: var(--mut); font-size: 13.5px; margin: 0 0 14px; }
+  h2 { font: 700 18.5px/1.25 Georgia, serif; margin: 0; color: var(--acc2); }
+  h3 { font: 700 15.5px/1.3 Georgia, serif; margin: 12px 0 6px; color: var(--ink); }
+  .sub { color: var(--mut); font-size: 13.5px; margin: 0 0 12px; }
 
-  /* Sticky Control Bar */
-  .toolbar {
-    position: sticky; top: 0; z-index: 50;
+  /* Sticky Top Nav & Tabs */
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 60;
     background: rgba(239, 243, 238, 0.96);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--line);
-    padding: 10px 0; margin-bottom: 14px;
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    padding: 8px 0 10px; margin-bottom: 14px;
   }
-  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  button {
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    align-items: center; justify-content: space-between;
+  }
+  .tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn, button {
     background: var(--card); border: 1px solid var(--line); color: var(--ink);
-    border-radius: 8px; padding: 7px 12px; font: 600 12.5px inherit;
+    border-radius: 9px; padding: 7px 12px; font: 600 12.8px inherit;
     cursor: pointer; transition: 0.15s;
   }
-  button:hover { border-color: var(--acc); }
-  button.primary { background: var(--acc); color: #fff; border-color: var(--acc); }
-  button.primary:hover { background: var(--acc2); }
-  .timer-pill {
+  .tab-btn:hover, button:hover { border-color: var(--acc); }
+  .tab-btn.active {
+    background: var(--acc); color: #fff; border-color: var(--acc);
+  }
+  .btn-primary {
+    background: var(--ink); color: #fff; border-color: var(--ink);
+  }
+  .btn-primary:hover { background: var(--acc2); border-color: var(--acc2); }
+  .btn-acc {
+    background: var(--acc); color: #fff; border-color: var(--acc);
+  }
+  .btn-acc:hover { background: var(--acc2); }
+  .score-pill {
     background: var(--ink); color: #fff; border-radius: 20px;
-    padding: 6px 13px; font: 700 13px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 5px 12px; font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace;
     display: inline-flex; align-items: center; gap: 8px;
   }
 
-  /* Jump links */
-  .jumps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .jumps a {
-    text-decoration: none; background: var(--card); border: 1px solid var(--line);
-    color: var(--acc2); font-size: 12.5px; font-weight: 600;
-    padding: 5px 10px; border-radius: 16px;
-  }
-  .jumps a:hover { border-color: var(--acc); background: var(--ok-bg); }
+  /* Views */
+  .view { display: none; }
+  .view.active { display: block; }
 
-  /* Section Cards */
-  section {
+  /* Cards & Sections */
+  section, .card {
     background: var(--card); border: 1px solid var(--line);
     border-left: 5px solid var(--acc); border-radius: 12px;
-    padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow);
-    scroll-margin-top: 72px;
+    padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
   }
   section.done { border-left-color: #88A896; opacity: 0.88; }
   .sec-head {
     display: flex; justify-content: space-between; align-items: center;
-    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
     padding-bottom: 8px; border-bottom: 1px solid var(--line);
   }
   .badge {
     font-size: 11.5px; font-weight: 700; padding: 3px 9px;
     border-radius: 12px; background: var(--chip); color: var(--acc2);
+    display: inline-block;
   }
+  .badge.rust { background: var(--rust-bg); color: var(--rust); }
+  .badge.amber { background: var(--amber-bg); color: var(--amber); }
   .done-toggle {
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 12.5px; font-weight: 600; color: var(--mut); cursor: pointer;
   }
-  .done-toggle input { width: 16px; height: 16px; accent-color: var(--acc); cursor: pointer; }
+  .done-toggle input { width: 16px; height: 16px; accent-color: var(--acc); }
 
   /* Tables */
   .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
@@ -107,22 +105,18 @@ Export
     background: #E4EDE5; color: var(--acc2); font-weight: 700;
     text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
   }
-  td {
-    padding: 8px 10px; border-bottom: 1px solid var(--line);
-    vertical-align: top;
-  }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   tr:last-child td { border-bottom: 0; }
   td.rate {
     font-weight: 700; color: var(--acc2); white-space: nowrap;
-    width: 115px; background: #F8FAF8;
+    width: 120px; background: #F8FAF8;
   }
 
-  /* Quiz / Hide mode */
+  /* Active Recall Masking */
   body.hide-mode td.recall {
     color: transparent !important;
     background: repeating-linear-gradient(-45deg, #EEF3EE, #EEF3EE 6px, #E4ECE5 6px, #E4ECE5 12px);
-    cursor: pointer; user-select: none; border-radius: 4px;
-    position: relative;
+    cursor: pointer; user-select: none; position: relative;
   }
   body.hide-mode td.recall::after {
     content: "Tap to reveal";
@@ -130,259 +124,717 @@ Export
     position: absolute; left: 10px; top: 8px;
   }
   body.hide-mode td.recall.revealed {
-    color: var(--ink) !important; background: var(--ok-bg) !important;
-    user-select: auto;
+    color: var(--ink) !important; background: var(--ok-bg) !important; user-select: auto;
   }
   body.hide-mode td.recall.revealed::after { content: none; }
 
-  /* Bullet Lists & Callouts */
-  ul.compact { margin: 6px 0 0; padding-left: 18px; }
-  ul.compact li { margin: 6px 0; font-size: 13.8px; }
-  .callout {
-    background: var(--amber-bg); border-left: 4px solid var(--amber);
-    padding: 9px 12px; border-radius: 8px; margin-top: 10px;
-    font-size: 13.5px; color: #5A3808;
-  }
-  .ladder {
-    display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px;
-  }
+  /* Ladders & Callouts */
+  .ladder { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
   .step {
     background: var(--chip); border: 1px solid var(--line);
     border-radius: 8px; padding: 5px 9px; font-size: 13px;
   }
   .step b { color: var(--acc2); }
-
-  @media print {
-    .toolbar, .jumps, .done-toggle { display: none !important; }
-    body { background: #fff; font-size: 11.5px; }
-    main { max-width: 100%; padding: 0; }
-    section { box-shadow: none; break-inside: avoid; margin-bottom: 10px; border-width: 1px; }
+  .callout {
+    background: var(--amber-bg); border-left: 4px solid var(--amber);
+    padding: 9px 12px; border-radius: 8px; margin-top: 10px;
+    font-size: 13.5px; color: #5A3808;
   }
-  @media (max-width: 560px) {
+  ul.compact { margin: 6px 0 0; padding-left: 18px; }
+  ul.compact li { margin: 5px 0; font-size: 13.6px; }
+
+  /* Mini-Games Hub */
+  .game-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px; margin-bottom: 14px;
+  }
+  .game-tile {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px; text-align: left;
+    cursor: pointer; box-shadow: var(--shadow); transition: 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .game-tile:hover { border-color: var(--acc); transform: translateY(-1px); }
+  .game-tile b { display: block; font: 700 15.5px Georgia, serif; color: var(--ink); margin-bottom: 4px; }
+  .game-tile small { color: var(--mut); font-size: 12.8px; line-height: 1.4; }
+  .game-tile .badge { align-self: flex-start; margin-top: 8px; }
+
+  /* Game Options */
+  .opt-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+  .opt-grid.two { grid-template-columns: 1fr 1fr; }
+  .opt-btn {
+    width: 100%; text-align: left; padding: 12px 14px;
+    background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 10px; font: 600 14px/1.35 inherit; cursor: pointer;
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--acc); background: #F8FBF8; }
+  .opt-btn.ok { background: var(--ok-bg); border-color: var(--acc); color: var(--acc2); }
+  .opt-btn.no { background: var(--rust-bg); border-color: var(--rust); color: var(--rust); }
+  .opt-btn:disabled { cursor: default; }
+
+  .prompt-text {
+    font: 700 17.5px/1.35 Georgia, serif; margin: 8px 0 6px; color: var(--ink);
+  }
+  .fb-box {
+    margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+    background: #F4F7F4; border: 1px solid var(--line); font-size: 13.8px;
+  }
+  .fb-box.ok { background: var(--ok-bg); border-color: var(--acc); }
+  .fb-box.no { background: var(--rust-bg); border-color: var(--rust); }
+
+  /* Match Columns */
+  .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .match-item {
+    width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 9px;
+    font: 500 13.2px/1.35 inherit; cursor: pointer;
+  }
+  .match-item.sel { border-color: var(--acc); background: var(--ok-bg); }
+  .match-item.done { opacity: 0.48; border-style: dashed; cursor: default; }
+
+  /* Sort / Order chips */
+  .chip-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .sort-chip {
+    background: var(--card); border: 1.5px solid var(--acc); color: var(--acc2);
+    border-radius: 10px; padding: 8px 12px; font: 700 13.5px inherit; cursor: pointer;
+  }
+  .sort-chip.picked { background: var(--chip); border-color: var(--line); color: var(--mut); opacity: 0.5; cursor: default; }
+  .answer-slots {
+    display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px;
+    padding: 8px; border: 1.5px dashed var(--line); border-radius: 10px; background: #FAFCFA;
+  }
+
+  /* Toolbar inside study sheet */
+  .sub-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .jumps { display: flex; flex-wrap: wrap; gap: 6px; }
+  .jumps a {
+    text-decoration: none; background: var(--card); border: 1px solid var(--line);
+    color: var(--acc2); font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 14px;
+  }
+  .jumps a:hover { background: var(--ok-bg); border-color: var(--acc); }
+
+  @media (max-width: 580px) {
+    .opt-grid.two, .match-cols { grid-template-columns: 1fr; }
     h1 { font-size: 20px; }
     td.rate { width: auto; white-space: normal; }
+  }
+  @media print {
+    .nav-wrap, .sub-bar, .done-toggle, #view-games { display: none !important; }
+    .view { display: block !important; }
+    body { background: #fff; font-size: 11px; }
+    section { box-shadow: none; break-inside: avoid; margin-bottom: 10px; }
   }
 </style>
 </head>
 <body>
 <main>
-  <h1>IC-78 Rural Insurance: 30-Minute Rapid Revision</h1>
-  <p class="sub">Chapters 12 &amp; 13 (2024 Ed.) · Arranged by matching <strong>rates, % and numerical clusters</strong> instead of policy categories.</p>
+  <h1>IC-78 Rural Insurance: Complete Rate-Sorted Trainer</h1>
+  <p class="sub">Chapters 12 &amp; 13 (2024 Ed.) · <strong>Rate/% grouped study sheet</strong> + <strong>Non-numerical essentials</strong> + <strong>5 memory mini-games</strong>.</p>
 
-  <div class="toolbar">
-    <div class="btn-group">
-      <button class="primary" id="btn-hide" onclick="toggleHide()">Active Recall: Hide Answers</button>
-      <button onclick="window.print()">Print / Save PDF</button>
-    </div>
-    <div class="btn-group">
-      <span class="timer-pill" id="timer-display">30:00</span>
-      <button id="btn-timer" onclick="toggleTimer()">Start 30m</button>
-      <button onclick="resetTimer()">Reset</button>
+  <div class="nav-wrap">
+    <div class="tabs">
+      <div class="tab-group">
+        <button class="tab-btn active" data-tab="sheet" onclick="switchTab('sheet')">Study Sheet (All Data)</button>
+        <button class="tab-btn" data-tab="games" onclick="switchTab('games')">Mini-Games (5 Modes)</button>
+        <button class="tab-btn" data-tab="nonnum" onclick="switchTab('nonnum')">Exclusions, Laws &amp; Claims</button>
+      </div>
+      <div class="tab-group">
+        <span class="score-pill" id="global-score" title="Mini-game score">Score: 0 · Streak: 0</span>
+      </div>
     </div>
   </div>
 
-  <nav class="jumps" aria-label="Jump to section">
-    <a href="#s1">0–8m: Premium %</a>
-    <a href="#s2">8–16m: Claim Payouts %</a>
-    <a href="#s3">16–22m: Excess, Discounts &amp; Wait</a>
-    <a href="#s4">22–26m: Quotas &amp; Ladders</a>
-    <a href="#s5">26–30m: Ages, Clusters &amp; MCQ Traps</a>
-  </nav>
-
-  <!-- BLOCK 1 -->
-  <section id="s1">
-    <div class="sec-head">
-      <div>
-        <span class="badge">Minutes 0–8</span>
-        <h2>1. Premium Rates (Grouped by Exact %)</h2>
+  <!-- ====================================================== -->
+  <!-- TAB 1: RATE-SORTED STUDY SHEET (WITH ACTIVE RECALL)    -->
+  <!-- ====================================================== -->
+  <div id="view-sheet" class="view active">
+    <div class="sub-bar">
+      <div class="jumps">
+        <a href="#s1">Premium %</a>
+        <a href="#s2">Payouts %</a>
+        <a href="#s3">Excess/Disc/Wait</a>
+        <a href="#s4">Ladders</a>
+        <a href="#s5">Clusters &amp; Ages</a>
+        <a href="#s6">Extra Limits &amp; TP</a>
       </div>
-      <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's1')"> Done</label>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Rate / %</th><th>Provisions Sharing This Rate</th></tr></thead>
-        <tbody>
-          <tr><td class="rate">0.070%</td><td class="recall">Lift Irrigation (if all items insured)</td></tr>
-          <tr><td class="rate">0.85%</td><td class="recall">Cattle PTD extra — Scheme (Net)</td></tr>
-          <tr><td class="rate">1.00%</td><td class="recall">Cattle PTD extra — Non-Scheme (Gross) &amp; Exotic; Cattle transit beyond 80 km (road/rail only); Draught Horses/Yaks PTD extra; Camels PTD extra</td></tr>
-          <tr><td class="rate">1.25%</td><td class="recall">Plantations; Sugarcane</td></tr>
-          <tr><td class="rate">1.5%</td><td class="recall">PMFBY max farmer premium — Rabi food &amp; oilseed crops</td></tr>
-          <tr><td class="rate">2.0%</td><td class="recall">Aquaculture Sec I (other areas); PMFBY max farmer premium — Kharif food &amp; oilseed crops</td></tr>
-          <tr><td class="rate">2.25%</td><td class="recall">Cattle Death — Scheme (Net)</td></tr>
-          <tr><td class="rate">3.0%</td><td class="recall">Aquaculture Sec I (cyclone-prone areas) <em>(Note: Hut Ins. is Rs. 3 per mille = 0.3%)</em></td></tr>
-          <tr><td class="rate">4.0%</td><td class="recall">Cattle Death — Non-Scheme (Gross); Sheep &amp; Goat (Indigenous); Draught Horses/Yaks Death; Aquaculture Sec II extra (over Sec I); Camels Death <em>(range: 4%–6%)</em></td></tr>
-          <tr><td class="rate">4.5%</td><td class="recall">Temple Elephants</td></tr>
-          <tr><td class="rate">5.0%</td><td class="recall">Sheep &amp; Goat (Cross-bred); Other Elephants; Pigs <em>(on peak value)</em>; Zoo Animals; Horticulture crops; Floriculture; PMFBY max farmer premium — Yearly commercial/horticultural crops</td></tr>
-          <tr><td class="rate">6.0%</td><td class="recall">Cattle Death — Exotic <em>(4% + 2% extra)</em>; Sheep &amp; Goat (Exotic); Camels Death <em>(upper end of 4%–6%)</em></td></tr>
-          <tr><td class="rate">7.0%</td><td class="recall">Rabbits <em>(total Aquaculture Sec II cyclone rate = 3% + 4% = 7%)</em></td></tr>
-          <tr><td class="rate">7.5%</td><td class="recall">Circus Animals &amp; birds <em>(wild animals banned in circuses)</em></td></tr>
-          <tr><td class="rate">10.0%</td><td class="recall">Betelvine</td></tr>
-          <tr><td class="rate">15.0%</td><td class="recall">Salt Works — Earthwork / mud work</td></tr>
-          <tr><td class="rate">30.0%</td><td class="recall">Salt Works — Salt stored on platform</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- BLOCK 2 -->
-  <section id="s2">
-    <div class="sec-head">
-      <div>
-        <span class="badge">Minutes 8–16</span>
-        <h2>2. Claim Payouts, Indemnity &amp; Co-Insurance %</h2>
+      <div class="tab-group">
+        <button class="btn-acc" id="btn-hide" onclick="toggleHide()">Hide Answers (Active Recall)</button>
+        <button onclick="window.print()">Print / PDF</button>
       </div>
-      <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's2')"> Done</label>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Percentage</th><th>Provisions Sharing This %</th></tr></thead>
-        <tbody>
-          <tr><td class="rate">100%</td><td class="recall">Scheme Cattle Death (Agreed Value); Agricultural Pump Set SI (new replacement value); Farmers' Pkg Pump Set SI (market value); Draught Horses/Yaks SI (market value); Rabbits SI (market value)</td></tr>
-          <tr><td class="rate">80%</td><td class="recall">Draught Horses/Yaks Death; Camels Death <em>(or MV, whichever less)</em>; Elephants <em>(of MV, excl. tusk)</em>; Pigs <em>(of SI)</em>; Honey Bee <em>(insurer share)</em>; Horticulture / Plantations <em>(insurer share above franchise)</em></td></tr>
-          <tr><td class="rate">75%</td><td class="recall">Cattle PTD; Ducks <em>(of value at death)</em>; Draught Horses/Yaks PTD; Camels PTD; Animal Driven Cart — Rubber tyres <strong>Total Loss</strong></td></tr>
-          <tr><td class="rate">70%</td><td class="recall">Rabbits Death <em>(of SI or MV, whichever less)</em></td></tr>
-          <tr><td class="rate">50%</td><td class="recall">Animal Driven Cart — Rubber tyres <strong>Damage</strong>; Group Hut State Govt co-insurance share; Standalone Health Insurers' rural quota <em>(50% of General Insurers' quota)</em>; PMFBY Centre:State subsidy split <em>(50:50)</em></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
 
-  <!-- BLOCK 3 -->
-  <section id="s3">
-    <div class="sec-head">
-      <div>
-        <span class="badge">Minutes 16–22</span>
-        <h2>3. Excess, Franchise, Discounts &amp; Waiting Periods</h2>
+    <section id="s1">
+      <div class="sec-head">
+        <div><span class="badge">Block 1</span><h2>Premium Rates (Grouped by Exact %)</h2></div>
+        <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's1')"> Mastered</label>
       </div>
-      <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's3')"> Done</label>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Category</th><th>Key Figures</th></tr></thead>
-        <tbody>
-          <tr><td class="rate">Excess / Franchise %</td><td class="recall"><strong>5%:</strong> Broiler flock mortality excess (each batch) &nbsp;|&nbsp; <strong>10%:</strong> Horticulture / Plantations franchise (10% of SI/acre OR Rs. 1,000/acre, higher); Rural Accident Pkg optional hosp. (10% of Capital SI) &nbsp;|&nbsp; <strong>20%:</strong> Aquaculture compulsory excess (salvage IS deducted) &nbsp;|&nbsp; <strong>30%:</strong> Salt Works compulsory excess (earthwork &amp; platform salt)</td></tr>
-          <tr><td class="rate">Discounts %</td><td class="recall"><strong>5%:</strong> Poultry Good Features (any 5 of 7 features) &nbsp;|&nbsp; <strong>15% / 20% / 25%:</strong> Poultry NCD (1 / 2 / 3 claim-free yrs) &nbsp;|&nbsp; <strong>25%:</strong> Draught Horses / Yaks 3, 4 or 5-yr Master Policy</td></tr>
-          <tr><td class="rate">Flat Rupee Excesses</td><td class="recall"><strong>Rs. 25:</strong> Pedal Cycle &amp; Cycle Rickshaw &nbsp;|&nbsp; <strong>Rs. 100 / Rs. 200:</strong> Animal Driven Cart / Tonga &nbsp;|&nbsp; <strong>Rs. 1,000:</strong> Lift Irrigation general excess (Machinery Breakdown: 1% or Rs. 1,000, higher)</td></tr>
-          <tr><td class="rate">Waiting Periods</td><td class="recall"><strong>5 days:</strong> Silkworm disease &nbsp;|&nbsp; <strong>15 days:</strong> Cattle disease &nbsp;|&nbsp; <strong>2 months:</strong> Cattle PTD admissibility</td></tr>
-          <tr><td class="rate">Notice / Docs</td><td class="recall"><strong>12 hrs:</strong> Poultry epidemic notice &nbsp;|&nbsp; <strong>24 hrs:</strong> Aquaculture notice (docs <strong>14 days</strong>) &nbsp;|&nbsp; <strong>72 hrs:</strong> PMFBY reporting &nbsp;|&nbsp; <strong>7 days / 30 days:</strong> Scheme Cattle intimation / docs</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rate / %</th><th>Provisions Sharing This Rate</th></tr></thead>
+          <tbody>
+            <tr><td class="rate">0.070%</td><td class="recall">Lift Irrigation (if all items insured)</td></tr>
+            <tr><td class="rate">0.3% (Rs.3‰)</td><td class="recall">Hut Insurance (Individual &amp; Group base rate: Rs. 3 per mille)</td></tr>
+            <tr><td class="rate">0.85%</td><td class="recall">Cattle PTD extra — Scheme (Net)</td></tr>
+            <tr><td class="rate">1.00%</td><td class="recall">Cattle PTD extra — Non-Scheme (Gross) &amp; Exotic; Cattle transit beyond 80 km (road/rail only); Draught Horses/Yaks PTD extra; Camels PTD extra</td></tr>
+            <tr><td class="rate">1.25%</td><td class="recall">Plantations; Sugarcane</td></tr>
+            <tr><td class="rate">1.5%</td><td class="recall">PMFBY max farmer premium — Rabi food &amp; oilseed crops</td></tr>
+            <tr><td class="rate">2.0%</td><td class="recall">Aquaculture Sec I (other areas); PMFBY max farmer premium — Kharif food &amp; oilseed crops</td></tr>
+            <tr><td class="rate">2.25%</td><td class="recall">Cattle Death — Scheme (Net)</td></tr>
+            <tr><td class="rate">3.0%</td><td class="recall">Aquaculture Sec I (cyclone-prone areas)</td></tr>
+            <tr><td class="rate">4.0%</td><td class="recall">Cattle Death — Non-Scheme (Gross); Sheep &amp; Goat (Indigenous); Draught Horses/Yaks Death; Aquaculture Sec II extra (over Sec I); Camels Death <em>(range 4%–6%)</em></td></tr>
+            <tr><td class="rate">4.5%</td><td class="recall">Temple Elephants</td></tr>
+            <tr><td class="rate">5.0%</td><td class="recall">Sheep &amp; Goat (Cross-bred); Other Elephants; Pigs <em>(on peak value)</em>; Zoo Animals; Horticulture crops; Floriculture; PMFBY max farmer premium — Yearly commercial/horticultural crops</td></tr>
+            <tr><td class="rate">6.0%</td><td class="recall">Cattle Death — Exotic <em>(4% + 2% extra)</em>; Sheep &amp; Goat (Exotic); Camels Death <em>(upper end)</em></td></tr>
+            <tr><td class="rate">7.0%</td><td class="recall">Rabbits <em>(total Aquaculture Sec II cyclone rate = 3% + 4% = 7%)</em></td></tr>
+            <tr><td class="rate">7.5%</td><td class="recall">Circus Animals &amp; birds <em>(wild animals banned in circuses)</em></td></tr>
+            <tr><td class="rate">10.0%</td><td class="recall">Betelvine</td></tr>
+            <tr><td class="rate">15.0%</td><td class="recall">Salt Works — Earthwork / mud work</td></tr>
+            <tr><td class="rate">30.0%</td><td class="recall">Salt Works — Salt stored on platform</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <!-- BLOCK 4 -->
-  <section id="s4">
-    <div class="sec-head">
-      <div>
-        <span class="badge">Minutes 22–26</span>
-        <h2>4. Quotas, Malus &amp; Aquaculture Valuation Ladders</h2>
+    <section id="s2">
+      <div class="sec-head">
+        <div><span class="badge">Block 2</span><h2>Claim Payouts, Indemnity &amp; Co-Insurance %</h2></div>
+        <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's2')"> Mastered</label>
       </div>
-      <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's4')"> Done</label>
-    </div>
-    <p style="margin:0 0 4px;font-size:13.5px;"><strong>General Insurer Rural Quota (% of Gross Direct Premium):</strong></p>
-    <div class="ladder">
-      <span class="step">Yr 1: <b>2%</b></span>
-      <span class="step">Yr 2: <b>3%</b></span>
-      <span class="step">Yrs 3–7: <b>5%</b></span>
-      <span class="step">Yr 8: <b>6%</b></span>
-      <span class="step">Yr 9+: <b>7%</b></span>
-      <span class="step">Standalone Health: <b>50%</b> of above</span>
-    </div>
-    <p style="margin:8px 0 4px;font-size:13.5px;"><strong>Cattle Malus Ladder (by Claim Ratio):</strong></p>
-    <div class="ladder">
-      <span class="step">100–110%: <b>20%</b></span>
-      <span class="step">111–130%: <b>33%</b></span>
-      <span class="step">131–160%: <b>60%</b></span>
-      <span class="step">161–200%: <b>100%</b></span>
-      <span class="step">&gt;200%: revise rate for <b>90%</b> ratio</span>
-    </div>
-    <p style="margin:8px 0 4px;font-size:13.5px;"><strong>Aquaculture 9-Fortnight Valuation (% of input SI · 4.5 months from PL-15 to 20):</strong></p>
-    <div class="ladder">
-      <span class="step">F1: <b>15%</b></span>
-      <span class="step">F2: <b>19%</b></span>
-      <span class="step">F3: <b>24%</b></span>
-      <span class="step">F4: <b>30%</b></span>
-      <span class="step">F5: <b>40%</b></span>
-      <span class="step">F6: <b>52%</b></span>
-      <span class="step">F7: <b>67%</b></span>
-      <span class="step">F8: <b>83%</b></span>
-      <span class="step">F9: <b>100%</b></span>
-    </div>
-  </section>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Percentage</th><th>Provisions Sharing This %</th></tr></thead>
+          <tbody>
+            <tr><td class="rate">100%</td><td class="recall">Scheme Cattle Death (Agreed Value); Agri Pump Set SI (new replacement value); Farmers' Pkg Pump Set SI (MV); Draught Horses/Yaks SI (MV); Rabbits SI (MV)</td></tr>
+            <tr><td class="rate">80%</td><td class="recall">Draught Horses/Yaks Death; Camels Death <em>(or MV, less)</em>; Elephants <em>(of MV, excl. tusk)</em>; Pigs <em>(of SI)</em>; Honey Bee <em>(insurer share)</em>; Horticulture / Plantations <em>(insurer share above franchise)</em></td></tr>
+            <tr><td class="rate">75%</td><td class="recall">Cattle PTD; Ducks <em>(of value at death)</em>; Draught Horses/Yaks PTD; Camels PTD; Animal Driven Cart — Rubber tyres <strong>Total Loss</strong></td></tr>
+            <tr><td class="rate">70%</td><td class="recall">Rabbits Death <em>(of SI or MV, less)</em></td></tr>
+            <tr><td class="rate">50%</td><td class="recall">Animal Driven Cart — Rubber tyres <strong>Damage</strong>; Group Hut State Govt co-insurance share; Standalone Health Insurers' rural quota <em>(50% of General)</em>; PMFBY Centre:State subsidy split <em>(50:50)</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <!-- BLOCK 5 -->
-  <section id="s5">
-    <div class="sec-head">
-      <div>
-        <span class="badge">Minutes 26–30</span>
-        <h2>5. Same-Number Clusters, Ages &amp; Official MCQ Traps</h2>
+    <section id="s3">
+      <div class="sec-head">
+        <div><span class="badge">Block 3</span><h2>Excess, Franchise, Discounts &amp; Waiting / Notice Periods</h2></div>
+        <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's3')"> Mastered</label>
       </div>
-      <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's5')"> Done</label>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Group</th><th>Key Figures</th></tr></thead>
+          <tbody>
+            <tr><td class="rate">Excess / Franchise</td><td class="recall"><strong>5%:</strong> Broiler flock mortality excess (each batch) | <strong>10%:</strong> Horticulture / Plantations franchise (10% of SI/acre OR Rs. 1,000/acre, higher); Rural Accident Pkg opt. hosp. (10% of Capital SI) | <strong>20%:</strong> Aquaculture compulsory excess (salvage IS deducted) | <strong>30%:</strong> Salt Works compulsory excess (earthwork &amp; platform salt)</td></tr>
+            <tr><td class="rate">Discounts %</td><td class="recall"><strong>5%:</strong> Poultry Good Features (any 5 of 7 features) | <strong>15% / 20% / 25%:</strong> Poultry NCD (1 / 2 / 3 claim-free yrs) | <strong>25%:</strong> Draught Horses / Yaks 3, 4 or 5-yr Master Policy</td></tr>
+            <tr><td class="rate">Flat Rs. Excess</td><td class="recall"><strong>Rs. 25:</strong> Pedal Cycle &amp; Cycle Rickshaw | <strong>Rs. 100 / Rs. 200:</strong> Animal Driven Cart / Tonga | <strong>Rs. 1,000:</strong> Lift Irrigation general excess (Machinery Breakdown: 1% or Rs. 1,000, higher)</td></tr>
+            <tr><td class="rate">Waiting Periods</td><td class="recall"><strong>5 days:</strong> Silkworm disease | <strong>15 days:</strong> Cattle disease | <strong>2 months:</strong> Cattle PTD admissibility</td></tr>
+            <tr><td class="rate">Notice / Docs</td><td class="recall"><strong>12 hrs:</strong> Poultry epidemic notice | <strong>24 hrs:</strong> Aquaculture notice (docs <strong>14 days</strong>) | <strong>72 hrs:</strong> PMFBY reporting | <strong>7 days / 30 days:</strong> Scheme Cattle intimation / docs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <div class="sec-head">
+        <div><span class="badge">Block 4</span><h2>Quotas, Malus &amp; Aquaculture Valuation Ladders</h2></div>
+        <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's4')"> Mastered</label>
+      </div>
+      <p style="margin:0 0 4px;font-size:13.2px;"><strong>General Insurer Rural Quota (% of Gross Direct Premium):</strong></p>
+      <div class="ladder">
+        <span class="step">Yr 1: <b>2%</b></span><span class="step">Yr 2: <b>3%</b></span>
+        <span class="step">Yrs 3–7: <b>5%</b></span><span class="step">Yr 8: <b>6%</b></span>
+        <span class="step">Yr 9+: <b>7%</b></span><span class="step">Standalone Health: <b>50%</b> of above</span>
+      </div>
+      <p style="margin:8px 0 4px;font-size:13.2px;"><strong>Cattle Malus Ladder (by Claim Ratio):</strong></p>
+      <div class="ladder">
+        <span class="step">100–110%: <b>20%</b></span><span class="step">111–130%: <b>33%</b></span>
+        <span class="step">131–160%: <b>60%</b></span><span class="step">161–200%: <b>100%</b></span>
+        <span class="step">&gt;200%: revise for <b>90%</b> ratio</span>
+      </div>
+      <p style="margin:8px 0 4px;font-size:13.2px;"><strong>Aquaculture 9-Fortnight Valuation (% of input SI · 4.5 mo from PL-15 to 20):</strong></p>
+      <div class="ladder">
+        <span class="step">F1: <b>15%</b></span><span class="step">F2: <b>19%</b></span><span class="step">F3: <b>24%</b></span>
+        <span class="step">F4: <b>30%</b></span><span class="step">F5: <b>40%</b></span><span class="step">F6: <b>52%</b></span>
+        <span class="step">F7: <b>67%</b></span><span class="step">F8: <b>83%</b></span><span class="step">F9: <b>100%</b></span>
+      </div>
+    </section>
+
+    <section id="s5">
+      <div class="sec-head">
+        <div><span class="badge">Block 5</span><h2>Same-Number Clusters &amp; Insurable Ages</h2></div>
+        <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's5')"> Mastered</label>
+      </div>
+      <ul class="compact">
+        <li><strong>80 km free transit:</strong> Cattle, Sheep &amp; Goat, Pigs.</li>
+        <li><strong>HP Ranges:</strong> Farmers' Pkg Pumpset <strong>5 HP</strong> | Standalone Agri Pump Set <strong>25 HP</strong> | Lift Irrigation <strong>3–200 HP</strong>.</li>
+        <li><strong>Bird Minimums:</strong> IRDP &amp; Broilers <strong>100</strong> | Non-IRDP &amp; Layers <strong>500</strong> | Hatchery <strong>2,000</strong> | Layer vet inspection <strong>&gt;5,000</strong> | Ducks <strong>100</strong> (leg band).</li>
+        <li><strong>Ages — Birds:</strong> Broilers 1d–8w | Layers 1d–20w | Hatchery 1d–72w | Ducks 6m–2y.</li>
+        <li><strong>Ages — Mammals:</strong> Rabbits 3m–3y | Pigs 6m–3y | Sheep/Goat 6m–6y (Scheme 4m–7y) | Horses/Yaks 2–8y | Stud Bulls 3–8y | Cows 2–10y | Buffaloes/Bullocks/Camels 3–12y | Elephants 5–60y.</li>
+      </ul>
+    </section>
+
+    <section id="s6">
+      <div class="sec-head">
+        <div><span class="badge">Block 6</span><h2>Additional Numerical Limits, Densities &amp; TP Caps</h2></div>
+        <label class="done-toggle"><input type="checkbox" onchange="markDone(this, 's6')"> Mastered</label>
+      </div>
+      <ul class="compact">
+        <li><strong>Rural Sector Census Definition:</strong> Population <strong>&lt; 5,000</strong> | Density <strong>&le; 400 / sq km</strong> | Male agri working pop <strong>&gt; 25%</strong>. Small/marginal farmers: <strong>~52%</strong> of rural households.</li>
+        <li><strong>Sheep &amp; Goat group discount:</strong> Min <strong>101 to 500</strong> animals.</li>
+        <li><strong>Aquaculture Stocking Densities:</strong> P. Monodon <strong>&le; 8/sq.m</strong> | Extensive <strong>&le; 10/sq.m</strong> | Semi-Intensive <strong>15–20/sq.m</strong>.</li>
+        <li><strong>Camels Bank Finance SI cap:</strong> Max <strong>Rs. 3,000</strong> (individual = MV).</li>
+        <li><strong>Honey Bee valuation examples:</strong> 10-frame ISI Teak <strong>Rs. 190</strong> (140+50) | 7-frame Janta <strong>Rs. 70</strong> (20+50).</li>
+        <li><strong>Third-Party Liability (TP):</strong> Pedal Cycle <strong>Rs. 25,000</strong> AOA | Cycle Rickshaw <strong>Rs. 25,000</strong> AOA / <strong>Rs. 50,000</strong> AOY | Animal Driven Cart <strong>Rs. 5,000</strong> AOA / <strong>Rs. 10,000</strong> AOY.</li>
+        <li><strong>Huts &amp; Packages SI:</strong> Ind. Hut <strong>Rs. 5,000 + Rs. 1,000</strong> (max <strong>200 huts</strong> contiguous) | Group Hut max <strong>Rs. 5,000</strong> (caps: <strong>Rs. 2 Cr</strong>/event, <strong>Rs. 10 Cr</strong>/yr) | Farmers' Pkg: Hut 5k+1k, 2 Cattle @2k (+breeding/calving), Cart 2k+1k, Gramin PA <strong>Rs. 6,000</strong> each | Tribal Pkg: Hut 2k+1k, PA <strong>Rs. 10,000</strong>, Hosp <strong>Rs. 4,000</strong>.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- TAB 2: 5 INTERACTIVE MINI-GAMES                        -->
+  <!-- ====================================================== -->
+  <div id="view-games" class="view">
+    <div id="game-hub">
+      <div class="game-grid">
+        <button class="game-tile" onclick="startGame('bucket')">
+          <div>
+            <b>1. Rate Bucket Blitz</b>
+            <small>A provision appears — tap the exact matching % bucket (e.g., 1%, 4%, 5%, 6%, 7%, 80%, 75%). Builds instant rate grouping!</small>
+          </div>
+          <span class="badge">Speed Recall</span>
+        </button>
+        <button class="game-tile" onclick="startGame('higher')">
+          <div>
+            <b>2. Higher or Lower?</b>
+            <small>Compare two same-unit IC-78 provisions head-to-head. Tap which one carries the higher rate, limit, or days.</small>
+          </div>
+          <span class="badge">Compare</span>
+        </button>
+        <button class="game-tile" onclick="startGame('match')">
+          <div>
+            <b>3. Cluster Match-Up</b>
+            <small>Pair 5 provisions with their exact figures. Rotates across Premiums, Payouts, Excesses, Timelines &amp; Ages.</small>
+          </div>
+          <span class="badge">Memory Pairs</span>
+        </button>
+        <button class="game-tile" onclick="startGame('order')">
+          <div>
+            <b>4. Ladder Builder</b>
+            <small>Tap scrambled steps in exact ascending order: Rural Quotas, Cattle Malus, Aqua Fortnights &amp; Poultry Ages.</small>
+          </div>
+          <span class="badge">Sequence</span>
+        </button>
+        <button class="game-tile" onclick="startGame('trap')">
+          <div>
+            <b>5. Trap Spotter (MCQ &amp; Exclusions)</b>
+            <small>Official textbook MCQ traps + "Which is EXCLUDED / NOT covered?" drills (Mango, ALC, Salt Brine, Earthquake, etc.).</small>
+          </div>
+          <span class="badge rust">Exam Traps</span>
+        </button>
+      </div>
     </div>
-    <ul class="compact">
-      <li><strong>80 km free transit:</strong> Cattle, Sheep &amp; Goat, Pigs.</li>
-      <li><strong>Rs. 5,000 + Rs. 1,000:</strong> Individual Hut SI (total Rs. 6,000) &amp; Farmers' Pkg dwelling/contents. (Group Hut max = Rs. 5,000; Tribal Pkg = Rs. 2,000 + Rs. 1,000).</li>
-      <li><strong>HP Ranges:</strong> Farmers' Pkg Pumpset <strong>5 HP</strong> | Standalone Agri Pump Set <strong>25 HP</strong> | Lift Irrigation <strong>3–200 HP</strong>.</li>
-      <li><strong>Bird Minimums:</strong> IRDP &amp; Broilers <strong>100</strong> | Non-IRDP &amp; Layers <strong>500</strong> | Hatchery <strong>2,000</strong> | Layer vet inspection <strong>&gt;5,000</strong> | Ducks <strong>100</strong> (leg band).</li>
-      <li><strong>Insurable Ages — Birds:</strong> Broilers 1d–8w | Layers 1d–20w | Hatchery 1d–72w | Ducks 6m–2y.</li>
-      <li><strong>Insurable Ages — Mammals:</strong> Rabbits 3m–3y | Pigs 6m–3y | Sheep/Goat 6m–6y (Scheme 4m–7y) | Horses/Yaks 2–8y | Stud Bulls 3–8y | Cows 2–10y | Buffaloes/Bullocks/Camels 3–12y | Elephants 5–60y.</li>
-    </ul>
-    <div class="callout">
-      <strong>High-Yield Official MCQ Traps:</strong>
-      PMFBY launched <strong>2016</strong> (not 2020), SI = <em>Avg Yield × Area × MSP</em> ·
-      Tribal Package PA = <strong>Rs. 10,000</strong> (Hosp. max Rs. 4,000) ·
-      Failed Well = financed by banks, sponsored by <strong>NABARD</strong> ·
-      Horticulture: <strong>Mango</strong> is NOT listed (GC-CBA: Grape, Citrus, Chikoo, Banana, Apple) ·
-      Market Agreement standardised form = <strong>Veterinary certificate</strong> (not "underwriting certificate").
-    </div>
-  </section>
+
+    <div id="game-arena" style="display:none;"></div>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- TAB 3: NON-NUMERICAL ESSENTIALS                        -->
+  <!-- ====================================================== -->
+  <div id="view-nonnum" class="view">
+    <section>
+      <div class="sec-head"><div><span class="badge">Laws &amp; History</span><h2>Statutes, Schemes &amp; Key Dates</h2></div></div>
+      <ul class="compact">
+        <li><strong>Regulations &amp; Sections:</strong> Obligations of Insurers to Rural &amp; Social Sectors Regs, <strong>2015</strong> · Insurance Act <strong>Sections 32B &amp; 32C</strong>.</li>
+        <li><strong>Poverty Programme Chain:</strong> IRDP (1978 launch → 1980 impl. → 1999) → SGSY → NRLM → <strong>DAY-NRLM</strong> (MoRD flagship).</li>
+        <li><strong>GIC Market Agreement Dates:</strong> Cattle <strong>1-04-1976</strong> &amp; Poultry <strong>1984</strong> (both revised <strong>1-10-1997</strong>); Aquaculture <strong>1.1.1999</strong>.</li>
+        <li><strong>PMFBY:</strong> Launched <strong>2016</strong> (not 2020); replaced NAIS &amp; MNAIS; <strong>SI = Avg Yield × Area × MSP</strong> (Area Approach); exempt from Service Tax (as printed in 2024 Ed.). Other named crop schemes: WBCIS, Pilot UPIS, CPIS.</li>
+        <li><strong>Failed Well:</strong> Dug / Bore / Dug-cum-Bore wells; financed by co-op/commercial banks, <strong>sponsored by NABARD</strong>; civil cost <em>minus</em> pumping equipment &amp; accessories.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><div><span class="badge rust">Must-Know</span><h2>Exclusions That Appear in Exams</h2></div></div>
+      <ul class="compact">
+        <li><strong>Cattle:</strong> Pleuropneumonia in <strong>Lakimpur &amp; Sitasagar (Assam)</strong>; intentional slaughter (except humane vet cert / lawful authority); theft/clandestine sale; air &amp; sea transport.</li>
+        <li><strong>Sheep &amp; Goat (7 diseases need vaccine — ESRAF-HB):</strong> Enterotoxaemia, Sheep Pox, Rinderpest, Anthrax, Foot &amp; Mouth, Haemorrhagic Septicaemia, Blackquarter.</li>
+        <li><strong>Poultry:</strong> 4 need vaccine (Marek's, Ranikhet, Fowl Pox, Infectious Bronchitis); <strong>Avian Leucosis Complex (ALC)</strong> is flatly excluded.</li>
+        <li><strong>Aquaculture:</strong> <strong>TOTAL LOSS ONLY</strong> (partial loss excluded); asphyxia, pH/salinity, plankton blooms (unless natural climatic), polyculture, normal tides.</li>
+        <li><strong>Horticulture:</strong> Flood YES, <strong>Earthquake NO</strong>; <strong>Mango</strong> is NOT in the listed 5 crops (GC-CBA: Grape, Citrus, Chikoo, Banana, Apple).</li>
+        <li><strong>Salt Works:</strong> <strong>Salt brine</strong> (salt in process of production) cannot be covered.</li>
+        <li><strong>Pigs:</strong> PTD, breeding &amp; furrowing excluded; peak-value rating.</li>
+        <li><strong>Elephants:</strong> Sum Insured <strong>excludes tusk</strong>.</li>
+        <li><strong>Zoo / Circus:</strong> Current law <strong>bans wild animals in circuses</strong>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><div><span class="badge amber">Claims &amp; ID</span><h2>Identification, Certificates &amp; Special Terms</h2></div></div>
+      <ul class="compact">
+        <li><strong>Cattle "No Tag – No Claim":</strong> Surrender ear tag; hardship exception by Competent Authority. Scheme death cert: Vet Surgeon OR <strong>any 2 of 8 local officials</strong>. No salvage deducted (same for Sheep &amp; Goat; salvage IS deducted in Aquaculture).</li>
+        <li><strong>Poultry:</strong> Flock basis (no ID); weekly mortality report (missed = treated as <strong>nil</strong>); inspect layers &gt;5,000 by Company vet/panel doctor.</li>
+        <li><strong>Ducks:</strong> <strong>Leg band</strong> identification.</li>
+        <li><strong>Sericulture (Silkworm):</strong> Univoltine, Bivoltine, Multivoltine (<strong>mulberry leaves only</strong>); crop 3–5 weeks; cost-of-inputs SI certified by State Sericulture Dept.</li>
+        <li><strong>Honey Bee:</strong> Cooperative society hives; theft is optional add-on.</li>
+        <li><strong>Market Agreement Forms:</strong> Standardised = Policy, Proposal, Claim Form, <strong>Veterinary Certificate</strong> (NOT "underwriting certificate").</li>
+      </ul>
+      <div class="callout">
+        <strong>Tribal Package 9 Major Diseases (max Rs. 4,000 hosp):</strong>
+        Renal diseases, cerebral/vascular strokes, CHD/bypass, kidney transplant, cardiac ailment, open heart surgery, malignant tumour, T.B., encephalitis.
+      </div>
+    </section>
+  </div>
 </main>
 
 <script>
-  // Active recall toggle
-  function toggleHide() {
-    const on = document.body.classList.toggle('hide-mode');
-    document.getElementById('btn-hide').textContent = on ? 'Active Recall: Show All' : 'Active Recall: Hide Answers';
-    document.querySelectorAll('td.recall').forEach(td => td.classList.remove('revealed'));
+// =========================================================================
+// GLOBAL SCORE & TAB NAVIGATION
+// =========================================================================
+let G_SCORE = 0, G_STREAK = 0;
+function updateScore(ok) {
+  if (ok) { G_SCORE += 10; G_STREAK++; }
+  else { G_STREAK = 0; }
+  document.getElementById('global-score').textContent = `Score: ${G_SCORE} · Streak: ${G_STREAK}`;
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  if (name === 'games') showHub();
+}
+
+function toggleHide() {
+  const on = document.body.classList.toggle('hide-mode');
+  document.getElementById('btn-hide').textContent = on ? 'Show All Answers' : 'Hide Answers (Active Recall)';
+  document.querySelectorAll('td.recall').forEach(td => td.classList.remove('revealed'));
+}
+document.addEventListener('click', (e) => {
+  if (document.body.classList.contains('hide-mode') && e.target.classList.contains('recall')) {
+    e.target.classList.toggle('revealed');
   }
-  document.addEventListener('click', (e) => {
-    if (document.body.classList.contains('hide-mode') && e.target.classList.contains('recall')) {
-      e.target.classList.toggle('revealed');
-    }
+});
+function markDone(cb, id) { document.getElementById(id).classList.toggle('done', cb.checked); }
+
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+// =========================================================================
+// GAME DATA
+// =========================================================================
+const BUCKET_QS = [
+  { q: "Cattle Death — Scheme (Net)", a: "2.25%", opts: ["1.25%", "2.25%", "4.0%", "6.0%"], why: "Scheme Cattle Death = 2.25% (Net); Non-Scheme = 4% (Gross); Exotic = 6%." },
+  { q: "Cattle PTD extra — Scheme (Net)", a: "0.85%", opts: ["0.85%", "1.00%", "1.25%", "2.0%"], why: "Scheme PTD = 0.85% (Net); Non-Scheme & Exotic PTD = 1.00%." },
+  { q: "Plantations & Sugarcane premium rate", a: "1.25%", opts: ["1.00%", "1.25%", "1.5%", "5.0%"], why: "Plantations & Sugarcane = 1.25% (Horticulture & Flowers = 5%)." },
+  { q: "PMFBY max farmer premium — Rabi", a: "1.5%", opts: ["1.25%", "1.5%", "2.0%", "5.0%"], why: "PMFBY caps: Rabi 1.5%, Kharif 2%, Commercial/Horti 5%." },
+  { q: "Aquaculture Sec I — Other areas", a: "2.0%", opts: ["1.5%", "2.0%", "3.0%", "4.0%"], why: "Aqua Sec I: 2% (other) / 3% (cyclone); Sec II adds 4%." },
+  { q: "Temple Elephants premium rate", a: "4.5%", opts: ["4.0%", "4.5%", "5.0%", "6.0%"], why: "Temple Elephants = 4.5%; Other Elephants = 5.0%." },
+  { q: "Sheep & Goat — Indigenous rate", a: "4.0%", opts: ["3.0%", "4.0%", "5.0%", "6.0%"], why: "Sheep/Goat climbs: 4% Indig → 5% Cross → 6% Exotic." },
+  { q: "Pigs (on peak value) & Zoo Animals", a: "5.0%", opts: ["4.0%", "5.0%", "6.0%", "7.5%"], why: "Pigs, Zoo, Other Elephants, Horticulture, Floriculture, PMFBY Comm = 5%." },
+  { q: "Rabbits Death premium rate", a: "7.0%", opts: ["5.0%", "6.0%", "7.0%", "7.5%"], why: "Rabbits = 7.0%; Circus Animals = 7.5%." },
+  { q: "Circus Animals & birds premium rate", a: "7.5%", opts: ["5.0%", "6.0%", "7.0%", "7.5%"], why: "Circus = 7.5% (Zoo = 5.0%)." },
+  { q: "Betelvine premium rate", a: "10.0%", opts: ["5.0%", "7.5%", "10.0%", "15.0%"], why: "Betelvine is the highest crop rate at 10.0%." },
+  { q: "Salt Works — Earthwork / mud work rate", a: "15.0%", opts: ["10.0%", "15.0%", "20.0%", "30.0%"], why: "Salt Works: 15% mud work, 30% platform salt." },
+  { q: "Salt Works — Platform salt rate", a: "30.0%", opts: ["15.0%", "20.0%", "25.0%", "30.0%"], why: "Salt Works platform salt = 30% rate & 30% compulsory excess." },
+  { q: "Lift Irrigation (all items insured) rate", a: "0.070%", opts: ["0.070%", "0.3%", "0.85%", "1.00%"], why: "Lift Irrigation = 0.070% if all items are insured." },
+  { q: "Rabbits Death claim payout limit", a: "70%", opts: ["50%", "70%", "75%", "80%"], why: "Rabbits = 70% of SI or MV (lowest mammal payout)." },
+  { q: "Cattle PTD & Ducks Death payout", a: "75%", opts: ["50%", "70%", "75%", "80%"], why: "75% cluster: Cattle/Horse/Camel PTD, Ducks, Cart Rubber Tyres Total Loss." },
+  { q: "Elephants, Pigs, Honey Bee payout share", a: "80%", opts: ["70%", "75%", "80%", "100%"], why: "80% cluster: Horses/Camels/Elephants/Pigs death, Honey Bee & Horti insurer share." },
+  { q: "Animal Driven Cart — Rubber tyres Damage", a: "50%", opts: ["50%", "60%", "75%", "80%"], why: "Rubber tyres: 50% Damage / 75% Total Loss." },
+  { q: "Aquaculture compulsory excess", a: "20%", opts: ["5%", "10%", "20%", "30%"], why: "Aqua excess = 20% (salvage IS deducted)." },
+  { q: "Broiler flock mortality excess", a: "5%", opts: ["5%", "10%", "15%", "20%"], why: "Broilers carry 5% mortality excess per batch." },
+  { q: "Draught Horses 3/4/5-yr Master Policy disc.", a: "25%", opts: ["10%", "15%", "20%", "25%"], why: "Flat 25% discount (same as Poultry 3-yr NCD)." }
+];
+
+const HIGHER_PAIRS = [
+  { l: "Aquaculture Sec I — Cyclone area", lv: 3, la: "3%", r: "PMFBY Kharif max farmer premium", rv: 2, ra: "2%" },
+  { l: "Rabbits premium rate", lv: 7, la: "7%", r: "Exotic Cattle Death rate", rv: 6, ra: "6%" },
+  { l: "Salt Works platform salt rate", lv: 30, la: "30%", r: "Salt Works earthwork/mud work rate", rv: 15, ra: "15%" },
+  { l: "Circus Animals premium rate", lv: 7.5, la: "7.5%", r: "Zoo Animals premium rate", rv: 5, ra: "5%" },
+  { l: "Standalone Agri Pump Set max HP", lv: 25, la: "25 HP", r: "Farmers' Pkg Pumpset max HP", rv: 5, ra: "5 HP" },
+  { l: "Cattle disease waiting period", lv: 15, la: "15 days", r: "Silkworm disease waiting period", rv: 5, ra: "5 days" },
+  { l: "Aquaculture claim notice", lv: 24, la: "24 hrs", r: "Poultry epidemic notice", rv: 12, ra: "12 hrs" },
+  { l: "PMFBY event reporting window", lv: 72, la: "72 hrs", r: "Aquaculture claim notice", rv: 24, ra: "24 hrs" },
+  { l: "Scheme Cattle claim docs deadline", lv: 30, la: "30 days", r: "Aquaculture claim docs deadline", rv: 14, ra: "14 days" },
+  { l: "Cycle Rickshaw TP (per year)", lv: 50000, la: "Rs. 50,000", r: "Pedal Cycle TP (per accident)", rv: 25000, ra: "Rs. 25,000" },
+  { l: "Tribal Package PA Sum Insured", lv: 10000, la: "Rs. 10,000", r: "Farmers' Pkg Gramin PA (each)", rv: 6000, ra: "Rs. 6,000" },
+  { l: "Tonga policy excess", lv: 200, la: "Rs. 200", r: "Animal Driven Cart excess", rv: 100, ra: "Rs. 100" },
+  { l: "Poultry min — Hatchery (per batch)", lv: 2000, la: "2,000 birds", r: "Poultry min — Layers (per batch)", rv: 500, ra: "500 birds" },
+  { l: "Aquaculture Semi-Intensive max density", lv: 20, la: "20 / sq.m", r: "P. Monodon max density", rv: 8, ra: "8 / sq.m" },
+  { l: "Betelvine premium rate", lv: 10, la: "10%", r: "Horticulture / Floriculture rate", rv: 5, ra: "5%" }
+];
+
+const MATCH_SETS = [
+  { name: "Premium Rates", pairs: [
+    ["Plantations / Sugarcane", "1.25%"], ["Temple Elephants", "4.5%"],
+    ["Betelvine", "10.0%"], ["Salt Works (Platform)", "30.0%"], ["Lift Irrigation (All)", "0.070%"]
+  ]},
+  { name: "Claim Payouts %", pairs: [
+    ["Scheme Cattle Death", "100% Agreed"], ["Rabbits Death", "70%"],
+    ["Ducks Death", "75%"], ["Honey Bee Insurer Share", "80%"], ["Cart Rubber Tyres Damage", "50%"]
+  ]},
+  { name: "Excesses & Waiting", pairs: [
+    ["Broiler mortality excess", "5%"], ["Aquaculture excess", "20%"],
+    ["Silkworm disease wait", "5 days"], ["Cattle disease wait", "15 days"], ["Pedal Cycle / Rickshaw excess", "Rs. 25"]
+  ]},
+  { name: "Insurable Ages", pairs: [
+    ["Broilers", "1d – 8w"], ["Hatchery parent stock", "1d – 72w"],
+    ["Stud Bulls", "3 – 8 yrs"], ["Elephants", "5 – 60 yrs"], ["Rabbits", "3m – 3 yrs"]
+  ]},
+  { name: "Limits & TP Caps", pairs: [
+    ["Free transit (Cattle/Sheep/Pigs)", "80 km"], ["Group Hut aggregate / event", "Rs. 2 Cr"],
+    ["Group Hut aggregate / year", "Rs. 10 Cr"], ["Cart TP (per accident)", "Rs. 5,000"], ["Ind. Hut contiguous cap", "200 huts"]
+  ]}
+];
+
+const ORDER_LADDERS = [
+  { title: "General Insurer Rural Quota (Yr 1 → Yr 9+)", items: ["2%", "3%", "5%", "6%", "7%"], hint: "5% holds for Years 3 to 7." },
+  { title: "Cattle Malus Loading (100% → 200% Claim Ratio)", items: ["20%", "33%", "60%", "100%"], hint: "Above 200% → adjust rate to show 90% ratio." },
+  { title: "Aquaculture Fortnights F1 → F5 (% of input SI)", items: ["15%", "19%", "24%", "30%", "40%"], hint: "Next 4: 52%, 67%, 83%, 100%." },
+  { title: "Poultry Max Insurable Age (Broiler → Layer → Hatchery)", items: ["8 wks (Broiler)", "20 wks (Layer)", "72 wks (Hatchery)"], hint: "All start at 1 day old." },
+  { title: "Poultry NCD (1 yr → 2 yr → 3 yr claim-free)", items: ["15%", "20%", "25%"], hint: "Steps up by 5% each year." },
+  { title: "PMFBY Farmer Premium Caps (Rabi → Kharif → Commercial)", items: ["1.5% (Rabi)", "2.0% (Kharif)", "5.0% (Comm/Horti)"], hint: "Centre & State share the balance 50:50." }
+];
+
+const TRAP_QS = [
+  { q: "Which crop is NOT listed as a horticultural crop in IC-78 Ch. 13?", opts: ["Banana", "Grapes", "Mangoes", "Oranges"], a: 2, exp: "GC-CBA: Grape, Citrus (Orange/Lime), Chikoo, Banana, Apple. Mango is NOT listed." },
+  { q: "In which year was Pradhan Mantri Fasal Bima Yojana (PMFBY) launched?", opts: ["2014", "2016", "2018", "2020"], a: 1, exp: "Launched in 2016 (replaced NAIS & MNAIS). The textbook MCQ tests 2020 as a false trap." },
+  { q: "Under Poultry Insurance, which disease is FLATLY EXCLUDED (even with vaccine)?", opts: ["Ranikhet disease", "Fowl Pox", "Avian Leucosis Complex (ALC)", "Marek's disease"], a: 2, exp: "MR-FI (Marek's, Ranikhet, Fowl Pox, Inf. Bronchitis) are covered WITH vaccine; ALC is flatly excluded." },
+  { q: "Which form was NOT standardised under GIC Rural Market Agreements?", opts: ["Standard policy", "Claim form", "Underwriting certificate", "Proposal form"], a: 2, exp: "The Veterinary Certificate is standardised — NOT 'underwriting certificate'." },
+  { q: "In Salt Works Insurance, which item CANNOT be covered?", opts: ["Earthwork / mud work", "Salt stored on platform", "Salt brine (in process)", "Unseasonal rainfall loss"], a: 2, exp: "Salt brine (salt in process of production) cannot be covered." },
+  { q: "Which peril is EXCLUDED under Horticulture / Plantations Insurance?", opts: ["Fire", "Flood / Inundation", "Earthquake", "Riot & Strike"], a: 2, exp: "Flood YES, Earthquake NO! Also excluded: theft, pests/diseases (unless added)." },
+  { q: "Failed Well Insurance wells must be sponsored by:", opts: ["Commercial banks", "Co-operative banks", "NABARD", "IRDAI"], a: 2, exp: "Financed by co-op/commercial banks, sponsored by NABARD." },
+  { q: "What is excluded from the Sum Insured of an Elephant?", opts: ["Trunk value", "Tusk value", "Age depreciation", "Feed cost"], a: 1, exp: "Elephant SI excludes the value of tusk. Payout is 80% of MV." },
+  { q: "Tribal Package Personal Accident cover limit is:", opts: ["Rs. 2,000", "Rs. 4,000", "Rs. 6,000", "Rs. 10,000"], a: 3, exp: "Tribal PA = Rs. 10,000 (Hospitalisation max = Rs. 4,000)." },
+  { q: "For Cattle Insurance, Pleuropneumonia is excluded in which state?", opts: ["Kerala", "Assam (Lakimpur & Sitasagar)", "Rajasthan", "West Bengal"], a: 1, exp: "Printed in IC-78 as 'Lakimpur and Sitasagar district of Assam'." },
+  { q: "Aquaculture Insurance covers which type of loss?", opts: ["Partial loss only", "Total loss only", "Both total & partial", "Normal tidal loss"], a: 1, exp: "Aquaculture Section I & II cover TOTAL LOSS ONLY." },
+  { q: "What happens if a Poultry farm misses submitting a weekly mortality report?", opts: ["Penalty of 5%", "Claim reduced by 20%", "Treated as 'nil' for that week", "Policy cancelled"], a: 2, exp: "Missed weekly report = treated as 'nil' for that week." }
+];
+
+// =========================================================================
+// MINI-GAME ENGINE
+// =========================================================================
+let G = null;
+
+function showHub() {
+  document.getElementById('game-hub').style.display = 'block';
+  document.getElementById('game-arena').style.display = 'none';
+}
+
+function startGame(type) {
+  document.getElementById('game-hub').style.display = 'none';
+  document.getElementById('game-arena').style.display = 'block';
+  if (type === 'bucket') {
+    G = { type, qList: shuffle(BUCKET_QS), i: 0, right: 0 };
+    renderBucket();
+  } else if (type === 'higher') {
+    G = { type, qList: shuffle(HIGHER_PAIRS), i: 0, right: 0 };
+    renderHigher();
+  } else if (type === 'match') {
+    G = { type, setIdx: 0, selL: null, done: new Set() };
+    renderMatch();
+  } else if (type === 'order') {
+    G = { type, lIdx: 0, picked: [], shuffled: shuffle(ORDER_LADDERS[0].items) };
+    renderOrder();
+  } else if (type === 'trap') {
+    G = { type, qList: shuffle(TRAP_QS), i: 0, right: 0 };
+    renderTrap();
+  }
+}
+
+function arenaHeader(title, prog) {
+  return `
+    <div class="sub-bar" style="margin-bottom:8px;">
+      <button onclick="showHub()">&larr; All Mini-Games</button>
+      <span class="badge">${title}${prog ? ' · ' + prog : ''}</span>
+    </div>`;
+}
+
+// 1. RATE BUCKET BLITZ
+function renderBucket() {
+  const ar = document.getElementById('game-arena');
+  if (G.i >= G.qList.length) {
+    ar.innerHTML = arenaHeader('Rate Bucket Blitz', 'Done') + `
+      <div class="card"><h2>Round Complete: ${G.right} / ${G.qList.length}</h2>
+      <p class="sub" style="margin-top:6px;">Every exact % cluster practiced!</p>
+      <button class="btn-acc" onclick="startGame('bucket')">Play Again</button></div>`;
+    return;
+  }
+  const cur = G.qList[G.i];
+  const opts = shuffle(cur.opts);
+  ar.innerHTML = arenaHeader('Rate Bucket Blitz', `${G.i+1}/${G.qList.length}`) + `
+    <div class="card">
+      <div class="sub" style="margin:0;">Which exact % / rate applies to:</div>
+      <div class="prompt-text">${cur.q}</div>
+      <div class="opt-grid two">
+        ${opts.map(o => `<button class="opt-btn" onclick="pickBucket(this, '${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+      </div>
+      <div id="g-fb"></div>
+    </div>`;
+}
+function pickBucket(btn, val) {
+  const cur = G.qList[G.i];
+  const ok = val === cur.a;
+  if (ok) G.right++;
+  updateScore(ok);
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === cur.a) b.classList.add('ok');
+    else if (b === btn && !ok) b.classList.add('no');
   });
+  document.getElementById('g-fb').innerHTML = `
+    <div class="fb-box ${ok ? 'ok' : 'no'}">
+      <strong>${ok ? 'Spot on!' : 'Oops — it is ' + cur.a}</strong><br>${cur.why}
+      <div style="margin-top:8px;"><button class="btn-primary" onclick="G.i++;renderBucket()">Next &rarr;</button></div>
+    </div>`;
+}
 
-  // Mark section done
-  function markDone(cb, id) {
-    document.getElementById(id).classList.toggle('done', cb.checked);
+// 2. HIGHER OR LOWER
+function renderHigher() {
+  const ar = document.getElementById('game-arena');
+  if (G.i >= G.qList.length) {
+    ar.innerHTML = arenaHeader('Higher or Lower?', 'Done') + `
+      <div class="card"><h2>Round Complete: ${G.right} / ${G.qList.length}</h2>
+      <button class="btn-acc" onclick="startGame('higher')">Play Again</button></div>`;
+    return;
   }
+  const cur = G.qList[G.i];
+  const flip = Math.random() > 0.5;
+  G.curA = flip ? { t: cur.r, v: cur.rv, a: cur.ra } : { t: cur.l, v: cur.lv, a: cur.la };
+  G.curB = flip ? { t: cur.l, v: cur.lv, a: cur.la } : { t: cur.r, v: cur.rv, a: cur.ra };
+  ar.innerHTML = arenaHeader('Higher or Lower?', `${G.i+1}/${G.qList.length}`) + `
+    <div class="card">
+      <div class="prompt-text">Which provision has the HIGHER figure?</div>
+      <div class="opt-grid two">
+        <button class="opt-btn" id="hl-a" onclick="pickHL('a')">${G.curA.t}</button>
+        <button class="opt-btn" id="hl-b" onclick="pickHL('b')">${G.curB.t}</button>
+      </div>
+      <div id="g-fb"></div>
+    </div>`;
+}
+function pickHL(side) {
+  const aWins = G.curA.v > G.curB.v;
+  const ok = (side === 'a' && aWins) || (side === 'b' && !aWins);
+  if (ok) G.right++;
+  updateScore(ok);
+  const ba = document.getElementById('hl-a'), bb = document.getElementById('hl-b');
+  ba.disabled = bb.disabled = true;
+  ba.classList.add(aWins ? 'ok' : (side === 'a' ? 'no' : ''));
+  bb.classList.add(!aWins ? 'ok' : (side === 'b' ? 'no' : ''));
+  document.getElementById('g-fb').innerHTML = `
+    <div class="fb-box ${ok ? 'ok' : 'no'}">
+      <strong>${ok ? 'Correct!' : 'Not quite!'}</strong><br>
+      &bull; ${G.curA.t}: <strong>${G.curA.a}</strong><br>
+      &bull; ${G.curB.t}: <strong>${G.curB.a}</strong>
+      <div style="margin-top:8px;"><button class="btn-primary" onclick="G.i++;renderHigher()">Next Pair &rarr;</button></div>
+    </div>`;
+}
 
-  // 30-minute countdown timer
-  let remaining = 30 * 60;
-  let timerId = null;
-  function renderTimer() {
-    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
-    const s = String(remaining % 60).padStart(2, '0');
-    document.getElementById('timer-display').textContent = `${m}:${s}`;
+// 3. CLUSTER MATCH-UP
+function renderMatch() {
+  const set = MATCH_SETS[G.setIdx % MATCH_SETS.length];
+  if (!G.rightOrder) G.rightOrder = shuffle(set.pairs.map((p, i) => ({ txt: p[1], idx: i })));
+  const ar = document.getElementById('game-arena');
+  const allDone = G.done.size === set.pairs.length;
+  ar.innerHTML = arenaHeader('Cluster Match-Up', `Set ${(G.setIdx % MATCH_SETS.length)+1}/${MATCH_SETS.length}: ${set.name}`) + `
+    <div class="card">
+      <div class="sub" style="margin:0;">Tap a provision on the left, then its matching value on the right.</div>
+      <div class="match-cols">
+        <div>${set.pairs.map((p, i) => `<button class="match-item ${G.done.has(i) ? 'done' : ''} ${G.selL === i ? 'sel' : ''}" ${G.done.has(i) ? 'disabled' : ''} onclick="selMatchL(${i})">${p[0]}</button>`).join('')}</div>
+        <div>${G.rightOrder.map(r => `<button class="match-item ${G.done.has(r.idx) ? 'done' : ''}" ${G.done.has(r.idx) ? 'disabled' : ''} onclick="selMatchR(${r.idx})">${r.txt}</button>`).join('')}</div>
+      </div>
+      <div id="g-fb">${allDone ? `<div class="fb-box ok"><strong>All 5 paired!</strong> <button class="btn-acc" style="margin-left:8px;" onclick="nextMatchSet()">Next Set &rarr;</button></div>` : ''}</div>
+    </div>`;
+}
+function selMatchL(i) { G.selL = i; renderMatch(); }
+function selMatchR(idx) {
+  if (G.selL === null) return;
+  const ok = G.selL === idx;
+  updateScore(ok);
+  if (ok) { G.done.add(idx); G.selL = null; renderMatch(); }
+  else {
+    document.getElementById('g-fb').innerHTML = `<div class="fb-box no">Wrong match — try again!</div>`;
+    G.selL = null;
   }
-  function toggleTimer() {
-    const btn = document.getElementById('btn-timer');
-    if (timerId) {
-      clearInterval(timerId); timerId = null;
-      btn.textContent = 'Resume';
-    } else {
-      timerId = setInterval(() => {
-        if (remaining > 0) { remaining--; renderTimer(); }
-        else { clearInterval(timerId); timerId = null; btn.textContent = 'Time Up!'; }
-      }, 1000);
-      btn.textContent = 'Pause';
-    }
+}
+function nextMatchSet() {
+  G.setIdx++; G.selL = null; G.done = new Set(); G.rightOrder = null; renderMatch();
+}
+
+// 4. LADDER BUILDER
+function renderOrder() {
+  const L = ORDER_LADDERS[G.lIdx % ORDER_LADDERS.length];
+  const ar = document.getElementById('game-arena');
+  const full = G.picked.length === L.items.length;
+  let ok = false;
+  if (full) ok = G.picked.every((x, i) => x === L.items[i]);
+  ar.innerHTML = arenaHeader('Ladder Builder', `${(G.lIdx % ORDER_LADDERS.length)+1}/${ORDER_LADDERS.length}`) + `
+    <div class="card">
+      <div class="prompt-text">${L.title}</div>
+      <div class="sub" style="margin:0;">Tap the chips below in exact ascending order:</div>
+      <div class="answer-slots">
+        ${G.picked.map(x => `<span class="step"><b>${x}</b></span>`).join('') || '<span class="sub" style="margin:0;">Your sequence will appear here…</span>'}
+      </div>
+      <div class="chip-bank">
+        ${G.shuffled.map(x => {
+          const used = G.picked.includes(x);
+          return `<button class="sort-chip ${used ? 'picked' : ''}" ${used ? 'disabled' : ''} onclick="pickOrder('${x.replace(/'/g,"\\'")}')">${x}</button>`;
+        }).join('')}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="G.picked=[];renderOrder()">Clear</button>
+        <button onclick="nextLadder()">Skip / Next Ladder</button>
+      </div>
+      ${full ? `<div class="fb-box ${ok ? 'ok' : 'no'}"><strong>${ok ? 'Perfect order!' : 'Not quite right.'}</strong> Correct: <strong>${L.items.join(' → ')}</strong><br><em>${L.hint}</em></div>` : ''}
+    </div>`;
+  if (full) updateScore(ok);
+}
+function pickOrder(val) { G.picked.push(val); renderOrder(); }
+function nextLadder() {
+  G.lIdx++; G.picked = [];
+  G.shuffled = shuffle(ORDER_LADDERS[G.lIdx % ORDER_LADDERS.length].items);
+  renderOrder();
+}
+
+// 5. TRAP SPOTTER
+function renderTrap() {
+  const ar = document.getElementById('game-arena');
+  if (G.i >= G.qList.length) {
+    ar.innerHTML = arenaHeader('Trap Spotter', 'Done') + `
+      <div class="card"><h2>Round Complete: ${G.right} / ${G.qList.length}</h2>
+      <button class="btn-acc" onclick="startGame('trap')">Play Again</button></div>`;
+    return;
   }
-  function resetTimer() {
-    if (timerId) { clearInterval(timerId); timerId = null; }
-    remaining = 30 * 60;
-    renderTimer();
-    document.getElementById('btn-timer').textContent = 'Start 30m';
-  }
+  const cur = G.qList[G.i];
+  ar.innerHTML = arenaHeader('Trap Spotter', `${G.i+1}/${G.qList.length}`) + `
+    <div class="card">
+      <div class="prompt-text">${cur.q}</div>
+      <div class="opt-grid">
+        ${cur.opts.map((o, i) => `<button class="opt-btn" onclick="pickTrap(${i}, this)">${o}</button>`).join('')}
+      </div>
+      <div id="g-fb"></div>
+    </div>`;
+}
+function pickTrap(idx, btn) {
+  const cur = G.qList[G.i];
+  const ok = idx === cur.a;
+  if (ok) G.right++;
+  updateScore(ok);
+  document.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.disabled = true;
+    if (i === cur.a) b.classList.add('ok');
+    else if (b === btn && !ok) b.classList.add('no');
+  });
+  document.getElementById('g-fb').innerHTML = `
+    <div class="fb-box ${ok ? 'ok' : 'no'}">
+      <strong>${ok ? 'Caught it!' : 'Trapped!'}</strong> ${cur.exp}
+      <div style="margin-top:8px;"><button class="btn-primary" onclick="G.i++;renderTrap()">Next Trap &rarr;</button></div>
+    </div>`;
+}
 </script>
 </body>
 </html>
