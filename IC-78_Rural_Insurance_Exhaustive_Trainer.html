@@ -1,3 +1,15 @@
+
+
+
+
+Shaifali
+Pro
+
+
+IC-78_Rate_Sorted_Trainer_With_9_Games
+
+Export
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -236,7 +248,7 @@
     <div class="tabs">
       <div class="tab-group">
         <button class="tab-btn active" data-tab="sheet" onclick="switchTab('sheet')">Study Sheet (All Data)</button>
-        <button class="tab-btn" data-tab="games" onclick="switchTab('games')">Mini-Games (5 Modes)</button>
+        <button class="tab-btn" data-tab="games" onclick="switchTab('games')">Mini-Games (9 Modes)</button>
         <button class="tab-btn" data-tab="nonnum" onclick="switchTab('nonnum')">Exclusions, Laws &amp; Claims</button>
       </div>
       <div class="tab-group">
@@ -430,6 +442,34 @@
             <small>Official textbook MCQ traps + "Which is EXCLUDED / NOT covered?" drills (Mango, ALC, Salt Brine, Earthquake, etc.).</small>
           </div>
           <span class="badge rust">Exam Traps</span>
+        </button>
+        <button class="game-tile" onclick="startGame('ageblitz')">
+          <div>
+            <b>6. Age Limit Blitz</b>
+            <small>All 12 insurable animal &amp; bird age brackets (Cows, Buffaloes, Stud Bulls, Sheep/Goat, Broilers, Layers, Hatchery, Ducks, Rabbits, Pigs, Horses, Camels, Elephants).</small>
+          </div>
+          <span class="badge">Ages</span>
+        </button>
+        <button class="game-tile" onclick="startGame('agesort')">
+          <div>
+            <b>7. Age Span Sorter</b>
+            <small>Tap scrambled animals/birds in ascending order of their maximum insurable age (8w → 72w → 6y → 12y → 60y).</small>
+          </div>
+          <span class="badge">Ages</span>
+        </button>
+        <button class="game-tile" onclick="startGame('covswipe')">
+          <div>
+            <b>8. Covered or Excluded?</b>
+            <small>Rapid-fire binary drill on perils &amp; items across Cattle, Poultry, Aquaculture, Horticulture, Salt Works, Pigs, Elephants &amp; Package Policies.</small>
+          </div>
+          <span class="badge rust">Cover / Excl</span>
+        </button>
+        <button class="game-tile" onclick="startGame('pkgbuilder')">
+          <div>
+            <b>9. Package Policy Builder</b>
+            <small>Match exact coverages, sub-limits &amp; unique perils across Farmers' Package, Tribal Package, Rural Accident Package, Individual &amp; Group Hut.</small>
+          </div>
+          <span class="badge amber">Packages</span>
         </button>
       </div>
     </div>
@@ -837,6 +877,257 @@ function pickTrap(idx, btn) {
       <div style="margin-top:8px;"><button class="btn-primary" onclick="G.i++;renderTrap()">Next Trap &rarr;</button></div>
     </div>`;
 }
+
+// =========================================================================
+// 4 NEW TARGETED MINI-GAMES: AGES + PACKAGE COVERAGES & EXCLUSIONS
+// =========================================================================
+const AGE_QS = [
+  { q: "Milch Cows", a: "2 years to 10 years", opts: ["2 years to 10 years", "3 years to 12 years", "3 years to 8 years", "6 months to 6 years"], why: "Cows: 2–10y | Buffaloes & Bullocks: 3–12y | Stud Bulls: 3–8y." },
+  { q: "Milch Buffaloes", a: "3 years to 12 years", opts: ["2 years to 10 years", "3 years to 12 years", "3 years to 8 years", "2 years to 8 years"], why: "Buffaloes & Bullocks share 3–12 yrs (same as Camels)." },
+  { q: "Stud Bulls (cow / buffalo species)", a: "3 years to 8 years", opts: ["2 years to 8 years", "3 years to 8 years", "2 years to 10 years", "3 years to 12 years"], why: "Stud bulls have the shortest cattle age window: 3 to 8 years." },
+  { q: "Bullocks (castrated bulls & male buffaloes)", a: "3 years to 12 years", opts: ["2 years to 10 years", "3 years to 12 years", "3 years to 8 years", "4 months to 7 years"], why: "Bullocks share 3–12 years with Milch Buffaloes and Camels." },
+  { q: "Sheep & Goats (Regular cover)", a: "6 months to 6 years", opts: ["4 months to 7 years", "6 months to 6 years", "6 months to 3 years", "3 months to 3 years"], why: "Regular = 6m–6y; Scheme animals are wider at both ends: 4m–7y." },
+  { q: "Sheep & Goats (Scheme animals)", a: "4 months to 7 years", opts: ["4 months to 7 years", "6 months to 6 years", "6 months to 2 years", "3 months to 3 years"], why: "Scheme Sheep & Goats = 4m to 7y (Regular = 6m to 6y)." },
+  { q: "Broilers (Poultry)", a: "1 day to 8 weeks", opts: ["1 day to 8 weeks", "1 day to 20 weeks", "1 day to 72 weeks", "6 months to 2 years"], why: "Poultry ages: Broilers 8w → Layers 20w → Hatchery 72w." },
+  { q: "Layers (Poultry)", a: "1 day to 20 weeks", opts: ["1 day to 8 weeks", "1 day to 20 weeks", "1 day to 72 weeks", "6 months to 2 years"], why: "Layers are insurable from 1 day to 20 weeks." },
+  { q: "Hatchery birds (parent stock)", a: "1 day to 72 weeks", opts: ["1 day to 8 weeks", "1 day to 20 weeks", "1 day to 72 weeks", "6 months to 2 years"], why: "Hatchery parent stock has the longest poultry age: 1 day to 72 weeks." },
+  { q: "Ducks", a: "6 months to 2 years", opts: ["1 day to 20 weeks", "1 day to 72 weeks", "6 months to 2 years", "3 months to 3 years"], why: "Ducks: 6m–2y (min 100 birds, leg band ID, 75% payout)." },
+  { q: "Draught Horses, Ponies, Mares, Mules & Yaks", a: "2 years to 8 years", opts: ["2 years to 8 years", "3 years to 8 years", "3 years to 12 years", "5 years to 60 years"], why: "Work horses/yaks: 2–8 yrs (Camels: 3–12 yrs)." },
+  { q: "Camels (male & female)", a: "3 years to 12 years", opts: ["2 years to 8 years", "3 years to 8 years", "3 years to 12 years", "2 years to 10 years"], why: "Camels: 3–12 yrs (same as Buffaloes & Bullocks)." },
+  { q: "Elephants (commercial / religious)", a: "5 years to 60 years", opts: ["2 years to 10 years", "3 years to 12 years", "5 years to 60 years", "5 years to 40 years"], why: "Elephants live longest: 5 to 60 yrs (SI excludes tusk)." },
+  { q: "Pigs (indigenous / cross-bred / exotic)", a: "6 months to 3 years", opts: ["3 months to 3 years", "6 months to 3 years", "6 months to 6 years", "4 months to 7 years"], why: "Pigs: 6m–3y | Rabbits: 3m–3y (both cap at 3 yrs!)." },
+  { q: "Rabbits (all breeds)", a: "3 months to 3 years", opts: ["3 months to 3 years", "6 months to 3 years", "6 months to 2 years", "4 months to 7 years"], why: "Rabbits have the youngest mammal entry at 3 months (3m–3y)." }
+];
+
+const AGE_LADDERS = [
+  { title: "Birds Max Age (Lowest → Highest)", items: ["Broilers (8w)", "Layers (20w)", "Hatchery (72w)", "Ducks (2y)"], hint: "Broilers, Layers & Hatchery all start at 1 day; Ducks start at 6 months." },
+  { title: "Mammals Entry Age (Youngest → Oldest)", items: ["Rabbits (3m)", "Sheep/Goat Sch (4m)", "Pigs (6m)", "Milch Cows (2y)", "Elephants (5y)"], hint: "Remember: Rabbits 3m, Scheme Sheep/Goat 4m, Pigs/Regular Sheep/Ducks 6m." },
+  { title: "Large Animals Max Age (Lowest → Highest)", items: ["Stud Bulls (8y)", "Milch Cows (10y)", "Buffaloes/Camels (12y)", "Elephants (60y)"], hint: "Stud Bulls & Work Horses both max out at 8 years." },
+  { title: "Small Mammals Max Age (Lowest → Highest)", items: ["Pigs / Rabbits (3y)", "Sheep/Goat Reg (6y)", "Sheep/Goat Sch (7y)"], hint: "Pigs (6m–3y) & Rabbits (3m–3y) both cap at 3 years." }
+];
+
+const COV_SWIPE_QS = [
+  { policy: "Cattle Insurance", item: "Pleuropneumonia in Lakimpur & Sitasagar (Assam)", a: "Excluded", why: "Unique geographic disease exclusion in Cattle Insurance (p.275)." },
+  { policy: "Cattle Insurance", item: "Humane destruction on vet cert to end incurable suffering", a: "Covered", why: "Exception to the intentional slaughter exclusion (along with lawful authority order)." },
+  { policy: "Cattle Insurance", item: "Transport by air and sea", a: "Excluded", why: "Air and sea transport are excluded. Road/rail beyond 80 km is +1% extra." },
+  { policy: "Cattle Insurance", item: "Theft and clandestine sale of animal", a: "Excluded", why: "Excluded under standard Cattle Insurance." },
+  { policy: "Poultry Insurance", item: "Avian Leucosis Complex (ALC)", a: "Excluded", why: "ALC is flatly excluded even with vaccination." },
+  { policy: "Poultry Insurance", item: "Marek's / Ranikhet / Fowl Pox (WITH vet vaccine cert)", a: "Covered", why: "MR-FI (4 diseases) are covered if inoculated with a Vet Certificate." },
+  { policy: "Poultry Insurance", item: "PTD, PPD & loss of egg production / weight", a: "Excluded", why: "Poultry covers death only — no disability or production loss." },
+  { policy: "Poultry Insurance", item: "Transit by any mode of transport", a: "Excluded", why: "Any mode of transit is excluded in Poultry." },
+  { policy: "Aquaculture Insurance", item: "Partial loss of shrimp / prawn crop", a: "Excluded", why: "Aquaculture Sec I & II cover TOTAL LOSS ONLY." },
+  { policy: "Aquaculture Insurance", item: "Summer Kill & external pollution (Sec I)", a: "Covered", why: "Named basic perils under Aquaculture Section I." },
+  { policy: "Aquaculture Insurance", item: "Asphyxia, pH/salinity change & polyculture", a: "Excluded", why: "Explicitly excluded under Aquaculture." },
+  { policy: "Horticulture / Plantations", item: "Earthquake", a: "Excluded", why: "Flood YES, Earthquake NO under Horticulture / Plantations!" },
+  { policy: "Horticulture / Plantations", item: "Forest fire, bush fire, storm, flood & inundation", a: "Covered", why: "Core perils covered under Horticulture / Plantations." },
+  { policy: "Horticulture / Plantations", item: "Mango crop", a: "Excluded", why: "Not in the listed 5 crops (GC-CBA: Grape, Citrus, Chikoo, Banana, Apple)." },
+  { policy: "Salt Works Insurance", item: "Salt brine (in process of production)", a: "Excluded", why: "Only earthwork/mud work & salt stored on platforms are covered." },
+  { policy: "Salt Works Insurance", item: "Unseasonal rainfall (declared by Met Dept)", a: "Covered", why: "Specifically covered in Salt Works Insurance." },
+  { policy: "Pigs Insurance", item: "PTD, breeding & furrowing risks", a: "Excluded", why: "Pigs cover death only (80% of SI); PTD/breeding/furrowing excluded." },
+  { policy: "Elephants Insurance", item: "Value of tusk", a: "Excluded", why: "Elephant Sum Insured must EXCLUDE the value of tusk." },
+  { policy: "Agricultural Pump Set", item: "Flood (without extra premium)", a: "Excluded", why: "Flood is OPTIONAL on selective basis at extra premium in Pump Set." },
+  { policy: "Farmers' Package", item: "Breeding & calving risk for the 2 indigenous cattle", a: "Covered", why: "Unique extra peril inside Farmers' Package (2 cattle @ Rs. 2,000 each)." },
+  { policy: "Tribal Package", item: "Hospitalisation for TB, malignant tumour & open heart surgery", a: "Covered", why: "Included among the 9 major diseases (max Rs. 4,000 per person/period)." },
+  { policy: "Rural Accident Package", item: "Accidental hospitalisation (at extra premium)", a: "Covered", why: "Optional add-on limited to 10% of Capital Sum Insured." },
+  { policy: "Honey Bee Insurance", item: "Theft (without extra premium)", a: "Excluded", why: "Theft is coverable only as an optional add-on at extra premium." },
+  { policy: "PMFBY", item: "Attack by wild animals (as an add-on)", a: "Covered", why: "Excluded in base cover, available as an add-on alongside localised calamities." }
+];
+
+const PKG_QS = [
+  { q: "Which package policy covers an agricultural pumpset up to 5 HP?", a: "Farmers' Package", opts: ["Farmers' Package", "Tribal Package", "Rural Accident Package", "Group Hut Insurance"], why: "Farmers' Package covers pumpset up to 5 HP (fire, theft, MB; SI = 100% MV)." },
+  { q: "Which package policy has a Personal Accident Sum Insured of Rs. 10,000?", a: "Tribal Package", opts: ["Farmers' Package", "Tribal Package", "Rural Accident Package", "Individual Hut Insurance"], why: "Tribal Package PA = Rs. 10,000 (Farmers' Pkg Gramin PA = Rs. 6,000 each)." },
+  { q: "Which policy offers Gramin PA of Rs. 6,000 each for Insured AND Spouse?", a: "Farmers' Package", opts: ["Farmers' Package", "Tribal Package", "Rural Accident Package", "Animal Driven Cart"], why: "Farmers' Package includes Gramin PA Rs. 6,000 each for insured & spouse." },
+  { q: "Which package covers Hospitalisation up to Rs. 4,000 for 9 major diseases?", a: "Tribal Package", opts: ["Farmers' Package", "Tribal Package", "Rural Accident Package", "Group Hut Insurance"], why: "Tribal Package covers accidents + 9 major diseases up to Rs. 4,000." },
+  { q: "Which policy has 3 tiers: Basic (Accidental Death), Standard (JPA), and Comprehensive (PA)?", a: "Rural Accident Package", opts: ["Farmers' Package", "Tribal Package", "Rural Accident Package", "Individual Hut Insurance"], why: "Rural Accident Package has Basic / Standard / Comprehensive tiers." },
+  { q: "Which policy covers Dwelling Hut Rs. 2,000 + Contents Rs. 1,000?", a: "Tribal Package", opts: ["Farmers' Package", "Tribal Package", "Individual Hut Insurance", "Group Hut Insurance"], why: "Tribal Pkg = Rs. 2,000 + Rs. 1,000. (Farmers' Pkg & Ind. Hut = Rs. 5,000 + Rs. 1,000)." },
+  { q: "Who can purchase Group Hut Insurance?", a: "State Governments ONLY", opts: ["State Governments ONLY", "NABARD & Banks", "Co-operative Societies", "Individual Farmers"], why: "Group Hut is bought by State Govts ONLY (50% co-ins; Rs. 2 Cr/event, Rs. 10 Cr/yr)." },
+  { q: "How many perils are covered under Individual Hut vs Group Hut Insurance?", a: "7 perils (Ind.) vs 14 perils (Group)", opts: ["7 perils (Ind.) vs 14 perils (Group)", "5 perils (Ind.) vs 10 perils (Group)", "10 perils (Ind.) vs 14 perils (Group)", "4 perils (Ind.) vs 8 perils (Group)"], why: "Individual Hut = 7 perils (max Rs. 6,000); Group Hut = 14 perils (max Rs. 5,000)." },
+  { q: "Under Farmers' Package, what is the Bullock Cart Sum Insured split?", a: "Rs. 2,000 (2 bullocks) + Rs. 1,000 (cart)", opts: ["Rs. 2,000 (2 bullocks) + Rs. 1,000 (cart)", "Rs. 5,000 (cart) + Rs. 1,000 (bullocks)", "Rs. 3,000 (2 bullocks) + Rs. 2,000 (cart)", "Rs. 4,000 (bullocks) + Rs. 1,000 (TP)"], why: "Farmers' Pkg Bullock Cart: Rs. 2,000 (2 bullocks) + Rs. 1,000 (cart) + TP + driver PA." },
+  { q: "Under Farmers' Package, what is the unique extra peril on the 2 indigenous cattle?", a: "Breeding / Calving risk", opts: ["Breeding / Calving risk", "Theft & Clandestine sale", "Air & Sea transit", "Pleuropneumonia"], why: "2 cattle @ Rs. 2,000 each cover Death, PTD, PLUS Breeding/Calving risk." },
+  { q: "In Rural Accident Package, what is the optional accidental hospitalisation limit?", a: "10% of Capital Sum Insured", opts: ["5% of Capital Sum Insured", "10% of Capital Sum Insured", "20% of Capital Sum Insured", "Rs. 4,000 flat"], why: "Optional accidental hospitalisation = 10% of Capital SI (accidents only)." },
+  { q: "Who processes ordinary vs major claims under Group Hut Insurance?", a: "Enquiry Officers vs Insurer Task Force", opts: ["Enquiry Officers vs Insurer Task Force", "Vet Surgeon vs NABARD", "Panchayat vs DRDA", "Bank Officer vs IRDAI"], why: "Ordinary: Claim Enquiry cum Settlement Officers; Major: Task Force by insurer." }
+];
+
+// Extend startGame to route the 4 new mini-games
+const _origStartGame = startGame;
+startGame = function(type) {
+  if (type === 'ageblitz') {
+    document.getElementById('game-hub').style.display = 'none';
+    document.getElementById('game-arena').style.display = 'block';
+    G = { type, qList: shuffle(AGE_QS), i: 0, right: 0 };
+    renderAgeBlitz();
+  } else if (type === 'agesort') {
+    document.getElementById('game-hub').style.display = 'none';
+    document.getElementById('game-arena').style.display = 'block';
+    G = { type, lIdx: 0, picked: [], shuffled: shuffle(AGE_LADDERS[0].items) };
+    renderAgeSort();
+  } else if (type === 'covswipe') {
+    document.getElementById('game-hub').style.display = 'none';
+    document.getElementById('game-arena').style.display = 'block';
+    G = { type, qList: shuffle(COV_SWIPE_QS), i: 0, right: 0 };
+    renderCovSwipe();
+  } else if (type === 'pkgbuilder') {
+    document.getElementById('game-hub').style.display = 'none';
+    document.getElementById('game-arena').style.display = 'block';
+    G = { type, qList: shuffle(PKG_QS), i: 0, right: 0 };
+    renderPkgBuilder();
+  } else {
+    _origStartGame(type);
+  }
+};
+
+// 6. AGE LIMIT BLITZ
+function renderAgeBlitz() {
+  const ar = document.getElementById('game-arena');
+  if (G.i >= G.qList.length) {
+    ar.innerHTML = arenaHeader('Age Limit Blitz', 'Done') + `
+      <div class="card"><h2>Round Complete: ${G.right} / ${G.qList.length}</h2>
+      <p class="sub" style="margin-top:6px;">All 15 insurable animal &amp; bird age limits practiced!</p>
+      <button class="btn-acc" onclick="startGame('ageblitz')">Play Again</button></div>`;
+    return;
+  }
+  const cur = G.qList[G.i];
+  const opts = shuffle(cur.opts);
+  ar.innerHTML = arenaHeader('Age Limit Blitz', `${G.i+1}/${G.qList.length}`) + `
+    <div class="card">
+      <div class="sub" style="margin:0;">Exact insurable age limit for:</div>
+      <div class="prompt-text">${cur.q}</div>
+      <div class="opt-grid two">
+        ${opts.map(o => `<button class="opt-btn" onclick="pickAgeBlitz(this, '${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+      </div>
+      <div id="g-fb"></div>
+    </div>`;
+}
+function pickAgeBlitz(btn, val) {
+  const cur = G.qList[G.i];
+  const ok = val === cur.a;
+  if (ok) G.right++;
+  updateScore(ok);
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === cur.a) b.classList.add('ok');
+    else if (b === btn && !ok) b.classList.add('no');
+  });
+  document.getElementById('g-fb').innerHTML = `
+    <div class="fb-box ${ok ? 'ok' : 'no'}">
+      <strong>${ok ? 'Spot on!' : 'Correct age: ' + cur.a}</strong><br>${cur.why}
+      <div style="margin-top:8px;"><button class="btn-primary" onclick="G.i++;renderAgeBlitz()">Next &rarr;</button></div>
+    </div>`;
+}
+
+// 7. AGE SPAN SORTER
+function renderAgeSort() {
+  const L = AGE_LADDERS[G.lIdx % AGE_LADDERS.length];
+  const ar = document.getElementById('game-arena');
+  const full = G.picked.length === L.items.length;
+  let ok = false;
+  if (full) ok = G.picked.every((x, i) => x === L.items[i]);
+  ar.innerHTML = arenaHeader('Age Span Sorter', `${(G.lIdx % AGE_LADDERS.length)+1}/${AGE_LADDERS.length}`) + `
+    <div class="card">
+      <div class="prompt-text">${L.title}</div>
+      <div class="sub" style="margin:0;">Tap the chips in ascending order:</div>
+      <div class="answer-slots">
+        ${G.picked.map(x => `<span class="step"><b>${x}</b></span>`).join('') || '<span class="sub" style="margin:0;">Your sequence will appear here…</span>'}
+      </div>
+      <div class="chip-bank">
+        ${G.shuffled.map(x => {
+          const used = G.picked.includes(x);
+          return `<button class="sort-chip ${used ? 'picked' : ''}" ${used ? 'disabled' : ''} onclick="pickAgeSort('${x.replace(/'/g,"\\'")}')">${x}</button>`;
+        }).join('')}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="G.picked=[];renderAgeSort()">Clear</button>
+        <button onclick="nextAgeLadder()">Skip / Next Ladder</button>
+      </div>
+      ${full ? `<div class="fb-box ${ok ? 'ok' : 'no'}"><strong>${ok ? 'Perfect order!' : 'Not quite right.'}</strong> Correct: <strong>${L.items.join(' → ')}</strong><br><em>${L.hint}</em></div>` : ''}
+    </div>`;
+  if (full) updateScore(ok);
+}
+function pickAgeSort(val) { G.picked.push(val); renderAgeSort(); }
+function nextAgeLadder() {
+  G.lIdx++; G.picked = [];
+  G.shuffled = shuffle(AGE_LADDERS[G.lIdx % AGE_LADDERS.length].items);
+  renderAgeSort();
+}
+
+// 8. COVERED OR EXCLUDED?
+function renderCovSwipe() {
+  const ar = document.getElementById('game-arena');
+  if (G.i >= G.qList.length) {
+    ar.innerHTML = arenaHeader('Covered or Excluded?', 'Done') + `
+      <div class="card"><h2>Round Complete: ${G.right} / ${G.qList.length}</h2>
+      <p class="sub" style="margin-top:6px;">All 24 high-yield coverage &amp; exclusion traps drilled!</p>
+      <button class="btn-acc" onclick="startGame('covswipe')">Play Again</button></div>`;
+    return;
+  }
+  const cur = G.qList[G.i];
+  ar.innerHTML = arenaHeader('Covered or Excluded?', `${G.i+1}/${G.qList.length}`) + `
+    <div class="card">
+      <span class="badge">${cur.policy}</span>
+      <div class="prompt-text">${cur.item}</div>
+      <div class="opt-grid two">
+        <button class="opt-btn" id="cs-cov" onclick="pickCovSwipe('Covered')">Covered</button>
+        <button class="opt-btn" id="cs-exc" onclick="pickCovSwipe('Excluded')">Excluded</button>
+      </div>
+      <div id="g-fb"></div>
+    </div>`;
+}
+function pickCovSwipe(val) {
+  const cur = G.qList[G.i];
+  const ok = val === cur.a;
+  if (ok) G.right++;
+  updateScore(ok);
+  const bc = document.getElementById('cs-cov'), be = document.getElementById('cs-exc');
+  bc.disabled = be.disabled = true;
+  if (cur.a === 'Covered') bc.classList.add('ok');
+  else if (val === 'Covered') bc.classList.add('no');
+  if (cur.a === 'Excluded') be.classList.add('ok');
+  else if (val === 'Excluded') be.classList.add('no');
+  document.getElementById('g-fb').innerHTML = `
+    <div class="fb-box ${ok ? 'ok' : 'no'}">
+      <strong>${ok ? 'Correct!' : 'It is ' + cur.a + '!'}</strong> ${cur.why}
+      <div style="margin-top:8px;"><button class="btn-primary" onclick="G.i++;renderCovSwipe()">Next &rarr;</button></div>
+    </div>`;
+}
+
+// 9. PACKAGE POLICY BUILDER
+function renderPkgBuilder() {
+  const ar = document.getElementById('game-arena');
+  if (G.i >= G.qList.length) {
+    ar.innerHTML = arenaHeader('Package Policy Builder', 'Done') + `
+      <div class="card"><h2>Round Complete: ${G.right} / ${G.qList.length}</h2>
+      <p class="sub" style="margin-top:6px;">All Farmers', Tribal, Rural Accident &amp; Hut packages mastered!</p>
+      <button class="btn-acc" onclick="startGame('pkgbuilder')">Play Again</button></div>`;
+    return;
+  }
+  const cur = G.qList[G.i];
+  const opts = shuffle(cur.opts);
+  ar.innerHTML = arenaHeader('Package Policy Builder', `${G.i+1}/${G.qList.length}`) + `
+    <div class="card">
+      <div class="prompt-text">${cur.q}</div>
+      <div class="opt-grid two">
+        ${opts.map(o => `<button class="opt-btn" onclick="pickPkgBuilder(this, '${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+      </div>
+      <div id="g-fb"></div>
+    </div>`;
+}
+function pickPkgBuilder(btn, val) {
+  const cur = G.qList[G.i];
+  const ok = val === cur.a;
+  if (ok) G.right++;
+  updateScore(ok);
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === cur.a) b.classList.add('ok');
+    else if (b === btn && !ok) b.classList.add('no');
+  });
+  document.getElementById('g-fb').innerHTML = `
+    <div class="fb-box ${ok ? 'ok' : 'no'}">
+      <strong>${ok ? 'Spot on!' : 'Answer: ' + cur.a}</strong><br>${cur.why}
+      <div style="margin-top:8px;"><button class="btn-primary" onclick="G.i++;renderPkgBuilder()">Next &rarr;</button></div>
+    </div>`;
+}
+
 </script>
 </body>
 </html>
